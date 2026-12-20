@@ -141,8 +141,18 @@ grep -rnE "[/]workspace|[/]Users/|[/]home/|C:.{0,2}Users|@(gmail|naver)[.]com|01
 
 ## 8. Publishing a study on the static site (`docs/`)
 
-1. Copy assets: `docs/assets/<slug>.pdf`, `docs/assets/<slug>_package.zip`,
-   `docs/assets/figures/<prefix>-figN.png`.
+1. After writing `docs/papers/<slug>.html` (bilingual page, Scholar meta, figures referenced
+   as `../assets/figures/<prefix>-figN-<label>.png`), run
+   `python3 platform/publish_study.py --id S<N> --dry-run` to see the plan, then
+   `python3 platform/publish_study.py --id S<N> --nav-ko "<짧은 국문 라벨>" --nav-en "<short label>"
+   --footer-label "<Short name>"` to publish. The single CLI:
+   - copies the PDF, package ZIP and figure PNGs into `docs/assets/` (byte-compare, only on change);
+   - adds the paper page URL to `docs/sitemap.xml`;
+   - inserts the hub card draft, headline-stat draft, nav link (hub + paper page), cite-section
+     button and footer links into `docs/index.html` (items already present are left untouched,
+     so a second run prints `up_to_date` — idempotent).
+   Review the drafts marked `publish_study:draft` and the manual prose fields it lists
+   (hub `<title>`/description, hero lede, 20-sentence summary, verification-status table).
 2. Create `docs/papers/<slug>.html` from an existing paper page. Requirements checked by
    `docs/validate_site.py`:
    - English default (`<html lang="en">`, `<body class="lang-en">`) and a language toggle
@@ -153,14 +163,12 @@ grep -rnE "[/]workspace|[/]Users/|[/]home/|C:.{0,2}Users|@(gmail|naver)[.]com|01
      the PDF filename);
    - every internal link resolves, every `<img>` has alt, width and height;
    - no external resource loads (zero-cost rule).
-3. Add a card to `docs/index.html` (`<li class="card">` in the card grid), stats and a
-   verification-status row; update the nav and footer links on the other pages.
-4. Add the page URL to `docs/sitemap.xml`; keep `docs/robots.txt` pointing at it.
-5. Register the new page/PDF in `docs/validate_site.py` (`PAPERS`, assets, citation
-   spot-checks, expected sitemap count) and run
-   `python3 docs/validate_site.py --strict` → 0 errors, 0 warnings.
-6. Sync `research/website/` with `docs/` if both exist (`diff -rq` must be empty).
-7. Commit (`study(<slug>): ...` / `docs: ...`), push `main`, wait for the Pages build,
+3. Run `python3 docs/validate_site.py --strict` → 0 errors, 0 warnings. `validate_site.py`
+   registers new studies automatically from `knowledge/RESEARCH_INDEX.json` (PAPERS, PDF list,
+   ZIP list and the sitemap page set/count are derived — no manual edit needed); optionally
+   add spot-check numbers for the new page to `check_citations_consistency`.
+4. Sync `research/website/` with `docs/` if both exist (`diff -rq` must be empty).
+5. Commit (`study(<slug>): ...` / `docs: ...`), push `main`, wait for the Pages build,
    then check the live hub, paper page, PDF and Korean toggle in a browser and save
    screenshots under `evidence/` (outside the public repo).
 
@@ -170,7 +178,11 @@ grep -rnE "[/]workspace|[/]Users/|[/]home/|C:.{0,2}Users|@(gmail|naver)[.]com|01
 
 ```bash
 python3 platform/new_study.py --help
+python3 platform/publish_study.py --list      # publish / sync a study to docs/ (idempotent)
 python3 platform/audit_repo.py      # runs: all studies tests, RESEARCH_INDEX schema,
+                                    # static pre-audit gates G1–G4 (vacuous test assertions,
+                                    # manuscript status vs index, figures vs make_figures.py /
+                                    # latex/figures, owner-name/privacy/path scan), 
                                     # docs validator --strict (0 errors/0 warnings),
                                     # privacy/path scan (text + PDF + ZIP) = 0 hits
 ```

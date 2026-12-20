@@ -452,9 +452,10 @@ def test_v_star_makes_the_drift_zero():
     assert 0.0 < v < 1.0
     assert th.g_v(replace(p, v=v), p.delta) == pytest.approx(0.0, abs=1e-12)
     assert th.v_star(replace(p, a=1.0), p.delta) == 0.0
-    # a blind auditor still keeps half of a beneficial stream: dfs positive but small
+    # a blind auditor still keeps half of a beneficial stream: the required audit rate doubles
     blind = replace(p, sigma_e=1e12)
-    assert th.v_star(blind, p.delta) == pytest.approx(0.0, abs=1e-9) or True
+    assert th.v_star(blind, p.delta) == pytest.approx(2.0 * th.v_star(p, p.delta), rel=1e-9)
+    assert 0.0 < th.v_star(blind, p.delta) < 1.0
     # ... and cannot rescue a harmful one
     harmful = replace(p, delta=-0.5, sigma_e=1e12)
     assert th.v_star(harmful, -0.5) == float("inf")

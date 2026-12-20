@@ -117,12 +117,14 @@ TH-Lab/
 | `knowledge/RESEARCH_INDEX.json` | R1·R3·Kit·S2·S3 5개 산출물의 질문·핵심 수치·한계·검증 상태·후속 공백을 담은 기계 판독용 인덱스 |
 | `knowledge/LESSONS_LEARNED.md` | R1·R3·S2·S3에서 실제 적출한 결함 20건과 방어 규칙(1스텝 오일러 적분기 착시, EPV·중앙값 대체 함정, 매크로+숫자 접착, arXiv 공저자 누락, 대조 모형 welfare 지표 방향 오기, 비영 랜덤 기준선 Δ_rand, 점근 임계 vs 모든 압력 임계, 매크로 문맥, 그림 캡션 교차점, 제약 위반 보고 등) |
 | `knowledge/METHODS_AND_TOOLS.md` | 재사용 가능한 시뮬레이션·통계·JSON→LaTeX→PDF 수치 감사·Tectonic·pytest·독립 검증·사이트 배포 레시피 |
-| `platform/new_study.py` | 새 연구 폴더(`studies/YYYY-MM-slug/`)와 표준 골격(README.md, README.ko.md, tests/, src/check_numbers.py, AUDIT_CHECKLIST.md) 자동 생성 CLI |
-| `platform/audit_repo.py` | 커밋·푸시 전 통합 품질 게이트: 전체 연구 테스트, RESEARCH_INDEX 스키마, `docs/validate_site.py --strict`, 텍스트+PDF+ZIP 개인정보·내부경로 스캔 |
+| `platform/new_study.py` | 새 연구 폴더(`studies/YYYY-MM-slug/`)와 표준 골격(README.md, README.ko.md, tests/, 수치 감사 스텁+정적 사전 게이트 G1–G4가 든 src/check_numbers.py, AUDIT_CHECKLIST.md) 자동 생성 CLI |
+| `platform/publish_study.py` | 연구를 `docs/`에 배포하는 CLI: 자산 복사, sitemap, 허브 카드·통계·내비·푸터 초안 삽입(`--dry-run`/`--check`, 멱등), `validate_site.py --strict` 실행 |
+| `platform/audit_repo.py` | 커밋·푸시 전 통합 품질 게이트: 전체 연구 테스트, RESEARCH_INDEX 스키마, 정적 사전 게이트 4종(공허 테스트 단언, 원고 상태 vs 인덱스, 그림 일치, 성명·개인정보·경로 스캔), `docs/validate_site.py --strict`, 텍스트+PDF+ZIP 개인정보·내부경로 스캔 |
 | `tests/test_platform.py` | 플랫폼 도구와 지식 인덱스 검증 테스트 |
 
 ```bash
 python3 platform/new_study.py --slug my-study --title "Short title" --question "...?"
+python3 platform/publish_study.py --id S<N> --dry-run   # docs/ 배포 계획 확인 (멱등)
 python3 platform/audit_repo.py      # AUDIT PASS 여야 함
 ```
 

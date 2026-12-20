@@ -124,6 +124,7 @@ body:not(.lang-en) .only-en {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  row-gap: 0.2rem;
   min-height: 64px;
   flex-wrap: wrap;
 }
@@ -146,20 +147,30 @@ body:not(.lang-en) .only-en {
   flex: none;
 }
 
+/* Nav: stay on one row while it fits; if more study links are added, wrap into a
+   right-aligned second row (rows, never overflow) instead of squeezing or clipping. */
 .site-nav {
   display: flex;
   gap: 0.02rem;
+  row-gap: 0.15rem;
   margin-left: auto;
+  flex: 1 1 auto;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .site-nav a {
   color: var(--ink-soft);
   text-decoration: none;
   font-size: 0.69rem;
+  line-height: 1.4;
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .site-nav a:hover,
@@ -851,10 +862,17 @@ pre code {
 
   .site-nav {
     gap: 0.85rem;
+    row-gap: 0.3rem;
     font-size: 0.86rem;
     width: 100%;
     margin-left: 0;
     order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+
+  .site-nav a {
+    font-size: 0.82rem;
   }
 
   .lang-toggle {
@@ -871,6 +889,16 @@ pre code {
 
   .stat-value {
     font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-nav {
+    column-gap: 0.6rem;
+  }
+
+  .site-nav a {
+    font-size: 0.76rem;
   }
 }
 

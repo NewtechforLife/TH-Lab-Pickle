@@ -37,7 +37,7 @@ If a fact is not in the primary source, do not state it. If you cannot verify it
 | 7 | **Honest status.** A study README carries a validation-status table that separates *measured* / *not run (design only)* / *estimate*. Never mix what was run with what was only designed. | review README table |
 | 8 | **Zero cost.** No paid domain, hosting, API or tool. CPU-only, standard library + pytest (optional PyMuPDF for PDF checks). | no paid dependency in code |
 | 9 | **Site validator.** Any change under `docs/` must pass the bilingual, links, Scholar-meta and sitemap check with zero errors and zero warnings. | `python3 docs/validate_site.py --strict` |
-| 10 | **One combined gate before every commit/push.** | `python3 platform/audit_repo.py` → PASS |
+| 10 | **One combined gate before every commit/push, and before a study is called complete.** The four static pre-audit gates added 2026-12-20 are part of it and must report 0 findings: (G1) no vacuous test assertions (`assert True`, `... or True`) in `tests/*.py` (AST scan); (G2) `manuscript_kr.md` top status metrics and SHA-256 tokens agree with `knowledge/RESEARCH_INDEX.json`; (G3) `figures/*.png` are produced by `make_figures.py` and match `latex/figures/` byte-wise; (G4) study documents (`independent_verification_report.md`, audit responses, etc.) carry no owner name, personal data or absolute local path. | `python3 platform/audit_repo.py` → PASS |
 | 11 | **Real-world human value and impact (user instruction, 2026-12-17).** Before selecting or designing any study, explicitly evaluate whether it provides genuine value that benefits humanity and has practical, real-world effect and impact—not mere toy puzzles or incremental churn. State the concrete real-world mechanism, who benefits, and what practical decision or safety outcome changes in the study proposal, README, and report. | explicit value & impact rationale in proposal and README |
 
 ---
@@ -57,7 +57,7 @@ you write back what you learned:
    paths real.
 3. If the study is public, add its card and paper page in `docs/` (see
    `knowledge/METHODS_AND_TOOLS.md` §8) and update `README.md` / `README.ko.md`.
-4. Run `python3 platform/audit_repo.py` and commit only on **PASS**.
+4. Run `python3 platform/audit_repo.py` and commit only on **PASS**. Since 2026-12-20 this gate also runs the four static pre-audit checks (vacuous test assertions, manuscript status vs index, figure consistency, owner-name/privacy/path scan) — a study is not complete until it passes all of them.
 
 This is the loop: **read index + lessons → run study → find and fix defects → write
 lesson + update index → next study starts smarter.** An agent that skips step 1–2 breaks
@@ -74,6 +74,9 @@ python3 platform/new_study.py --slug my-new-study --title "Short title" \
 
 This creates `studies/<YYYY-MM>-<slug>/` with the standard skeleton:
 `README.md`, `README.ko.md`, `tests/`, `src/check_numbers.py`, `AUDIT_CHECKLIST.md`.
+The skeleton `src/check_numbers.py` already runs the four static pre-audit gates (G1–G4:
+vacuous test assertions, manuscript status vs `RESEARCH_INDEX.json`, figure consistency,
+owner-name/privacy/absolute-path scan) and must report 0 findings before release.
 Fill `AUDIT_CHECKLIST.md` as you go; every box must be ticked or explicitly waived in
 writing before release. Put the study under `studies/<YYYY-MM>-<slug>/` (one study = one
 folder) and keep it self-contained: it must not import another study's code.
@@ -88,7 +91,7 @@ macros, generated tables, compiled PDF), `manuscript_kr.md` (Korean summary),
 ## 4. Committing and pushing
 
 - Commit prefixes: `study(<slug>): ...`, `docs: ...`, `site: ...`, `platform: ...`.
-- Before commit: `python3 platform/audit_repo.py` must print PASS and exit 0.
+- Before commit: `python3 platform/audit_repo.py` must print PASS and exit 0 (this includes the four static pre-audit gates G1–G4; do not commit or call a study complete on FAIL).
 - Public repository: everything you write is visible to anyone, under the user's name.
   Never commit caches (`__pycache__/`, `.pytest_cache/`), LaTeX auxiliary files, secrets,
   or third-party full texts (link to them instead).

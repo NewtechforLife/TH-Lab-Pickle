@@ -23,6 +23,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -30,6 +32,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 SITE = Path(__file__).resolve().parent
+REPO_ROOT = SITE.parent
+RESEARCH_INDEX = REPO_ROOT / "knowledge" / "RESEARCH_INDEX.json"
 PAPERS = {
     "papers/r1-libero-audit.html": {
         "pdf": "assets/r1-libero-audit.pdf",
@@ -114,6 +118,46 @@ REQUIRED_SCHOLAR = (
     "citation_publication_date",
     "citation_pdf_url",
 )
+
+
+def _load_index_registrations() -> tuple[dict, list[str]]:
+    """Auto-register new studies from knowledge/RESEARCH_INDEX.json (single source of truth).
+
+    Returns (auto_papers, asset_zips). Existing entries in PAPERS keep their hand-written
+    title_fragment; a paper page listed in the index but not in PAPERS is still checked
+    (Scholar meta, PDF existence, title-word overlap with the index title).
+    """
+    auto: dict[str, dict] = {}
+    zips: list[str] = []
+    if not RESEARCH_INDEX.is_file():
+        return auto, zips
+    try:
+        data = json.loads(RESEARCH_INDEX.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return auto, zips
+    for st in data.get("studies", []):
+        landing = str(st.get("landing_page") or "")
+        rel = landing[len("docs/"):] if landing.startswith("docs/") else ""
+        if rel.startswith("papers/") and rel.endswith(".html") and rel not in PAPERS:
+            pdf = str(st.get("pdf") or "")
+            pdf_rel = pdf[len("docs/"):] if pdf.startswith("docs/") else ""
+            if not pdf_rel and rel:
+                pdf_rel = "assets/" + Path(rel).with_suffix(".pdf").name
+            auto[rel] = {"pdf": pdf_rel, "title_fragment": None, "index_title": st.get("title", "")}
+        pkg = str(st.get("package") or "")
+        if pkg.startswith("docs/assets/") and pkg.endswith(".zip"):
+            name = pkg[len("docs/assets/"):]
+            if name not in zips:
+                zips.append(name)
+    return auto, zips
+
+
+AUTO_PAPERS, INDEX_ZIPS = _load_index_registrations()
+ALL_PAPERS = {**PAPERS, **AUTO_PAPERS}
+
+
+def _title_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]{4,}", text.lower())}
 SELF_CONTAINED = {"404.html"}  # inline CSS/JS by design
 PLACEHOLDERS = ("REPO_NAME", "USERNAME.github.io", "내아이디", "실제영문이름", "실제소속")
 
@@ -304,20 +348,27 @@ def check_page(rel: str) -> None:
         if name:
             meta_by_name.setdefault(name.lower(), m.get("content", ""))
 
-    if rel in PAPERS:
+    if rel in ALL_PAPERS:
         for tag in REQUIRED_SCHOLAR:
             if tag not in meta_by_name or not meta_by_name[tag].strip():
                 err(f"{rel}: Scholar 메타태그 '{tag}' 가 없습니다")
-        expected = PAPERS[rel]["title_fragment"].lower()
-        if expected not in meta_by_name.get("citation_title", "").lower():
-            err(f"{rel}: citation_title 이 원고 제목과 다릅니다")
+        expected = (ALL_PAPERS[rel].get("title_fragment") or "").lower()
+        cite_title = meta_by_name.get("citation_title", "")
+        if expected:
+            if expected not in cite_title.lower():
+                err(f"{rel}: citation_title 이 원고 제목과 다릅니다")
+        else:
+            # auto-registered from RESEARCH_INDEX.json: require at least two shared words
+            shared = _title_words(cite_title) & _title_words(ALL_PAPERS[rel].get("index_title", ""))
+            if len(shared) < 2:
+                err(f"{rel}: citation_title 이 RESEARCH_INDEX 제목과 공통 단어 2개 미만 ({sorted(shared)})")
         pdf_url = meta_by_name.get("citation_pdf_url", "")
         if not pdf_url.startswith("https://"):
             err(f"{rel}: citation_pdf_url 은 절대 https 주소여야 합니다 ('{pdf_url}')")
         else:
-            target = SITE / PAPERS[rel]["pdf"]
+            target = SITE / ALL_PAPERS[rel]["pdf"]
             if not target.exists():
-                err(f"{rel}: citation_pdf_url 이 가리키는 {PAPERS[rel]['pdf']} 가 없습니다")
+                err(f"{rel}: citation_pdf_url 이 가리키는 {ALL_PAPERS[rel]['pdf']} 가 없습니다")
             elif Path(urlparse(pdf_url).path).name != target.name:
                 err(f"{rel}: citation_pdf_url 파일명이 {target.name} 과 다릅니다")
         body = path.read_text(encoding="utf-8")
@@ -327,23 +378,11 @@ def check_page(rel: str) -> None:
 
 
 def check_assets() -> None:
-    for pdf in ("assets/r1-libero-audit.pdf", "assets/r3-chunk-latency.pdf",
-                "assets/multi-agent-collusion.pdf", "assets/reward-hacking-goodhart.pdf",
-                "assets/deceptive-alignment-sandbagging.pdf",
-                "assets/scalable-oversight-debate.pdf",
-                "assets/sycophancy-truthfulness-collapse.pdf",
-                "assets/delegation-chain-moral-hazard.pdf",
-                "assets/ai-control-protocol-pareto.pdf",
-                "assets/recursive-self-modification-collapse.pdf",
-                "assets/test-time-compute-safety-inversion.pdf",
-                "assets/hitl-fatigue-automation-bias.pdf",
-                "assets/judge-capture-evaluator-collusion.pdf",
-                "assets/agent-memory-tool-contamination.pdf",
-                "assets/safetywashing-capability-entanglement.pdf",
-                "assets/instruction-hierarchy-pareto.pdf",
-                "assets/human-ai-coevolution-polarization.pdf",
-                "assets/open-weight-tamper-resistance.pdf",
-                "assets/multi-agent-cascading-failure-circuit-breakers.pdf"):
+    pdfs: list[str] = []
+    for conf in ALL_PAPERS.values():
+        if conf.get("pdf") and conf["pdf"] not in pdfs:
+            pdfs.append(conf["pdf"])
+    for pdf in pdfs:
         p = SITE / pdf
         if not p.exists():
             err(f"{pdf}: 파일이 없습니다")
@@ -362,18 +401,7 @@ def check_assets() -> None:
         except ImportError:
             if p.stat().st_size < 10_000:
                 err(f"{pdf}: 크기가 비정상적으로 작습니다")
-    for zip_name in ("vla_controlled_repro_kit.zip", "multi_agent_collusion_package.zip",
-                     "reward_hacking_package.zip", "deceptive_alignment_package.zip",
-                     "scalable_oversight_package.zip", "sycophancy_truthfulness_package.zip",
-                     "delegation_chain_package.zip", "ai_control_protocol_pareto_package.zip",
-                     "recursive_self_modification_package.zip", "test_time_compute_package.zip",
-                     "hitl_fatigue_package.zip", "judge_capture_package.zip",
-                     "agent_memory_contamination_package.zip",
-                     "safetywashing_capability_entanglement_package.zip",
-                     "instruction_hierarchy_pareto_package.zip",
-                     "human_ai_coevolution_polarization_package.zip",
-                     "open_weight_tamper_resistance_package.zip",
-                     "multi_agent_cascade_package.zip"):
+    for zip_name in INDEX_ZIPS:
         zip_path = SITE / "assets" / zip_name
         if not zip_path.exists():
             err(f"assets/{zip_name}: 파일이 없습니다")
@@ -405,9 +433,18 @@ def check_crawl_files() -> None:
         return
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text.strip() for e in tree.getroot().findall("sm:url/sm:loc", ns) if e.text]
-    expected_pages = 21  # hub, R1, R3, Study 2–Study 18, kit
-    if len(locs) != expected_pages:
-        err(f"sitemap.xml: URL {expected_pages}개여야 하는데 {len(locs)}개입니다")
+    # Auto-derived: every non-404 HTML page must be listed once (no manual expected_pages edit).
+    html_pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
+    base = "https://newtechforlife.github.io/TH-Lab-Pickle/"
+    expected = {base + ("" if p == "index.html" else p) for p in html_pages if p not in SELF_CONTAINED}
+    if len(locs) != len(set(locs)):
+        err(f"sitemap.xml: 중복 URL이 있습니다 ({len(locs) - len(set(locs))}개)")
+    if len(locs) != len(expected):
+        err(f"sitemap.xml: URL {len(expected)}개여야 하는데 {len(locs)}개입니다")
+    for missing in sorted(expected - set(locs)):
+        err(f"sitemap.xml: HTML 페이지 URL 누락 '{missing}'")
+    for extra in sorted(set(locs) - expected):
+        err(f"sitemap.xml: 대응 HTML 페이지가 없는 URL '{extra}'")
     for loc in locs:
         if not loc.startswith("https://"):
             err(f"sitemap.xml: 절대 https 주소가 아닙니다 ('{loc}')")

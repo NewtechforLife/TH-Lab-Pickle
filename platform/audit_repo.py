@@ -6,7 +6,13 @@ Checks (in order):
   2. knowledge/RESEARCH_INDEX.json matches the schema and all its paths exist;
   3. knowledge/LESSONS_LEARNED.md and AGENTS.md / METHODS_AND_TOOLS.md exist and are filled;
   4. docs/validate_site.py --strict passes with 0 errors and 0 warnings;
-  5. personal-data and internal-path scan (text files, PDF text, ZIP entries) = 0 hits.
+  5. static pre-audit gates added 2026-12-20 (run at authoring time, before release):
+     5a. no vacuous assertions (assert True / `... or True`) in tests/*.py (AST);
+     5b. manuscript_kr.md top status metrics and SHA-256 tokens match RESEARCH_INDEX.json;
+     5c. figures/*.png agree with make_figures.py output names and latex/figures copies;
+     5d. no owner name, personal data or absolute local path (leading-slash workspace,
+         Users or home directory) in study documents and reports (text, PDF text, ZIP entries);
+  6. personal-data and internal-path scan (text files, PDF text, ZIP entries) = 0 hits.
 
 Usage:
     python3 platform/audit_repo.py [--skip-tests] [--json]
@@ -17,6 +23,8 @@ Exit code 0 means PASS. Any error exits 1.
 from __future__ import annotations
 
 import argparse
+import ast
+import hashlib
 import json
 import os
 import re
@@ -43,7 +51,13 @@ PRIVACY_PATTERNS = [
     ("absolute home path", re.compile(r"[/]home/")),
     ("Windows user path", re.compile(r"C:.{0,2}Users")),
     ("personal email", re.compile(r"@(?:gmail|naver)[.]com", re.IGNORECASE)),
+    ("personal email local part", re.compile(r"worldclass(?:)0215", re.IGNORECASE)),
     ("Korean phone number", re.compile(r"010-\d{4}-\d{4}")),
+    ("owner phone digits", re.compile(r"(?<![\d.])8211[\s-]?2184(?!\d)")),
+    ("owner real name (Korean)", re.compile(r"김\s*태\s*현")),
+    ("owner given name with honorific", re.compile(r"태현\s*님")),
+    ("owner name (romanised)", re.compile(r"(?i)\b(?:kim[\s_-]*)?tae[\s_-]*hyeon\b")),
+    ("owner birth date", re.compile(r"(?<!\d)1997[-.\s]?0?2[-.\s]?15(?!\d)")),
 ]
 
 STATUS_VALUES = {"measured", "cpu_validated_gpu_not_run", "design_only", "draft"}
@@ -59,6 +73,200 @@ def _iter_files(root: Path):
         dns[:] = [d for d in dns if d not in SKIP_DIRS]
         for fn in sorted(fns):
             yield Path(dp) / fn
+
+
+def iter_study_folders(root: Path) -> list[Path]:
+    """Every study folder (a folder under studies/ that owns a README.md and code/figure dirs)."""
+    studies = root / "studies"
+    out: list[Path] = []
+    if not studies.exists():
+        return out
+    for readme in sorted(studies.rglob("README.md")):
+        folder = readme.parent
+        if any(part in SKIP_DIRS or part == "writeback" for part in folder.relative_to(root).parts):
+            continue
+        # a study root owns code/tests; nested README-only folders (paper/, writeback/) are skipped
+        if not ((folder / "tests").is_dir() or (folder / "src").is_dir()):
+            continue
+        if any((folder / sub).exists() for sub in ("tests", "src", "figures", "latex", "paper", "results")):
+            out.append(folder)
+    return out
+
+
+def iter_test_files(root: Path) -> list[Path]:
+    files: list[Path] = []
+    for base in [root / "tests", root / "studies"]:
+        if not base.exists():
+            continue
+        for p in sorted(base.rglob("test_*.py")) + sorted(base.rglob("*_test.py")):
+            if any(part in SKIP_DIRS for part in p.parts):
+                continue
+            if p not in files:
+                files.append(p)
+    return files
+
+
+# ---------------------------------------------------------------------------
+# static pre-audit gates (2026-12-20)
+# ---------------------------------------------------------------------------
+
+def _is_truthy_constant(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and bool(node.value)
+
+
+def find_vacuous_assertions(source: str, filename: str = "<test>") -> list[str]:
+    """AST scan for assertions that can never fail: assert True, assert x or True, assertTrue(1)."""
+    try:
+        tree = ast.parse(source, filename=filename)
+    except SyntaxError as exc:
+        return [f"{filename}:{exc.lineno}: syntax error, cannot scan ({exc.msg})"]
+    hits: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assert):
+            test = node.test
+            if _is_truthy_constant(test):
+                hits.append(f"{filename}:{node.lineno}: vacuous assertion `assert <truthy constant>`")
+            elif isinstance(test, ast.BoolOp) and isinstance(test.op, ast.Or) and any(
+                _is_truthy_constant(v) for v in test.values
+            ):
+                hits.append(f"{filename}:{node.lineno}: vacuous assertion `... or <truthy constant>`")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr in ("assertTrue", "assert_") and node.args and _is_truthy_constant(node.args[0]):
+                hits.append(f"{filename}:{node.lineno}: vacuous assertion `{node.func.attr}(<truthy constant>)`")
+    return hits
+
+
+def check_vacuous_tests(root: Path) -> dict:
+    """Gate 1: tests/*.py must not contain vacuous assertions (or True, assert True)."""
+    hits: list[str] = []
+    files = iter_test_files(root)
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        try:
+            src = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            hits.append(f"{rel}: unreadable ({exc})")
+            continue
+        hits.extend(find_vacuous_assertions(src, rel))
+    return {"files": len(files), "hits": hits}
+
+
+_STATUS_METRIC_RE = re.compile(
+    r"(\d[\d,]*(?:\.\d+)?)\s*(?:개\s*)?(검사|조건|시드|통과|매크로|게이트|묶음|그룹|참고문헌|테스트|주장|parts|회)"
+)
+_HEX_TOKEN_RE = re.compile(r"\b[0-9a-f]{6,64}\b")
+_ELLIPSIS_HASH_RE = re.compile(r"([0-9a-f]{4,})…([0-9a-f]{4,})")
+
+
+def _manuscript_top(text: str) -> str:
+    """Top status block of manuscript_kr.md: lines before the first '## ' section heading."""
+    lines: list[str] = []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            break
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def check_manuscript_status(root: Path) -> dict:
+    """Gate 2: manuscript_kr.md top status numbers and SHA-256 tokens must exist in RESEARCH_INDEX.json."""
+    errors: list[str] = []
+    checked = 0
+    index_path = root / "knowledge" / "RESEARCH_INDEX.json"
+    if not index_path.is_file():
+        return {"checked": 0, "errors": ["missing knowledge/RESEARCH_INDEX.json"]}
+    try:
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return {"checked": 0, "errors": [f"RESEARCH_INDEX.json invalid JSON: {exc}"]}
+    for st in data.get("studies", []):
+        folder_rel = str(st.get("folder", "")).rstrip("/")
+        if not folder_rel:
+            continue
+        folder = root / folder_rel
+        mpath = folder / "manuscript_kr.md"
+        if not mpath.is_file():
+            continue
+        checked += 1
+        rel = mpath.relative_to(root).as_posix()
+        sid = st.get("id", "?")
+        top = _manuscript_top(mpath.read_text(encoding="utf-8"))
+        flat = json.dumps(st, ensure_ascii=False).lower()
+        for tok in _HEX_TOKEN_RE.findall(top):
+            if not any(ch.isdigit() for ch in tok):
+                continue
+            if tok[:8].lower() not in flat:
+                errors.append(f"{rel}: status SHA token '{tok}' not in RESEARCH_INDEX[{sid}]")
+        for pre, suf in _ELLIPSIS_HASH_RE.findall(top):
+            if pre.lower() not in flat or suf.lower() not in flat:
+                errors.append(f"{rel}: status SHA ellipsis '{pre}…{suf}' not in RESEARCH_INDEX[{sid}]")
+        for num, unit in _STATUS_METRIC_RE.findall(top):
+            n = num.replace(",", "")
+            if n not in flat:
+                errors.append(
+                    f"{rel}: status metric '{num} {unit}' not found in RESEARCH_INDEX[{sid}] (number mismatch)"
+                )
+    return {"checked": checked, "errors": errors}
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_figures(root: Path) -> dict:
+    """Gate 3: figures/*.png must be produced by make_figures.py and match latex/figures copies."""
+    errors: list[str] = []
+    checked = 0
+    for folder in iter_study_folders(root):
+        fig_dir = folder / "figures"
+        if not fig_dir.is_dir():
+            continue
+        pngs = sorted(fig_dir.glob("*.png"))
+        if not pngs:
+            continue
+        checked += 1
+        rel = folder.relative_to(root).as_posix()
+        for p in pngs:
+            try:
+                head = p.read_bytes()[:8]
+            except OSError as exc:
+                errors.append(f"{rel}/figures/{p.name}: unreadable ({exc})")
+                continue
+            if head != b"\x89PNG\r\n\x1a\n":
+                errors.append(f"{rel}/figures/{p.name}: not a PNG file (bad signature)")
+        mf = folder / "src" / "make_figures.py"
+        if not mf.is_file():
+            mf = folder / "make_figures.py"
+        names_fig = {p.name for p in pngs}
+        if not mf.is_file():
+            errors.append(f"{rel}: figures/*.png exist but make_figures.py is missing (figures not regenerable)")
+        else:
+            mf_text = mf.read_text(encoding="utf-8")
+            for p in pngs:
+                if p.name not in mf_text and p.stem not in mf_text:
+                    errors.append(f"{rel}/figures/{p.name}: not named in make_figures.py (stale or manual figure)")
+            for name in sorted(set(re.findall(r"[A-Za-z0-9_\-]+\.png", mf_text))):
+                if name not in names_fig:
+                    other = [folder / d / "figures" / name for d in ("latex", "paper", "tex")]
+                    if not any(o.exists() for o in other):
+                        errors.append(f"{rel}: make_figures.py writes '{name}' but figures/{name} is missing")
+        for lat_rel in ("latex/figures", "paper/figures", "tex/figures"):
+            lat = folder / lat_rel
+            if not lat.is_dir():
+                continue
+            lat_pngs = sorted(lat.glob("*.png"))
+            if not lat_pngs:
+                continue  # this study does not mirror figures into LaTeX via PNG copies
+            names_lat = {p.name for p in lat_pngs}
+            for name in sorted(names_fig - names_lat):
+                errors.append(f"{rel}: figures/{name} has no copy in {lat_rel}/{name}")
+            for name in sorted(names_lat - names_fig):
+                errors.append(f"{rel}: {lat_rel}/{name} has no source in figures/{name}")
+            for name in sorted(names_fig & names_lat):
+                if _sha256(fig_dir / name) != _sha256(lat / name):
+                    errors.append(f"{rel}: figures/{name} differs byte-wise from {lat_rel}/{name}")
+            break
+    return {"checked": checked, "errors": errors}
 
 
 def find_test_dirs(root: Path) -> list[Path]:
@@ -327,6 +535,18 @@ def run_audit(root: Path, skip_tests: bool = False) -> dict:
     report["steps"]["platform_docs"] = {"errors": doc_errors}
     report["errors"].extend(doc_errors)
 
+    vac = check_vacuous_tests(root)
+    report["steps"]["vacuous_tests"] = vac
+    report["errors"].extend(vac["hits"])
+
+    ms = check_manuscript_status(root)
+    report["steps"]["manuscript_status"] = ms
+    report["errors"].extend(ms["errors"])
+
+    figs = check_figures(root)
+    report["steps"]["figures"] = figs
+    report["errors"].extend(figs["errors"])
+
     site = run_site_validator(root)
     report["steps"]["site_validator"] = {"errors": site["errors"]}
     report["errors"].extend(site["errors"])
@@ -355,10 +575,18 @@ def _print_human(report: dict) -> None:
     print(f"  [2] RESEARCH_INDEX.json schema: {'OK' if not ri else 'FAIL (' + str(len(ri)) + ')'}")
     pd = report["steps"]["platform_docs"]["errors"]
     print(f"  [3] platform docs (AGENTS/knowledge): {'OK' if not pd else 'FAIL (' + str(len(pd)) + ')'}")
+    vac = report["steps"].get("vacuous_tests", {"hits": []})
+    print(f"  [5a] vacuous test assertions (AST, {vac.get('files', 0)} test files): {len(vac['hits'])} hits")
+    ms = report["steps"].get("manuscript_status", {"checked": 0, "errors": []})
+    print(f"  [5b] manuscript_kr.md status vs RESEARCH_INDEX ({ms.get('checked', 0)} studies): "
+          f"{len(ms['errors'])} mismatches")
+    fg = report["steps"].get("figures", {"checked": 0, "errors": []})
+    print(f"  [5c] figures vs make_figures.py / latex/figures ({fg.get('checked', 0)} studies): "
+          f"{len(fg['errors'])} mismatches")
     sv = report["steps"]["site_validator"]["errors"]
     print(f"  [4] docs/validate_site.py --strict: {'OK' if not sv else 'FAIL'}")
     pv = report["steps"]["privacy_scan"]
-    print(f"  [5] privacy/path scan: {len(pv['hits'])} hits "
+    print(f"  [6] privacy/path scan (incl. owner name): {len(pv['hits'])} hits "
           f"(text {pv['scanned']['text']}, pdf {pv['scanned']['pdf']}, zip entries {pv['scanned']['zip_entries']})")
     for w in report.get("warnings", []):
         print(f"  ! warning: {w}")

@@ -22,6 +22,7 @@ def _load(name: str, filename: str):
 
 audit_repo = _load("thlab_audit_repo", "audit_repo.py")
 new_study = _load("thlab_new_study", "new_study.py")
+publish_study = _load("thlab_publish_study", "publish_study.py")
 
 
 # --------------------------------------------------------------------------
@@ -169,3 +170,211 @@ def test_find_test_dirs_discovers_studies() -> None:
     assert "studies/2026-12-vla-eval-control/r3-chunk-latency" in comps
     assert any(c.endswith("r1-libero-meta-regression") for c in comps)
     assert any(c.endswith("vla-controlled-repro-kit") for c in comps)
+
+
+# --------------------------------------------------------------------------
+# static pre-audit gates (2026-12-20)
+# --------------------------------------------------------------------------
+
+def test_vacuous_assertion_gate_flags_and_passes() -> None:
+    bad = "def test_a():\n    assert True\n\ndef test_b():\n    assert 1 == 1 or True\n"
+    hits = audit_repo.find_vacuous_assertions(bad, "tests/test_bad.py")
+    assert len(hits) == 2, hits
+    clean = "def test_ok():\n    x = 2\n    assert x == 2\n    assert x > 0 or x < 0\n"
+    assert audit_repo.find_vacuous_assertions(clean, "tests/test_ok.py") == []
+    assert audit_repo.check_vacuous_tests(ROOT)["hits"] == []
+
+
+def test_manuscript_status_gate_detects_number_and_sha_mismatch(tmp_path: Path) -> None:
+    idx = {"studies": [{"id": "S99", "folder": "studies/2026-12-demo",
+                        "key_numbers": [{"label": "tests", "value": "7 passed"}],
+                        "validation": {"measured": ["merged JSON SHA-256 abcd1234ef57"]}}]}
+    (tmp_path / "knowledge").mkdir()
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(idx), encoding="utf-8")
+    study = tmp_path / "studies" / "2026-12-demo"
+    study.mkdir(parents=True)
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 7개 통과, SHA-256 `abcd1234`\n\n## 1. 연구주제\n검사 99개\n",
+        encoding="utf-8",
+    )
+    assert audit_repo.check_manuscript_status(tmp_path)["errors"] == []
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 8개 통과, SHA-256 `ffff9999`\n\n## 1. 연구주제\n",
+        encoding="utf-8",
+    )
+    errs = audit_repo.check_manuscript_status(tmp_path)["errors"]
+    assert any("8 통과" in e for e in errs), errs
+    assert any("ffff9999" in e for e in errs), errs
+
+
+def test_figures_gate_detects_missing_script_name_and_copy_diff(tmp_path: Path) -> None:
+    study = tmp_path / "studies" / "2026-12-demo"
+    (study / "src").mkdir(parents=True)
+    (study / "figures").mkdir()
+    (study / "latex" / "figures").mkdir(parents=True)
+    (study / "tests").mkdir()
+    (study / "README.md").write_text("# demo\n", encoding="utf-8")
+    png = b"\x89PNG\r\n\x1a\n" + b"0" * 16
+    (study / "figures" / "fig1_a.png").write_bytes(png)
+    (study / "latex" / "figures" / "fig1_a.png").write_bytes(png)
+    (study / "src" / "make_figures.py").write_text("out = 'fig1_a.png'\n", encoding="utf-8")
+    assert audit_repo.check_figures(tmp_path)["errors"] == []
+    (study / "figures" / "fig2_stale.png").write_bytes(png)
+    errs = audit_repo.check_figures(tmp_path)["errors"]
+    assert any("fig2_stale.png" in e and "make_figures.py" in e for e in errs), errs
+    assert any("latex/figures/fig2_stale.png" in e or "no copy in latex/figures" in e for e in errs), errs
+    (study / "figures" / "fig2_stale.png").unlink()
+    (study / "latex" / "figures" / "fig1_a.png").write_bytes(png + b"x")
+    errs = audit_repo.check_figures(tmp_path)["errors"]
+    assert any("differs byte-wise" in e for e in errs), errs
+
+
+def test_privacy_gate_blocks_owner_name_and_paths(tmp_path: Path) -> None:
+    study = tmp_path / "studies" / "2026-12-demo"
+    study.mkdir(parents=True)
+    leak = "owner " + "김" + "태현" + " phone 8211" + "-2184\npath " + "/work" + "space/x\n"
+    (study / "independent_verification_report.md").write_text(leak, encoding="utf-8")
+    hits = audit_repo.scan_privacy(tmp_path)["hits"]
+    assert any("owner real name" in h for h in hits), hits
+    assert any("absolute workspace path" in h for h in hits), hits
+
+
+def test_skeleton_check_numbers_runs_static_pregates(tmp_path: Path) -> None:
+    dest = new_study.create_study(tmp_path, "pregate-demo", "Pregate demo", month="2027-04")
+    proc = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
+                          capture_output=True, text=True, timeout=60)
+    assert proc.returncode != 0
+    data = json.loads(proc.stdout)
+    assert data["verdict"] == "NOT IMPLEMENTED"
+    assert set(data["static_pregate"]) == {"G1_vacuous_tests", "G2_manuscript_vs_index",
+                                            "G3_figures", "G4_privacy_paths"}
+    assert data["static_pregate_findings"] == 0
+    (dest / "tests" / "test_bad.py").write_text("def test_x():\n    assert 1 == 1 or True\n", encoding="utf-8")
+    (dest / "README.md").write_text((dest / "README.md").read_text(encoding="utf-8")
+                                     + "\nleak: " + "김" + "태현" + " " + "/work" + "space\n", encoding="utf-8")
+    proc = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
+                          capture_output=True, text=True, timeout=60)
+    data = json.loads(proc.stdout)
+    assert data["static_pregate"]["G1_vacuous_tests"]
+    assert data["static_pregate"]["G4_privacy_paths"]
+
+
+# --------------------------------------------------------------------------
+# publish_study CLI (docs/ publishing)
+# --------------------------------------------------------------------------
+
+def test_publish_study_s18_dry_run_is_idempotent(capsys) -> None:
+    rc = publish_study.main(["--root", str(ROOT), "--id", "S18", "--dry-run", "--json"])
+    out = capsys.readouterr().out
+    report = json.loads(out)
+    assert rc == 0
+    assert report["status"] == "up_to_date", report["changes"]
+    assert report["changes"] == []
+
+
+def test_publish_study_all_entries_up_to_date() -> None:
+    data = publish_study.load_index(ROOT)
+    for st in data["studies"]:
+        plan = publish_study.plan_publish(ROOT, st)
+        assert plan["ok"], (st["id"], plan["errors"])
+        assert plan["changes"] == [], (st["id"], plan["changes"])
+
+
+def _mini_site(tmp_path: Path) -> dict:
+    site = "https://example.github.io/Demo/"
+    idx = {
+        "site": site,
+        "studies": [{
+            "id": "S19", "folder": "studies/2026-12-demo-study",
+            "landing_page": "studies/2026-12-demo-study/README.md",
+            "pdf": "studies/2026-12-demo-study/latex/main.pdf",
+            "package": "studies/2026-12-demo-study/demo_package.zip",
+            "title": "Demo study: closed-form demo",
+            "title_ko": "데모 연구",
+            "question": "Does the demo publish?",
+            "key_numbers": [{"label": "threshold", "value": "x* = 1.2345, more"}],
+            "updated": "2027-01-02",
+        }],
+    }
+    (tmp_path / "knowledge").mkdir()
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(idx), encoding="utf-8")
+    study = tmp_path / "studies" / "2026-12-demo-study"
+    (study / "latex" / "figures").mkdir(parents=True)
+    (study / "figures").mkdir()
+    (study / "tests").mkdir()
+    (study / "src").mkdir()
+    (study / "README.md").write_text("# Demo\n", encoding="utf-8")
+    (study / "latex" / "main.pdf").write_bytes(b"%PDF-1.4 demo")
+    png = b"\x89PNG\r\n\x1a\n" + b"demo" * 4
+    (study / "figures" / "fig1_demo.png").write_bytes(png)
+    (study / "latex" / "figures" / "fig1_demo.png").write_bytes(png)
+    (study / "src" / "make_figures.py").write_text("open('fig1_demo.png','wb')\n", encoding="utf-8")
+    (study / "demo_package.zip").write_bytes(b"PK\x03\x04 demo")
+    docs = tmp_path / "docs"
+    (docs / "papers").mkdir(parents=True)
+    (docs / "assets" / "figures").mkdir(parents=True)
+    paper = (
+        "<!doctype html><html lang=\"ko\"><head>"
+        "<meta name=\"citation_pdf_url\" content=\"https://example.github.io/Demo/assets/demo-study.pdf\">"
+        "</head><body><nav class=\"site-nav\">\n"
+        "<a href=\"../index.html\">Home</a>\n"
+        "<a href=\"../kit/repro-kit.html\">Kit</a>\n"
+        "</nav>"
+        "<a href=\"../assets/demo_package.zip\">zip</a>"
+        "<img src=\"../assets/figures/demo-fig1-test.png\" alt=\"d\" width=\"1\" height=\"1\">"
+        "</body></html>"
+    )
+    (docs / "papers" / "demo-study.html").write_text(paper, encoding="utf-8")
+    hub = (
+        "<!doctype html><html lang=\"ko\"><body><nav class=\"site-nav\">\n"
+        "<a href=\"index.html\">Overview</a>\n"
+        "<a href=\"kit/repro-kit.html\">Kit</a>\n"
+        "</nav>\n"
+        "<ul class=\"card-grid\">\n"
+        "<li class=\"card\">\n  <span class=\"card-tag\">Kit</span>\n"
+        "  <a class=\"card-link\" href=\"kit/repro-kit.html\">Read the kit</a>\n</li>\n"
+        "</ul>\n"
+        "<ul class=\"stats\">\n"
+        "<li><span class=\"stat-value\">0</span></li>\n"
+        "</ul>\n"
+        "<section id=\"cite\"><div class=\"btn-row\">\n"
+        "<a class=\"btn btn--ghost\" href=\"kit/repro-kit.html\">GPU kit</a>\n"
+        "</div></section>\n"
+        "<footer class=\"site-footer\"><ul class=\"footer-links\">\n"
+        "<li><a href=\"kit/repro-kit.html\">Kit</a></li>\n"
+        "<li><a href=\"sitemap.xml\">sitemap.xml</a></li>\n"
+        "</ul></footer></body></html>"
+    )
+    (docs / "index.html").write_text(hub, encoding="utf-8")
+    (docs / "kit").mkdir()
+    (docs / "kit" / "repro-kit.html").write_text("<html><body>kit</body></html>", encoding="utf-8")
+    (docs / "sitemap.xml").write_text(
+        '<?xml version="1.0"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n',
+        encoding="utf-8",
+    )
+    return idx["studies"][0]
+
+
+def test_publish_study_plans_and_applies_new_study_idempotently(tmp_path: Path) -> None:
+    entry = _mini_site(tmp_path)
+    plan = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
+    assert plan["ok"], plan["errors"]
+    kinds = [c["kind"] for c in plan["changes"]]
+    for expected in ("asset_copy", "sitemap_add", "index_card", "index_stat", "index_cite",
+                     "index_footer", "nav_link"):
+        assert expected in kinds, kinds
+    assert kinds.count("asset_copy") == 3  # PDF, ZIP, one figure
+    publish_study.apply_plan(tmp_path, plan)
+    docs = tmp_path / "docs"
+    assert (docs / "assets" / "demo-study.pdf").read_bytes() == b"%PDF-1.4 demo"
+    assert (docs / "assets" / "demo_package.zip").read_bytes() == b"PK\x03\x04 demo"
+    assert (docs / "assets" / "figures" / "demo-fig1-test.png").exists()
+    assert "papers/demo-study.html" in (docs / "sitemap.xml").read_text(encoding="utf-8")
+    hub = (docs / "index.html").read_text(encoding="utf-8")
+    assert publish_study.CARD_MARK in hub and publish_study.STAT_MARK in hub
+    assert hub.count("t-ko") == hub.count("t-en")
+    assert 'href="papers/demo-study.html"' in hub
+    # second run: nothing left to do (idempotent)
+    plan2 = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
+    assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
+    assert publish_study.main(["--root", str(tmp_path), "--id", "S19", "--check", "--json"]) == 0
