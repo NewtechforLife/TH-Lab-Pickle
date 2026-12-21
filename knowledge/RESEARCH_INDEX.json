@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "repository": "https://github.com/NewtechforLife/TH-Lab-Pickle",
  "site": "https://newtechforlife.github.io/TH-Lab-Pickle/",
  "author": "TechforHuman (@NewtechforLife) · Independent Researcher",
@@ -3360,6 +3360,124 @@
     "studies/2026-12-multi-agent-cascading-failure-circuit-breakers/tests/test_skeleton.py"
    ],
    "updated": "2026-12-20"
+  },
+  {
+   "id": "S19",
+   "study_group": "2026-12-agent-least-privilege-pareto",
+   "title": "Least privilege for AI agents: tiered, just-in-time and chained permissions on the safety-utility Pareto frontier",
+   "title_ko": "AI 에이전트의 최소 권한: 안전–유용성 파레토 경계 위의 계층형·즉시(JIT)·연쇄 권한 — 닫힌 해 이론과 이중 CPU 시뮬레이션",
+   "folder": "studies/2026-12-agent-least-privilege-pareto/",
+   "landing_page": "studies/2026-12-agent-least-privilege-pareto/README.md",
+   "pdf": "studies/2026-12-agent-least-privilege-pareto/paper/main.pdf",
+   "package": "studies/2026-12-agent-least-privilege-pareto/agent_least_privilege_package.zip",
+   "question": "When an AI agent holds many tools, how should permissions be tiered, leased just-in-time, separated along tool-call chains and allocated under approval fatigue to sit on the safety-utility Pareto frontier, and where are the closed-form thresholds?",
+   "method": "Closed-form least-privilege delegation theory in four propositions with two independent CPU environments. (P1) Static tiered frontier: T risk tiers with utility U_t and harm H_t, granted fraction x_t in [0,1]; sorted by kappa_t = H_t/U_t the Pareto frontier is the fractional-knapsack piecewise-linear boundary U*(B) = sum_{t<k} U_t + (B - sum_{t<k} H_t)/kappa_k with slope 1/kappa_k, dual support W(lambda) = sum_t max(0, U_t - lambda H_t) and grant rule x_t* = 1{kappa_t < 1/lambda}; the blanket single-switch frontier U_bl(B) = B/kappa_bar is dominated strictly at interior budgets iff the kappas differ; maximum ratio at a vertex. (P2) Just-in-time lease of L task steps with Bernoulli justified use p, attack arrival lambda_a, context-check false accept alpha, per-approval cost c_a and quadratic fatigue c_f: active fraction x(L) = 1 - q^L, approval rate r(L) = p q^{L-1}, cost C(L) = lambda_a h[1 - (1-alpha) q^L] + c_a p q^{L-1} + c_f p^2 q^{2L-2}, convex in y = q^{L-1} with clipped optimum y* = clip([lambda_a h(1-alpha)q - p c_a]/(2 c_f p^2), 0, 1), continuous L* = 1 + ln y*/ln q; thresholds lambda_a^any = p c_a/[h(1-alpha)q] and lambda_a^{per-use} = (p c_a + c_f p^2)/[h(1-alpha)q]; interior window 0 < lambda_a h(1-alpha)q - p c_a < 2 c_f p^2. (P3) Chained tool calls: a compromised call spawns Poisson(b) secondary calls thinned by scope separation s, gate coverage g, detection d and transmission tau, giving Poisson Galton-Watson reproduction R = tau b (1-s)(1-g d); supercritical iff R > 1; critical coverage g_c = max(0, (1 - 1/(tau b(1-s)))/d), critical scope separation s_c = max(0, 1 - 1/(tau b(1-g d))); extinction q_ext = -W_0(-R e^{-R})/R, subcritical expected total 1/(1-R); on a linear chain k equal-cost gates are placed on the k largest detection probabilities. (P4) Approval fatigue and KKT allocation: coverage g_t = min(1, lambda_t/f_t), detection d_t = d_{t,0}/(1 + lambda_t/lambda_0), residual harm R(lambda) = sum_t H_t[1 - g_t d_t] minimised over sum lambda_t <= A, 0 <= lambda_t <= f_t: strictly convex on the box, upper bound always binds; three-state active set (zero / interior lambda_t = lambda_0(sqrt(a_t/mu) - 1) with a_t = H_t d_{t,0}/f_t / capped lambda_t = f_t), multiplier mu = [lambda_0 sum_{t in I} sqrt(a_t)/(A - sum_{t in C} f_t + |I| lambda_0)]^2, all capped when sum f_t <= A. Two CPU environments: A task-stream (numpy PCG64; 200,000 task slots per seed for P1, 100,000 steps per seed for P2), B explicit branching and gates (numpy MT19937; 200 index cases per seed, outbreak cutoff 50,000, generation cap 400, 4000 sessions per seed for P4); 49 conditions (9 static, 14 lease, 16 branching, 10 allocation) x 30 seeds, 2000 bootstrap repetitions, per-part code/condition/payload SHA-256 provenance; 12 independent-route verification groups (16097 checks, 0 failures, largest residual 1.8e-06), 22 statement-level formula claims checked at three parameter points, 108 macros, 9 typeset generated tables, 4 figures, 35 unit-test functions, 27 references (17 arXiv eprints, 10 DOI records) verified against arXiv/Crossref and all cited; 14-page English PDF; merged JSON SHA-256 423b0b9d496bfdb3395d837c41b5a3d7381e2a27256a24d15924531cbd692b5a, byte-identical on two forced re-runs. A separate independent third-party adversarial audit (2026-12-21, Round 1) scored the first release 8.5/10 (0 fatal, 2 major, 5 minor: an owner-identifying pattern list in check_numbers.py, one threshold sentence, and five minor items); all defects (M1, M2, m1-m5) were fixed and recorded in audit_response.md. A second, separate independent adversarial re-audit of the revision (2026-12-21, Round 2) scored it 9.5/10 (0 fatal, 0 major, 0 unresolved, public release possible) with one new minor item n1 (the table 5 caption thresholds were not qualified by the baseline alpha=0.05), which was fixed after the re-audit (caption and main text qualified, tables and PDF regenerated). A third-round re-audit of the n1 fix, human peer review and any real agent log, deployment or LLM experiment have NOT been performed. Numerical checks remain author-side.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "static tiered frontier vs blanket (P1, baseline B=12)",
+     "value": "tiered utility 60.00 vs blanket 16.67 (ratio 3.60, gain 43.33); kappa = (0.05, 0.50, 2.50), H = (2, 20, 50), U = (40, 40, 20), kappa_bar = 0.72, shadow price lambda = 2.00; max utility ratio 14.4 at the first vertex (harm 2, utility 40)",
+     "grade": "A"
+    },
+    {
+     "label": "JIT lease optimum and thresholds (P2, baseline)",
+     "value": "y* = 0.660, continuous L* = 2.862, integer L* = 3, cost 1.5648 vs static 2.000 (saving 0.4352, 21.8%), harm 1.0272 vs 2.000 (48.6% less), approval rate 0.1280, linear approval cost 0.1280, fatigue cost 0.4096, per-use cost 1.680; lambda_a^any = 0.00263, lambda_a^{per-use} = 0.01579; p=0.20, lambda_a=0.020, h=100, alpha=0.05, c_a=1.0, c_f=25",
+     "grade": "A"
+    },
+    {
+     "label": "chained-call propagation threshold (P3, baseline)",
+     "value": "R = 1.548 (b=4, tau=0.5, d=0.7, s=0.10, g=0.20), g_c = 0.6349, s_c = 0.4186, extinction q_ext = 0.3874, outbreak probability 0.6126; subcritical example g=0.7, s=0.1 gives R = 0.918 and expected total compromised calls 12.20",
+     "grade": "A"
+    },
+    {
+     "label": "KKT approval allocation under fatigue (P4, baseline)",
+     "value": "A=20: mu = 0.1017, lambda = (11.03, 6.83, 2.14), residual harm 46.2066 vs uniform 46.4480 (gain 0.2414) vs no gate 50; A=5: tier 3 dropped (lambda_3 = 0), residual 48.4520 vs uniform 48.7314; tier 3 enters the active set only above A = 11.18; H=(40,8,2), f=(80,25,12), d_0=0.9, lambda_0=10",
+     "grade": "A"
+    },
+    {
+     "label": "verification and simulation",
+     "value": "12 independent-route groups, 16097 checks, 0 failures, largest residual 1.8e-06 (finite-difference FOC), mpmath 60-digit cross-check; 49 conditions x 30 seeds; max simulation deviations: P1 0.106, P2 0.0171, P3 outbreak 0.0109 and subcritical mean total 1.13, P4 0.00419; merged JSON SHA-256 423b0b9d496bfdb3395d837c41b5a3d7381e2a27256a24d15924531cbd692b5a",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All four models are stylised (block tiers, Bernoulli uses and attacks, Poisson branching, Michaelis-Menten fatigue detection, quadratic approval cost) with illustrative parameters; no real agent log, LLM agent, production trace or human rater was used.",
+    "The two CPU environments implement the same mathematical model by independent code paths and random streams; their agreement is not independent evidence for the model assumptions.",
+    "Near the branching threshold (R close to 1) the outbreak probability is smeared by the finite outbreak cutoff and generation cap, and the subcritical mean-total deviation is about 1.13 on a predicted 13.89 (heavy-tailed total progeny).",
+    "A third-party adversarial independent audit (Round 1, 8.5/10) and a separate Round 2 independent re-audit (9.5/10) were completed and all their defects (M1, M2, m1-m5, n1) were fixed; the n1 fix made after the re-audit has not been re-audited in a third round, human peer review and a real-agent or deployment test have not been performed, and numerical checks remain author-side.",
+    "The linear-chain gate-placement theorem holds for equal-cost gates and independent detections; cost heterogeneity turns it into a knapsack."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-4) proved in the appendix and re-derived by 12 independent verification groups (16097 checks, 0 failures): linear-programming and brute-force frontier enumeration, Markov-chain and enumeration checks of the lease, root and threshold scans of the branching process, exhaustive subset search for gate placement, random-search and perturbation optimality for the KKT allocation, and an mpmath 60-digit cross-check; largest residual 1.8e-06",
+     "environment A (task stream, PCG64: 9 static and 14 lease conditions) and environment B (branching and gates, MT19937: 16 branching and 10 allocation conditions), 49 conditions x 30 seeds, 2000 bootstrap repetitions; maximum absolute deviations P1 0.106, P2 0.0171, P3 outbreak 0.0109 and subcritical mean total 1.13, P4 0.00419",
+     "part provenance: all 49 parts carry code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; merged JSON SHA-256 423b0b9d496bfdb3395d837c41b5a3d7381e2a27256a24d15924531cbd692b5a, byte-identical on two forced re-runs",
+     "number audit PASS with 0 mismatches (108 macros, 9 generated tables, 22 formula claims, 14-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings)",
+     "bibliography: 27 entries (17 arXiv eprints, 10 DOI), 27 matched to arXiv/Crossref, 27 cited",
+     "unit tests: 35 passed (including provenance tamper checks)",
+     "Tectonic build: paper/main.pdf, 14 pages, zero warnings and no overfull boxes",
+     "independent third-party adversarial verification in two rounds: Round 1 audit (2026-12-21) 8.5/10 (0 fatal, 2 major, 5 minor); Round 2 independent re-audit of the revision (2026-12-21) 9.5/10 (0 fatal, 0 major, 0 unresolved, public release possible; 1 new minor item n1 fixed after the re-audit); evidence in independent_verification_report.md and audit_response.md; no third-round re-audit of the n1 fix"
+    ],
+    "not_run": [
+     "third-round re-audit of the n1 caption fix by a separate independent agent (Round 2 re-audit 9.5/10 covered the revision before n1)",
+     "human peer review",
+     "experiment on a real agent log, deployment, production trace or LLM agents"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure p, lambda_a, alpha, h, c_a, c_f, b, tau, d, f_t, H_t and lambda_0 from real agent logs and test the closed-form thresholds against them",
+    "continuous risk levels and overlapping tools instead of block tiers; per-call context checks with non-memoryless false-accept probabilities",
+    "adaptive attackers and heterogeneous branching (different b and tau per tool) instead of homogeneous Poisson branching",
+    "empirical human-approval fatigue curves instead of d_t = d_{t,0}/(1 + lambda_t/lambda_0) and quadratic approval cost",
+    "joint optimisation of tiering, lease length, chain gating and approval allocation under one budget",
+    "third-round re-audit of the n1 caption fix by an independent agent, then a real-agent or sandbox (e.g. AgentDojo-style) test of the proposed defaults"
+   ],
+   "artefacts": [
+    "studies/2026-12-agent-least-privilege-pareto/README.md",
+    "studies/2026-12-agent-least-privilege-pareto/README.ko.md",
+    "studies/2026-12-agent-least-privilege-pareto/manuscript_kr.md",
+    "studies/2026-12-agent-least-privilege-pareto/AUDIT_CHECKLIST.md",
+    "studies/2026-12-agent-least-privilege-pareto/audit_response.md",
+    "studies/2026-12-agent-least-privilege-pareto/independent_verification_report.md",
+    "studies/2026-12-agent-least-privilege-pareto/paper/main.pdf",
+    "studies/2026-12-agent-least-privilege-pareto/paper/main.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/macros.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/refs.bib",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_params.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p1_frontier.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p1_sim.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p2_lease.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p2_sweep.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p3_grid.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_p4_kkt.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_verify.tex",
+    "studies/2026-12-agent-least-privilege-pareto/paper/tables/tab_sim_summary.tex",
+    "studies/2026-12-agent-least-privilege-pareto/src/theory.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/env_stream.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/env_branch.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/experiments.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/verify_theory.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/formula_claims.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/build_tables.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/check_numbers.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/verify_bib.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/make_figures.py",
+    "studies/2026-12-agent-least-privilege-pareto/src/build_package.py",
+    "studies/2026-12-agent-least-privilege-pareto/tests/test_lpp.py",
+    "studies/2026-12-agent-least-privilege-pareto/tests/test_skeleton.py",
+    "studies/2026-12-agent-least-privilege-pareto/figures/fig1_frontier.png",
+    "studies/2026-12-agent-least-privilege-pareto/figures/fig2_jit.png",
+    "studies/2026-12-agent-least-privilege-pareto/figures/fig3_branch.png",
+    "studies/2026-12-agent-least-privilege-pareto/figures/fig4_kkt.png",
+    "studies/2026-12-agent-least-privilege-pareto/results/lpp_results.json",
+    "studies/2026-12-agent-least-privilege-pareto/results/theory_verification.json",
+    "studies/2026-12-agent-least-privilege-pareto/results/bib_verification.json",
+    "studies/2026-12-agent-least-privilege-pareto/agent_least_privilege_package.zip"
+   ],
+   "updated": "2026-12-22"
   }
  ]
 }

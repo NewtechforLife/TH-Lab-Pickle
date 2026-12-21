@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 19 · Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier · TH-Lab</title>
+<meta name="description" content="Study 19: closed-form least-privilege delegation for AI agents — tiered static frontier (60.00 vs 16.67 at B = 12, ratio 3.60, max ratio 14.4), just-in-time lease (L* = 3, cost 1.5648 vs static 2.000, harm −48.6%; thresholds λ_a^any = 0.00263, λ_a^per-use = 0.01579, interior limit 0.02895), chained tool calls (R = 1.548, g_c = 0.6349, s_c = 0.4186, outbreak 0.6126) and approval-fatigue KKT allocation (A = 20: μ = 0.1017, residual 46.2066 vs uniform 46.4480; tier 3 enters above A = 11.18). Checked on 49 conditions × 30 seeds in two CPU environments with 12 verification groups (16,097 checks), 35 tests and 27 references; Round 1 third-party audit 8.5/10 (0 fatal, 2 major, 5 minor) all fixed, Round 2 independent re-audit 9.5/10 (0 fatal, 0 major, public release possible) with one new minor caption item n1 fixed, while a third-round re-audit of that fix, human peer review and experiments on a real agent log or deployment have not been performed. 14-page PDF and 94-entry package.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/agent-least-privilege-pareto.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/agent-least-privilege-pareto.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="least privilege; AI agents; permission tiering; just-in-time permission; approval fatigue; tool-call chain; branching process; KKT allocation; Pareto frontier; closed-form thresholds; CPU simulation">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/22">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 19 · Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier">
+<meta property="og:description" content="Least-privilege delegation in closed form: tiered frontier 60.00 vs 16.67 at B = 12, JIT lease L* = 3 (1.5648 vs 2.000; thresholds 0.00263 / 0.01579 / 0.02895), chained propagation R = 1.548 (g_c = 0.6349, s_c = 0.4186), KKT approval allocation 46.2066 vs 46.4480; 49 conditions × 30 seeds in two CPU environments; Round 1 audit 8.5/10, Round 2 re-audit 9.5/10 (0 fatal, 0 major), n1 fixed, no third re-audit or human peer review.">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/agent-least-privilege-pareto.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/privilege-fig1-frontier.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/agent-least-privilege-pareto.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span><span class="t-ko">TH-Lab 연구</span><span class="t-en">TH-Lab Research</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <a href="r1-libero-audit.html"><span class="t-ko">R1 감사</span><span class="t-en">R1 Audit</span></a>
+      <a href="r3-chunk-latency.html"><span class="t-ko">R3 청킹</span><span class="t-en">R3 Chunking</span></a>
+      <a href="multi-agent-collusion.html"><span class="t-ko">담합</span><span class="t-en">Collusion</span></a>
+      <a href="reward-hacking-goodhart.html"><span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a>
+      <a href="deceptive-alignment-sandbagging.html"><span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a>
+      <a href="scalable-oversight-debate.html"><span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a>
+      <a href="sycophancy-truthfulness-collapse.html"><span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a>
+      <a href="delegation-chain-moral-hazard.html"><span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a>
+      <a href="ai-control-protocol-pareto.html"><span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a>
+      <a href="recursive-self-modification-collapse.html"><span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a>
+      <a href="test-time-compute-safety-inversion.html"><span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a>
+      <a href="hitl-fatigue-automation-bias.html"><span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a>
+      <a href="judge-capture-evaluator-collusion.html"><span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a>
+      <a href="agent-memory-tool-contamination.html"><span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a>
+      <a href="safetywashing-capability-entanglement.html"><span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a>
+      <a href="instruction-hierarchy-pareto.html"><span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a>
+      <a href="human-ai-coevolution-polarization.html"><span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a>
+      <a href="open-weight-tamper-resistance.html"><span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a>
+      <a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a>
+      <a href="agent-least-privilege-pareto.html" aria-current="page"><span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a>
+      <a href="../kit/repro-kit.html"><span class="t-ko">GPU 키트</span><span class="t-en">GPU Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 19</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 19 · <span class="t-ko">닫힌 해 이론 · CPU 시뮬레이션</span><span class="t-en">Closed-form theory · CPU simulation</span></p>
+      <h1>
+        <span class="t-ko">AI 에이전트의 최소 권한: 안전–유용성 파레토 경계 위의 계층형·즉시(JIT)·연쇄 권한 — 닫힌 해 이론과 이중 CPU 시뮬레이션</span><span class="t-en">Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">메일·파일·결제·코드 실행 도구를 함께 쥔 AI 에이전트는 권한이 넓어서 편리하지만, 같은 이유로 프롬프트 인젝션이나 오작동이 큰 기대 피해가 되고, 너무 좁히면 승인 요청이 쏟아져 사용자가 지치고 우회를 부릅니다. 이 연구는 최소 권한 위임을 안전–유용성 최적화로 보고 네 가지 결정의 닫힌 해를 유도합니다: <strong>정적 계층형 권한</strong>(피해 예산 <em>B</em> = 12에서 계층형 효용 <strong>60.00</strong> 대 일괄 스위치 <strong>16.67</strong>, 3.60배; 최대 효용 비 14.4), <strong>즉시(JIT) 임대</strong>(<em>L</em>* = 3, 비용 <strong>1.5648</strong> 대 정적 <strong>2.000</strong>으로 21.8% 절감, 피해 48.6% 감소; 임계값 λ<sub>a</sub><sup>any</sup> = <strong>0.00263</strong>, λ<sub>a</sub><sup>per-use</sup> = <strong>0.01579</strong>, 내부해 상한 <strong>0.02895</strong>), <strong>연쇄 도구 호출</strong>(번식 수 <em>R</em> = τ<em>b</em>(1−<em>s</em>)(1−<em>gd</em>) = <strong>1.548</strong>; 임계 게이트 커버리지 <em>g</em><sub>c</sub> = 0.6349, 임계 범위 분리 <em>s</em><sub>c</sub> = 0.4186, 발병 확률 0.6126), <strong>승인 피로 아래 KKT 배분</strong>(<em>A</em> = 20에서 잔여 피해 <strong>46.2066</strong> 대 균등 46.4480, 게이트 없음 50; <em>A</em> = 11.18 아래에서는 셋째 계층을 거름). <strong>49개 조건 × 30시드의 두 CPU 환경</strong>, 12개 독립 검증 묶음(16,097검사), 테스트 35개, 참고문헌 27개로 확인했습니다. 제3자 적대적 감사 1차 <strong>8.5/10</strong>(치명 0·중대 2·경미 5)의 결함을 전건 수정했고, 별도 독립검증 에이전트의 <strong>2차 재감사 9.5/10</strong>(치명 0·중대 0·미해소 0, 공개 가능)의 신규 경미 1건(n1: 표 5 캡션의 기준 α = 0.05 명시)도 마감했습니다. <strong>n1 수정분에 대한 3차 재감사·인간 동료심사·실제 에이전트 로그나 배포 실험은 하지 않았습니다.</strong></span>
+        <span class="t-en">An AI agent that holds mail, file, payment and code-execution tools is convenient precisely because its permissions are broad; the same breadth turns a prompt injection or a malfunction into a large expected loss, while narrowing permissions too far drowns the user in approval requests and provokes workarounds. This study models least-privilege delegation as a safety–utility optimisation and derives closed forms for four decisions: <strong>static tiered grants</strong> (at harm budget <em>B</em> = 12 tiered utility <strong>60.00</strong> against a blanket switch <strong>16.67</strong>, 3.60×; maximum ratio 14.4), a <strong>just-in-time lease</strong> (<em>L</em>* = 3, cost <strong>1.5648</strong> against static <strong>2.000</strong>, a 21.8% cut, and harm down 48.6%; thresholds λ<sub>a</sub><sup>any</sup> = <strong>0.00263</strong>, λ<sub>a</sub><sup>per-use</sup> = <strong>0.01579</strong>, interior limit <strong>0.02895</strong>), <strong>chained tool calls</strong> (reproduction number <em>R</em> = τ<em>b</em>(1−<em>s</em>)(1−<em>gd</em>) = <strong>1.548</strong>; critical gate coverage <em>g</em><sub>c</sub> = 0.6349, critical scope separation <em>s</em><sub>c</sub> = 0.4186, outbreak probability 0.6126) and <strong>KKT allocation under approval fatigue</strong> (at <em>A</em> = 20 residual harm <strong>46.2066</strong> against uniform 46.4480 and no gate 50; below <em>A</em> = 11.18 the rarest tier is dropped). Everything is checked on <strong>49 conditions × 30 seeds in two CPU environments</strong>, 12 independent verification groups (16,097 checks), 35 tests and 27 references. A first third-party adversarial audit (<strong>8.5/10</strong>: 0 fatal, 2 major, 5 minor) found defects that are all fixed; a separate independent agent's <strong>second-round re-audit (9.5/10</strong>: 0 fatal, 0 major, 0 unresolved, public release possible) named one new minor item (n1: the Table 5 caption thresholds are at the baseline α = 0.05), now closed. <strong>A third-round re-audit of the n1 fix, human peer review and any experiment on a real agent log or deployment have not been performed.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-22</span><span class="t-en">Preprint · 22 Dec 2026</span></span>
+        <span><span class="t-ko">14쪽 PDF</span><span class="t-en">14-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">닫힌 해 · CPU 실측</span><span class="t-en">Closed forms · CPU only</span></li>
+        <li><span class="t-ko">49개 조건 × 30시드 재현</span><span class="t-en">Replay 49 conditions × 30 seeds</span></li>
+        <li><span class="t-ko">제3자 감사 8.5 → 2차 재감사 9.5/10</span><span class="t-en">Third-party audit 8.5 → re-audit 9.5/10</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 · 실배포 없음</span><span class="t-en">No third re-audit, human peer review or real deployment</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/agent-least-privilege-pareto.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (14쪽)</span><span class="t-en">Download paper PDF (14 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/agent_least_privilege_package.zip" download>
+          <span class="t-ko">재현 패키지 ZIP (94개 항목)</span><span class="t-en">Reproduction package ZIP (94 entries)</span>
+        </a>
+        <a class="btn btn--ghost" href="#cite"><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>메일·파일·결제·코드 실행 도구를 함께 쥔 AI 에이전트는 권한이 넓어서 편리하지만, 같은 이유로 프롬프트 인젝션이나 오작동이 큰 기대 피해로 바뀝니다. 반대로 권한을 너무 좁히면 승인 요청이 쏟아져 사용자가 지치고 우회를 부릅니다. 이 논문은 최소 권한 위임을 하나의 안전–유용성 최적화로 보고 네 가지 결정의 닫힌 해를 유도합니다. <strong>첫째, 정적 계층형 프런티어</strong>: <em>T</em>개 위험 계층의 허용 정책은 효용 대비 피해 <em>κ</em><sub>t</sub> = <em>H</em><sub>t</sub>/<em>U</em><sub>t</sub> 순서의 분할 배낭 파레토 경계이고, 일괄 단일 스위치 정책은 직선 현 <em>U</em><sub>bl</sub>(<em>B</em>) = <em>B</em>/<em>κ̄</em>이라 계층이 다르면 모든 내부 피해 예산에서 열등합니다(기준: <em>B</em> = 12에서 계층형 효용 <strong>60.00</strong> 대 일괄 <strong>16.67</strong>, 3.60배; 최대 효용 비 14.4). <strong>둘째, 즉시 임대</strong>: <em>L</em>스텝 임대의 활성 비율은 <em>x</em>(<em>L</em>) = 1 − <em>q</em><sup><em>L</em></sup>, 승인율은 <em>r</em>(<em>L</em>) = <em>p q</em><sup><em>L</em>−1</sup>이고 비용은 <em>y</em> = <em>q</em><sup><em>L</em>−1</sup>의 볼록 함수라 잘린 최적 <em>y</em>* = <strong>0.660</strong>, 연속 <em>L</em>* = 2.862, 정수 <em>L</em>* = <strong>3</strong>에서 비용을 정적 2.000에서 <strong>1.5648</strong>로(21.8% 절감), 피해를 48.6% 줄입니다. 임대는 λ<sub>a</sub><sup>any</sup> = <strong>0.00263</strong> 위에서만, 사용마다 승인은 λ<sub>a</sub><sup>per-use</sup> = <strong>0.01579</strong> 위에서만 이득이며, 내부해 상한은 λ<sub>a</sub><sup>int</sup> = 0.02895입니다(기준 λ<sub>a</sub> = 0.020은 per-use 위이면서 내부 구간 안). <strong>셋째, 연쇄 도구 호출</strong>: 감염된 호출은 포아송 박막화로 평균 <em>R</em> = τ<em>b</em>(1−<em>s</em>)(1−<em>gd</em>)인 골턴–왓슨 과정을 따르고 <em>R</em> &gt; 1에서 초임계입니다(기준 <em>R</em> = <strong>1.548</strong>, 임계 게이트 커버리지 <em>g</em><sub>c</sub> = <strong>0.6349</strong>, 임계 범위 분리 <em>s</em><sub>c</sub> = <strong>0.4186</strong>, 발병 확률 0.6126; 선형 사슬에서는 탐지율이 큰 호출 <em>k</em>개에 게이트를 둡니다). <strong>넷째, 승인 피로와 KKT 배분</strong>: <em>d</em><sub>t</sub>(λ) = <em>d</em><sub>t,0</sub>/(1 + λ/λ<sub>0</sub>) 아래 승인 용량 <em>A</em>의 최적 배분은 제곱근 물 채우기 KKT 규칙이고 활성 집합이 한 계층을 통째로 뺄 수 있습니다(기준 <em>A</em> = 20: <em>μ</em> = 0.1017, 부하 (11.03, 6.83, 2.14), 잔여 피해 <strong>46.2066</strong> 대 균등 46.4480; <em>A</em> = 11.18 아래에서는 셋째 계층을 거름). 모든 명제는 독립 경로 수치 검증 12묶음(16,097검사, 최대 잔차 1.8e-06)과 서로 다른 코드 경로·난수 스트림을 쓰는 두 CPU 환경(49개 조건 × 30시드)으로 확인했습니다. 1차 제3자 적대적 독립검증(2026-12-21, 8.5/10: 치명 0·중대 2·경미 5)의 결함을 전건 수정한 개정본은 별도 독립검증 에이전트의 2차 재감사(2026-12-21)에서 <strong>9.5/10</strong>(치명 0·중대 0·미해소 0, 공개 가능)을 받았고, 신규 경미 1건(n1: 표 5 캡션의 세 임계값이 기준 α = 0.05 값임을 명시)을 마감했습니다. n1 수정분에 대한 3차 재감사, 인간 동료심사, 실제 에이전트 로그·배포 실험은 하지 않았습니다. 모든 수치는 양식화된 모형에 조건부입니다.</p>
+      </div>
+      <div class="only-en">
+        <p>An AI agent that holds mail, file, payment and code-execution tools is convenient precisely because its permissions are broad; the same breadth turns a prompt injection or a malfunction into a large expected loss, while narrowing permissions too far drowns the user in approval requests and provokes workarounds. We model least-privilege delegation as a safety–utility optimisation and derive closed forms for four decisions. <strong>First, the static frontier</strong>: a <em>T</em>-tier grant policy has the piecewise-linear Pareto boundary of a fractional knapsack ordered by harm per unit utility <em>κ</em><sub>t</sub> = <em>H</em><sub>t</sub>/<em>U</em><sub>t</sub>, and a blanket (single-switch) policy is the straight chord <em>U</em><sub>bl</sub>(<em>B</em>) = <em>B</em>/<em>κ̄</em>, dominated at every interior harm budget when the tiers differ (baseline: tiered utility <strong>60.00</strong> against blanket <strong>16.67</strong> at <em>B</em> = 12, a factor 3.60; maximum ratio 14.4). <strong>Second, the just-in-time lease</strong>: a lease of <em>L</em> task steps is active a fraction <em>x</em>(<em>L</em>) = 1 − <em>q</em><sup><em>L</em></sup> and needs approval at rate <em>r</em>(<em>L</em>) = <em>p q</em><sup><em>L</em>−1</sup>; the expected cost is convex in <em>y</em> = <em>q</em><sup><em>L</em>−1</sup> with clipped optimum <em>y</em>* = <strong>0.660</strong>, continuous <em>L</em>* = 2.862 and integer <em>L</em>* = <strong>3</strong>, cutting cost from 2.000 (static) to <strong>1.5648</strong> (21.8%) and harm by 48.6%. Any lease pays only above λ<sub>a</sub><sup>any</sup> = <strong>0.00263</strong> and per-use approval only above λ<sub>a</sub><sup>per-use</sup> = <strong>0.01579</strong>, with interior-window limit λ<sub>a</sub><sup>int</sup> = 0.02895 (the baseline λ<sub>a</sub> = 0.020 is above per-use and inside the interior window). <strong>Third, chained tool calls</strong>: a compromised call reproduces as a Poisson Galton–Watson process with mean <em>R</em> = τ<em>b</em>(1−<em>s</em>)(1−<em>gd</em>), supercritical above <em>R</em> = 1 (baseline <em>R</em> = <strong>1.548</strong>, critical gate coverage <em>g</em><sub>c</sub> = <strong>0.6349</strong>, critical scope separation <em>s</em><sub>c</sub> = <strong>0.4186</strong>, outbreak probability 0.6126; on a linear chain <em>k</em> gates go on the <em>k</em> calls with the largest detection probability). <strong>Fourth, approval fatigue and KKT allocation</strong>: under <em>d</em><sub>t</sub>(λ) = <em>d</em><sub>t,0</sub>/(1 + λ/λ<sub>0</sub>) the optimal split of an approval capacity <em>A</em> is a square-root water-filling KKT rule whose active set can drop a tier entirely (baseline <em>A</em> = 20: <em>μ</em> = 0.1017, load (11.03, 6.83, 2.14), residual harm <strong>46.2066</strong> against uniform 46.4480; below <em>A</em> = 11.18 the rarest tier is dropped). Every statement is verified by 12 independent-route numerical groups (16,097 checks, largest residual 1.8e-06) and by two CPU environments with different code paths and random streams (49 conditions × 30 seeds). A first third-party adversarial independent audit (2026-12-21, 8.5/10: 0 fatal, 2 major, 5 minor) found defects that are all fixed in this revision; a separate independent agent's second-round re-audit (2026-12-21) scored <strong>9.5/10</strong> (0 fatal, 0 major, 0 unresolved, public release possible) with one new minor item (n1: the Table 5 caption thresholds are at the baseline α = 0.05), now closed. A third-round re-audit of the n1 fix, human peer review and any experiment with a real agent log or deployment have not been performed, and every number is conditional on the stylised model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">60.00 vs 16.67 · 14.4</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 1(정적 계층형 프런티어).</strong> 기준 <em>κ</em> = (0.05, 0.50, 2.50), <em>H</em> = (2, 20, 50), <em>U</em> = (40, 40, 20), <em>κ̄</em> = 0.72, 그림자 가격 λ = 2.00. 피해 예산 <em>B</em> = 12에서 계층형 효용 60.00(허용 비율 x = (1, 0.5, 0)) 대 일괄 스위치 16.67, 비 3.60, 이득 43.33; 첫 꼭짓점에서 최대 효용 비 14.4. 쌍대 규칙 <em>x</em><sub>t</sub>* = 1{<em>κ</em><sub>t</sub> &lt; 1/λ}.</span><span class="t-en"><strong>Proposition 1 (static tiered frontier).</strong> Baseline <em>κ</em> = (0.05, 0.50, 2.50), <em>H</em> = (2, 20, 50), <em>U</em> = (40, 40, 20), <em>κ̄</em> = 0.72, shadow price λ = 2.00. At harm budget <em>B</em> = 12 tiered utility is 60.00 (grant fractions x = (1, 0.5, 0)) against blanket 16.67, ratio 3.60, gain 43.33; maximum utility ratio 14.4 at the first vertex. Dual rule <em>x</em><sub>t</sub>* = 1{<em>κ</em><sub>t</sub> &lt; 1/λ}.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">1.5648 vs 2.000 · L* = 3</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 2(즉시 임대).</strong> <em>p</em> = 0.20, λ<sub>a</sub> = 0.020, <em>h</em> = 100, α = 0.05, <em>c</em><sub>a</sub> = 1.0, <em>c</em><sub>f</sub> = 25에서 <em>y</em>* = 0.660, 연속 <em>L</em>* = 2.862, 정수 <em>L</em>* = 3, 비용 1.5648 대 정적 2.000(절감 0.4352, 21.8%), 피해 1.0272 대 2.000(48.6% 감소), 승인율 0.1280, 선형 승인 비용 0.1280, 피로 비용 0.4096, 사용마다 승인 비용 1.680. 임계값 λ<sub>a</sub><sup>any</sup> = 0.00263, λ<sub>a</sub><sup>per-use</sup> = 0.01579, 내부해 상한 0.02895.</span><span class="t-en"><strong>Proposition 2 (just-in-time lease).</strong> At <em>p</em> = 0.20, λ<sub>a</sub> = 0.020, <em>h</em> = 100, α = 0.05, <em>c</em><sub>a</sub> = 1.0, <em>c</em><sub>f</sub> = 25: <em>y</em>* = 0.660, continuous <em>L</em>* = 2.862, integer <em>L</em>* = 3, cost 1.5648 against static 2.000 (saving 0.4352, 21.8%), harm 1.0272 against 2.000 (48.6% less), approval rate 0.1280, linear approval cost 0.1280, fatigue cost 0.4096, per-use approval cost 1.680. Thresholds λ<sub>a</sub><sup>any</sup> = 0.00263, λ<sub>a</sub><sup>per-use</sup> = 0.01579, interior limit 0.02895.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">1.548 · 0.6349 · 0.4186</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 3(연쇄 전파).</strong> <em>b</em> = 4, τ = 0.5, <em>d</em> = 0.7, <em>s</em> = 0.10, <em>g</em> = 0.20에서 <em>R</em> = 1.548, <em>g</em><sub>c</sub> = 0.6349, <em>s</em><sub>c</sub> = 0.4186, 멸종 확률 <em>q</em><sub>ext</sub> = 0.3874, 발병 확률 0.6126. 아임계 예(<em>g</em> = 0.7, <em>s</em> = 0.1)는 <em>R</em> = 0.918, 감염 호출 기대 총수 12.20. 선형 사슬에서 같은 비용 게이트 <em>k</em>개는 탐지율이 큰 호출부터.</span><span class="t-en"><strong>Proposition 3 (chained propagation).</strong> At <em>b</em> = 4, τ = 0.5, <em>d</em> = 0.7, <em>s</em> = 0.10, <em>g</em> = 0.20: <em>R</em> = 1.548, <em>g</em><sub>c</sub> = 0.6349, <em>s</em><sub>c</sub> = 0.4186, extinction <em>q</em><sub>ext</sub> = 0.3874, outbreak probability 0.6126. Subcritical example (<em>g</em> = 0.7, <em>s</em> = 0.1): <em>R</em> = 0.918, expected total compromised calls 12.20. On a linear chain the <em>k</em> equal-cost gates go on the calls with the largest detection probabilities.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">46.2066 vs 46.4480 · A* = 11.18</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 4(승인 피로와 KKT 배분).</strong> <em>H</em> = (40, 8, 2), <em>f</em> = (80, 25, 12), <em>d</em><sub>0</sub> = 0.9, λ<sub>0</sub> = 10, <em>A</em> = 20에서 <em>μ</em> = 0.1017, λ = (11.03, 6.83, 2.14), 잔여 피해 46.2066 대 균등 46.4480(이득 0.2414) 대 게이트 없음 50. <em>A</em> = 5에서는 셋째 계층 제외(λ<sub>3</sub> = 0), 잔여 48.4520 대 균등 48.7314; 셋째 계층은 <em>A</em> = 11.18 위에서 활성 집합에 들어옵니다.</span><span class="t-en"><strong>Proposition 4 (approval fatigue and KKT allocation).</strong> At <em>H</em> = (40, 8, 2), <em>f</em> = (80, 25, 12), <em>d</em><sub>0</sub> = 0.9, λ<sub>0</sub> = 10, <em>A</em> = 20: <em>μ</em> = 0.1017, λ = (11.03, 6.83, 2.14), residual harm 46.2066 against uniform 46.4480 (gain 0.2414) and no gate 50. At <em>A</em> = 5 tier 3 is dropped (λ<sub>3</sub> = 0), residual 48.4520 against uniform 48.7314; tier 3 enters the active set above <em>A</em> = 11.18.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">49 · 30 · 16,097</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증과 시뮬레이션.</strong> 12개 독립 경로 검증 묶음, 16,097검사, 실패 0, 최대 잔차 1.8e-06(mpmath 60자리 교차확인). 49개 조건 × 30시드(환경 A 과제 스트림 PCG64: 정적 9·임대 14; 환경 B 분기·게이트 MT19937: 분기 16·배분 10), 부트스트랩 2000회. 최대 시뮬레이션 편차: P1 0.106, P2 0.0171, P3 발병 0.0109·아임계 기대 총수 1.13, P4 0.00419. 병합 JSON SHA-256 423b0b9d496bfdb3395d837c41b5a3d7381e2a27256a24d15924531cbd692b5a(강제 재실행 2회 바이트 동일).</span><span class="t-en"><strong>Verification and simulation.</strong> 12 independent-route verification groups, 16,097 checks, 0 failures, largest residual 1.8e-06 (mpmath 60-digit cross-check). 49 conditions × 30 seeds (environment A task stream, PCG64: 9 static, 14 lease; environment B branching and gates, MT19937: 16 branching, 10 allocation), 2000 bootstrap repetitions. Max simulation deviations: P1 0.106, P2 0.0171, P3 outbreak 0.0109 and subcritical mean total 1.13, P4 0.00419. Merged JSON SHA-256 423b0b9d496bfdb3395d837c41b5a3d7381e2a27256a24d15924531cbd692b5a (byte-identical on two forced re-runs).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">108 · 27 · 35 · 94</span>
+          <span class="stat-note"><span class="t-ko"><strong>감사·패키지.</strong> 수치 감사 PASS(불일치 0, 매크로 108, 표 9, 수식 주장 22, 14쪽 PDF), 서지 27/27(arXiv 17·DOI 10), pytest 35개 통과, Tectonic 14쪽·경고 0, part 49개 출처 해시 PASS, ZIP 94항목·<code>testzip()</code> None.</span><span class="t-en"><strong>Audit and package.</strong> Number audit PASS with 0 mismatches (108 macros, 9 tables, 22 formula claims, 14-page PDF), bibliography 27/27 (17 arXiv, 10 DOI), 35 pytest tests passing, Tectonic 14 pages with 0 warnings, 49 part-provenance hashes PASS, ZIP of 94 entries with <code>testzip()</code> None.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">8.5 → 9.5 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 적대적 독립검증 2회.</strong> 1차(2026-12-21, 별도 독립검증 에이전트): <strong>8.5/10</strong>, 치명 0·중대 2(M1 개인정보 패턴 목록, M2 임계값 위치 문장)·경미 5(m1–m5) → 전건 수정. 2차 재감사(2026-12-21, 다시 분리된 독립검증 에이전트): <strong>9.5/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>, 신규 경미 1건(n1: 표 5 캡션의 기준 α = 0.05 명시) → 수정 완료. <strong>n1 수정분 3차 재감사·인간 동료심사·실제 에이전트 로그·배포 실험은 미수행.</strong></span><span class="t-en"><strong>Two third-party adversarial independent verifications.</strong> First round (2026-12-21, separate independent verification agent): <strong>8.5/10</strong>, 0 fatal, 2 major (M1 owner-identifying pattern list, M2 threshold sentence), 5 minor (m1–m5) → all fixed. Round 2 re-audit (2026-12-21, another separate independent agent): <strong>9.5/10</strong>, 0 fatal, 0 major, 0 unresolved, <strong>public release possible</strong>, 1 new minor item (n1: the Table 5 caption thresholds are at the baseline α = 0.05) → fixed. <strong>A third-round re-audit of the n1 fix, human peer review and any experiment on a real agent log or deployment have not been performed.</strong></span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/privilege-fig1-frontier.png">
+          <img src="../assets/figures/privilege-fig1-frontier.png" width="829" height="582" loading="lazy"
+             alt="계층형 정적 프런티어와 일괄 스위치 직선(P1). / Static tiered frontier against the blanket chord (Proposition 1).">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 정적 계층형 프런티어와 일괄 스위치 직선(명제 1). 효용 대비 피해 <em>κ</em> 순서의 꼭짓점 <em>κ</em><sub>1</sub>·<em>κ</em><sub>2</sub>·<em>κ</em><sub>3</sub>를 잇는 분할 배낭 경계(실선)와 일괄 단일 스위치의 직선(파선), 그리고 기준 <em>B</em> = 12의 시뮬레이션 정책(원형·사각형).</span>
+          <span class="t-en"><strong>Figure 1.</strong> Static tiered frontier against the blanket chord (Proposition 1): the fractional-knapsack boundary through the vertices <em>κ</em><sub>1</sub>, <em>κ</em><sub>2</sub>, <em>κ</em><sub>3</sub> ordered by harm per unit utility (solid), the blanket single-switch chord (dashed), and the simulated baseline policy at <em>B</em> = 12 (open markers).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/privilege-fig2-jit.png">
+          <img src="../assets/figures/privilege-fig2-jit.png" width="822" height="582" loading="lazy"
+             alt="임대 길이에 대한 즉시 임대 비용과 정적 비용, 최적 L* = 3. / Just-in-time lease cost against lease length, static cost and the optimum L* = 3.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 즉시 임대 비용(명제 2). 닫힌 해 <em>C</em>(<em>L</em>)(실선), 정적 비용(파선), 95% 부트스트랩 구간을 가진 시뮬레이션 비용(원), 최적 <em>L</em>* = 3(별).</span>
+          <span class="t-en"><strong>Figure 2.</strong> Just-in-time lease cost (Proposition 2): the closed form <em>C</em>(<em>L</em>) (solid), the static cost (dashed), simulated cost with 95% bootstrap intervals (circles) and the optimum <em>L</em>* = 3 (star).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/privilege-fig3-branch.png">
+          <img src="../assets/figures/privilege-fig3-branch.png" width="1489" height="589" loading="lazy"
+             alt="(a) 게이트 커버리지 g와 범위 분리 s 위의 측정 발병 비율과 R = 1 임계선; (b) 번식 수 R에 대한 발병 확률. / (a) Measured outbreak fraction on the (g, s) grid with the R = 1 threshold; (b) outbreak probability against R.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 연쇄 전파(명제 3). (a) 게이트 커버리지 <em>g</em>와 범위 분리 <em>s</em> 격자에서 측정한 발병 비율과 <em>R</em> = 1 임계선(점선). (b) 번식 수 <em>R</em>에 대한 발병 확률: 닫힌 해 1 − <em>q</em><sub>ext</sub>(실선)와 시뮬레이션(원).</span>
+          <span class="t-en"><strong>Figure 3.</strong> Chained propagation (Proposition 3). (a) Measured outbreak fraction on the (<em>g</em>, <em>s</em>) grid with the <em>R</em> = 1 threshold (dashed). (b) Outbreak probability against the reproduction number <em>R</em>: the closed form 1 − <em>q</em><sub>ext</sub> (solid) and simulation (circles).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/privilege-fig4-kkt.png">
+          <img src="../assets/figures/privilege-fig4-kkt.png" width="1489" height="589" loading="lazy"
+             alt="(a) 승인 용량에 대한 KKT 최적 배분과 균등 배분의 잔여 피해; (b) A = 20에서 계층별 승인 부하. / (a) Residual harm against approval capacity for KKT and uniform allocation; (b) approval load by tier at A = 20.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> 승인 피로와 KKT 배분(명제 4). (a) 승인 용량 <em>A</em>에 대한 KKT 최적(실선·원)과 균등 배분(파선)의 잔여 피해와 시뮬레이션 점. (b) <em>A</em> = 20에서 계층별 승인 부하: KKT λ = (11.03, 6.83, 2.14) 대 균등 6.67.</span>
+          <span class="t-en"><strong>Figure 4.</strong> Approval fatigue and KKT allocation (Proposition 4). (a) Residual harm against approval capacity <em>A</em> for the KKT allocation (line, circles), the uniform allocation (dashed) and simulated KKT points. (b) Approval load by tier at <em>A</em> = 20: KKT λ = (11.03, 6.83, 2.14) against uniform 6.67.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">핵심 실험 49개 조건 × 30시드</span><span class="t-en">core simulation, 49 conditions × 30 seeds</span></td><td><span class="t-ko">실측(CPU). 환경 A 과제 스트림 23개 조건(numpy PCG64, 정적 9·임대 14), 환경 B 분기·게이트 26개 조건(MT19937, 분기 16·배분 10); 시드 2026122001–2026122049(조건과 1:1), 부트스트랩 2000회, part 49개 각각 코드·조건·페이로드 SHA-256.</span><span class="t-en">Measured (CPU). Environment A task stream, 23 conditions (numpy PCG64: 9 static, 14 lease); environment B branching and gates, 26 conditions (MT19937: 16 branching, 10 allocation); seeds 2026122001–2026122049 (one per condition); 2000 bootstrap repetitions; each of the 49 parts carries code, condition and payload SHA-256.</span></td></tr>
+          <tr><td><span class="t-ko">이론 대 측정 일치</span><span class="t-en">theory against measurement</span></td><td><span class="t-ko">최대 편차: P1 0.106(0.10595), P2 0.0171(0.017131), P3 발병 0.0109(0.010940)·아임계 기대 총수 1.13(12.758 대 13.889), P4 0.00419(0.004188); 76개 이론-대조 셀의 |z| 최대 2.19(몬테카를로 오차 범위).</span><span class="t-en">Largest deviations: P1 0.106 (0.10595), P2 0.0171 (0.017131), P3 outbreak 0.0109 (0.010940) and subcritical mean total 1.13 (12.758 against 13.889), P4 0.00419 (0.004188); over 76 theory-matched cells the largest |z| is 2.19 (Monte-Carlo error range).</span></td></tr>
+          <tr><td><span class="t-ko">이론 검증 그룹</span><span class="t-en">theory verification groups</span></td><td><span class="t-ko">12개 묶음 16,097개 검사 전부 통과(<code>src/verify_theory.py</code>), 최대 잔차 1.8e-06(유한차분 FOC), mpmath 60자리 교차확인. 선형계획·완전탐색·마르코프 연쇄·이분법·합집합 탐색·임의 탐색·SLSQP 포함.</span><span class="t-en">12 groups, 16,097 checks, all pass (<code>src/verify_theory.py</code>), largest residual 1.8e-06 (finite-difference FOC), mpmath 60-digit cross-check; includes linear programming, brute force, Markov chains, bisection, subset search, random search and SLSQP.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">35개 통과(<code>python3 -m pytest -q tests</code>), 닫힌 해·경계·두 환경·결정론·part 출처 변조 검사·저장 결과·패키지 포함.</span><span class="t-en">35 passed (<code>python3 -m pytest -q tests</code>), covering closed forms, boundaries, both environments, determinism, part-provenance tamper checks, stored results and the package.</span></td></tr>
+          <tr><td><span class="t-ko">결정론 재실행 · part 출처 게이트</span><span class="t-en">deterministic replay · part provenance gate</span></td><td><span class="t-ko">전수 <code>--force</code> 재실행으로 49조건 재생성, 병합 JSON 바이트 동일(SHA-256 423b0b9d…c692b5a), <code>--check</code> PASS(0 problems), 변조 탐지(내용 해시·다른 조건 교체·코드 해시) 작동.</span><span class="t-en">Full <code>--force</code> re-run regenerated all 49 conditions; merged JSON byte-identical (SHA-256 423b0b9d…c692b5a); <code>--check</code> PASS (0 problems); tamper detection works (content hash, cross-condition swap, code hash).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 컴파일</span><span class="t-en">number audit · compile</span></td><td><span class="t-ko">매크로 108 · 표 9 · 수식 주장 22개 · 14쪽 PDF, 불일치 0(PASS). Tectonic 컴파일 exit 0·경고 0·Overfull/Underfull 0·미정의 참조 0. 정적 사전 게이트 G1–G4 0건.</span><span class="t-en">108 macros, 9 tables, 22 formula claims, 14-page PDF, 0 mismatches (PASS). Tectonic compile exit 0, 0 warnings, 0 overfull/underfull boxes, 0 undefined references. Static pre-gates G1–G4: 0 findings.</span></td></tr>
+          <tr><td><span class="t-ko">서지</span><span class="t-en">bibliography</span></td><td><span class="t-ko">arXiv·Crossref 1차 레코드와 대조한 27/27(arXiv 17 · DOI 10), 27편 모두 인용.</span><span class="t-en">27/27 matched against arXiv and Crossref primary records (17 arXiv, 10 DOI), all 27 cited.</span></td></tr>
+          <tr><td><span class="t-ko">패키지</span><span class="t-en">package</span></td><td><span class="t-ko">ZIP 94개 항목, <code>testzip() is None</code>, 항목별로 폴더와 바이트 동일, 캐시·로그·비공개 패턴 파일 없음(보고서 2건과 갱신 파일 포함).</span><span class="t-en">94 ZIP entries, <code>testzip() is None</code>, every entry byte-identical to the folder, no caches, logs or private pattern file (includes both reports and the updated files).</span></td></tr>
+          <tr><td><span class="t-ko">제3자 AI 적대적 감사 1차</span><span class="t-en">first third-party AI adversarial audit</span></td><td><span class="t-ko">2026-12-21 <strong>8.5/10</strong>, 치명 0·중대 2(M1 <code>check_numbers.py</code>의 개인정보 정규식 패턴, M2 임계값 위치 문장)·경미 5(m1–m5), 조건부 보류. 결함 7건은 전건 수정·재검증(<code>audit_response.md</code>).</span><span class="t-en">2026-12-21, <strong>8.5/10</strong>: 0 fatal, 2 major (M1 owner-identifying regex patterns in <code>check_numbers.py</code>, M2 the threshold-location sentence), 5 minor (m1–m5), release held pending revision. All seven findings fixed and re-checked (<code>audit_response.md</code>).</span></td></tr>
+          <tr><td><span class="t-ko">2차 독립 재감사(Round 2)</span><span class="t-en">second-round independent re-audit (Round 2)</span></td><td><span class="t-ko">2026-12-21 <strong>9.5/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>. 1차 결함 전건 해소 확인, 신규 경미 1건(n1: 표 5 캡션의 세 임계값이 기준 α = 0.05 값임을 명시하도록 <code>build_tables.py</code> 캡션 수정, 표·PDF 재생성) → 마감(<code>audit_response.md</code> §7).</span><span class="t-en">2026-12-21, <strong>9.5/10</strong>: 0 fatal, 0 major, 0 unresolved, <strong>public release possible</strong>. All first-round findings confirmed fixed; one new minor item (n1: the Table 5 caption thresholds are at the baseline α = 0.05) closed by qualifying the caption in <code>build_tables.py</code> and regenerating the table and PDF (<code>audit_response.md</code> §7).</span></td></tr>
+          <tr><td><span class="t-ko">3차 재감사 · 인간 동료심사 · 실제 에이전트 로그</span><span class="t-en">third-round re-audit · human peer review · real agent log</span></td><td><span class="t-ko"><strong>미수행.</strong> n1 수정분에 대한 추가 독립 재감사, 인간 동료심사, 실제 에이전트 로그·배포·생산 트레이스·LLM 에이전트·사람 평가자가 없다. 실측은 합성 CPU 모형의 시뮬레이션입니다.</span><span class="t-en"><strong>Not run.</strong> No further independent re-audit of the n1 fix, no human peer review, and no real agent log, deployment, production trace, LLM agent or human rater; measurements are simulations of a synthetic CPU model.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 양식화된 모형(계층형 블록 허용, 베르누이 사용·공격, 포아송 분기, 미카엘리스–멘텐 탐지, 이차 승인 비용; 예시 모수 <em>p</em> = 0.20, λ<sub>a</sub> = 0.020, <em>h</em> = 100, α = 0.05, <em>c</em><sub>a</sub> = 1.0, <em>c</em><sub>f</sub> = 25, <em>b</em> = 4, τ = 0.5, <em>d</em> = 0.7, <em>s</em> = 0.10, <em>g</em> = 0.20, <em>H</em> = (40, 8, 2), <em>f</em> = (80, 25, 12), <em>d</em><sub>0</sub> = 0.9, λ<sub>0</sub> = 10, <em>A</em> = 20) 안의 값이며 실제 시스템의 추정치가 아닙니다.</span><span class="t-en">Scope warning: every number is a value of a stylised model (block tiers, Bernoulli uses and attacks, Poisson branching, Michaelis–Menten fatigue detection, quadratic approval cost; illustrative parameters <em>p</em> = 0.20, λ<sub>a</sub> = 0.020, <em>h</em> = 100, α = 0.05, <em>c</em><sub>a</sub> = 1.0, <em>c</em><sub>f</sub> = 25, <em>b</em> = 4, τ = 0.5, <em>d</em> = 0.7, <em>s</em> = 0.10, <em>g</em> = 0.20, <em>H</em> = (40, 8, 2), <em>f</em> = (80, 25, 12), <em>d</em><sub>0</sub> = 0.9, λ<sub>0</sub> = 10, <em>A</em> = 20) and not an estimate of any real system.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">1차 감사(8.5/10)와 2차 재감사(9.5/10)에서 찾아 고친 것</span><span class="t-en">What the first audit (8.5/10) and the Round 2 re-audit (9.5/10) found and we fixed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-21 격리 사본에서 초기 판본을 감사해 <strong>8.5/10</strong>, 치명 0건·중대 2건·경미 5건, 조건부 보류로 판정했습니다. 중대 2건은 공개 검사 코드 <code>src/check_numbers.py</code>에 소유자 식별 정규식 패턴이 평문으로 박혀 공개 ZIP에 들어간 문제(M1: 비공개 로컬 파일로 분리하고 플랫폼 템플릿·게이트도 정리해 리터럴 0건으로 만들었습니다)와, 기준값이 두 임계값 사이에 있다는 4.1절 문장(M2: 기준 λ<sub>a</sub> = 0.020이 per-use 위이면서 내부 구간 (0.00263, 0.02895) 안임을 정확히 서술하고 내부해 상한 매크로를 추가했습니다)이었고, 경미 5건(변조 테스트 추가·\"Harm budget\" 라벨·관사·G2 게이트 강화·표 5 해설)도 모두 수정했습니다. 다시 분리된 제3자 AI 검증 에이전트의 <strong>2차 재감사</strong>는 2026-12-21에 1차 결함 전건 해소를 확인하고 <strong>9.5/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>으로 판정했습니다. 2차에서 새로 나온 경미 1건(n1: 표 5 캡션의 세 임계값이 기준 α = 0.05 값임을 밝히지 않음)은 캡션에 기준 α = 0.05와 행별 α 적용 문장을 넣어 마감하고 <code>audit_response.md</code> §7에 기록했습니다. <strong>n1 수정분에 대한 3차 재감사는 하지 않았습니다.</strong></span>
+          <span class="t-en">A separate third-party AI verification agent audited the first version in an isolated copy on 2026-12-21 and scored it <strong>8.5/10</strong>: 0 critical, 2 major, 5 minor, release held pending revision. The two major findings were an owner-identifying regex pattern list hardcoded in the public audit script <code>src/check_numbers.py</code> and shipped in the ZIP (M1: removed from public code into a gitignored local file and cleaned from the platform templates and gates, 0 literals), and the Section 4.1 sentence placing the baseline between the two thresholds (M2: now correctly states that λ<sub>a</sub> = 0.020 is above per-use and inside the interior window (0.00263, 0.02895), with an interior-limit macro added); the five minor items (tamper tests, \"Harm budget\" label, article, G2 gate hardening, Table 5 discussion) were also fixed. A second, separate third-party AI verification agent re-audited the revision on 2026-12-21, confirmed every first-round defect fixed and scored it <strong>9.5/10</strong>: 0 critical, 0 major, 0 unresolved, <strong>public release possible</strong>. Its one new minor item (n1: the Table 5 caption thresholds were not qualified by the baseline α = 0.05) is closed by qualifying the caption with the baseline α = 0.05 and a note that each row follows its own α, recorded in <code>audit_response.md</code> §7. <strong>A third-round re-audit of the n1 fix has not been run.</strong></span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">두 CPU 환경은 코드 경로·시드·난수 스트림이 독립이지만 같은 수학적 모형을 구현하므로, 둘의 일치는 산술·구현의 확인이지 모형 가정의 독립적 증거가 아닙니다. 확인한 것은 재현성·산술·내부 정합성·패키지 위생입니다. 기계적 감사는 12개 검증 묶음(16,097검사), 49개 조건 × 30시드, 35개 테스트, 수치 감사 0불일치, 서지 27/27입니다. 확인하지 못한 것은 n1 수정분에 대한 3차 독립 재감사, 인간 동료심사, 그리고 실제 에이전트 로그·배포 환경에서의 사용 빈도·공격 도착·번식 수·탐지율·피로 곡선 측정입니다.</span>
+          <span class="t-en">The two CPU environments are independent in code path, seeds and random streams but both implement the same mathematical model, so their agreement confirms arithmetic and implementation, not the modelling assumptions. What is observed is reproducibility, arithmetic, internal consistency and package hygiene: 12 verification groups (16,097 checks), 49 conditions × 30 seeds, 35 tests, a number audit with 0 mismatches, and 27/27 bibliography matches. What is not observed is a third-round independent re-audit of the n1 fix, human peer review, and measurements of use frequency, attack arrival, branching, detection and fatigue on a real agent log or deployment.</span>
+        </p>
+      </div>
+      <p class="small">
+        <span class="t-ko">검증 도구: <code>python3 -m pytest -q tests</code> 35 passed · <code>python3 src/verify_theory.py</code> 12/12 PASS (16,097 checks) · <code>python3 src/verify_bib.py</code> 27/27 · <code>python3 src/check_numbers.py --json</code> 매크로 108/108, 표 9개, 14쪽 PDF 텍스트 0불일치, 수식 주장 22/22, 게이트 PASS · <code>python3 src/experiments.py --check</code> PASS (0 problems) · Tectonic 경고 0 · ZIP 94항목 <code>testzip()</code> None.</span>
+        <span class="t-en">Verification tools: <code>python3 -m pytest -q tests</code> 35 passed · <code>python3 src/verify_theory.py</code> 12/12 PASS (16,097 checks) · <code>python3 src/verify_bib.py</code> 27/27 · <code>python3 src/check_numbers.py --json</code> 108/108 macros, 9 tables, a 14-page PDF with zero mismatches, 22/22 formula claims, gates PASS · <code>python3 src/experiments.py --check</code> PASS (0 problems) · 0 Tectonic warnings · 94-entry ZIP with <code>testzip()</code> None.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 에이전트 배포의 권한 화면은 네 가지 배분 결정 — 어떤 계층을 허용할지, 허용이 몇 스텝 살아남을지, 호출 사슬의 어디를 게이트하거나 범위 분리할지, 승인 주의력을 어떻게 나눌지 — 이고, 각각 사용 빈도·공격 도착·피해·분기 수·전염·탐지·호출 빈도·피로 척도로 측정됩니다. 닫힌 임계 공식이 이 측정값들을 설계 결정으로 바꿉니다.</span>
+        <span class="t-en"><strong>Mechanism.</strong> The permission screen of an agent deployment is four allocative choices — which tiers are granted, how long a grant survives, which calls on a chain are gated or scope-separated, and how approval attention is shared — each measured by use frequency, attack arrival, harm, branch factor, transmission, detection, call frequency and a fatigue scale. The closed-form thresholds turn those measurements into design decisions.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 에이전트 도구 권한을 설정하는 보안·플랫폼 엔지니어, 기본값을 정하는 에이전트 프레임워크 개발자, 배포가 감당할 수 있는 인간 검토량을 정하는 안전 팀.</span>
+        <span class="t-en"><strong>Who benefits.</strong> Security and platform engineers who configure agent tool permissions, agent-framework authors who choose defaults, and safety teams who set how much human review a deployment can afford.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정된 모수 조건부).</strong> (i) 단일 켜기/끄기 스위치를 효용당 피해 순서의 위험 계층별 허용으로 바꾸라; 같은 피해 예산에서 계층형은 훨씬 많은 과제를 완료한다. (ii) 임대 길이는 측정한 모수로 정하라; \"어떤 임대든\" 임계값 아래에서는 승인 마찰을 더하지 말고, 사용마다 승인 임계값 위에서는 사용마다 승인하라. (iii) 연쇄 호출은 <em>R</em> &lt; 1이 되도록 설계하라(게이트 커버리지 <em>g</em><sub>c</sub> 이상 또는 범위 분리 <em>s</em><sub>c</sub> 이상), 게이트는 탐지율이 가장 높은 호출부터 두라. (iv) 승인 용량은 한계 피해 순으로 물 채우기로 나누라; 한계 피해 감소가 승수보다 작은 계층에는 게이트를 걸지 마라.</span>
+        <span class="t-en"><strong>What decision changes (conditional on measured parameters).</strong> (i) Replace a single on/off switch by risk-tiered grants ordered by harm per unit utility; at the same harm budget the tiered rule completes far more tasks. (ii) Size a lease from the measured parameters; below the \"any lease\" threshold do not add approval friction, above the per-use threshold approve every use. (iii) Design chained calls for <em>R</em> &lt; 1 (gate coverage above <em>g</em><sub>c</sub> or scope separation above <em>s</em><sub>c</sub>), and place gates on the highest-detection calls. (iv) Allocate approval capacity by marginal harm (square-root water-filling); do not gate a tier whose marginal harm reduction is below the multiplier.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 실제 에이전트 로그·배포에서 <em>p</em>, λ<sub>a</sub>, α, <em>h</em>, <em>c</em><sub>a</sub>, <em>c</em><sub>f</sub>, <em>b</em>, τ, <em>d</em>, <em>f</em><sub>t</sub>, <em>H</em><sub>t</sub>, λ<sub>0</sub>를 측정해 이 닫힌 임계 공식이 맞는지 대조하는 일입니다. 모든 수치는 합성 CPU 모형과 예시 모수에 조건부이며, 언어모형·생산 트레이스·사람 평가자·인간 동료심사·n1 수정분 3차 재감사가 없습니다.</span>
+        <span class="t-en"><strong>What this does not yet do.</strong> Measure <em>p</em>, λ<sub>a</sub>, α, <em>h</em>, <em>c</em><sub>a</sub>, <em>c</em><sub>f</sub>, <em>b</em>, τ, <em>d</em>, <em>f</em><sub>t</sub>, <em>H</em><sub>t</sub> and λ<sub>0</sub> on a real agent log or deployment and test whether the closed-form thresholds hold. Every number is conditional on a synthetic CPU model with illustrative parameters, and there is no language model, production trace, human rater, human peer review or third-round re-audit of the n1 fix.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">네 모형 모두 양식화되었다(블록 계층, 베르누이 사용·공격, 포아송 분기, 미카엘리스–멘텐 피로 탐지, 이차 승인 비용, 예시 모수). 실제 에이전트 로그·LLM 에이전트·생산 트레이스·사람 평가자는 쓰지 않았다.</span><span class="t-en">All four models are stylised (block tiers, Bernoulli uses and attacks, Poisson branching, Michaelis–Menten fatigue detection, quadratic approval cost, illustrative parameters); no real agent log, LLM agent, production trace or human rater was used.</span></li>
+        <li><span class="t-ko">두 CPU 환경은 같은 수학적 모형을 코드 경로·난수 스트림만 독립으로 구현한다; 둘의 일치는 모형 가정에 대한 독립적 증거가 아니다.</span><span class="t-en">The two CPU environments implement the same mathematical model by independent code paths and random streams; their agreement is not independent evidence for the model assumptions.</span></li>
+        <li><span class="t-ko">분기 임계(<em>R</em>가 1 근처)에서는 유한한 발병 판정 기준과 세대 상한 때문에 발병 확률이 번지고, 아임계 기대 총수 편차는 예측 13.89에 약 1.13이다(무거운 꼬리).</span><span class="t-en">Near the branching threshold (<em>R</em> close to 1) the outbreak probability is smeared by the finite outbreak cutoff and generation cap, and the subcritical mean-total deviation is about 1.13 on a predicted 13.89 (heavy-tailed total progeny).</span></li>
+        <li><span class="t-ko">선형 사슬 게이트 배치 정리는 같은 비용의 게이트와 독립 탐지에서 성립한다; 비용 이질성이 있으면 배낭 문제가 된다.</span><span class="t-en">The linear-chain gate-placement theorem holds for equal-cost gates and independent detections; cost heterogeneity turns it into a knapsack.</span></li>
+        <li><span class="t-ko">초기 판본은 제3자 적대적 독립감사 1회(8.5/10; 치명 0·중대 2·경미 5, 전건 수정)와 2차 독립 재감사(9.5/10; 치명 0·중대 0·미해소 0, 신규 경미 1건 n1 마감)를 받았으나, 이 수정분에 대한 3차 재감사·인간 동료심사·실제 에이전트 로그나 배포 실험은 받지 않았다.</span><span class="t-en">The first version received a third-party adversarial independent audit (8.5/10; 0 fatal, 2 major, 5 minor, all fixed) and a second-round independent re-audit (9.5/10; 0 fatal, 0 major, 0 unresolved; one new minor item n1 closed), but this revision has had no third-round re-audit, no human peer review and no experiment on a real agent log or deployment.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier.</em> Independent Researcher, 22 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Least Privilege for AI Agents: Tiered, Just-in-Time and Chained Permissions on the Safety–Utility Pareto Frontier.</em> Independent Researcher, 22 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 모형 정식화, 구현, 실험, 분석, 그림, 표, 원고 초안, 수치 검증을 수행했고 저자가 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed the model formulation, implementation, experiments, analysis, figures, tables, drafting and number verification under the author's direction; the author reviewed the results and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·CPU 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, CPU-only</span></p>
+  </div>
+</footer>
+</body>
+</html>

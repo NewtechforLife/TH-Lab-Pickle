@@ -187,7 +187,8 @@ def test_vacuous_assertion_gate_flags_and_passes() -> None:
 
 def test_manuscript_status_gate_detects_number_and_sha_mismatch(tmp_path: Path) -> None:
     idx = {"studies": [{"id": "S99", "folder": "studies/2026-12-demo",
-                        "key_numbers": [{"label": "tests", "value": "7 passed"}],
+                        "key_numbers": [{"label": "tests", "value": "7 passed"},
+                                         {"label": "saving", "value": "0.4352"}],
                         "validation": {"measured": ["merged JSON SHA-256 abcd1234ef57"]}}]}
     (tmp_path / "knowledge").mkdir()
     (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(idx), encoding="utf-8")
@@ -205,6 +206,30 @@ def test_manuscript_status_gate_detects_number_and_sha_mismatch(tmp_path: Path) 
     errs = audit_repo.check_manuscript_status(tmp_path)["errors"]
     assert any("8 통과" in e for e in errs), errs
     assert any("ffff9999" in e for e in errs), errs
+    # a number that occurs only inside another number (e.g. 35 inside 0.4352) must not pass
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 35개 통과, SHA-256 `abcd1234`\n\n## 1. 연구주제\n",
+        encoding="utf-8",
+    )
+    assert any("35 통과" in e for e in audit_repo.check_manuscript_status(tmp_path)["errors"])
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 7개 통과, SHA-256 `abcd1234`\n\n## 1. 연구주제\n",
+        encoding="utf-8",
+    )
+    # only the full 64-char SHA token matches; a changed last character fails
+    full = "ab" * 31 + "12"
+    idx["studies"][0]["validation"]["measured"] = ["merged JSON SHA-256 " + full]
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(idx), encoding="utf-8")
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 7개 통과, SHA-256 `" + full[:-1] + "c`\n\n## 1. 연구주제\n",
+        encoding="utf-8",
+    )
+    assert any("status SHA token" in e for e in audit_repo.check_manuscript_status(tmp_path)["errors"])
+    (study / "manuscript_kr.md").write_text(
+        "# 제목\n\n**상태**: 검사 7개 통과, SHA-256 `" + full + "`\n\n## 1. 연구주제\n",
+        encoding="utf-8",
+    )
+    assert audit_repo.check_manuscript_status(tmp_path)["errors"] == []
 
 
 def test_figures_gate_detects_missing_script_name_and_copy_diff(tmp_path: Path) -> None:
@@ -229,14 +254,24 @@ def test_figures_gate_detects_missing_script_name_and_copy_diff(tmp_path: Path) 
     assert any("differs byte-wise" in e for e in errs), errs
 
 
-def test_privacy_gate_blocks_owner_name_and_paths(tmp_path: Path) -> None:
+def test_privacy_gate_blocks_private_pattern_and_paths(tmp_path: Path, monkeypatch) -> None:
     study = tmp_path / "studies" / "2026-12-demo"
     study.mkdir(parents=True)
-    leak = "owner " + "김" + "태현" + " phone 8211" + "-2184\npath " + "/work" + "space/x\n"
+    leak = "owner " + "홍길" + "동" + "\npath " + "/work" + "space/x\n"
     (study / "independent_verification_report.md").write_text(leak, encoding="utf-8")
+    # without a local private pattern file only general formats are checked
+    monkeypatch.delenv("THLAB_PRIVATE_PATTERNS", raising=False)
     hits = audit_repo.scan_privacy(tmp_path)["hits"]
-    assert any("owner real name" in h for h in hits), hits
+    assert not any("synthetic owner name" in h for h in hits), hits
     assert any("absolute workspace path" in h for h in hits), hits
+    # the gitignored local file adds owner-specific patterns at run time
+    priv = tmp_path / ".thlab_private_patterns.txt"
+    priv.write_text("synthetic owner name\t홍\\s*길\\s*동\n", encoding="utf-8")
+    monkeypatch.setenv("THLAB_PRIVATE_PATTERNS", str(priv))
+    hits = audit_repo.scan_privacy(tmp_path)["hits"]
+    assert any("synthetic owner name" in h for h in hits), hits
+    assert any("absolute workspace path" in h for h in hits), hits
+    assert not any("private_patterns" in h for h in hits), hits
 
 
 def test_skeleton_check_numbers_runs_static_pregates(tmp_path: Path) -> None:
@@ -251,7 +286,7 @@ def test_skeleton_check_numbers_runs_static_pregates(tmp_path: Path) -> None:
     assert data["static_pregate_findings"] == 0
     (dest / "tests" / "test_bad.py").write_text("def test_x():\n    assert 1 == 1 or True\n", encoding="utf-8")
     (dest / "README.md").write_text((dest / "README.md").read_text(encoding="utf-8")
-                                     + "\nleak: " + "김" + "태현" + " " + "/work" + "space\n", encoding="utf-8")
+                                     + "\nleak: " + "/work" + "space/x\n", encoding="utf-8")
     proc = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
                           capture_output=True, text=True, timeout=60)
     data = json.loads(proc.stdout)

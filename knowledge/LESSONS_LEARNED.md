@@ -1985,5 +1985,70 @@ the proof so the reader need not re-derive them.
   ($\alpha_F(k)$) in statement, proof, tables, figure labels and formula claims together,
   and re-run the formula claims and figure script so no stale symbol survives.
 
-*Next id: L-127.*
+### L-127 · A near-critical threshold simulation reports zero outbreaks when the generation cap is below the time to reach the outbreak cutoff (agent-least-privilege-pareto, 2026-12-20)
+- **Symptom.** At $R=1.032$ a branching simulator with a $50{,}000$-call outbreak cutoff and an
+  80-generation cap measured outbreak fraction $0.000$ against the closed form $0.061$, and a
+  mean total of 396 instead of the heavy-tailed supercritical value. Raising the generator cap
+  to 400 (checked at 2000) restored $0.067$ against $0.061$.
+- **Root cause.** A near-critical Galton--Watson tree grows in expectation like
+  $(R^n-1)/(R-1)$, so reaching a fixed size $M$ takes about $\ln(1+M(R-1))/\ln R$ generations
+  (about 230 at $R=1.032$, $M=50{,}000$). The cap censored exactly the cell nearest the
+  threshold, which then looked like a clean subcritical cell; `gen_cap` was chosen for the
+  far-from-critical cells and never checked against the grid.
+- **Defence rule.** For every threshold simulation derive the needed generations at the
+  closest grid cell ($n_{\rm req}=\ln(1+M(R-1))/\ln R$), assert the generation cap exceeds it
+  in the condition registry, and report convergence (two caps or two cutoffs). Treat a
+  zero-outbreak cell just above the predicted threshold as a bug suspect, not as a finding.
 
+### L-128 · "Saturated" is a bound value, not an interior solution of the post-saturation branch, and a slack budget is not a failed verification (agent-least-privilege-pareto, 2026-12-20)
+- **Symptom.** In an approval-allocation KKT solver, tiers beyond the coverage cap were first
+  solved as interior points of the post-saturation branch ($\lambda_t>f_t$); the pattern was
+  infeasible or gave residual harm above the uniform allocation. Later a verifier asserting
+  $\sum\lambda_t=A$ failed on a correct all-capped solution whose budget was slack
+  ($\sum f_t<A$).
+- **Root cause.** Past the cap the objective is increasing in $\lambda$ (coverage is already
+  one and extra load only lowers detection), so no optimum loads a tier beyond $f_t$; the cap
+  is a bound state with its own marginal condition. And when every tier hits its bound before
+  the budget is exhausted the multiplier is zero and the inequality is slack.
+- **Defence rule.** Enumerate bound states at the bound value, check the convexity of each
+  piece on its own domain before writing an interior formula for it, add the "budget equality
+  or all-at-bound with slack" branch to both solver and verifier, and cross-check every KKT
+  solution against random search over the true feasible box (not the budget simplex).
+
+
+### L-129 · A public privacy gate must not hardcode the owner's identifiers as regex literals; keep only general formats and load private patterns locally (agent-least-privilege-pareto, 2026-12-21)
+- **Symptom.** The public study script `src/check_numbers.py` (and the platform files
+  `platform/new_study.py`, `platform/audit_repo.py`) listed the owner's Korean and
+  romanised name, phone digits, birth date and mail local part as escaped regex literals
+  inside `PRIVACY_PATTERNS`. The file is shipped in the public ZIP, so a reader could
+  recover every identifier by unescaping the regex, while G4 reported 0 hits because an
+  escaped regex literal does not match itself and the scan echoed `m.group(0)` of real
+  matches into logs.
+- **Root cause.** Owner-specific checks and the public scanner code were mixed in one
+  list; the self-scan only searched for the decoded strings, so the encoded form passed
+  unnoticed through every release gate.
+- **Defence rule.** Public code carries only non-identifying formats (path shapes, phone
+  and mail-domain shapes). Owner-specific regexes live in a gitignored local file
+  (`.thlab_private_patterns.txt`, `<label><TAB><regex>`) read at run time when present
+  and excluded from Git and ZIP; ZIP scan flags that filename if it ever appears inside.
+  Never hardcode identifiers even in obfuscated/escaped form, never echo the matched
+  value in a finding, and grep every study script and platform template for the old
+  pattern labels after moving them.
+
+### L-130 · Static status gates need whole-token matching and clean exception handling, or tampering passes as PASS (agent-least-privilege-pareto, 2026-12-21)
+- **Symptom.** Gate G2 accepted a tampered manuscript: changing "34" to "35" passed because
+  the check was `num in flat_json` (35 occurs inside 0.4352), and changing the last hex
+  character of the 64-char SHA-256 passed because only the first 8 characters were
+  compared. A tampered merged JSON then made the number audit exit with a raw
+  `make_figures.py` traceback (`yerr` negative) instead of a clear FAIL report.
+- **Root cause.** Substring containment was used for two kinds of tokens that need exact
+  identity, and the regeneration step was not wrapped, so an inconsistent input surfaced
+  as a crash rather than a gate finding.
+- **Defence rule.** Compare hashes as full tokens (prefix check only for explicit
+  ellipsis forms) and match numbers as whole numeric tokens with boundary regexes after
+  removing thousands commas, in both the study gate and the platform gate. Wrap every
+  regeneration/render call in the auditor so any exception becomes a named FAIL reason,
+  and keep tamper unit tests plus an isolated negative test (edit one digit, one hash
+  character, one JSON value) in the release checklist.
+
+*Next id: L-131.*

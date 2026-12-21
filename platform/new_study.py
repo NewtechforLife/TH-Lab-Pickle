@@ -178,17 +178,45 @@ STATUS_METRIC_RE = re.compile(
 HEX_TOKEN_RE = re.compile(r"\b[0-9a-f]{6,64}\b")
 
 # Absolute paths are written with a character class so this file does not match itself.
-PRIVACY_PATTERNS = [
+# Public, non-identifying formats only (path shapes, mail domains, phone formats).
+# Owner-specific literals belong in the gitignored .thlab_private_patterns.txt file
+# (<label><TAB><regex>), read only when it exists locally — never commit them (L-129).
+GENERAL_PRIVACY_PATTERNS = [
     ("absolute local path", re.compile(r"[/]workspace(?:/|\b)|[/]Users/|[/]home/|C:.{0,2}Users")),
     ("personal email", re.compile(r"@(?:gmail|naver)[.]com", re.IGNORECASE)),
-    ("personal email local part", re.compile(r"worldclass(?:)0215", re.IGNORECASE)),
     ("Korean phone number", re.compile(r"010-\d{4}-\d{4}")),
-    ("owner phone digits", re.compile(r"(?<![\d.])8211[\s-]?2184(?!\d)")),
-    ("owner real name (Korean)", re.compile(r"김\s*태\s*현")),
-    ("owner given name with honorific", re.compile(r"태현\s*님")),
-    ("owner name (romanised)", re.compile(r"(?i)\b(?:kim[\s_-]*)?tae[\s_-]*hyeon\b")),
-    ("owner birth date", re.compile(r"(?<!\d)1997[-.\s]?0?2[-.\s]?15(?!\d)")),
 ]
+PRIVATE_PATTERNS_FILE = ".thlab_private_patterns.txt"
+
+
+def load_private_patterns(*search_dirs) -> list[tuple[str, re.Pattern]]:
+    """Load <label><TAB><regex> lines from the local, gitignored pattern file, if present."""
+    env = os.environ.get("THLAB_PRIVATE_PATTERNS")
+    candidates = [Path(env)] if env else [Path(d) / PRIVATE_PATTERNS_FILE for d in search_dirs]
+    out: list[tuple[str, re.Pattern]] = []
+    seen: set[tuple[str, str]] = set()
+    for path in candidates:
+        if not path.is_file():
+            continue
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.split("\t", 1)
+            if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
+                raise ValueError(f"{path}:{lineno}: expected <label><TAB><regex>")
+            label, rx = parts[0].strip(), parts[1].strip()
+            try:
+                compiled = re.compile(rx)
+            except re.error as exc:
+                raise ValueError(f"{path}:{lineno}: invalid regex ({exc})") from exc
+            if (label, rx) not in seen:
+                seen.add((label, rx))
+                out.append((label, compiled))
+    return out
+
+
+def privacy_patterns() -> list[tuple[str, re.Pattern]]:
+    return list(GENERAL_PRIVACY_PATTERNS) + load_private_patterns(STUDY, REPO, REPO.parent)
 
 
 def _truthy(node: ast.AST) -> bool:
@@ -251,14 +279,16 @@ def check_manuscript_vs_index() -> list[str]:
     top = "\n".join(top_lines)
     flat = json.dumps(entry, ensure_ascii=False).lower()
     sid = entry.get("id", "?")
+    flat_nc = flat.replace(",", "")
     for tok in HEX_TOKEN_RE.findall(top):
-        if any(ch.isdigit() for ch in tok) and tok[:8].lower() not in flat:
+        if any(ch.isdigit() for ch in tok) and tok.lower() not in flat:
             errors.append(f"manuscript_kr.md: status SHA token '{tok}' not in RESEARCH_INDEX[{sid}]")
     for m in re.finditer(r"([0-9a-f]{4,})…([0-9a-f]{4,})", top):
         if m.group(1).lower() not in flat or m.group(2).lower() not in flat:
             errors.append(f"manuscript_kr.md: status SHA ellipsis '{m.group(0)}' not in RESEARCH_INDEX[{sid}]")
     for num, unit in STATUS_METRIC_RE.findall(top):
-        if num.replace(",", "") not in flat:
+        n = num.replace(",", "")
+        if re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d.])", flat_nc) is None:
             errors.append(f"manuscript_kr.md: status metric '{num} {unit}' not in RESEARCH_INDEX[{sid}]")
     return errors
 
@@ -309,9 +339,12 @@ def check_figures() -> list[str]:
 def check_privacy() -> list[str]:
     """G4: no owner name, personal data or absolute local paths in study documents."""
     hits: list[str] = []
+    patterns = privacy_patterns()
     for dp, dns, fns in os.walk(STUDY):
         dns[:] = [d for d in dns if d not in SKIP_DIRS]
         for fn in sorted(fns):
+            if fn == PRIVATE_PATTERNS_FILE:
+                continue
             path = Path(dp) / fn
             if path.suffix.lower() in SKIP_SUFFIX:
                 continue
@@ -323,11 +356,11 @@ def check_privacy() -> list[str]:
             except (OSError, UnicodeDecodeError):
                 continue
             rel = path.relative_to(STUDY).as_posix()
-            for name, rx in PRIVACY_PATTERNS:
+            for name, rx in patterns:
                 m = rx.search(text)
                 if m:
                     line_no = text.count("\n", 0, m.start()) + 1
-                    hits.append(f"{rel}:{line_no}: {name} ({m.group(0)!r})")
+                    hits.append(f"{rel}:{line_no}: {name}")
     return hits
 
 

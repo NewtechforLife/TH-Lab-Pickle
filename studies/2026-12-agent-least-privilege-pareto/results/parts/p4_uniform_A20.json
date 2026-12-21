@@ -1,0 +1,95 @@
+{
+ "id": "p4_uniform_A20",
+ "kind": "gate_part4",
+ "group": "p4",
+ "seed": 2026122047,
+ "hyper": {
+  "lam": [
+   6.666666666666667,
+   6.666666666666667,
+   6.666666666666667
+  ],
+  "A": 20.0,
+  "H": [
+   40.0,
+   8.0,
+   2.0
+  ],
+  "f": [
+   80.0,
+   25.0,
+   12.0
+  ],
+  "d0": 0.9,
+  "lam0": 10.0,
+  "alloc": "uniform"
+ },
+ "theory": {
+  "residual": 46.44799999999999
+ },
+ "meas": {
+  "residual": {
+   "mean": 46.445458333333335,
+   "lo": 46.435808333333334,
+   "hi": 46.45505,
+   "seed": [
+    46.37975,
+    46.4485,
+    46.454,
+    46.43775,
+    46.46325,
+    46.395,
+    46.44875,
+    46.46975,
+    46.4295,
+    46.4885,
+    46.42775,
+    46.45675,
+    46.48075,
+    46.457,
+    46.50725,
+    46.47925,
+    46.4565,
+    46.44675,
+    46.4225,
+    46.42675,
+    46.44775,
+    46.4445,
+    46.46125,
+    46.3975,
+    46.45075,
+    46.458,
+    46.4275,
+    46.457,
+    46.40925,
+    46.43425
+   ]
+  }
+ },
+ "provenance": {
+  "code_sha256": "5eb77836e9aa0fd13a6d01088517ea1ab6ff456bfe255f3cc4aed3760c387840",
+  "code_files": {
+   "theory.py": "a4a4aeded3511a7f8f48b743d0cbcff5d78edaf0f9aef0061048c2ff606c1a57",
+   "env_stream.py": "43d774339a98dd895fad3df7dce90be4fd24c2e5a84df27d8c8beaaee27c25fb",
+   "env_branch.py": "b41f0a49336178f9a9eb1fc0a07cfbdf4246faae97ba9b4299bd180b3dbc9c90",
+   "experiments.py": "b676281713c8a854abbf3a57beaff83d815d81d586eb7c75aedc154fd73905e7"
+  },
+  "condition_sha256": "b0c44ad696e701db03ae917f88c0d57c02e5bb8295e3be3fb4c33db866a54fa6",
+  "constants": {
+   "N_SEEDS": 30,
+   "B_BOOT": 2000,
+   "SEED_BASE": 2026122001,
+   "CONSTANTS": {
+    "N_SEEDS": 30,
+    "B_BOOT": 2000,
+    "M_TASKS": 200000,
+    "T_STEPS": 100000,
+    "R_REPS": 200,
+    "GEN_CAP": 400,
+    "TOTAL_CAP": 50000,
+    "SESSIONS": 4000
+   }
+  },
+  "part_sha256": "6817abc41b92aeb6aeb1e7b1b002e140a17230e621ff648aa0ff56f378a224bb"
+ }
+}

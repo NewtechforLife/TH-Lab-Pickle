@@ -45,20 +45,55 @@ TEXT_EXTS = {
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LESSON_RE = re.compile(r"^###\s+L-\d+\b", re.M)
 
-PRIVACY_PATTERNS = [
+# Public, non-identifying formats only: path shapes, mail domain shapes and phone formats.
+# Owner-specific literals (name, phone digits, birth date, mail local part) must never be
+# hardcoded in public code; they live in the gitignored file below and are loaded only when
+# it exists on this machine (see LESSONS_LEARNED L-129).
+GENERAL_PRIVACY_PATTERNS = [
     ("absolute workspace path", re.compile(r"[/]workspace(?:/|\b)")),
     ("absolute Users path", re.compile(r"[/]Users/")),
     ("absolute home path", re.compile(r"[/]home/")),
     ("Windows user path", re.compile(r"C:.{0,2}Users")),
     ("personal email", re.compile(r"@(?:gmail|naver)[.]com", re.IGNORECASE)),
-    ("personal email local part", re.compile(r"worldclass(?:)0215", re.IGNORECASE)),
     ("Korean phone number", re.compile(r"010-\d{4}-\d{4}")),
-    ("owner phone digits", re.compile(r"(?<![\d.])8211[\s-]?2184(?!\d)")),
-    ("owner real name (Korean)", re.compile(r"김\s*태\s*현")),
-    ("owner given name with honorific", re.compile(r"태현\s*님")),
-    ("owner name (romanised)", re.compile(r"(?i)\b(?:kim[\s_-]*)?tae[\s_-]*hyeon\b")),
-    ("owner birth date", re.compile(r"(?<!\d)1997[-.\s]?0?2[-.\s]?15(?!\d)")),
 ]
+PRIVATE_PATTERNS_FILE = ".thlab_private_patterns.txt"
+
+
+def load_private_patterns(search_dirs: list[Path]) -> list[tuple[str, re.Pattern]]:
+    """Load <label>TAB<regex> lines from the local, gitignored pattern file (if present).
+
+    `THLAB_PRIVATE_PATTERNS` overrides the search. The file is never committed and never
+    included in a study package; without it only the general patterns apply.
+    """
+    env = os.environ.get("THLAB_PRIVATE_PATTERNS")
+    candidates = [Path(env)] if env else [Path(d) / PRIVATE_PATTERNS_FILE for d in search_dirs]
+    out: list[tuple[str, re.Pattern]] = []
+    seen: set[tuple[str, str]] = set()
+    for path in candidates:
+        if not path.is_file():
+            continue
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.split("\t", 1)
+            if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
+                raise ValueError(f"{path}:{lineno}: expected <label><TAB><regex>")
+            label, rx = parts[0].strip(), parts[1].strip()
+            try:
+                compiled = re.compile(rx)
+            except re.error as exc:
+                raise ValueError(f"{path}:{lineno}: invalid regex ({exc})") from exc
+            if (label, rx) not in seen:
+                seen.add((label, rx))
+                out.append((label, compiled))
+    return out
+
+
+def privacy_patterns(root: Path | None = None) -> list[tuple[str, re.Pattern]]:
+    """General patterns plus local owner-specific patterns, in that order."""
+    base = Path(root) if root is not None else REPO_ROOT
+    return list(GENERAL_PRIVACY_PATTERNS) + load_private_patterns([base])
 
 STATUS_VALUES = {"measured", "cpu_validated_gpu_not_run", "design_only", "draft"}
 GRADES = {"A", "B", "estimate", "interpretation", "해석", "미확인", "unverified"}
@@ -192,21 +227,27 @@ def check_manuscript_status(root: Path) -> dict:
         sid = st.get("id", "?")
         top = _manuscript_top(mpath.read_text(encoding="utf-8"))
         flat = json.dumps(st, ensure_ascii=False).lower()
+        flat_nc = flat.replace(",", "")
         for tok in _HEX_TOKEN_RE.findall(top):
             if not any(ch.isdigit() for ch in tok):
                 continue
-            if tok[:8].lower() not in flat:
+            if tok.lower() not in flat:
                 errors.append(f"{rel}: status SHA token '{tok}' not in RESEARCH_INDEX[{sid}]")
         for pre, suf in _ELLIPSIS_HASH_RE.findall(top):
             if pre.lower() not in flat or suf.lower() not in flat:
                 errors.append(f"{rel}: status SHA ellipsis '{pre}…{suf}' not in RESEARCH_INDEX[{sid}]")
         for num, unit in _STATUS_METRIC_RE.findall(top):
             n = num.replace(",", "")
-            if n not in flat:
+            if not _number_token_in(n, flat_nc):
                 errors.append(
                     f"{rel}: status metric '{num} {unit}' not found in RESEARCH_INDEX[{sid}] (number mismatch)"
                 )
     return {"checked": checked, "errors": errors}
+
+
+def _number_token_in(num: str, flat: str) -> bool:
+    """True only when `num` occurs as a whole numeric token, not inside another number."""
+    return re.search(r"(?<![\d.])" + re.escape(num) + r"(?![\d.])", flat) is not None
 
 
 def _sha256(path: Path) -> str:
@@ -436,12 +477,13 @@ def run_site_validator(root: Path) -> dict:
     return {"errors": errors, "output": out}
 
 
-def _scan_text(rel: str, text: str, hits: list[str]) -> None:
-    for name, rx in PRIVACY_PATTERNS:
+def _scan_text(rel: str, text: str, hits: list[str], patterns: list[tuple[str, re.Pattern]]) -> None:
+    for name, rx in patterns:
         m = rx.search(text)
         if m:
             line_no = text.count("\n", 0, m.start()) + 1
-            hits.append(f"{rel}:{line_no}: {name} ({m.group(0)!r})")
+            # Do not echo the matched value itself into logs or reports.
+            hits.append(f"{rel}:{line_no}: {name}")
 
 
 def scan_privacy(root: Path) -> dict:
@@ -449,6 +491,7 @@ def scan_privacy(root: Path) -> dict:
     hits: list[str] = []
     warnings: list[str] = []
     scanned = {"text": 0, "pdf": 0, "zip_entries": 0}
+    patterns = privacy_patterns(root)
 
     pymupdf = None
     try:
@@ -464,6 +507,9 @@ def scan_privacy(root: Path) -> dict:
     for path in _iter_files(root):
         rel = path.relative_to(root).as_posix()
         suf = path.suffix.lower()
+        if path.name == PRIVATE_PATTERNS_FILE:
+            # the local private pattern list is itself gitignored and never scanned
+            continue
         if suf == ".pdf":
             scanned["pdf"] += 1
             if pymupdf is not None:
@@ -471,7 +517,7 @@ def scan_privacy(root: Path) -> dict:
                     doc = pymupdf.open(str(path))
                     text = "\n".join(page.get_text() for page in doc)
                     doc.close()
-                    _scan_text(rel, text, hits)
+                    _scan_text(rel, text, hits, patterns)
                 except Exception as exc:  # corrupted PDF is itself a problem
                     warnings.append(f"{rel}: could not extract PDF text ({exc})")
             continue
@@ -483,9 +529,12 @@ def scan_privacy(root: Path) -> dict:
                         hits.append(f"{rel}: corrupt zip entry {bad}")
                     for info in z.infolist():
                         scanned["zip_entries"] += 1
+                        arcname = info.filename.rsplit("/", 1)[-1]
                         if "__pycache__" in info.filename or ".pytest_cache" in info.filename:
                             hits.append(f"{rel}: cache entry inside zip: {info.filename}")
-                        _scan_text(f"{rel}!{info.filename}", info.filename, hits)
+                        if arcname == PRIVATE_PATTERNS_FILE:
+                            hits.append(f"{rel}: private pattern file inside zip: {info.filename}")
+                        _scan_text(f"{rel}!{info.filename}", info.filename, hits, patterns)
                         data = z.read(info)
                         try:
                             txt = data.decode("utf-8")
@@ -493,7 +542,7 @@ def scan_privacy(root: Path) -> dict:
                             continue
                         if "\x00" in txt:
                             continue
-                        _scan_text(f"{rel}!{info.filename}", txt, hits)
+                        _scan_text(f"{rel}!{info.filename}", txt, hits, patterns)
             except zipfile.BadZipFile:
                 hits.append(f"{rel}: bad zip file")
             continue
@@ -511,7 +560,7 @@ def scan_privacy(root: Path) -> dict:
         except UnicodeDecodeError:
             continue
         scanned["text"] += 1
-        _scan_text(rel, text, hits)
+        _scan_text(rel, text, hits, patterns)
 
     return {"hits": hits, "warnings": warnings, "scanned": scanned}
 

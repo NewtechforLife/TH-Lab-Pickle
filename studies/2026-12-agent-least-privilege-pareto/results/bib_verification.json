@@ -1,0 +1,503 @@
+{
+ "checked": "2026-12-20",
+ "entries": {
+  "greshake2023not": {
+   "id": "2302.12173",
+   "arxiv_id_full": "2302.12173v2",
+   "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "authors": [
+    "Kai Greshake",
+    "Sahar Abdelnabi",
+    "Shailesh Mishra",
+    "Christoph Endres",
+    "Thorsten Holz",
+    "Mario Fritz"
+   ],
+   "published": "2023-02-23",
+   "source": "arxiv",
+   "bib_key": "greshake2023not",
+   "match": true
+  },
+  "perez2022ignore": {
+   "id": "2211.09527",
+   "arxiv_id_full": "2211.09527v1",
+   "title": "Ignore Previous Prompt: Attack Techniques For Language Models",
+   "authors": [
+    "Fábio Perez",
+    "Ian Ribeiro"
+   ],
+   "published": "2022-11-17",
+   "source": "arxiv",
+   "bib_key": "perez2022ignore",
+   "match": true
+  },
+  "ruan2023identifying": {
+   "id": "2309.15817",
+   "arxiv_id_full": "2309.15817v2",
+   "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+   "authors": [
+    "Yangjun Ruan",
+    "Honghua Dong",
+    "Andrew Wang",
+    "Silviu Pitis",
+    "Yongchao Zhou",
+    "Jimmy Ba",
+    "Yann Dubois",
+    "Chris J. Maddison",
+    "Tatsunori Hashimoto"
+   ],
+   "published": "2023-09-25",
+   "source": "arxiv",
+   "bib_key": "ruan2023identifying",
+   "match": true
+  },
+  "debenedetti2024agentdojo": {
+   "id": "2406.13352",
+   "arxiv_id_full": "2406.13352v3",
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "authors": [
+    "Edoardo Debenedetti",
+    "Jie Zhang",
+    "Mislav Balunović",
+    "Luca Beurer-Kellner",
+    "Marc Fischer",
+    "Florian Tramèr"
+   ],
+   "published": "2024-06-19",
+   "source": "arxiv",
+   "bib_key": "debenedetti2024agentdojo",
+   "match": true
+  },
+  "shi2025progent": {
+   "id": "2504.11703",
+   "arxiv_id_full": "2504.11703v3",
+   "title": "Progent: Securing AI Agents with Privilege Control",
+   "authors": [
+    "Tianneng Shi",
+    "Jingxuan He",
+    "Zhun Wang",
+    "Hongwei Li",
+    "Linyu Wu",
+    "Wenbo Guo",
+    "Dawn Song"
+   ],
+   "published": "2025-04-16",
+   "source": "arxiv",
+   "bib_key": "shi2025progent",
+   "match": true
+  },
+  "zhang2025principles": {
+   "id": "2505.24019",
+   "arxiv_id_full": "2505.24019v1",
+   "title": "LLM Agents Should Employ Security Principles",
+   "authors": [
+    "Kaiyuan Zhang",
+    "Zian Su",
+    "Pin-Yu Chen",
+    "Elisa Bertino",
+    "Xiangyu Zhang",
+    "Ninghui Li"
+   ],
+   "published": "2025-05-29",
+   "source": "arxiv",
+   "bib_key": "zhang2025principles",
+   "match": true
+  },
+  "costa2025securing": {
+   "id": "2505.23643",
+   "arxiv_id_full": "2505.23643v2",
+   "title": "Securing AI Agents with Information-Flow Control",
+   "authors": [
+    "Manuel Costa",
+    "Boris Köpf",
+    "Aashish Kolluri",
+    "Andrew Paverd",
+    "Mark Russinovich",
+    "Ahmed Salem",
+    "Shruti Tople",
+    "Lukas Wutschitz",
+    "Santiago Zanella-Béguelin"
+   ],
+   "published": "2025-05-29",
+   "source": "arxiv",
+   "bib_key": "costa2025securing",
+   "match": true
+  },
+  "evtimov2025wasp": {
+   "id": "2504.18575",
+   "arxiv_id_full": "2504.18575v3",
+   "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+   "authors": [
+    "Ivan Evtimov",
+    "Arman Zharmagambetov",
+    "Aaron Grattafiori",
+    "Chuan Guo",
+    "Kamalika Chaudhuri"
+   ],
+   "published": "2025-04-22",
+   "source": "arxiv",
+   "bib_key": "evtimov2025wasp",
+   "match": true
+  },
+  "zhang2024asb": {
+   "id": "2410.02644",
+   "arxiv_id_full": "2410.02644v4",
+   "title": "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents",
+   "authors": [
+    "Hanrong Zhang",
+    "Jingyuan Huang",
+    "Kai Mei",
+    "Yifei Yao",
+    "Zhenting Wang",
+    "Chenlu Zhan",
+    "Hongwei Wang",
+    "Yongfeng Zhang"
+   ],
+   "published": "2024-10-03",
+   "source": "arxiv",
+   "bib_key": "zhang2024asb",
+   "match": true
+  },
+  "zhan2025adaptive": {
+   "id": "2503.00061",
+   "arxiv_id_full": "2503.00061v2",
+   "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+   "authors": [
+    "Qiusi Zhan",
+    "Richard Fang",
+    "Henil Shalin Panchal",
+    "Daniel Kang"
+   ],
+   "published": "2025-02-27",
+   "source": "arxiv",
+   "bib_key": "zhan2025adaptive",
+   "match": true
+  },
+  "greenblatt2023control": {
+   "id": "2312.06942",
+   "arxiv_id_full": "2312.06942v5",
+   "title": "AI Control: Improving Safety Despite Intentional Subversion",
+   "authors": [
+    "Ryan Greenblatt",
+    "Buck Shlegeris",
+    "Kshitij Sachan",
+    "Fabien Roger"
+   ],
+   "published": "2023-12-12",
+   "source": "arxiv",
+   "bib_key": "greenblatt2023control",
+   "match": true
+  },
+  "carlini2023aligned": {
+   "id": "2306.15447",
+   "arxiv_id_full": "2306.15447v2",
+   "title": "Are aligned neural networks adversarially aligned?",
+   "authors": [
+    "Nicholas Carlini",
+    "Milad Nasr",
+    "Christopher A. Choquette-Choo",
+    "Matthew Jagielski",
+    "Irena Gao",
+    "Anas Awadalla",
+    "Pang Wei Koh",
+    "Daphne Ippolito",
+    "Katherine Lee",
+    "Florian Tramer",
+    "Ludwig Schmidt"
+   ],
+   "published": "2023-06-26",
+   "source": "arxiv",
+   "bib_key": "carlini2023aligned",
+   "match": true
+  },
+  "wang2026snapclaw": {
+   "id": "2612.16134",
+   "arxiv_id_full": "2612.16134v1",
+   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
+   "authors": [
+    "Yifei Wang",
+    "Kaiyao Hou",
+    "Junqin Huang",
+    "Yanchu Li",
+    "Shengyun Liu",
+    "Shaoqing Ma",
+    "Xiaofei Wan",
+    "Linghe Kong"
+   ],
+   "published": "2026-12-10",
+   "source": "arxiv",
+   "bib_key": "wang2026snapclaw",
+   "match": true
+  },
+  "luo2026evaluating": {
+   "id": "2612.08592",
+   "arxiv_id_full": "2612.08592v1",
+   "title": "Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics",
+   "authors": [
+    "Yang Luo",
+    "Wu Xin",
+    "Yahui Zhao",
+    "Zhangti Li",
+    "Jing Fan",
+    "Rui Yang",
+    "Zhonghai Wu"
+   ],
+   "published": "2026-12-05",
+   "source": "arxiv",
+   "bib_key": "luo2026evaluating",
+   "match": true
+  },
+  "fleming2025uncertainty": {
+   "id": "2510.11414",
+   "arxiv_id_full": "2510.11414v1",
+   "title": "Uncertainty-Aware, Risk-Adaptive Access Control for Agentic Systems using an LLM-Judged TBAC Model",
+   "authors": [
+    "Charles Fleming",
+    "Ashish Kundu",
+    "Ramana Kompella"
+   ],
+   "published": "2025-10-13",
+   "source": "arxiv",
+   "bib_key": "fleming2025uncertainty",
+   "match": true
+  },
+  "wallace2024instruction": {
+   "id": "2404.13208",
+   "arxiv_id_full": "2404.13208v1",
+   "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+   "authors": [
+    "Eric Wallace",
+    "Kai Xiao",
+    "Reimar Leike",
+    "Lilian Weng",
+    "Johannes Heidecke",
+    "Alex Beutel"
+   ],
+   "published": "2024-04-19",
+   "source": "arxiv",
+   "bib_key": "wallace2024instruction",
+   "match": true
+  },
+  "an2025ipiguard": {
+   "id": "2508.15310",
+   "arxiv_id_full": "2508.15310v1",
+   "title": "IPIGuard: A Novel Tool Dependency Graph-Based Defense Against Indirect Prompt Injection in LLM Agents",
+   "authors": [
+    "Hengyu An",
+    "Jinghuai Zhang",
+    "Tianyu Du",
+    "Chunyi Zhou",
+    "Qingming Li",
+    "Tao Lin",
+    "Shouling Ji"
+   ],
+   "published": "2025-08-21",
+   "source": "arxiv",
+   "bib_key": "an2025ipiguard",
+   "match": true
+  },
+  "saltzer1975protection": {
+   "doi": "10.1109/PROC.1975.9939",
+   "title": "The protection of information in computer systems",
+   "authors": [
+    "J.H. Saltzer",
+    "M.D. Schroeder"
+   ],
+   "year": 1975,
+   "source": "crossref",
+   "container": "Proceedings of the IEEE",
+   "bib_key": "saltzer1975protection",
+   "match": true
+  },
+  "sandhu1996role": {
+   "doi": "10.1109/2.485845",
+   "title": "Role-based access control models",
+   "authors": [
+    "R.S. Sandhu",
+    "E.J. Coyne",
+    "H.L. Feinstein",
+    "C.E. Youman"
+   ],
+   "year": 1996,
+   "source": "crossref",
+   "container": "Computer",
+   "bib_key": "sandhu1996role",
+   "match": true
+  },
+  "hardy1988confused": {
+   "doi": "10.1145/54289.871709",
+   "title": "The Confused Deputy",
+   "authors": [
+    "Norm Hardy"
+   ],
+   "year": 1988,
+   "source": "crossref",
+   "container": "ACM SIGOPS Operating Systems Review",
+   "bib_key": "hardy1988confused",
+   "match": true
+  },
+  "bainbridge1983ironies": {
+   "doi": "10.1016/0005-1098(83)90046-8",
+   "title": "Ironies of automation",
+   "authors": [
+    "Lisanne Bainbridge"
+   ],
+   "year": 1983,
+   "source": "crossref",
+   "container": "Automatica",
+   "bib_key": "bainbridge1983ironies",
+   "match": true
+  },
+  "parasuraman1997humans": {
+   "doi": "10.1518/001872097778543886",
+   "title": "Humans and Automation: Use, Misuse, Disuse, Abuse",
+   "authors": [
+    "Raja Parasuraman",
+    "Victor Riley"
+   ],
+   "year": 1997,
+   "source": "crossref",
+   "container": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+   "bib_key": "parasuraman1997humans",
+   "match": true
+  },
+  "skitka1999does": {
+   "doi": "10.1006/ijhc.1999.0252",
+   "title": "Does automation bias decision-making?",
+   "authors": [
+    "LINDA J. SKITKA",
+    "KATHLEEN L. MOSIER",
+    "MARK BURDICK"
+   ],
+   "year": 1999,
+   "source": "crossref",
+   "container": "International Journal of Human-Computer Studies",
+   "bib_key": "skitka1999does",
+   "match": true
+  },
+  "parasuraman2010complacency": {
+   "doi": "10.1177/0018720810376055",
+   "title": "Complacency and Bias in Human Use of Automation: An Attentional Integration",
+   "authors": [
+    "Raja Parasuraman",
+    "Dietrich H. Manzey"
+   ],
+   "year": 2010,
+   "source": "crossref",
+   "container": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+   "bib_key": "parasuraman2010complacency",
+   "match": true
+  },
+  "embi2012evaluating": {
+   "doi": "10.1136/amiajnl-2011-000743",
+   "title": "Evaluating alert fatigue over time to EHR-based clinical trial alerts: findings from a randomized controlled study",
+   "authors": [
+    "P. J. Embi",
+    "A. C. Leonard"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Journal of the American Medical Informatics Association",
+   "bib_key": "embi2012evaluating",
+   "match": true
+  },
+  "boyd2004convex": {
+   "doi": "10.1017/CBO9780511804441",
+   "title": "Convex Optimization",
+   "authors": [
+    "Stephen Boyd",
+    "Lieven Vandenberghe"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "boyd2004convex",
+   "match": true
+  },
+  "kellerer2004knapsack": {
+   "doi": "10.1007/978-3-540-24777-7",
+   "title": "Knapsack Problems",
+   "authors": [
+    "Hans Kellerer",
+    "Ulrich Pferschy",
+    "David Pisinger"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "kellerer2004knapsack",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 27,
+ "n_matched": 27,
+ "n_arxiv": 17,
+ "n_doi": 10,
+ "n_cited": 27,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "an2025ipiguard",
+  "bainbridge1983ironies",
+  "boyd2004convex",
+  "carlini2023aligned",
+  "costa2025securing",
+  "debenedetti2024agentdojo",
+  "embi2012evaluating",
+  "evtimov2025wasp",
+  "fleming2025uncertainty",
+  "greenblatt2023control",
+  "greshake2023not",
+  "hardy1988confused",
+  "kellerer2004knapsack",
+  "luo2026evaluating",
+  "parasuraman1997humans",
+  "parasuraman2010complacency",
+  "perez2022ignore",
+  "ruan2023identifying",
+  "saltzer1975protection",
+  "sandhu1996role",
+  "shi2025progent",
+  "skitka1999does",
+  "wallace2024instruction",
+  "wang2026snapclaw",
+  "zhan2025adaptive",
+  "zhang2024asb",
+  "zhang2025principles"
+ ],
+ "bib_keys": [
+  "an2025ipiguard",
+  "bainbridge1983ironies",
+  "boyd2004convex",
+  "carlini2023aligned",
+  "costa2025securing",
+  "debenedetti2024agentdojo",
+  "embi2012evaluating",
+  "evtimov2025wasp",
+  "fleming2025uncertainty",
+  "greenblatt2023control",
+  "greshake2023not",
+  "hardy1988confused",
+  "kellerer2004knapsack",
+  "luo2026evaluating",
+  "parasuraman1997humans",
+  "parasuraman2010complacency",
+  "perez2022ignore",
+  "ruan2023identifying",
+  "saltzer1975protection",
+  "sandhu1996role",
+  "shi2025progent",
+  "skitka1999does",
+  "wallace2024instruction",
+  "wang2026snapclaw",
+  "zhan2025adaptive",
+  "zhang2024asb",
+  "zhang2025principles"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "fa0068ab780c3fd966741191b09620b4a80e63b13cb21bded5915728655384aa",
+  "main_tex_sha256": "40f38b29206092322fed6e9e1b1ce4b61aebc07a43a8581fafb4dc86e6fd7994"
+ }
+}

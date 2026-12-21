@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Part 1 task-stream simulation (30 seeds, 200\,000 tasks per seed): measured harm and utility per 100 tasks against the closed form (maximum absolute deviation $\LppPoneDev$).}\label{tab:p1sim}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & $x$ & Mode & Harm th. & Harm sim. & Util.\ th. & Util.\ sim. \\
+\midrule
+p1\_tier\_v1 & (1.00, 0.00, 0.00) & tiered & 2.00 & 2.008 & 40.00 & 39.990 \\
+p1\_tier\_v2 & (1.00, 1.00, 0.00) & tiered & 22.00 & 21.971 & 80.00 & 79.988 \\
+p1\_tier\_v3 & (1.00, 1.00, 1.00) & tiered & 72.00 & 72.038 & 100.00 & 100.000 \\
+p1\_tier\_base & (1.00, 0.50, 0.00) & tiered & 12.00 & 11.964 & 60.00 & 59.981 \\
+p1\_tier\_mid & (0.50, 1.00, 0.00) & tiered & 21.00 & 20.943 & 60.00 & 59.968 \\
+p1\_tier\_q & (1.00, 0.25, 0.00) & tiered & 7.00 & 6.997 & 50.00 & 49.983 \\
+p1\_blanket\_one & (1.00, 1.00, 1.00) & blanket & 72.00 & 71.948 & 100.00 & 100.000 \\
+p1\_blanket\_half & (0.50, 0.50, 0.50) & blanket & 36.00 & 35.894 & 50.00 & 49.979 \\
+p1\_blanket\_base & (0.17, 0.17, 0.17) & blanket & 12.00 & 11.985 & 16.67 & 16.673 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -23,3 +23,6 @@ Thumbs.db
 
 # Local run output
 runs/
+
+# Owner-specific privacy patterns for the local audit gate (never committed or packaged)
+.thlab_private_patterns.txt

@@ -148,6 +148,13 @@ def resolve_study(root: Path, entry: dict) -> dict:
         m = re.search(r"fig(\d+)", asset_name)
         num = m.group(1) if m else None
         cands = [f for f in study_figs if num and re.match(rf"fig{num}(?:_|-|\.)", f.name)]
+        # A study keeps the same figure in figures/ and in its LaTeX folder
+        # (paper/figures/ or latex/figures/, byte-identical by the G3 gate); equal-named
+        # copies are one study figure, not two candidates.
+        by_name: dict[str, Path] = {}
+        for f in cands:
+            by_name.setdefault(f.name, f)
+        cands = list(by_name.values())
         if len(cands) == 1:
             figure_pairs.append((cands[0], root / "docs" / "assets" / "figures" / asset_name))
         else:

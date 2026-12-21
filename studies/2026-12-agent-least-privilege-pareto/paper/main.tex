@@ -1,0 +1,642 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\Wzero}{W_0}
+\newcommand{\clip}{\mathrm{clip}}
+
+\input{macros}
+
+\title{\bf Least Privilege for AI Agents:\\[2pt]
+\large Tiered, Just-in-Time and Chained Permissions on the Safety--Utility Pareto Frontier}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An AI agent that holds mail, file, payment and code-execution tools is convenient
+precisely because its permissions are broad; the same breadth turns a prompt injection or
+a malfunction into a large expected loss, while narrowing permissions too far drowns the
+user in approval requests and provokes workarounds. We model least-privilege delegation as
+a safety--utility optimisation and derive closed forms for four decisions. First, on the
+static frontier, a $T$-tier grant policy has the piecewise-linear Pareto boundary of a
+fractional knapsack ordered by harm per unit utility $\kappa_t=H_t/U_t$; a blanket
+(single-switch) policy is the straight chord \(U_{\rm bl}(B)=\frac{B}{\bar\kappa}\) and is
+dominated at every interior harm budget when the tiers differ (baseline: tiered utility
+$\LppUStar$ against blanket $\LppBlanketBase$ at $B=\LppBBase$, a factor
+$\LppRatioBase$). Second, for a just-in-time lease of $L$ task steps the permission is
+active a fraction $x(L)=1-q^{L}$ and needs approval at rate $r(L)=p\,q^{L-1}$; the expected
+cost is convex in $y=q^{L-1}$ with clipped optimum $y^{\star}=\LppJitYstar$, continuous
+$L^{\star}=\LppJitLcont$, integer $L^{\star}=\LppJitLOpt$, cutting cost from
+$\LppJitStatic$ (static) to $\LppJitCopt$ ($\LppJitSavePct$ per cent) and harm by
+$\LppJitHarmRedPct$ per cent; any lease pays only above
+$\lambda_a^{\rm any}=\LppJitThrAny$, per-use approval only above
+$\lambda_a^{\rm per-use}=\LppJitThrPerUse$. Third, on chained tool calls a compromised
+call reproduces as a Poisson Galton--Watson process with mean
+$R=\tau b(1-s)(1-gd)$; propagation is supercritical above $R=1$ (baseline $R=\LppRbase$,
+critical gate coverage $\LppGcrit$, critical scope separation $\LppScrit$, outbreak
+probability $\LppOutBase$), and on a linear chain $k$ gates are best placed on the $k$
+calls with the largest detection probability. Fourth, under approval fatigue,
+$d_t(\lambda)=d_{t,0}/(1+\lambda/\lambda_0)$, the optimal allocation of an approval
+capacity $A$ is a square-root water-filling KKT rule whose active set can drop a tier
+entirely (baseline $A=\LppAbase$: $\mu=\LppKktMu$, load
+$(\LppKktLamOne,\LppKktLamTwo,\LppKktLamThree)$, residual harm $\LppKktRes$ against
+uniform $\LppUniRes$). Every statement is checked by \LppVerifGroups{} independent-route
+numerical groups (\LppVerifChecks{} checks, worst residual \LppVerifWorst) and by two
+CPU environments (\LppNCond{} conditions $\times$ \LppNSeeds{} seeds). The study is
+CPU-only, uses no language model and no real agent log; all parameters are illustrative.
+A separate independent third-party audit scored the first release $8.5/10$ (two major, five
+minor defects), fixed before a second independent re-audit scored the revision $9.5/10$
+(no fatal or major defect; one minor caption item, now fixed, not yet re-audited).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Least privilege --- giving a program only the rights it needs for the task at hand --- is
+the oldest design rule in access control \citep{saltzer1975protection}, and role-based and
+capability systems exist to make it practical
+\citep{sandhu1996role,hardy1988confused}. LLM agents make the rule urgent and hard at the
+same time. An agent reads email, files and web pages that may carry an indirect prompt
+injection \citep{greshake2023not,perez2022ignore}; injections are now measured in
+sandboxes and benchmarks \citep{ruan2023identifying,debenedetti2024agentdojo,evtimov2025wasp,zhang2024asb},
+and defences against them are routinely broken by adaptive attackers
+\citep{zhan2025adaptive,carlini2023aligned}. Recent systems therefore put the agent's own
+tool permissions in the loop: privilege control and per-call policy checks
+\citep{shi2025progent,fleming2025uncertainty}, stepwise permission flow
+\citep{wang2026snapclaw}, information-flow control \citep{costa2025securing}, security
+principles for agent design \citep{zhang2025principles}, tool dependency graphs
+\citep{an2025ipiguard}, permission-control metrics \citep{luo2026evaluating}, instruction
+hierarchy \citep{wallace2024instruction} and control protocols under subversion
+\citep{greenblatt2023control}.
+
+Two failure modes pull in opposite directions. Broad, persistent permission amplifies
+whatever goes wrong: an injection that succeeds can use every tool the agent holds.
+Narrow, per-use permission replaces harm with approval requests, and human vigilance does
+not scale with request rate: automation bias and complacency
+\citep{parasuraman1997humans,skitka1999does,parasuraman2010complacency}, the ironies of
+automation \citep{bainbridge1983ironies} and alert fatigue \citep{embi2012evaluating} all
+say that a gate asked too often is a gate that misses. The design question is therefore
+not ``how much permission'' but \emph{which permission, for how long, through which
+path, and with how much human attention} --- a resource-allocation problem whose feasible
+set has a Pareto frontier.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Static tiering (Proposition~\ref{prop:p1}).} A $T$-tier grant policy with
+tier utility $U_t$ and harm $H_t$ has the fractional-knapsack Pareto frontier ordered by
+$\kappa_t=H_t/U_t$; its dual is a threshold on $1/\lambda$, and a blanket policy is the
+chord \(U_{\rm bl}(B)=\frac{B}{\bar\kappa}\), dominated strictly in the interior whenever
+the tiers differ.
+\item \textbf{Just-in-time leases (Proposition~\ref{prop:p2}).} A lease of $L$ steps has
+exact active fraction $x(L)=1-q^L$ and approval rate $r(L)=p q^{L-1}$, giving a convex
+quadratic cost in $y=q^{L-1}$ with a clipped closed-form optimum and explicit thresholds
+on the attack rate for any lease to pay.
+\item \textbf{Chained tool calls (Proposition~\ref{prop:p3}).} A compromised call branches
+as a Poisson Galton--Watson process with reproduction number $R=\tau b(1-s)(1-gd)$;
+propagation needs $R>1$, giving exact critical gate coverage and scope separation,
+extinction probability $q_{\rm ext}=-\frac{1}{R}W_0\!\left(-R e^{-R}\right)$, and an
+exchange-argument placement rule for gates on a linear chain.
+\item \textbf{Approval fatigue and KKT allocation (Proposition~\ref{prop:p4}).} With
+detection $d_t(\lambda)=\frac{d_{t,0}}{1+\lambda/\lambda_0}$ and coverage
+$g_t(\lambda)=\min\{1,\lambda/f_t\}$, allocating an approval budget across tiers is a
+convex water-filling problem with an explicit active set (zero, interior, capped) and a
+closed-form multiplier.
+\item \textbf{Two CPU simulations.} A task-stream environment (PCG64) tests the static
+and lease models; an explicit branching environment (MT19937) tests propagation and
+residual-harm predictions across \LppNCond{} conditions $\times$ \LppNSeeds{} seeds, with
+deterministic replay (merged-JSON hash prefix \LppResSha) and per-part provenance hashes.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.} The concrete mechanism is the permission
+screen that a developer or an agent platform fills in when it enables a tool: which risk
+tiers are granted without asking, how long a grant survives, which calls on a chain are
+gated or scope-separated, and how approval capacity is apportioned among tiers. Today
+those defaults are set by intuition, and usually as a single switch. The closed forms turn
+four of those settings into arithmetic on quantities an operator can measure from logs
+(use frequency $p$, attack arrival $\lambda_a$, per-call harm $h$, branch factor $b$,
+transmission $\tau$, gate detection $d$, call frequencies $f_t$, potential harm $H_t$,
+fatigue scale $\lambda_0$). The people who benefit are security and platform engineers who
+configure agent tools, developers of agent frameworks that choose defaults, and safety
+teams that must decide how much human review a deployment can afford. The limits are
+equally concrete: the model is stylised, uses illustrative parameters and no real agent
+traffic, and a closed form is only as good as the parameters measured for a deployment.
+
+\section{Model and notation}\label{sec:model}
+
+Table~\ref{tab:params} lists the baseline parameters of the four models. All quantities
+are deterministic expectations; time is discrete (task steps for leases, call generations
+for propagation).
+
+\input{tables/tab_params}
+
+\section{Static tiered permissions: the safety--utility frontier}\label{sec:p1}
+
+Let the agent's tools be partitioned into $T$ risk tiers (for example read, write, act).
+Tier $t$ carries utility capacity $U_t>0$ (completed tasks per hundred task slots) and
+expected harm $H_t>0$ if fully granted, with harm per unit utility
+$\kappa_t=H_t/U_t$. A policy chooses the granted fraction $x_t\in[0,1]$ of each tier ---
+the share of tier-$t$ uses allowed without an interactive approval. The attainable set is
+$\mathcal{A}=\{(\sum_t x_t H_t,\sum_t x_t U_t): x\in[0,1]^T\}$ and, for a harm budget $B$,
+the frontier is
+$U^{*}(B)=\max\{\sum_t x_t U_t:\sum_t x_t H_t\le B,\;0\le x_t\le1\}$.
+
+\begin{proposition}[Static tiered frontier]\label{prop:p1}
+Order the tiers so that $\kappa_1\le\kappa_2\le\dots\le\kappa_T$ and let
+$P_k=(\sum_{t\le k}H_t,\sum_{t\le k}U_t)$ with $P_0=(0,0)$.
+\begin{enumerate}
+\item[(i)] On the segment $H_{<k}\le B\le H_{\le k}$ the frontier is
+\begin{equation}\label{eq:frontier}
+U^{*}(B)=\sum_{t<k}U_t+\frac{B-\sum_{t<k}H_t}{\kappa_k},
+\end{equation}
+with slope $dU^{*}/dB=1/\kappa_k$; the frontier is concave and its vertices are $P_k$.
+\item[(ii)] The dual support function is
+\(W(\lambda)=\sum_t\max\{0,\;U_t-\lambda H_t\}\), and a grant rule
+\begin{equation}\label{eq:dual}
+x_t^{\star}=\mathbf{1}\{\kappa_t<1/\lambda\}
+\end{equation}
+(any value at equality) maximises $U-\lambda H$.
+\item[(iii)] A blanket policy has a single switch $x_t=x$ and the frontier
+\begin{equation}\label{eq:blanket}
+U_{\rm bl}(B)=\frac{B}{\bar\kappa},\qquad \bar\kappa=H_{\rm tot}/U_{\rm tot}.
+\end{equation}
+For every $B\in[0,H_{\rm tot}]$, $U^{*}(B)\ge U_{\rm bl}(B)$, with equality at the two
+endpoints; the inequality is strict for every interior $B$ if and only if the
+$\kappa_t$ are not all equal.
+\item[(iv)] The ratio $U^{*}(B)/U_{\rm bl}(B)$ attains its maximum at a vertex $P_k$;
+its value is $\bar\kappa\,U_{\le k}/H_{\le k}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is the standard fractional knapsack; the objective and constraint are linear, so an
+extreme point fills tiers in increasing order of $\kappa_t$ \citep{kellerer2004knapsack}.
+The value of a linear programme as a function of the right-hand side is concave, which
+gives concavity and the chord property of (iii); strictness follows from strict
+concavity wherever two tiers have different $\kappa_t$. (ii) is the Lagrangian dual of
+the same programme \citep{boyd2004convex}. (iv): on a segment,
+$U^{*}(B)/U_{\rm bl}(B)=\bar\kappa\,U^{*}(B)/B$ is monotone in $B$ because
+$U^{*}(B)=a+bB$ with $a,b\ge0$, so the maximum is attained at a segment endpoint, i.e.\
+a vertex.
+\end{proof}
+
+At the baseline (Table~\ref{tab:p1frontier} and Figure~\ref{fig:frontier}) the three
+tiers have $\kappa=(\LppKOne,\LppKTwo,\LppKThree)$ and vertices $(\LppHOne,\LppUOne)$,
+and $(\LppHOne+\LppHTwo,\LppUOne+\LppUTwo)$; at the budget $B=\LppBBase$ the tiered policy
+grants tier one fully and half of tier two, reaching utility $\LppUStar$, whereas a
+blanket policy at the same harm reaches only $\LppBlanketBase$ (ratio $\LppRatioBase$,
+gain $\LppGainBase$). The largest ratio over all budgets is $\LppMaxRatio$ at harm
+$\LppMaxRatioH$ (utility $\LppMaxRatioU$), where the first tier alone is granted. That a
+single switch is so costly is not a defect of the numbers but of the instrument: it
+forces the agent to spend harm on the riskiest tier at the same rate as on the safest
+one. The shadow price of harm at the baseline budget is
+$\lambda=1/\kappa_2=\LppLamBase$ units of utility per harm unit.
+
+\input{tables/tab_p1_frontier}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/fig1_frontier.png}
+\caption{Static tiered frontier against the blanket chord (Proposition~\ref{prop:p1}),
+with the simulated baseline policy at $B=\LppBBase$ (open markers).}
+\label{fig:frontier}
+\end{figure}
+
+\input{tables/tab_p1_sim}
+
+\section{Just-in-time leases: grant, expire, shrink}\label{sec:p2}
+
+Static tiering decides \emph{what} is granted; a lease decides \emph{for how long}. The
+agent works through task steps $t=1,2,\dots$. A justified use of the tool arrives at each
+step independently with probability $p$ (so $q=1-p$). An approved grant lasts $L$ steps
+from the last justified use; the permission is \emph{active} at step $t$ if a justified
+use occurred in one of the $L$ steps ending at $t$, and an approval is required when a
+justified use arrives while no lease is active. An attack arrives at each step with
+probability $\lambda_a$ and costs $h$ if it succeeds; it succeeds surely while the
+permission is active, and only with the context-check false-accept probability $\alpha$
+while it is inactive. Approvals cost $c_a$ each and generate a quadratic fatigue cost
+$c_f r^2$ at approval rate $r$.
+
+\begin{proposition}[Just-in-time lease]\label{prop:p2}
+\begin{enumerate}
+\item[(i)] With $q=1-p$, the active fraction and the approval rate at lease length
+$L\ge1$ are
+\begin{equation}\label{eq:jitx}
+x(L)=1-q^{L},
+\end{equation}
+\begin{equation}\label{eq:jitr}
+r(L)=p\,q^{L-1}.
+\end{equation}
+\item[(ii)] The expected cost per task step is
+\begin{equation}\label{eq:jitcost}
+C(L)=\lambda_a h\left[1-(1-\alpha)q^{L}\right]+c_a p q^{L-1}+c_f p^{2}q^{2L-2},
+\end{equation}
+while the static always-on permission ($L=\infty$) has cost $C(\infty)=\lambda_a h$.
+\item[(iii)] In the variable $y=q^{L-1}\in(0,1]$ the cost is the convex quadratic
+\begin{equation}\label{eq:jitcosty}
+C(y)=\lambda_a h\left[1-(1-\alpha)q\,y\right]+c_a p y+c_f p^{2}y^{2},
+\end{equation}
+whose minimiser is
+\begin{equation}\label{eq:jitystar}
+y^{\star}=\mathrm{clip}\!\left(\frac{\lambda_a h(1-\alpha)q-p c_a}{2c_f p^{2}},\,0,\,1\right),
+\end{equation}
+with continuous lease length
+\begin{equation}\label{eq:jitL}
+L^{\star}=1+\frac{\ln y^{\star}}{\ln q}
+\end{equation}
+when $0<y^{\star}<1$ ($y^{\star}=0$ is the static limit, $y^{\star}=1$ is per-use
+approval $L=1$).
+\item[(iv)] Some lease beats the static policy if and only if
+$\lambda_a h(1-\alpha)q>p c_a$, i.e.\ $\lambda_a>\lambda_a^{\rm any}$ with
+\begin{equation}\label{eq:jithr}
+\lambda_a^{\rm any}=\frac{p c_a}{h(1-\alpha)q};
+\end{equation}
+per-use approval beats static if and only if $\lambda_a>\lambda_a^{\rm per-use}$ with
+\begin{equation}\label{eq:jithrper}
+\lambda_a^{\rm per-use}=\frac{p c_a+c_f p^{2}}{h(1-\alpha)q}.
+\end{equation}
+An interior lease exists if and only if
+$0<\lambda_a h(1-\alpha)q-p c_a<2c_f p^{2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The step is inactive iff none of the last $L$ steps carried a justified use
+(probability $q^L$); an approval is needed iff a use occurs now and none in the previous
+$L-1$ steps (probability $p q^{L-1}$). (ii) An attack succeeds with probability one
+when active and $\alpha$ when inactive, giving the first term; the last two terms are
+$c_a r+c_f r^2$. (iii) Substituting $y=q^{L-1}$ gives a quadratic in $y$ with positive
+coefficient $c_f p^2$; its unconstrained minimiser is the bracket in
+\eqref{eq:jitystar}, clipped to $[0,1]$, and \eqref{eq:jitL} inverts $y=q^{L-1}$.
+(iv) $C(y)-C(0)=y\left[p c_a-\lambda_a h(1-\alpha)q+c_f p^2 y\right]$; it is negative for
+some $y\in(0,1]$ iff the derivative at zero is negative, which is the first inequality,
+and negative at $y=1$ iff $\lambda_a h(1-\alpha)q>p c_a+c_f p^2$, the second. The
+interior condition is $0<y^{\star}<1$ written out.
+\end{proof}
+
+\paragraph{Reading the numbers.} At the baseline
+($p=\LppPUse$, $\lambda_a=\LppLamA$, $h=\LppH$, $\alpha=\LppAlpha$, $c_a=\LppCA$,
+$c_f=\LppCF$; Table~\ref{tab:p2lease}, Figure~\ref{fig:jit}) the continuous optimum is
+$y^{\star}=\LppJitYstar$ and $L^{\star}=\LppJitLcont$; the integer optimum is
+$L=\LppJitLOpt$ with cost $\LppJitCopt$ against $\LppJitStatic$ for the static permission
+(a saving of $\LppJitSave$, $\LppJitSavePct$ per cent) and $\LppJitLone$ for per-use
+approval. Expected harm falls from
+$\LppJitStatic$ to $\LppJitHarmOpt$ ($\LppJitHarmRedPct$ per cent), while approvals cost
+$\LppJitApprLin$ linearly and $\LppJitFatigue$ through fatigue at approval rate
+$\LppJitApprRate$. The thresholds are
+$\lambda_a^{\rm any}=\LppJitThrAny$ and $\lambda_a^{\rm per-use}=\LppJitThrPerUse$: below
+the first value no lease pays for its approvals, and above the second even a fresh
+approval at every use beats leaving the permission on. At the baseline
+$\lambda_a=\LppLamA$ lies above the per-use threshold, so per-use approval already beats
+the static permission ($C(1)=\LppJitLone$ against $\LppJitStatic$), yet it is still
+inside the interior window $\lambda_a^{\rm any}<\lambda_a<\LppJitThrInterior$
+($\lambda_a h(1-\alpha)q-pc_a<2c_fp^2$), where the continuous optimum satisfies
+$0<y^\star<1$ and the finite lease $L^\star=\LppJitLOpt$ improves further
+($C(3)=\LppJitCopt$). Above $\LppJitThrInterior$ the optimum clips to $y^\star=1$, that
+is, per-use approval. Table~\ref{tab:p2sweep} sweeps $\lambda_a$ and $\alpha$ at a fixed
+lease length $L=3$. Its middle rows, \texttt{p2\_lam005} and \texttt{p2\_alpha050}, lie
+in the interior window where $L=3$ is still too short: at that fixed length the cost is
+above the static cost, whereas the last two columns give the integer optimum
+$(L^\star,C(L^\star))$, a longer lease that does come below static. Reading only the
+fixed-$L$ columns would understate the lease wherever the optimum is interior.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/fig2_jit.png}
+\caption{Closed-form lease cost $C(L)$ (curve), static cost (dashed) and simulated cost
+with 95 per cent bootstrap intervals (circles); the optimum is $L=\LppJitLOpt$.}
+\label{fig:jit}
+\end{figure}
+
+\input{tables/tab_p2_lease}
+\input{tables/tab_p2_sweep}
+
+\section{Chained tool calls: where a compromise stops}\label{sec:p3}
+
+A plan is a chain of tool calls, for example read a document, compose a message, send it
+or pay. A prompt injection that compromises one call tries to steer \emph{secondary}
+calls. Each compromised call spawns $\mathrm{Pois}(b)$ attempted secondary calls. An
+attempt is blocked by \emph{scope separation} with probability $s$ (the call is outside
+the current task's declared scope, as a read-only context cannot call a payment tool).
+An attempt that passes scope is routed to an \emph{approval gate} with coverage $g$, and
+a gated attempt is caught by the human with probability $d$. An attempt that passes is
+executed and transmits the compromise to the next call with probability $\tau$. The
+initial compromised call is counted in the total progeny $T$.
+
+\begin{proposition}[Propagation threshold and gate placement]\label{prop:p3}
+\begin{enumerate}
+\item[(i)] The number of compromised calls that a compromised call produces is
+Poisson with mean
+\begin{equation}\label{eq:repro}
+R=\tau b(1-s)(1-g d).
+\end{equation}
+\item[(ii)] If $R\le1$ the cascade dies out almost surely and the expected total number
+of compromised calls is
+\begin{equation}\label{eq:etotal}
+\mathbb{E}[T]=\frac{1}{1-R}.
+\end{equation}
+If $R>1$ the outbreak probability is positive and equals $1-q_{\rm ext}$, where
+\begin{equation}\label{eq:ext}
+q_{\rm ext}=-\frac{1}{R}W_0\!\left(-R e^{-R}\right)
+\end{equation}
+is the smallest root of $q=e^{-R(1-q)}$.
+\item[(iii)] The critical gate coverage at fixed $s$ and the critical scope separation at
+fixed $g$ are
+\begin{equation}\label{eq:gcrit}
+g_c=\max\left\{0,\;\frac{1-1/(\tau b(1-s))}{d}\right\},
+\end{equation}
+\begin{equation}\label{eq:scrit}
+s_c=\max\left\{0,\;1-\frac{1}{\tau b(1-g d)}\right\};
+\end{equation}
+$R<1$ holds if and only if $g>g_c$ (when $g_c>0$), respectively $s>s_c$ (when $s_c>0$).
+\item[(iv)] On a linear chain of $n$ calls with gate detection probabilities
+$d_1,\dots,d_n$, placing $k$ equal-cost gates leaves reach probability
+$\prod_{i\in S}(1-d_i)$ times the ungated reach; this is minimised by choosing the $k$
+indices with the largest $d_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A Poisson number thinned independently with retention probability
+$(1-s)(1-gd)\tau$ is Poisson with the thinned mean. (ii) Standard Galton--Watson results
+for Poisson offspring; the smallest fixed point of $q=e^{-R(1-q)}$ is
+$-W_0(-R e^{-R})/R$ for $R>1$ and $q=1$ for $R\le1$; the expected total solves
+$\mathbb{E}[T]=1+R\,\mathbb{E}[T]$. (iii) Solve $R=1$ for $g$ and for $s$; the
+maximal form covers the case where scope separation (respectively gates) alone suffices.
+(iv) The reach probability is a product of factors $(1-d_i)$ over gated positions by
+independence; swapping a gated index of smaller $d_i$ with an ungated one of larger $d_i$
+multiplies the reach by $(1-d_{\rm large})/(1-d_{\rm small})<1$.
+\end{proof}
+
+At the baseline ($b=\LppB$, $\tau=\LppTau$, $d=\LppDgate$, $s=\LppSbase$,
+$g=\LppGbase$; Table~\ref{tab:p3grid}, Figure~\ref{fig:branch}) the reproduction number
+is $R=\LppRbase$: one compromised call seeds on average more than one further
+compromised call, so the cascade is supercritical. Stopping it takes either gate
+coverage $g>g_c=\LppGcrit$ or scope separation $s>s_c=\LppScrit$; the extinction
+probability is $\LppExtBase$ and the outbreak probability $\LppOutBase$. Below the
+threshold, for example at $g=0.7$, $s=0.1$ where $R=\LppRsub$, the expected total number
+of compromised calls is only $\LppEtotalSub$: the same levers on the other side of the
+threshold make an injection a minor incident rather than an outbreak. The two levers
+enter multiplicatively through $(1-s)(1-gd)$; their elasticities of $\ln R$ are
+$-1/(1-s)$ for scope separation and $-d/(1-gd)$ for gate coverage, so at the baseline
+the former is the stronger per unit and, unlike a gate, it needs no human attention.
+Table~\ref{tab:p3grid} compares the closed forms with the branching simulation over
+\LppNsuper{} supercritical and \LppNsub{} subcritical cells.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig3_branch.png}
+\caption{Left: simulated outbreak fraction on the $(g,s)$ grid with the $R=1$
+threshold \eqref{eq:gcrit}--\eqref{eq:scrit}. Right: outbreak probability against the
+reproduction number $R$, closed form $1-q_{\rm ext}$ and simulation.}
+\label{fig:branch}
+\end{figure}
+
+\input{tables/tab_p3_grid}
+
+\section{Approval fatigue and the KKT allocation}\label{sec:p4}
+
+Every gated tier competes for the same human attention. Tier $t$ has call frequency
+$f_t$ (calls per session), potential harm $H_t$ if no call is caught, and gate quality
+$d_{t,0}$. If the planner routes $\lambda_t$ approvals per session to tier $t$, the gate
+covers the fraction
+\begin{equation}\label{eq:coverage}
+g_t(\lambda)=\min\{1,\lambda/f_t\}
+\end{equation}
+of its calls, and fatigue lowers the detection probability per checked call to
+\begin{equation}\label{eq:gate}
+d_t(\lambda)=\frac{d_{t,0}}{1+\lambda/\lambda_0},
+\end{equation}
+where $\lambda_0$ is the load at which detection halves. The residual expected harm of an
+allocation $\lambda=(\lambda_1,\dots,\lambda_T)$ is
+\begin{equation}\label{eq:resid}
+\mathcal{R}(\lambda)=\sum_t H_t\left[1-g_t(\lambda_t)\,d_t(\lambda_t)\right],
+\end{equation}
+and the planner minimises it subject to the approval capacity
+$\sum_t\lambda_t\le A$ and the coverage bound $0\le\lambda_t\le f_t$.
+
+\begin{proposition}[Approval-fatigue allocation]\label{prop:p4}
+Write $a_t=H_t d_{t,0}/f_t$.
+\begin{enumerate}
+\item[(i)] On $0\le\lambda_t\le f_t$ each term of \eqref{eq:resid} is strictly convex
+and decreasing; beyond $f_t$ the term is increasing, so the bound $\lambda_t\le f_t$
+always binds. The minimiser is unique.
+\item[(ii)] An allocation is optimal if and only if there is a multiplier $\mu\ge0$ such
+that every tier is in exactly one of three states,
+\emph{zero} ($\lambda_t=0$ and $a_t\le\mu$), \emph{interior}
+\begin{equation}\label{eq:kktlam}
+\lambda_t=\lambda_0\left(\sqrt{a_t/\mu}-1\right),\qquad 0<\lambda_t<f_t,
+\end{equation}
+or \emph{capped} ($\lambda_t=f_t$ and $a_t/(1+f_t/\lambda_0)^2\ge\mu$). With interior
+set $I$ and capped set $C$ the multiplier is
+\begin{equation}\label{eq:kktmu}
+\mu=\left(\frac{\lambda_0\sum_{t\in I}\sqrt{a_t}}{A-\sum_{t\in C}f_t+|I|\lambda_0}\right)^{2};
+\end{equation}
+if $\sum_t f_t\le A$ every tier is capped and the budget is slack.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For $\lambda<f_t$, $\mathcal{R}_t(\lambda)=H_t\left(1-d_{t,0}\lambda_0/[f_t(\lambda_0+\lambda)]\right)$,
+whose second derivative $2H_t d_{t,0}\lambda_0/[f_t(\lambda_0+\lambda)^3]$ is positive and
+whose first derivative is negative; for $\lambda>f_t$,
+$\mathcal{R}_t(\lambda)=H_t\left(1-d_{t,0}\lambda_0/(\lambda_0+\lambda)\right)$ is
+increasing. (ii) The Lagrangian with multipliers $\mu$ for the budget and upper bounds
+gives the marginal condition
+$a_t/(1+\lambda_t/\lambda_0)^2=\mu$ in the interior, $\le\mu$ at $\lambda_t=0$ and
+$\ge\mu$ at $\lambda_t=f_t$; solving for $\lambda_t$ gives \eqref{eq:kktlam} and summing
+the budget over $I$ gives \eqref{eq:kktmu} after isolating $\sqrt{\mu}$. Strict convexity
+from (i) makes the conditions sufficient, and enumerating the $3^T$ state patterns finds
+the feasible one.
+\end{proof}
+
+At the baseline (Table~\ref{tab:p4kkt}, Figure~\ref{fig:kkt}) with
+$H=(\LppHfourOne,\LppHfourTwo,\LppHfourThree)$, $f=(\LppFfourOne,\LppFfourTwo,\LppFfourThree)$,
+$d_0=\LppDzero$, $\lambda_0=\LppLamZero$ and $A=\LppAbase$ all three tiers are interior:
+$\mu=\LppKktMu$ and $\lambda=(\LppKktLamOne,\LppKktLamTwo,\LppKktLamThree)$, giving residual
+harm $\LppKktRes$ against $\LppUniRes$ for equal allocation (gain $\LppKktGain$) and
+$\LppNoGate$ with no approvals. The KKT rule spends most on the high-harm, high-frequency
+tier and trims the rarest tier; at a tighter capacity $A=5$ that tier is dropped
+completely ($\lambda_3=\LppKktLamZeroAfive$) and residual harm is $\LppKktResAfive$ against
+$\LppUniResAfive$ for uniform allocation. Tier 3 enters the active set only above
+$A=\LppAactivateThree$, the capacity at which its marginal at zero equals $\mu$. The
+active-set rule is the practical content: spreading a scarce approval budget equally is
+not optimal, and a tier with $a_t\le\mu$ should not be gated at all rather than gated
+badly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig4_kkt.png}
+\caption{Left: residual harm against approval capacity $A$ for the KKT allocation and for
+uniform allocation, with simulated KKT points. Right: approval load by tier at
+$A=\LppAbase$.}
+\label{fig:kkt}
+\end{figure}
+
+\input{tables/tab_p4_kkt}
+
+\section{CPU simulations and verification}\label{sec:sim}
+
+Two environments with different code paths and random streams implement the models.
+Environment~A (task stream, numpy PCG64) simulates the static tiering of
+Proposition~\ref{prop:p1} ($\LppMtasks$ task slots per seed, attack probability
+$\eta=\LppEta$, harm $\kappa_t/\eta$) and the lease of Proposition~\ref{prop:p2}
+($\LppTsteps$ task steps per seed). Environment~B (numpy MT19937) simulates the branching
+process of Proposition~\ref{prop:p3} with $\LppRreps$ index cases per seed, an outbreak
+flagged at $\LppTotalcap$ compromised calls and a generation cap of $\LppGencap$, and
+draws the gate catches behind Proposition~\ref{prop:p4} as binomials over $\LppSessions$
+sessions per seed. The registry holds $\LppNCond$ conditions ($\LppNcondPone$ static,
+$\LppNcondPtwo$ lease, $\LppNcondPthree$ branching, $\LppNcondPfour$ allocation) with
+$\LppNSeeds$ seeds each and $\LppBboot$ bootstrap repetitions.
+
+Table~\ref{tab:simsummary} summarises the agreement. The largest absolute deviation is
+$\LppPoneDev$ for the static model (Monte-Carlo noise at the given sample size),
+$\LppPtwoDev$ for the lease model, $\LppPthreeOutDev$ for the outbreak probability and
+$\LppPthreeTotDev$ for the subcritical mean total (near-critical heavy tails), and
+$\LppPfourDev$ for the gate residual. Every part fits within a few Monte-Carlo standard
+errors; the subcritical mean-total deviation is the largest relative miss and comes from
+a cell with $R$ close to one, where the total-progeny distribution has an extremely heavy
+tail. Table~\ref{tab:verify} reports the \LppVerifGroups{} independent-route verification
+groups (\LppVerifChecks{} checks, \LppVerifFail{} failures, largest residual
+$\LppVerifWorst$): linear-programming and brute-force enumerations of the frontier, exact
+Markov-chain and enumeration checks of the lease, root and threshold scans of the
+branching process, exhaustive subset search for gate placement, random-search optimality
+for the KKT allocation, and an mpmath cross-check at sixty decimal digits of every baseline number. The
+printed display formulas are checked by a separate statement-level formula gate at three
+parameter points. Every result part records content hashes of the code, of its condition
+and of its payload; two consecutive forced runs merge to the same bytes, with the merged
+JSON hash prefix \LppResSha. The test suite holds \LppNTests{} test functions. The
+bibliography has \LppNBib{} entries (\LppNBibArxiv{} arXiv eprints and \LppNBibDoi{}
+DOI records), all \LppNBibMatched{} matched to the primary record and all
+\LppNBibCited{} cited in this manuscript.
+
+\input{tables/tab_sim_summary}
+\input{tables/tab_verify}
+
+\section{What decisions change}\label{sec:decisions}
+
+\begin{enumerate}
+\item \textbf{Stop configuring permissions with one switch.} Because the blanket frontier
+is the chord above, a single on/off permission wastes harm budget whenever tools differ
+in $\kappa_t$. At the baseline budget $B=\LppBBase$ the tiered rule reaches utility
+$\LppUStar$ against $\LppBlanketBase$ for the same harm (factor $\LppRatioBase$). The
+design rule is to sort tools by measured harm per unit utility and grant greedily to the
+budget, with shadow price $\lambda=\LppLamBase$ at the baseline.
+\item \textbf{Size the lease rather than leaving the permission on.} From measured $p$,
+$\lambda_a$, $\alpha$, $c_a$, $c_f$, compute $y^{\star}$ and $L^{\star}$ with
+\eqref{eq:jitystar}--\eqref{eq:jitL}; at the baseline the optimum is $L=\LppJitLOpt$ and
+saves $\LppJitSavePct$ per cent of expected cost and $\LppJitHarmRedPct$ per cent of harm
+against a static grant. Below $\lambda_a^{\rm any}=\LppJitThrAny$ no lease is worth its
+approvals; do not add friction there.
+\item \textbf{Design for $R<1$ on chained calls, not for zero risk.} Measure the branch
+factor $b$, transmission $\tau$ and gate detection $d$; then $R=\LppRbase$ at the baseline
+is stopped either by gate coverage above $\LppGcrit$ or by scope separation above
+$\LppScrit$. Prefer scope separation at the untrusted ingress when the elasticity
+$-1/(1-s)$ exceeds $-d/(1-gd)$; place the gates that remain on the calls with the largest
+detection probability.
+\item \textbf{Allocate approval capacity by marginal harm, not equally.} With a capacity
+$A$ per session, use the active-set rule of Proposition~\ref{prop:p4}: tiers with
+$a_t\le\mu$ should not be gated at all, and the interior loads follow a square-root
+water-filling law; at the baseline this beats equal allocation
+($\LppKktRes$ against $\LppUniRes$).
+\end{enumerate}
+Each recommendation is conditional on the model and on measuring its parameters; none
+of them is a claim about a particular product.
+
+\section{Limitations}\label{sec:limits}
+
+The models are stylised. The static model treats tiers as block grants with fractional
+use; real tools overlap in tasks. The lease model uses Bernoulli uses and attacks, a
+memoryless context check and a quadratic fatigue surrogate; other fatigue laws shift the
+interior window. The branching model assumes homogeneous $b$, $\tau$ and a Poisson
+offspring law, and the finite point-mass at $R=1$ is a mean-field threshold smeared by
+the outbreak cutoff in the simulation. The allocation model assumes a common fatigue
+scale $\lambda_0$ and independent catches across tiers. Parameters are illustrative, not
+estimated from a real deployment; no LLM agent, production trace or human rater was used.
+All numerical verification reported here is author-side (independent code routes, brute
+force and high precision). A separate independent third-party adversarial audit scored
+the first release $8.5/10$ (two major, five minor defects), fixed before a second
+independent re-audit scored the revision $9.5/10$ (no fatal or major defect; one minor
+caption item, fixed after the re-audit and not yet re-audited). Human peer review and a
+real-agent test are \emph{not} part of this release. The simulations implement the same mathematical model by independent code paths, so their agreement is
+not independent evidence for the model assumptions.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A permission is a budget of expected harm spent to buy completed work, and human
+attention is a second budget spent to supervise it. This study writes both budgets down
+and solves them in closed form: tiered grants trace a concave Pareto frontier that a
+single switch can only touch at its ends; a lease of just the right length spends
+approvals exactly where they save more harm than they cost; a chain of tool calls
+propagates only above a reproduction threshold, which gate coverage or scope separation
+can push below one; and approval attention goes furthest when allocated by marginal harm
+rather than spread evenly. In plain terms: give the agent the fewest permissions that
+finish the job, let them expire quickly, cut the path an injection could travel, and ask
+the human only where the answer changes the risk. The next step is to measure the
+parameters ($p$, $\lambda_a$, $b$, $\tau$, $d$, $f_t$, $H_t$, $\lambda_0$) from real
+agent logs and check the thresholds against them.
+
+\appendix
+\section{Proof details}
+
+Proposition~\ref{prop:p1}: the LP $\max\{U^\top x:H^\top x\le B,\;x\in[0,1]^T\}$ has
+the greedy optimum obtained by sorting $U_t/H_t=1/\kappa_t$; its value is linear on each
+interval between prefix sums because the basis changes only at the vertices $P_k$. The
+concavity of $U^{*}$ in $B$ is the standard value-function property of a maximisation
+LP; a concave function lies above its chord between $(0,0)$ and $(H_{\rm tot},U_{\rm tot})$,
+which is $U_{\rm bl}$. Strict inequality at an interior $B$ holds unless the sorted
+$\kappa_t$ are all equal, in which case the frontier is the chord itself.
+
+Proposition~\ref{prop:p2}: the events in (i) are cylinder events of the Bernoulli use
+sequence; $P(\text{active at }t)=1-P(\text{no use in }t-L+1,\dots,t)=1-q^L$ and
+$P(\text{use at }t,\text{ no use in }t-L+1,\dots,t-1)=p q^{L-1}$. In (iii) the
+coefficient of $y^2$ is $c_f p^2>0$, so the quadratic is strictly convex on $[0,1]$ and
+its clipped stationary point is the unique minimiser; when $y^{\star}=0$ the derivative
+at zero is non-negative and the monotone limit $L\to\infty$ is optimal; when
+$y^{\star}=1$ the function is decreasing on $[0,1]$ and $L=1$ is optimal.
+
+Proposition~\ref{prop:p3}: the generating function of a Poisson($b$) number thinned
+with retention $\rho$ is $\exp(b(\rho(z-1)))=\exp(b\rho(z-1))$, the Poisson($b\rho$)
+generating function, with $\rho=(1-s)(1-gd)\tau$. A Galton--Watson process with Poisson
+offspring mean $R$ has extinction probability the smallest fixed point of
+$q=e^{-R(1-q)}$; the Lambert $W$ expression satisfies it because
+$q e^{-R q}=e^{-R}$ gives $(-Rq)e^{-Rq}=-Re^{-R}$. For $R\le1$ the total progeny has mean
+$1/(1-R)$, solving $1+R+R^2+\dots$. The maximal form in \eqref{eq:gcrit}--\eqref{eq:scrit}
+follows because $R$ is linear and increasing in both $g$ and $s$.
+
+Proposition~\ref{prop:p4}: on $0<\lambda<f$, write
+$\mathcal{R}_t(\lambda)=H_t-H_t d_{t,0}\lambda_0/[f_t(\lambda_0+\lambda)]$; then
+$\mathcal{R}_t'(\lambda)=-a_t/(1+\lambda/\lambda_0)^2$ with $a_t=H_t d_{t,0}/f_t$, which is
+increasing in $\lambda$, so $\mathcal{R}_t$ is convex. The KKT conditions for the convex
+problem with box constraints and one linear budget are necessary and sufficient; the
+three states are the complementary-slackness cases. Summing
+$\lambda_t=\lambda_0(\sqrt{a_t/\mu}-1)$ over the interior set and using
+$\sum_{t\in I\cup C}\lambda_t=A$ gives \eqref{eq:kktmu}.
+
+\bibliography{refs}
+
+\par\smallskip
+\noindent\textbf{AI use disclosure.} This study was carried out under the author's
+direction with the assistance of an AI agent (model formulation, implementation,
+experiments, analysis, figures, tables, drafting and number verification). The author
+reviewed the results and limitations and takes full responsibility for the content.
+All numerical checks are author-side; two independent third-party verification rounds
+($8.5/10$, then $9.5/10$) are complete, the remaining minor caption item is fixed, and a
+third-round re-audit of that fix is still pending.
+
+\end{document}
