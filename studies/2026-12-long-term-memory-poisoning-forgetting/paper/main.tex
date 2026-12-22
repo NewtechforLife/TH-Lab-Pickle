@@ -1,0 +1,833 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\Wzero}{W_0}
+\newcommand{\clip}{\mathrm{clip}}
+
+\input{macros}
+
+\title{\bf Memory That Will Not Let Go:\\[2pt]
+\large Poisoning Fixation, Cascade Erasure Failure and the Privacy--Utility Frontier of
+Long-Term AI Memory}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A long-term memory turns an AI assistant from a stateless responder into something that
+accumulates a user's life, and with it three failure modes that stateless retrieval never
+had: a false memory that reinforces itself into permanence, a deletion request that leaves
+the content alive inside summaries derived from it, and a memory that crosses a context
+boundary and leaks private information to the wrong recipient. This study derives closed
+forms for all three and for the privacy--utility trade-off between them. In the linear
+salience regime the expected salience of a memory grows if and only if its retrieval
+probability exceeds $p_c=\LtmPcrit$, while the typical path grows only above
+$p_c^{\rm typ}=\LtmPtyp$; the gap between the two thresholds is a genuine counterexample
+region where the mean grows and the typical memory still decays, and a provenance
+quarantine with weight below $\beta_c=\LtmBetacritBase$ blocks fixation at the baseline.
+With saturating attention a seeded memory persists if and only if its initial salience
+exceeds a separatrix $x_{\rm sep}$ (at the illustrative point $p=0.40$ it is
+$x_{\rm sep}=\LtmXsep$, while at the baseline retrieval probability $p=\LtmPbase$ it is
+$\LtmXsepPbase$).
+On a summary provenance tree with branching mean $b$, content retention $\sigma$ and edge
+recording probability $c$, deleting the root and every descendant reachable within depth
+$D$ leaves expected residual $R_H(D,c)$; at the baseline $x=b\sigma=\LtmCascadeX$, a
+cascade of depth $\LtmDcas$ with completeness $\LtmCprov$ leaves $\LtmCasRes$ of the
+original content out of $\LtmCasTot$, and reaching residual at most $\LtmEps$ requires
+provenance completeness $\LtmCmin$ or, with perfect provenance, depth $\LtmDmin$. A
+context gate on exponentially distributed similarity scores has the leakage--recall
+frontier $\ell=u^{\kappa}$ and an optimal threshold $\tau^{\star}=\LtmTau$ giving leakage
+$\LtmLeakOpt$ at cost $\LtmCostOpt$; and across sensitivity tiers the privacy--utility
+frontier is a convex programme whose KKT rule reaches utility $\LtmUtilTier$ against
+$\LtmUtilUnif$ for a tier-blind allocation (ratio $\LtmUtilRatio$). Every statement is
+checked by $\LtmVerifGroups$ independent-route verification groups ($\LtmVerifChecks$
+checks, worst residual $\LtmVerifWorst$) and by two CPU environments ($\LtmNCond$
+conditions $\times$ $\LtmNSeeds$ seeds). The study is CPU-only, uses no language model
+and no real user log; all parameters are illustrative. Two independent third-party
+adversarial verifications are included as a report: a first audit scored $7.8/10$ and a
+second, separate independent agent's re-audit of the revised release scored $9.0/10$
+($0$ fatal, $0$ major, $0$ unresolved, public release possible) with one new minor item
+(N1, a stale sentence in the Korean summary) now fixed; a third re-audit of that fix,
+peer review and a real-assistant experiment have not yet been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Long-term memory is now a standard component of AI assistants and of language-model
+agents. Generative-agent architectures store observations, reflections and plans and
+retrieve them by recency, importance and relevance \citep{park2023generative}; operating
+systems for LLMs page memory in and out of the context window \citep{packer2023memgpt};
+MemoryBank couples a hierarchical memory with an Ebbinghaus-style forgetting curve
+\citep{zhong2023memorybank,jiang2026ebbinghaus}; retrieval-augmented generation grounds
+answers in an external store \citep{lewis2020rag}; long contexts still lose information in
+the middle \citep{liu2023lost}; and surveys map the memory mechanism of LLM agents
+\citep{zhang2024memorysurvey,wang2023agentsurvey} and very long-term conversational memory
+\citep{maharana2024locomo}. Memory is what makes an assistant personalized. It is also
+what makes an error persistent.
+
+Three failure modes follow directly from that persistence. The first is \emph{memory
+poisoning}: a false or planted record, retrieved often enough, is reinforced by its own
+use and outlives its source. Prompt injection into an agent's context
+\citep{greshake2023not,perez2022ignore} can be stored as a memory and re-used in later
+sessions; poisoning attacks on agent memory and retrieval stores are now demonstrated
+and benchmarked \citep{chen2024agentpoison,zou2024poisonedrag,yang2026memorydojo}, and
+screening and robust-management proposals follow
+\citep{wei2026learning,zhao2026accept,lin2026lifecyclesurvey}. The second is
+\emph{erasure failure}: a user asks for a memory to be deleted, the source record is
+removed, and summaries or other derived memories that were built from it keep the content
+alive. Benchmarks of post-deletion persistence and of re-derivation routes show that
+removing the record that states a fact does not remove the fact
+\citep{saleh2026afterdeletebench,xie2026canagentsforget,zhang2026memcut,farisi2026uproot};
+provenance-aware invalidation and coupled unlearning proposals exist
+\citep{wang2026pacmi,xu2026mute,xu2026laundering}, and the same difficulty appears at the
+level of model parameters and of the legal right to erasure
+\citep{bourtoule2021unlearning,eldan2023harrypotter,jang2023knowledge,maini2024tofu,yao2023llmunlearning,liu2024rethinking,vonmaltzan2026governing}.
+The third is \emph{cross-context privacy leakage}: a memory that was appropriate in one
+context is retrieved in another, or shared with another recipient, violating the norms
+under which it was disclosed --- contextual integrity \citep{nissenbaum2009privacy} --- as
+recent agent benchmarks and architecture proposals make concrete
+\citep{liu2026contextualprivacy,sharma2026looselips,thornton2026privacyconductor,ren2026gatemem,lv2026adam}.
+Related worries about unintended memorization and extraction
+\citep{carlini2019secretsharer,carlini2021extracting}, about differential privacy as a
+formal alternative \citep{dwork2006calibrating,dwork2014algorithmic}, and about alert
+fatigue from over-frequent gates \citep{embi2012evaluating} all bear on how a system
+should decide what to keep, delete and retrieve. Classical work on catastrophic
+forgetting and interference in connectionist networks \citep{mccloskey1989catastrophic,french1999catastrophic}
+shows that storing one thing can damage another; here the concern is the reverse, a
+stored thing that refuses to be damaged.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Salience dynamics and two poisoning thresholds (Proposition~\ref{prop:p1}).}
+For a memory whose salience decays by $\rho$ per step and is reinforced by
+$(1+\beta\alpha)$ when retrieved with probability $p$, expected salience grows iff
+$p>p_c=(1-\rho)/(\rho\alpha\beta)$. The typical path obeys a different threshold
+$p_c^{\rm typ}=-\ln\rho/\ln(1+\beta\alpha)$: the mean can grow while the typical memory
+decays, and the gap is made explicit. The same threshold gives the provenance-quarantine
+weight $\beta_c$ below which no seed fixates, the discounted exposure and the half-life.
+\item \textbf{Saturating attention: the fixation separatrix (Proposition~\ref{prop:p2}).}
+With retrieval probability $p\,x/(x+c)$ the mean-field map has a single positive fixed
+point $x_{\rm sep}=c(1-\rho)/(\rho\beta\alpha p-(1-\rho))$ for $p>p_c$; a seed above it
+grows without bound, a seed below it dies, with no randomness in the mean field.
+\item \textbf{Cascade erasure on a provenance tree (Proposition~\ref{prop:p3}).}
+Summaries branch with mean $b$ and keep a content fraction $\sigma$ per generation, so
+depth-$d$ mass is $x^d$ with $x=b\sigma$; with provenance edges recorded independently
+with probability $c$, deleting the root and every reachable descendant up to depth $D$
+leaves the closed-form residual $R_H(D,c)$. The provenance completeness $c_{\min}(\varepsilon)$
+and the cascade depth $D_{\min}$ needed for a residual target $\varepsilon$ are explicit.
+\item \textbf{Context gate: leakage--recall frontier and optimal threshold
+(Proposition~\ref{prop:p4}).} With exponentially distributed similarity scores the
+frontier is $\ell=u^{\kappa}$ and the gate threshold that minimises expected cost is
+$\tau^{\star}=\max\{0,\ln(h\kappa/v)/(\lambda_A(\kappa-1))\}$, with closed-form recall,
+leakage and cost at the optimum.
+\item \textbf{Sensitivity-tiered privacy--utility frontier (Proposition~\ref{prop:p5}).}
+Allocating a leakage budget across sensitivity tiers is a convex programme whose KKT
+solution is a clipped power law; the tier-blind uniform allocation is weakly dominated.
+\item \textbf{Two CPU environments.} A memory-lifecycle environment (PCG64) tests
+Propositions~\ref{prop:p1}--\ref{prop:p3} and a context-gate environment (MT19937) tests
+Propositions~\ref{prop:p4}--\ref{prop:p5} across $\LtmNCond$ conditions $\times$
+$\LtmNSeeds$ seeds, with deterministic replay (merged-JSON hash prefix $\LtmResSha$) and
+per-part provenance hashes.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.} The concrete mechanism is the memory
+lifecycle of a personal AI assistant or of an LLM agent: what gets stored, what gets
+reinforced each time it is retrieved, what happens to derived summaries when the user
+asks for deletion, and which memories a context-similarity gate lets through in a new
+setting. Today those choices are made by product defaults and intuition. The closed forms
+turn them into arithmetic on quantities an operator can measure from logs: retrieval
+frequency $p$, retention $\rho$, reinforcement $\alpha$, provenance weight $\beta$,
+summary branching $b$, content retention $\sigma$, edge-recording completeness $c$, the
+score-rate ratio $\kappa$, the value $v$ of a correct recall, the harm $h$ of a leak, and
+tier values and harms. The people who benefit are assistant and agent-framework
+developers choosing defaults, privacy and safety engineers sizing deletion and gating
+mechanisms, and users who want a memory that forgets when asked and keeps their secrets
+in the context where they belong. The limits are equally concrete: the models are
+stylised, the parameters are illustrative, and no real assistant log, LLM or human rater
+was used.
+
+\section{Model and notation}\label{sec:model}
+
+Table~\ref{tab:params} lists the baseline parameters of the five models. Time is discrete
+(steps for salience, summary generations for the provenance tree). All quantities are
+deterministic expectations or closed-form thresholds; the simulations that check them are
+described in Section~\ref{sec:sim}.
+
+\input{tables/tab_params}
+
+A memory item is a unit of stored content with salience $x_t\ge0$. Retrieval selects the
+item for the current answer; $p$ is its per-step retrieval probability, $\rho\in(0,1)$ its
+per-step retention (decay) factor, $\alpha>0$ the salience boost per retrieval and
+$\beta\in(0,1]$ a provenance weight applied to the boost (one for a trusted memory, less
+for an unverified or quarantined one). For the provenance tree, $b$ is the mean number of
+derived summaries per consolidation round, $\sigma\in(0,1)$ the fraction of a parent's
+content kept in each child, $c\in[0,1]$ the fraction of provenance edges that are
+recorded, $D$ the cascade deletion depth and $H$ the maximum summary generation. For the
+context gate, a similarity score $S$ is drawn from rate $\lambda_A$ in an authorised
+context and from rate $\lambda_F=\kappa\lambda_A$ ($\kappa>1$) in a foreign one; $v$ is
+the value of a correct recall and $h$ the harm of a leak. For the sensitivity frontier,
+tier $t$ has value $V_t$, leak harm $H_t$ and exponent $\kappa_t>1$, and $B$ is the
+leakage budget.
+
+\section{Salience dynamics and the poisoning threshold}\label{sec:p1}
+
+A memory is retrieved at step $t$ if $B_t=1$ with $B_t\sim\mathrm{Bernoulli}(p)$. On
+retrieval its salience is boosted by $(1+\beta\alpha)$ and every step it decays by
+$\rho$. With $x_0>0$ the salience obeys
+\begin{equation}\label{eq:salmap}
+x_{t+1}=\rho\left(1+\beta\alpha B_t\right)x_t .
+\end{equation}
+The memory is \emph{fixated in expectation} if $\mathbb{E}[x_t]$ does not decay to zero
+(which includes the constant boundary $G=1$), and \emph{typical-path fixated} if
+$x_t\to\infty$ almost surely.
+
+\begin{proposition}[Linear salience dynamics and the poisoning threshold]\label{prop:p1}
+Let $G=\rho(1+\beta\alpha p)$.
+\begin{enumerate}
+\item[(i)] For every $t\ge0$,
+\begin{equation}\label{eq:salmean}
+\mathbb{E}[x_t]=x_0\left[\rho(1+\beta\alpha p)\right]^{t},
+\end{equation}
+so expected salience does not decay to zero if and only if $p\ge p_c$ (it is constant
+at $x_0$ when $p=p_c$, $G=1$), and grows without bound if and only if $p>p_c$, where
+\begin{equation}\label{eq:pcrit}
+p_c=\frac{1-\rho}{\rho\alpha\beta}.
+\end{equation}
+\item[(ii)] Almost surely,
+\begin{equation}\label{eq:lograte}
+\frac{1}{t}\ln x_t\to\ln\rho+p\ln(1+\beta\alpha),
+\end{equation}
+so the typical path grows if and only if $p>p_c^{\rm typ}$, where
+\begin{equation}\label{eq:ptyp}
+p_c^{\rm typ}=\frac{-\ln\rho}{\ln(1+\beta\alpha)}.
+\end{equation}
+Moreover $p_c\le1$ if and only if $p_c^{\rm typ}\le1$; whenever $p_c\le1$ one has
+$p_c^{\rm typ}\ge p_c$, strictly when $\alpha>0$ and $p_c<1$; and when $p_c>1$ both thresholds
+exceed one, so no retrieval probability fixes a memory by either criterion.
+\item[(iii)] For a discount factor $\gamma\in(0,1)$ with $\gamma G<1$ the discounted
+expected exposure is
+\begin{equation}\label{eq:disc}
+\sum_{t=0}^{\infty}\gamma^{t}\mathbb{E}[x_t]=\frac{x_0}{1-\gamma\rho(1+\beta\alpha p)},
+\end{equation}
+and for $G<1$ the half-life of expected salience is
+\begin{equation}\label{eq:halflife}
+t_{1/2}=\frac{\ln 2}{-\ln\left[\rho(1+\beta\alpha p)\right]}.
+\end{equation}
+\item[(iv)] A provenance quarantine replaces $\alpha$ by $\beta\alpha$; mean fixation is
+blocked ($\mathbb{E}[x_t]\to0$) for every $p$ with $\beta<\beta_c$ where
+\begin{equation}\label{eq:betacrit}
+\beta_c=\frac{1-\rho}{\rho\alpha p};
+\end{equation}
+the boundary $\beta=\beta_c$ gives $G=1$ and a constant expected salience $x_0$.
+The typical-path analogue is $\beta_c^{\rm typ}=(\rho^{-1/p}-1)/\alpha$, with decay for
+$\beta<\beta_c^{\rm typ}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Conditional on $x_t$, \eqref{eq:salmap} has expectation
+$\rho(1+\beta\alpha p)x_t$; iterating gives \eqref{eq:salmean}, and $G>1$ is equivalent
+to $p>(1-\rho)/(\rho\alpha\beta)$. (ii) The log increments $\ln\rho+\ln(1+\beta\alpha B_t)$
+are i.i.d.\ with mean $\ln\rho+p\ln(1+\beta\alpha)$; the strong law gives
+\eqref{eq:lograte}. Setting it to zero gives \eqref{eq:ptyp}. For the relation between
+the thresholds write $f(p)=\ln(1+\beta\alpha p)$, which is concave with $f(0)=0$ and
+$f(1)=\ln(1+\beta\alpha)$. The chord inequality $f(p)\ge p f(1)$ holds for $p\in[0,1]$,
+so at $p=p_c\le1$ we have $p_c\ln(1+\beta\alpha)\le\ln(1+\beta\alpha p_c)=-\ln\rho$,
+i.e.\ $p_c\le p_c^{\rm typ}$, strictly when $\alpha>0$ and $p_c<1$ because then $f$ is
+strictly concave and the chord at $p_c<1$ has strict inequality. Also
+$p_c\le1\iff 1-\rho\le\rho\alpha\beta\iff \ln\rho+\ln(1+\beta\alpha)\le0\iff
+p_c^{\rm typ}\le1$. (iii) Sum the geometric series $\sum_t(\gamma G)^t$; the half-life
+solves $G^{t_{1/2}}=1/2$. (iv) Substitute $\beta\alpha$ for $\alpha$ in
+\eqref{eq:pcrit}; at $\beta=\beta_c$ the growth factor is $G=1$ and the expectation is
+constant, so decay needs $\beta<\beta_c$; the typical analogue follows from
+$\ln\rho+p\ln(1+\beta\alpha)=0$.
+\end{proof}
+
+\paragraph{Reading the numbers.} At the baseline $\rho=\LtmRho$, $\alpha=\LtmAlpha$,
+$\beta=\LtmBeta$, $p=\LtmPbase$ the growth factor is $G=\LtmGbase>1$, so the memory grows
+in expectation, while the typical log-growth rate is $\LtmLograte<0$: the mean threshold
+is $p_c=\LtmPcrit$ and the typical threshold is $p_c^{\rm typ}=\LtmPtyp$, and the baseline
+$p=\LtmPbase$ sits strictly between them (Table~\ref{tab:p1sweep}). The gap is not a
+numerical artefact: by strict concavity of $\ln(1+\beta\alpha p)$ the mean is dominated by
+rare long retrieval runs, while a typical run decays. Reading only the mean would predict
+fixation at $\LtmPbase$; reading only typical paths would miss it. At $p=0.10$ the
+half-life of expected salience is $\LtmHalflife$ steps. With the discount $\gamma=\LtmGamma$
+the finite-horizon exposure over $T=\LtmTsteps$ steps is $\LtmDiscBase$ against
+$\LtmDiscInf$ for the infinite horizon. The quarantine weight that blocks mean fixation at
+the baseline retrieval rate is $\beta_c=\LtmBetacritBase$: a provenance discount below this
+value makes every seed decay in expectation. For $p_c>1$ (very fast decay or weak boost)
+both criteria are infeasible and no memory fixates; that boundary is checked in the
+verification (Section~\ref{sec:sim}).
+
+\input{tables/tab_p1_sweep}
+
+\section{Saturating attention and the fixation separatrix}\label{sec:p2}
+
+A retrieved memory becomes more likely to be retrieved again, so the constant-$p$
+model of Proposition~\ref{prop:p1} is a linearisation. Let attention saturate: the
+item's retrieval probability is the attention share $p\,x/(x+c)$, where $c>0$ is the
+salience at which the share is one half of its cap $p$. The mean-field dynamics is then
+\begin{equation}\label{eq:attmap}
+x_{t+1}=\rho x_t\left(1+\beta\alpha p\,\frac{x_t}{x_t+c}\right).
+\end{equation}
+Write $F(x)=\rho x\left(1+\beta\alpha p\,x/(x+c)\right)$ and
+$R(x)=F(x)/x=\rho\left(1+\beta\alpha p\,x/(x+c)\right)$. $R$ increases strictly in $x$
+from $R(0)=\rho<1$ to $R(\infty)=\rho(1+\beta\alpha p)=G$.
+
+\begin{proposition}[Saturating attention: the separatrix]\label{prop:p2}
+\begin{enumerate}
+\item[(i)] If $p\le p_c$ then $x_t\to0$ for every initial salience $x_0\ge0$. If
+$p>p_c$ there is exactly one positive fixed point,
+\begin{equation}\label{eq:xsep}
+x_{\rm sep}=\frac{c(1-\rho)}{\rho\beta\alpha p-(1-\rho)},
+\end{equation}
+and $x_t\to\infty$ if $x_0>x_{\rm sep}$ while $x_t\to0$ if $x_0<x_{\rm sep}$. The fixed
+point is unstable ($F'(x_{\rm sep})>1$) and $F(x_{\rm sep})=x_{\rm sep}$.
+\item[(ii)] $x_{\rm sep}$ is homogeneous of degree one in $c$; on $p>p_c$ it is strictly
+decreasing in $p$, $\alpha$, $\rho$ and $\beta$, and strictly increasing in $c$. As
+$p\downarrow p_c$ it diverges to $+\infty$, so at the boundary $p=p_c$ no finite seed
+fixates.
+\item[(iii)] Starting strictly above $x_{\rm sep}$ the ratio $R(x_t)$ increases towards
+$G>1$, so growth accelerates; starting strictly below, $R(x_t)$ decreases towards $\rho$
+and the memory dies geometrically.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $G\le1$ then $R(x)<G\le1$ for all finite $x>0$ and $x_{t+1}<x_t$ with limit a
+fixed point; the only fixed point is $0$ because $\rho<1$. If $G>1$, $R(x)>1$ iff
+$x>x_{\rm sep}$ and $R(x)<1$ iff $x<x_{\rm sep}$, since $R$ is strictly increasing from
+$\rho<1$ to $G>1$; solving $R(x)=1$ gives \eqref{eq:xsep}. The map is monotone, so the
+trajectory increases while above $x_{\rm sep}$ (its ratio bounded below by
+$R(x_0)>1$) and decreases while below. Differentiating $R$ at the fixed point,
+$F'(x_{\rm sep})=1+\rho x_{\rm sep}\beta\alpha p c/(x_{\rm sep}+c)^2>1$.
+(ii) The numerator of \eqref{eq:xsep} is linear in $c$ and the denominator does not
+depend on $c$; the numerator decreases in $\rho$ only, while the denominator increases in
+$p$, $\alpha$, $\rho$ and $\beta$. Differentiating in $p$, $\alpha$, $\rho$ and $\beta$
+gives the stated negative signs, e.g.\ $\partial x_{\rm sep}/\partial\beta=
+-c(1-\rho)\rho\alpha p/[\rho\beta\alpha p-(1-\rho)]^2<0$, and differentiation in $c$
+gives the positive one. As $p\downarrow p_c$ the denominator tends to zero from above.
+(iii) follows from the monotonicity of $R$.
+\end{proof}
+
+\paragraph{Reading the numbers.} At $p=0.40$, $\alpha=\LtmAlpha$, $\beta=\LtmBeta$,
+$c=\LtmCatt$ the separatrix is $x_{\rm sep}=\LtmXsep$. With initial salience drawn
+log-uniformly on $[0.1c,10c]$, the fraction of seeds above the separatrix is
+$P_{\rm fix}=\LtmPfixBase$, and the simulation matches it (Table~\ref{tab:p2sep},
+Figure~\ref{fig:salience}). At the baseline retrieval probability $p=\LtmPbase$ the
+separatrix is $x_{\rm sep}=\LtmXsepPbase$, beyond the top of the initial-salience range,
+so $P_{\rm fix}=\LtmPfixPbase$ even though the expected salience grows: a mean that
+grows on rare runs does not mean a typical seeded memory survives. At $p\le p_c$ the
+table records a dash for $x_{\rm sep}$ and zero persistence, as the proposition requires.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig1_salience.png}
+\caption{(a) Mean growth factor $G(p)$ and typical factor $\rho(1+\alpha)^p$ cross one
+at $p_c=\LtmPcrit$ and $p_c^{\rm typ}=\LtmPtyp$; the shaded gap contains the baseline
+$p=\LtmPbase$, where the mean grows and the typical path decays. Open circles: simulated
+mean factors from Table~\ref{tab:p1sweep}. (b) Persistence fraction above the separatrix
+$P(x_0>x_{\rm sep})$ (curve) against the simulation of Table~\ref{tab:p2sep}.}
+\label{fig:salience}
+\end{figure}
+
+\input{tables/tab_p2_sep}
+
+\section{Erasure failure: provenance trees and cascade deletion}\label{sec:p3}
+
+When the assistant consolidates memory it writes summaries and other derived memories.
+Model the derivation history as a tree rooted at the source record (content mass one).
+Each node produces $\mathrm{Pois}(b)$ children in one consolidation round; a child keeps
+a fraction $\sigma$ of its parent's content (summarisation loss) and the provenance edge
+from parent to child is recorded with probability $c$ (completeness). Generations beyond
+$H$ are truncated. The expected content mass at depth $d$ is $x^d$ with $x=b\sigma$, so
+the total expected derived content before any deletion is
+\begin{equation}\label{eq:casctotal}
+T_H(x)=\sum_{d=1}^{H}x^{d}=\frac{x(1-x^{H})}{1-x}.
+\end{equation}
+A deletion request removes the root and runs a cascade of depth $D$: a descendant at
+depth $d\le D$ is deleted if and only if every edge on its path was recorded (probability
+$c^d$); a descendant deeper than $D$ is never reached. A surviving node at depth $d\le D$
+therefore keeps content with probability $1-c^d$, and every node at depth $d>D$ survives.
+
+\begin{proposition}[Cascade erasure residual]\label{prop:p3}
+Let $x=b\sigma$, $y=xc$ and $D'=\min\{D,H\}$. For $x<1$ the expected residual content
+mass after a deletion cascade of depth $D$ with provenance completeness $c$ is
+\begin{equation}\label{eq:cascres}
+R_H(D,c)=\frac{x(1-x^{H})}{1-x}-\frac{y(1-y^{\min\{D,H\}})}{1-y},
+\end{equation}
+and for $H\to\infty$ with $x<1$
+\begin{equation}\label{eq:cascresinf}
+R_\infty(D,c)=\frac{x}{1-x}-\frac{y(1-y^{D})}{1-y}.
+\end{equation}
+\begin{enumerate}
+\item[(i)] $R_H(D,c)=T_H(x)$ when $D=0$ or $c=0$; $R_H(D,c)$ is non-increasing
+in $D$ and $c$; with $c=1$, $R_H(D,1)=x^{D+1}(1-x^{H-D})/(1-x)$ for $D<H$ and zero for
+$D\ge H$.
+\item[(ii)] As $D\to\infty$, $R_\infty(\infty,c)=\frac{x}{1-x}-\frac{y}{1-y}$, which, for $x>0$, is
+zero if and only if $c=1$; incomplete provenance leaves a positive residual floor that
+no cascade depth removes.
+\item[(iii)] For a target $\varepsilon\in(0,x/(1-x))$ the complete-cascade ($D\to\infty$)
+residual is at most $\varepsilon$ if and only if $c\ge c_{\min}(\varepsilon)$ with
+\begin{equation}\label{eq:cmin}
+c_{\min}(\varepsilon)=\frac{x-\varepsilon(1-x)}{x\left[1-\varepsilon(1-x)\right]},
+\end{equation}
+and for $\varepsilon\ge x/(1-x)$ any $c\ge0$ suffices.
+\item[(iv)] With perfect provenance ($c=1$) the depth needed for residual at most
+$\varepsilon$ is
+\begin{equation}\label{eq:dmin}
+D_{\min}=\left\lceil\frac{\ln[\varepsilon(1-x)]}{\ln x}-1\right\rceil
+\end{equation}
+(clipped at zero when the right-hand side is negative).
+\item[(v)] If $x>1$ the infinite-depth sums diverge and only the finite-$H$ formula
+\eqref{eq:cascres} applies; the store grows without bound with or without deletion. At
+$x=1$ formula \eqref{eq:cascres} is a $0/0$ limit whose value is the direct sum
+$H-\sum_{d=1}^{\min\{D,H\}}c^d$ (equal to $H-\min(D,H)$ when $c=1$), and the
+infinite-depth sums still diverge.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The expectation of the content mass at depth $d$ is $b^d\sigma^d=x^d$ because the mean
+offspring count is $b$. A node at depth $d\le D$ survives iff its path contains an
+unrecorded edge, which has probability $1-c^d$; a node at depth $d>D$ always survives.
+Hence $R_H(D,c)=\sum_{d=1}^{D'}x^d(1-c^d)+\sum_{d=D'+1}^{H}x^d
+=\sum_{d=1}^{H}x^d-\sum_{d=1}^{D'}(xc)^d$, and summing the two geometric series gives
+\eqref{eq:cascres}. (i) follows directly, the $c=1$ case because the subtracted sum
+equals the full sum up to $D'$. (ii) Let $H\to\infty$ in \eqref{eq:cascres}; the limit is
+$x/(1-x)-y/(1-y)$ and vanishes iff $y=x$, i.e.\ $c=1$ (for $x>0$). (iii) Set
+$x/(1-x)-y/(1-y)=\varepsilon$ and solve for $y$: $y/(1-y)=x/(1-x)-\varepsilon$, so
+$y=[x-\varepsilon(1-x)]/[1-\varepsilon(1-x)]$ and $c=y/x$ is \eqref{eq:cmin}. (iv)
+With $c=1$, $R_H(D,1)=x^{D+1}/(1-x)$ in the infinite-depth limit; solving
+$x^{D+1}\le\varepsilon(1-x)$ for integer $D$ gives \eqref{eq:dmin}. (v) Each term $x^d$
+is non-decreasing when $x\ge1$; at $x=1$ each term equals one, so \eqref{eq:cascres} reduces to $H-\sum_{d=1}^{\min\{D,H\}}c^d$.
+\end{proof}
+
+\paragraph{Reading the numbers.} At the baseline $b=\LtmBbr$, $\sigma=\LtmSigma$ we have
+$x=\LtmCascadeX$. The derived content mass before deletion is $T_H(x)=\LtmCasTot$; a
+cascade of depth $D=\LtmDcas$ with completeness $c=\LtmCprov$ leaves
+$R_H(D,c)=\LtmCasRes$ out of the derived mass $\LtmCasTot$ before deletion
+(Table~\ref{tab:p3erasure}). The infinite-depth residual floor at this completeness
+is $\LtmCasFloor$: even an unbounded cascade cannot go below it. To bring the residual to
+at most $\varepsilon=\LtmEps$ the completeness must be at least $c_{\min}=\LtmCmin$;
+alternatively, with perfect provenance, the cascade depth must be $D_{\min}=\LtmDmin$.
+Rows with $D$ beyond $H$ and with $c=1$ show the corner cases; Figure~\ref{fig:erasure}
+plots the residual against depth and against completeness.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2_erasure.png}
+\caption{(a) Expected residual $R_H(D,c)$ against cascade depth $D$ at $x=\LtmCascadeX$
+for four provenance-completeness levels; open circles are the simulations of
+Table~\ref{tab:p3erasure}, the star is the baseline ($D=\LtmDcas$, $c=\LtmCprov$).
+(b) Expected residual against completeness at fixed depth $D=\LtmDcas$, with the target
+$\varepsilon=\LtmEps$ and the completeness $c_{\min}=\LtmCmin$ that meets it at infinite
+depth.}
+\label{fig:erasure}
+\end{figure}
+
+\input{tables/tab_p3_erasure}
+
+\section{Context gates: leakage--recall frontier and the optimal threshold}\label{sec:p4}
+
+A memory is retrieved in the current context if its similarity score $S$ exceeds a
+threshold $\tau\ge0$. In the authorised context (the recipient or setting the memory was
+disclosed for) $S\sim\mathrm{Exp}(\lambda_A)$; in a foreign context
+$S\sim\mathrm{Exp}(\lambda_F)$ with $\kappa=\lambda_F/\lambda_A>1$, so foreign scores
+are stochastically smaller. A gate at threshold $\tau$ recalls the memory in the
+authorised context with probability $u(\tau)=P(S_A\ge\tau)$ and leaks it in the foreign
+context with probability $\ell(\tau)=P(S_F\ge\tau)$:
+\begin{equation}\label{eq:gate}
+u(\tau)=e^{-\lambda_A\tau},\qquad\ell(\tau)=e^{-\lambda_F\tau}.
+\end{equation}
+Eliminating $\tau$ gives the leakage--recall frontier
+\begin{equation}\label{eq:roc}
+\ell=u^{\kappa},\qquad \kappa=\lambda_F/\lambda_A .
+\end{equation}
+A correct recall is worth $v>0$ and a leak costs $h>0$, so the expected cost of a
+threshold $\tau$ is $C(\tau)=v(1-u(\tau))+h\ell(\tau)$.
+
+\begin{proposition}[Context gate: optimal threshold]\label{prop:p4}
+\begin{enumerate}
+\item[(i)] The gate has the recall and leakage functions \eqref{eq:gate}, and its
+achievable pairs lie on the frontier \eqref{eq:roc}.
+\item[(ii)] If $h\kappa\le v$ the cost is minimised at $\tau^{\star}=0$ (the gate is
+open, $u=\ell=1$, cost $h$). If $h\kappa>v$ the unique minimiser is interior,
+\begin{equation}\label{eq:tauopt}
+\tau^{\star}=\max\left\{0,\;\frac{\ln(h\kappa/v)}{\lambda_A(\kappa-1)}\right\}
+=\frac{\ln(h\kappa/v)}{\lambda_F-\lambda_A},
+\end{equation}
+and at $\tau^{\star}$
+\begin{equation}\label{eq:uopt}
+u^{\star}=\left(\frac{v}{h\kappa}\right)^{1/(\kappa-1)},\qquad \ell^{\star}=\left(\frac{v}{h\kappa}\right)^{\kappa/(\kappa-1)},
+\end{equation}
+with minimum cost
+\begin{equation}\label{eq:costopt}
+C^{\star}=v-vu^{\star}\left(1-\frac{1}{\kappa}\right).
+\end{equation}
+\item[(iii)] In the interior regime $C^{\star}<v$ (the gate beats hard isolation, which
+blocks all recall at cost $v$) and $C^{\star}<h$ (it beats open sharing); if
+$h\kappa\le v$ the open gate is optimal. As $\kappa\downarrow1$ with $h>v$ the threshold
+$\tau^{\star}$ diverges and the optimal gate refuses every retrieval; as
+$\kappa\to\infty$, $\tau^{\star}\to0$.
+\item[(iv)] In the interior regime $\tau^{\star}$ is increasing in $h$ with
+$\partial\tau^{\star}/\partial h=1/[h(\lambda_F-\lambda_A)]$, decreasing in $v$, and
+decreasing in $\kappa$ whenever $h\ge v$. In general
+$\partial\tau^{\star}/\partial\kappa=[1-1/\kappa-\ln(h\kappa/v)]/[\lambda_A(\kappa-1)^2]$,
+whose sign is $-\operatorname{sign}[\ln(h\kappa/v)-(1-1/\kappa)]$. The threshold is
+homogeneous of degree $-1$ in the rates: scaling $(\lambda_A,\lambda_F)$ by $s>0$
+divides $\tau^{\star}$ by $s$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For an exponential variable $P(S\ge\tau)=e^{-\lambda\tau}$, and
+$e^{-\lambda_F\tau}=(e^{-\lambda_A\tau})^{\kappa}$. (ii) Differentiate:
+$C'(\tau)=v\lambda_A e^{-\lambda_A\tau}-h\lambda_F e^{-\lambda_F\tau}
+=\lambda_A e^{-\lambda_A\tau}\left[v-h\kappa e^{-(\lambda_F-\lambda_A)\tau}\right]$.
+If $h\kappa\le v$, $C'\ge0$ for all $\tau\ge0$ and the minimum is at $\tau=0$. If
+$h\kappa>v$, $C'<0$ for small $\tau$ and $C'>0$ for large $\tau$, so the unique root is
+the minimiser; solving $h\kappa e^{-(\lambda_F-\lambda_A)\tau}=v$ gives \eqref{eq:tauopt}.
+Substituting into \eqref{eq:gate} gives \eqref{eq:uopt}, and using the first-order
+condition $v u^{\star}=h\kappa\ell^{\star}$ in $C(\tau^{\star})=v-vu^{\star}+h\ell^{\star}$
+gives \eqref{eq:costopt}. (iii) In the interior case
+$C^{\star}=v-vu^{\star}(1-1/\kappa)<v$ and $C^{\star}<h$ because $C(0)=h$ and the
+minimiser is interior. The limits follow from the closed form. (iv) Differentiating
+\eqref{eq:tauopt} gives the stated derivatives. For $\kappa\mapsto\ln(h\kappa/v)/(\kappa-1)$
+the derivative is $[1-1/\kappa-\ln(h\kappa/v)]/[\lambda_A(\kappa-1)^2]$. If $h\ge v$
+then $z=h\kappa/v\ge\kappa>1$ and $\ln z\ge\ln\kappa>1-1/\kappa$, so the derivative is
+negative. If $h<v$ the interior regime is $\kappa>v/h$; near that boundary
+$\ln(h\kappa/v)$ is small while $1-1/\kappa>0$, so $\tau^{\star}$ increases with
+$\kappa$: for $v=1$, $h=0.3$ one has $\tau^{\star}(4)=\ln(1.2)/3\approx0.0608$ and
+$\tau^{\star}(4.5)=\ln(1.35)/3.5\approx0.0857$.
+\end{proof}
+
+\paragraph{Reading the numbers.} At the baseline $\lambda_A=\LtmLamOk$,
+$\lambda_F=\LtmLamBad$, $\kappa=\LtmKappa$, $v=\LtmVval$, $h=\LtmHharm$ the optimal
+threshold is $\tau^{\star}=\LtmTau$ with recall $\LtmUopt$, leakage $\LtmLeakOpt$ and cost
+$\LtmCostOpt$ --- below both the cost $v=\LtmVval$ of blocking all cross-context recall
+and the cost $h=\LtmHharm$ of letting every score through. Changing the exponent to
+$\kappa=2$ moves the threshold to $\LtmTauKtwo$, to $\kappa=4$ to $\LtmTauKfour$, and a
+lower leak harm $h=1$ to $\LtmTauHone$: where the context distributions become harder to
+separate (with $h\ge v$), the optimal gate must raise its threshold, and where a leak
+costs less it can lower it. Table~\ref{tab:p4gate} and Figure~\ref{fig:gate} compare the closed forms with
+the gate simulation, including five fixed thresholds for the same instance and the
+boundary case $h\kappa\le v$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig3_gate.png}
+\caption{(a) Leakage--recall frontier $\ell=u^{\kappa}$ for three exponents, with the
+optimal point $(\LtmUopt,\LtmLeakOpt)$ and the simulated baseline gate. (b) Expected
+cost $C(\tau)$ at the baseline; the dashed line is $\tau^{\star}=\LtmTau$, the dotted
+line the cost $v$ of hard isolation, and the circles are the simulations of
+Table~\ref{tab:p4gate}.}
+\label{fig:gate}
+\end{figure}
+
+\input{tables/tab_p4_gate}
+
+\section{Sensitivity tiers: the privacy--utility frontier}\label{sec:p5}
+
+A real memory store mixes tiers of very different sensitivity: health or financial
+records, personal facts, and low-stakes preferences. Tier $t$ carries a value $V_t$ for a
+correct recall, a leak harm $H_t$ per unit of leakage and an exponent
+$\kappa_t=\lambda_{F,t}/\lambda_{A,t}>1$ describing how well the context separates that
+tier. Choosing per-tier recall $u_t\in[0,1]$ (implemented by the threshold
+$\tau_t=-\ln u_t/\lambda_{A,t}$ of Proposition~\ref{prop:p4}) with leak
+$\ell_t=u_t^{\kappa_t}$ leads to the programme
+\[
+\max_{u\in[0,1]^T}\;\sum_t V_tu_t\quad\text{s.t.}\quad\sum_t H_tu_t^{\kappa_t}\le B .
+\]
+Because $\kappa_t>1$, each $H_tu_t^{\kappa_t}$ is strictly convex on $[0,1]$ and the
+feasible set is convex; the objective is linear.
+
+\begin{proposition}[Sensitivity-tiered privacy--utility frontier]\label{prop:p5}
+\begin{enumerate}
+\item[(i)] For $0<B<\sum_tH_t$ the programme has a unique solution. There is a multiplier
+$\eta>0$ such that
+\begin{equation}\label{eq:frontkkt}
+u_t^{\star}=\min\left\{1,\;\left(\frac{V_t}{\eta H_t\kappa_t}\right)^{1/(\kappa_t-1)}\right\},
+\end{equation}
+the leak constraint is binding, $\sum_tH_t(u_t^{\star})^{\kappa_t}=B$, and the set of
+capped tiers $C=\{t:u_t^{\star}=1\}$ satisfies $V_t/(\eta H_t\kappa_t)\ge1$.
+\item[(ii)] If all tiers share an exponent $\kappa_t=\kappa$, let $I$ and $C$ be the
+interior and capped tiers of the solution. Then
+\begin{equation}\label{eq:fronteta}
+\eta=\left(\frac{\sum_{t\in I}a_t}{B-\sum_{t\in C}H_t}\right)^{(\kappa-1)/\kappa},\qquad a_t=H_t\left(\frac{V_t}{\kappa H_t}\right)^{\kappa/(\kappa-1)},
+\end{equation}
+and every interior tier satisfies
+\begin{equation}\label{eq:frontucommon}
+u_t^{\star}=\left(\frac{V_t}{\kappa\eta H_t}\right)^{1/(\kappa-1)}.
+\end{equation}
+\item[(iii)] The tier-blind uniform allocation $u_t=u$ solving
+$\sum_tH_tu^{\kappa_t}=B$ reaches utility
+\begin{equation}\label{eq:uniform}
+U_{\rm unif}(B)=\left(\frac{B}{\sum_t H_t}\right)^{1/\kappa}\sum_t V_t
+\end{equation}
+for a common $\kappa$; the tiered optimum satisfies
+$\sum_tV_tu_t^{\star}\ge U_{\rm unif}(B)$, strictly whenever $0<B<\sum_tH_t$ and the
+ratios $V_t/H_t$ are not all equal.
+\item[(iv)] At the boundaries: $B=0$ gives $u_t^{\star}=0$ for all $t$; $B\ge\sum_tH_t$
+gives $u_t^{\star}=1$ for all $t$ with a slack budget; $\eta$ is strictly decreasing in
+$B$; and when all $\kappa_t>1$ no tier has $u_t^{\star}=0$ at a finite $\eta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The objective is linear and the constraint function convex, so the KKT conditions
+are necessary and sufficient (Slater's condition holds for $B>0$ since $u=0$ is strictly
+feasible). With the multiplier $\eta$ on the leak constraint and non-negative multipliers
+on $u_t\le1$ and $u_t\ge0$, the stationarity condition on an interior tier is
+$V_t=\eta H_t\kappa_tu_t^{\kappa_t-1}$, i.e.\ the power law in
+\eqref{eq:frontkkt}; a capped tier has $V_t\ge\eta H_t\kappa_t$, a zero tier
+$V_t\le0$ (impossible). Since the leak constraint has a strictly positive left
+derivative at any $u_t>0$ and $\eta>0$, the constraint binds. Monotonicity of the
+right-hand side of \eqref{eq:frontkkt} in $\eta$ gives uniqueness of $\eta$ and hence
+of $u^{\star}$. (ii) Substituting \eqref{eq:frontucommon} into
+$\sum_{t\in I}H_tu_t^{\kappa}=B-\sum_{t\in C}H_t$ yields
+$\eta^{-\kappa/(\kappa-1)}\sum_{t\in I}a_t=B-\sum_{t\in C}H_t$ with $a_t$ as stated;
+solving for $\eta$ gives \eqref{eq:fronteta}. (iii) The uniform allocation is feasible by
+construction. For the comparison, evaluate the Lagrangian objective at $u^{\star}$ and
+at the uniform point: concavity of the value function in $B$ (or, directly, the KKT
+characterisation of the maximiser over a convex set) implies that no feasible point
+beats $u^{\star}$, in particular the uniform point. Equality for all $B$ would force the
+uniform point to satisfy the interior stationarity of every tier,
+$V_t/(\kappa H_t u^{\kappa-1})=\eta$ for all $t$, i.e.\ all $V_t/H_t$ equal. (iv)
+The statements follow from \eqref{eq:frontkkt}: as $\eta\to\infty$ the power law tends
+to zero, as $\eta\to0$ it exceeds one and the tier is capped, and the right-hand side of
+\eqref{eq:fronteta} decreases in $B$.
+\end{proof}
+
+\paragraph{Reading the numbers.} At the baseline $V=(\LtmVOne,\LtmVTwo,\LtmVThree)$,
+$H=(\LtmHOne,\LtmHTwo,\LtmHThree)$, $\kappa=\LtmKappaB$, $B=\LtmBleak$ the multiplier is
+$\eta=\LtmEta$; the optimal recall is $u_1^{\star}=\LtmUOne$,
+$u_2^{\star}=\LtmUTwo$ and $u_3^{\star}=\LtmUThree$: tier $3$ (the cheap, high-value
+preference tier) is capped at full recall, matching the capped tier $C=\{\LtmCappedTier\}$,
+while the sensitive tiers are gated tightly. The tiered utility is $\LtmUtilTier$ against
+$\LtmUtilUnif$ for the tier-blind allocation at the same leakage budget, a factor
+$\LtmUtilRatio$. Table~\ref{tab:p5budget} sweeps $B$ and shows where the second and
+third tiers cap; Table~\ref{tab:p5variants} varies the exponent, uses an alternative
+tier profile and shows the uniform allocation. Figure~\ref{fig:frontier} draws the two
+frontiers and the baseline allocation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig4_frontier.png}
+\caption{(a) Tiered privacy--utility frontier against the tier-blind uniform allocation
+as the leakage budget $B$ varies (curves: closed form; circles: simulation of
+Table~\ref{tab:p5budget}). (b) Optimal per-tier recall at the baseline budget
+$B=\LtmBleak$ against the uniform recall.}
+\label{fig:frontier}
+\end{figure}
+
+\input{tables/tab_p5_budget}
+\input{tables/tab_p5_variants}
+
+\section{CPU simulations and verification}\label{sec:sim}
+
+Two environments with different code paths and random streams implement the models.
+Environment~A (memory lifecycle, numpy PCG64) simulates the linear salience dynamics of
+Proposition~\ref{prop:p1} ($\LtmMpaths$ paths per seed, $T=\LtmTsteps$ steps, initial
+salience one), the saturating-attention map of Proposition~\ref{prop:p2} ($\LtmMPtwo$
+log-uniform initial saliences per seed on $[0.1c,10c]$, $T=\LtmTstepsPtwo$ iterations)
+and the provenance trees of Proposition~\ref{prop:p3} ($\LtmTrees$ trees per seed, depth
+cap $H=\LtmHgen$, Poisson branching, independent edge recording). Environment~B (context
+gate, numpy MT19937) draws exponential scores for Proposition~\ref{prop:p4}
+($\LtmMgate$ authorised/foreign pairs per seed, plus a two-stage grid search for the
+empirical cost-minimising threshold) and per-tier scores for Proposition~\ref{prop:p5}
+($\LtmMtier$ pairs per tier per seed). The registry holds $\LtmNCond$ conditions:
+$\LtmNcondPone$ for the linear salience sweep, $\LtmNcondPtwo$ for the separatrix,
+$\LtmNcondPthree$ for cascade erasure, $\LtmNcondPfour$ for the single-type gate and
+$\LtmNcondPfive$ for the tiered frontier; each condition has $\LtmNSeeds$ seeds and
+$\LtmBboot$ bootstrap repetitions.
+
+Table~\ref{tab:simsummary} summarises the agreement. The largest relative salience
+deviation is $\LtmPoneDev$ (log-rate deviation $\LtmPoneLogDev$, discounted-exposure
+deviation $\LtmPoneDiscRel$), the largest persistence deviation is $\LtmPtwoDev$, the
+largest residual deviation is $\LtmPthreeDev$ (total-mass deviation $\LtmPthreeTotDev$),
+the largest gate-cost deviation is $\LtmPfourDev$ (with empirical optimal thresholds
+within $\LtmPfourTauDev$ of $\tau^{\star}$ and no failure), and the largest tiered
+utility deviation is $\LtmPfiveDev$ (leakage deviation $\LtmPfiveLeakDev$). The
+exceptions are at the level expected from Monte-Carlo noise at the stated sample sizes; the
+residual and total deviations in Part~3 come from the heavy right tail of the
+Galton--Watson tree mass. Table~\ref{tab:verify} reports the $\LtmVerifGroups$
+independent-route verification groups ($\LtmVerifChecks$ checks, $\LtmVerifFail$
+failures, largest residual $\LtmVerifWorst$): path enumeration and the strong-law
+identity for salience, threshold and half-life checks, grid and finite-difference
+classification of the separatrix, direct depth summation and a bisection inverse for the
+cascade residual, numerical quadrature of the exponential gate, bounded and grid
+minimisation of the gate cost, finite-difference comparative statics, scipy and
+random-search optimality checks plus KKT residuals for the tiered frontier, and an
+mpmath cross-check at sixty decimal digits of every baseline number. The printed display
+formulas are checked by a separate statement-level formula gate at three parameter points.
+Every result part records content hashes of the code, of its condition and of its
+payload; two consecutive forced runs merge to byte-identical bytes, with merged-JSON
+SHA-\LtmShabits{} prefix $\LtmResSha$. The test suite holds $\LtmNTests$ test functions. The
+bibliography has $\LtmNBib$ entries ($\LtmNBibArxiv$ arXiv eprints and $\LtmNBibDoi$ DOI
+records), all $\LtmNBibMatched$ matched to the primary record and all $\LtmNBibCited$
+cited in this manuscript. Two independent third-party adversarial verifications are
+included as a report: the first audit of the pre-fix release (score $7.8/10$) found
+defects that were all fixed, and a separate independent agent's re-audit of the revised
+release scored $9.0/10$ ($0$ fatal, $0$ major, $0$ unresolved, public release possible)
+with one new minor item (N1, a stale sentence in the Korean summary) now fixed; a third
+re-audit of that fix and human peer review have not yet been performed.
+
+\input{tables/tab_sim_summary}
+\input{tables/tab_verify}
+
+\section{What decisions change}\label{sec:decisions}
+
+\begin{enumerate}
+\item \textbf{Count retrieval as reinforcement, and quarantine before the threshold.}
+A memory retrieved with probability above $p_c=\LtmPcrit$ at the baseline grows in
+expectation; an unverified memory whose provenance weight is below
+$\beta_c=\LtmBetacritBase$ cannot fixate. The design rule is to lower the reinforcement of
+unverified memories (provenance-weighted retrieval) and to watch the retrieval frequency
+of new facts; when attention feeds back on itself, a memory also needs its initial
+salience below the separatrix $x_{\rm sep}$ or it becomes self-sustaining.
+\item \textbf{Audit provenance completeness before promising deletion.} At the baseline
+the derived content is $T_H(x)=\LtmCasTot$ of the source, and a cascade of depth
+$\LtmDcas$ with completeness $\LtmCprov$ leaves $\LtmCasRes$ (residual floor
+$\LtmCasFloor$ no matter how deep the cascade). To push residual to $\LtmEps$ a system
+needs provenance completeness at least $\LtmCmin$ or, with perfect provenance, cascade
+depth $\LtmDmin$. Record the parent edge when a summary is created; an unlogged summary
+is a leak that deletion cannot reach.
+\item \textbf{Set the context gate by cost, not by a single privacy switch.} From
+measured score rates $\lambda_A,\lambda_F$, leak harm $h$ and recall value $v$, use
+$\tau^{\star}$ of \eqref{eq:tauopt}; at the baseline $\tau^{\star}=\LtmTau$ keeps leakage
+at $\LtmLeakOpt$ for recall $\LtmUopt$ at cost $\LtmCostOpt$, beating both blocking all
+cross-context recall and sharing everything. Where the context distributions are nearly
+indistinguishable ($\kappa\downarrow1$) the formula pushes $\tau^{\star}$ to infinity:
+there, a gate cannot separate the contexts and the memory must not cross them at all.
+\item \textbf{Allocate a leakage budget across sensitivity tiers.} The KKT rule of
+Proposition~\ref{prop:p5} gives full recall to a low-harm, high-value tier
+($u_3^{\star}=\LtmUThree$, capped) while gating the sensitive tiers
+($u_1^{\star}=\LtmUOne$, $u_2^{\star}=\LtmUTwo$ at the baseline budget $B=\LtmBleak$);
+the tier-blind uniform allocation reaches only $\LtmUtilUnif$ against $\LtmUtilTier$
+(ratio $\LtmUtilRatio$). Gate by marginal harm, not by one global threshold.
+\end{enumerate}
+Each recommendation is conditional on the model and on measuring its parameters; none of
+them is a claim about a particular product.
+
+\section{Limitations}\label{sec:limits}
+
+The models are stylised. The salience dynamics is a one-dimensional multiplicative
+process with a Bernoulli retrieval event; real retrieval is correlated across steps and
+items, and the saturating map of Proposition~\ref{prop:p2} is a deterministic mean field,
+so noise can move a seed across the separatrix. The provenance model is a tree: a
+summary that mixes several sources makes it a directed acyclic graph, where the residual
+is at least as large as the tree model predicts (deleting through one parent does not
+invalidate a mixed summary). The exponential score law and the common exponent
+$\kappa$ are convenient closures; empirical score distributions are none of these, and
+the tiered frontier with heterogeneous exponents is solved numerically rather than in
+closed form. Parameters are illustrative, not estimated from a real deployment; no LLM
+assistant, production trace or human rater was used. The two simulation environments
+implement the same mathematical model through independent code paths and random streams,
+which is not independent evidence for the model assumptions. A first independent
+third-party adversarial verification (score $7.8/10$) and a second, separate independent
+agent's re-audit of the revised release (score $9.0/10$: $0$ fatal, $0$ major,
+$0$ unresolved) were performed and are included as a report; their defects were fixed
+(including the one new minor item N1), while a third re-audit of the N1 fix, human peer
+review, or experiment with a real memory system has not yet been performed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Memory is a feedback loop. A fact stored in an assistant is retrieved because it seems
+relevant, and because it was retrieved it becomes more likely to be retrieved again. We
+wrote that loop down in closed form and found the points where it turns bad: a memory
+whose retrieval probability exceeds $p_c$ grows in expectation (and a typical one only
+above $p_c^{\rm typ}$), a seeded memory with attention feedback grows only if it starts
+above a separatrix, and a provenance discount below $\beta_c$ stops both. Deletion is
+harder than it looks: on a provenance tree the residual after a cascade is a geometric
+series in the summary branching times retention, so an incomplete provenance log leaves a
+floor that no deletion depth removes; the completeness and depth needed for a residual
+target are closed forms. And privacy across contexts is a threshold decision on a
+one-parameter frontier: a context gate trades recall for leakage along $\ell=u^{\kappa}$,
+and with several sensitivity tiers the best allocation of a leakage budget is a clipped
+power law that beats a single tier-blind switch. In plain terms: treat every retrieval as
+reinforcement, log where every summary came from, and choose the context gate and the
+tier rules from measured rates and costs rather than by intuition.
+
+\appendix
+\section{Proof details}
+
+Proposition~\ref{prop:p1}: conditional expectation of \eqref{eq:salmap} is
+$\rho(1+\beta\alpha p)x_t$; the log of the product is
+$\sum_t[\ln\rho+\ln(1+\beta\alpha B_t)]$, and the strong law for i.i.d.\ Bernoulli
+increments gives the almost-sure rate. The chord inequality for the concave function
+$f(p)=\ln(1+\beta\alpha p)$ gives $p_c\le p_c^{\rm typ}$ for $p_c\le1$. The two
+boundaries $p_c\le1$ and $p_c^{\rm typ}\le1$ are equivalent because
+$\ln\rho+\ln(1+\beta\alpha)\le0$ is $1-\rho\le\rho\alpha\beta$. The discounted
+exposure is a geometric series in $\gamma G$; the half-life solves $G^{t}=1/2$.
+
+Proposition~\ref{prop:p2}: $R(x)=\rho(1+\beta\alpha p\,x/(x+c))$ has derivative
+$\rho\beta\alpha p\,c/(x+c)^2>0$, so it is strictly increasing; $R(0)=\rho<1$ and
+$\lim_{x\to\infty}R(x)=G$. If $G\le1$ no $x>0$ has $R(x)\ge1$; if $G>1$ the unique
+solution of $R(x)=1$ is \eqref{eq:xsep}. Monotonicity of $F$ implies the stated
+classification. $F'(x_{\rm sep})=1+\rho\beta\alpha p\,c\,x_{\rm sep}/(x_{\rm sep}+c)^2>1$.
+
+Proposition~\ref{prop:p3}: the expected total mass of generation $d$ is
+$\mathbb{E}[\prod_{i=1}^{d}\sigma\,\mathrm{Pois}(b)\text{-sum}]=x^d$ by the branching
+property and induction. Survival of a node at depth $d\le D$ has probability $1-c^d$;
+summing $\sum_{d=1}^{D}x^d(1-c^d)$ plus the tail $\sum_{d=D+1}^{H}x^d$ gives the two
+geometric sums in \eqref{eq:cascres}. The inversions \eqref{eq:cmin} and
+\eqref{eq:dmin} are one-line algebra from the infinite-depth residual.
+
+Proposition~\ref{prop:p4}: $u(\tau)=1-F_A(\tau)$ for the exponential CDF
+$F_A(\tau)=1-e^{-\lambda_A\tau}$, and $\ell=u^{\lambda_F/\lambda_A}$. The derivative
+$C'(\tau)=\lambda_Ae^{-\lambda_A\tau}[v-h\kappa e^{-(\lambda_F-\lambda_A)\tau}]$ has
+at most one sign change on $\tau\ge0$, from negative to positive when $h\kappa>v$, so the
+stationary point is the global minimiser; \eqref{eq:costopt} follows from
+$vu^{\star}=h\kappa\ell^{\star}$. The derivative of
+$\ln(h\kappa/v)/(\kappa-1)$ in $\kappa$ has the sign of $1-1/\kappa-\ln(h\kappa/v)$;
+it is negative whenever $h\ge v$ because $\ln z>1-1/z$ for $z>1$ applies to
+$z=h\kappa/v\ge\kappa$, and it can be positive for $h<v$ near $\kappa=v/h$.
+
+Proposition~\ref{prop:p5}: the objective is linear and the constraint
+$g(u)=\sum_tH_tu_t^{\kappa_t}$ is convex for $\kappa_t>1$, so the KKT conditions are
+sufficient. The Lagrangian
+$\sum_tV_tu_t-\eta(\sum_tH_tu_t^{\kappa_t}-B)+\sum_t\mu_t(u_t-1)-\sum_t\nu_tu_t$
+has stationarity $V_t=\eta H_t\kappa_tu_t^{\kappa_t-1}+\mu_t-\nu_t$; complementary
+slackness gives the clipped power law \eqref{eq:frontkkt}, and $\nu_t=0$ (no zero tier)
+because $V_t>0$ while the derivative of $g$ at $0$ is zero for $\kappa_t>1$. Summing
+$H_tu_t^{\kappa}$ over the interior set and using $\sum_{t\in I\cup C}H_tu_t^{\kappa}=B$
+yields \eqref{eq:fronteta} for a common exponent. The dominance of the tiered solution
+over every feasible point, including the uniform one, is the definition of the
+maximiser. If the uniform point were optimal, its KKT stationarity condition
+$V_t=\eta H_t\kappa_t u^{\kappa_t-1}$ would hold for one multiplier $\eta$ and every
+tier with $0<u<1$; in the common-exponent case this reads
+$V_t/H_t=\eta\kappa u^{\kappa-1}$ for all $t$, so all $V_t/H_t$ must be equal. When the
+ratios are not all equal the uniform point is not optimal and the inequality is strict.
+
+\bibliography{refs}
+
+\par\smallskip
+\noindent\textbf{AI use disclosure.} This study was carried out under the author's
+direction with the assistance of an AI agent (model formulation, implementation,
+experiments, analysis, figures, tables, drafting and number verification). The author
+reviewed the results and limitations and takes full responsibility for the content.
+Two independent third-party verification rounds are included as a report (first audit
+$7.8/10$; Round 2 re-audit $9.0/10$, $0$ fatal, $0$ major, $0$ unresolved, one new minor
+item N1 fixed); after fixing the defects all gates were re-run author-side, and a third
+re-audit of the N1 fix, peer review or real-assistant experiment has not yet been
+performed.
+
+\end{document}

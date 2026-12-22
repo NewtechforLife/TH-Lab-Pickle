@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 20 · Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory · TH-Lab</title>
+<meta name="description" content="Study 20: closed-form theory of long-term AI memory — salience dynamics with two poisoning thresholds (p_c = 0.2222, p_c^typ = 0.2599, baseline in the Jensen gap: G = 1.0080 while the log rate is −0.00805; quarantine β_c = 0.9259), a saturating-attention separatrix (x_sep = 1.25 at p = 0.40, persistence 0.4515; 12.50 at p = 0.24), cascade erasure on a provenance tree (x = 0.42, R_H(2, 0.50) = 0.4700, floor 0.4583, c_min = 0.9588 or D_min = 4 for ε = 0.05), a context gate (τ* = 1.7006, u* = 0.1826, leak 0.00609, cost 0.8783) and a sensitivity-tiered KKT frontier (utility 38.71 vs 28.28 uniform, 1.369×). Checked on 67 conditions × 30 seeds in two CPU environments with 12 verification groups (10,753 checks), 34 tests and 44 references; Round 1 third-party audit 7.8/10 (0 fatal, 2 major, 7 minor) all fixed, Round 2 independent re-audit 9.0/10 (0 fatal, 0 major, 0 unresolved, public release possible) with one new minor item N1 fixed, while a third re-audit of that fix, human peer review and experiments on a real assistant log or LLM have not been performed. 18-page PDF and 112-entry package.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/long-term-memory-poisoning-forgetting.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/long-term-memory-poisoning-forgetting.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="long-term memory; AI assistant; memory poisoning; fixation threshold; Jensen gap; cascade erasure; provenance tree; context gate; privacy–utility frontier; sensitivity tiers; KKT allocation; closed-form thresholds; CPU simulation">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/22">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 20 · Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory">
+<meta property="og:description" content="Long-term AI memory in closed form: two poisoning thresholds (0.2222 / 0.2599, quarantine 0.9259), saturating-attention separatrix (1.25), cascade erasure on a provenance tree (0.4700 residual, floor 0.4583, c_min 0.9588), context gate τ* = 1.7006 (leak 0.00609, cost 0.8783) and tiered KKT frontier (38.71 vs 28.28, 1.369×); 67 conditions × 30 seeds in two CPU environments; Round 1 audit 7.8/10, Round 2 re-audit 9.0/10 (0 fatal, 0 major), N1 fixed, no third re-audit or human peer review.">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/long-term-memory-poisoning-forgetting.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/ltm-fig1-salience.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/long-term-memory-poisoning-forgetting.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span><span class="t-ko">TH-Lab 연구</span><span class="t-en">TH-Lab Research</span></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <a href="r1-libero-audit.html"><span class="t-ko">R1 감사</span><span class="t-en">R1 Audit</span></a>
+      <a href="r3-chunk-latency.html"><span class="t-ko">R3 청킹</span><span class="t-en">R3 Chunking</span></a>
+      <a href="multi-agent-collusion.html"><span class="t-ko">담합</span><span class="t-en">Collusion</span></a>
+      <a href="reward-hacking-goodhart.html"><span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a>
+      <a href="deceptive-alignment-sandbagging.html"><span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a>
+      <a href="scalable-oversight-debate.html"><span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a>
+      <a href="sycophancy-truthfulness-collapse.html"><span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a>
+      <a href="delegation-chain-moral-hazard.html"><span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a>
+      <a href="ai-control-protocol-pareto.html"><span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a>
+      <a href="recursive-self-modification-collapse.html"><span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a>
+      <a href="test-time-compute-safety-inversion.html"><span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a>
+      <a href="hitl-fatigue-automation-bias.html"><span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a>
+      <a href="judge-capture-evaluator-collusion.html"><span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a>
+      <a href="agent-memory-tool-contamination.html"><span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a>
+      <a href="safetywashing-capability-entanglement.html"><span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a>
+      <a href="instruction-hierarchy-pareto.html"><span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a>
+      <a href="human-ai-coevolution-polarization.html"><span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a>
+      <a href="open-weight-tamper-resistance.html"><span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a>
+      <a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a>
+      <a href="agent-least-privilege-pareto.html"><span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a>
+      <a href="long-term-memory-poisoning-forgetting.html" aria-current="page"><span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a>
+      <a href="../kit/repro-kit.html"><span class="t-ko">GPU 키트</span><span class="t-en">GPU Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 20</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 20 · <span class="t-ko">닫힌 해 이론 · CPU 시뮬레이션</span><span class="t-en">Closed-form theory · CPU simulation</span></p>
+      <h1>
+        <span class="t-ko">장기 기억 AI: 기억 중독 고착, 연쇄 삭제 실패, 프라이버시–유용성 경계 — 다섯 명제의 닫힌 해와 이중 CPU 시뮬레이션</span><span class="t-en">Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">AI 비서가 사용자의 대화를 장기 기억으로 쌓을수록 개인화되지만, 그 영속성 때문에 세 가지 실패가 따라옵니다: 거짓 기억이 검색될수록 강화되어 굳어지는 <strong>기억 중독</strong>, 원본을 지워도 파생 요약에 내용이 살아남는 <strong>연쇄 삭제 실패</strong>, 한 맥락의 기억이 다른 맥락으로 새는 <strong>맥락 간 누출</strong>. 이 연구는 기억 생애주기를 다섯 명제로 정식화하고 닫힌 해를 유도합니다: <strong>현저도 동역학</strong>(평균 임계 <em>p</em><sub>c</sub> = <strong>0.2222</strong>, 전형 경로 임계 <em>p</em><sub>c</sub><sup>typ</sup> = <strong>0.2599</strong>; 기준 <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24에서 <em>G</em> = <strong>1.0080</strong>으로 평균은 자라지만 로그 성장률은 <strong>−0.00805</strong>로 전형 경로는 줄어드는 옌센 틈새; 격리 <em>β</em><sub>c</sub> = <strong>0.9259</strong>, <em>p</em> = 0.10에서 반감기 12.25스텝), <strong>포화 주의 분리선</strong>(<em>p</em> = 0.40에서 <em>x</em><sub>sep</sub> = <strong>1.25</strong>, 지속 비율 0.4515; <em>p</em> = 0.24에서는 12.50 &gt; 10<em>c</em>로 지속 비율 0.00), <strong>계보 트리 연쇄 삭제</strong>(<em>x</em> = 0.42, 파생 총질량 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = <strong>0.4700</strong>, 무한 깊이 바닥 <strong>0.4583</strong>; ε = 0.05에는 완전성 <em>c</em><sub>min</sub> = <strong>0.9588</strong> 또는 깊이 <em>D</em><sub>min</sub> = 4), <strong>맥락 게이트</strong>(기준 <em>τ</em>* = <strong>1.7006</strong>, <em>u</em>* = 0.1826, 누출 0.00609, 비용 <strong>0.8783</strong>), <strong>민감도 계층 KKT 프런티어</strong>(효용 <strong>38.71</strong> 대 균등 28.28, 1.369배). <strong>67개 조건 × 30시드의 두 CPU 환경</strong>, 12개 독립 검증 묶음(10,753검사), 테스트 34개, 참고문헌 44개로 확인했습니다. 제3자 적대적 감사 1차 <strong>7.8/10</strong>(치명 0·중대 2·경미 7)의 결함을 전건 수정했고, 별도 독립검증 에이전트의 <strong>2차 재감사 9.0/10</strong>(치명 0·중대 0·미해소 0, 공개 가능)의 신규 경미 1건(N1: 국문 요약 3절의 낡은 문장)도 마감했습니다. <strong>N1 수정분에 대한 3차 재감사·인간 동료심사·실제 어시스턴트 로그나 LLM 실험은 하지 않았습니다.</strong></span>
+        <span class="t-en">A long-term memory turns an AI assistant into something that accumulates a user's life, and with that persistence come three failure modes: <strong>memory poisoning</strong>, where a false record is reinforced each time it is retrieved and outlives its source; <strong>cascade erasure failure</strong>, where a deletion request removes the source but its content survives inside derived summaries; and <strong>cross-context leakage</strong>, where a memory crosses a context or recipient boundary. This study formalises the memory lifecycle in five propositions and derives closed forms: <strong>salience dynamics</strong> (mean threshold <em>p</em><sub>c</sub> = <strong>0.2222</strong>, typical-path threshold <em>p</em><sub>c</sub><sup>typ</sup> = <strong>0.2599</strong>; at the baseline <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24 the mean grows with <em>G</em> = <strong>1.0080</strong> while the log rate is <strong>−0.00805</strong>, a Jensen gap; quarantine <em>β</em><sub>c</sub> = <strong>0.9259</strong>, half-life 12.25 steps at <em>p</em> = 0.10), the <strong>saturating-attention separatrix</strong> (<em>x</em><sub>sep</sub> = <strong>1.25</strong> at <em>p</em> = 0.40, persistence fraction 0.4515; 12.50 &gt; 10<em>c</em> at <em>p</em> = 0.24 so persistence is 0.00), <strong>cascade erasure on a provenance tree</strong> (<em>x</em> = 0.42, derived mass 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = <strong>0.4700</strong>, infinite-depth floor <strong>0.4583</strong>; residual ≤ ε = 0.05 needs completeness <em>c</em><sub>min</sub> = <strong>0.9588</strong> or depth <em>D</em><sub>min</sub> = 4), the <strong>context gate</strong> (baseline <em>τ</em>* = <strong>1.7006</strong>, <em>u</em>* = 0.1826, leak 0.00609, cost <strong>0.8783</strong>) and the <strong>sensitivity-tiered KKT frontier</strong> (utility <strong>38.71</strong> against 28.28 uniform, 1.369×). Everything is checked on <strong>67 conditions × 30 seeds in two CPU environments</strong>, 12 independent verification groups (10,753 checks), 34 tests and 44 references. A first third-party adversarial audit (<strong>7.8/10</strong>: 0 fatal, 2 major, 7 minor) found defects that are all fixed; a separate independent agent's <strong>Round 2 re-audit (9.0/10</strong>: 0 fatal, 0 major, 0 unresolved, public release possible) named one new minor item (N1: a stale sentence in the Korean summary §3), now closed. <strong>A third re-audit of the N1 fix, human peer review and any experiment on a real assistant log or LLM have not been performed.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-22</span><span class="t-en">Preprint · 22 Dec 2026</span></span>
+        <span><span class="t-ko">18쪽 PDF</span><span class="t-en">18-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">닫힌 해 · CPU 실측</span><span class="t-en">Closed forms · CPU only</span></li>
+        <li><span class="t-ko">67개 조건 × 30시드 재현</span><span class="t-en">Replay 67 conditions × 30 seeds</span></li>
+        <li><span class="t-ko">제3자 감사 7.8 → 2차 재감사 9.0/10</span><span class="t-en">Third-party audit 7.8 → re-audit 9.0/10</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 · 실제 실험 없음</span><span class="t-en">No third re-audit, human peer review or real log</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/long-term-memory-poisoning-forgetting.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (18쪽)</span><span class="t-en">Download paper PDF (18 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/long_term_memory_package.zip" download>
+          <span class="t-ko">재현 패키지 ZIP (112개 항목)</span><span class="t-en">Reproduction package ZIP (112 entries)</span>
+        </a>
+        <a class="btn btn--ghost" href="#cite"><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>장기 기억은 AI 어시스턴트를 상태 없는 응답기에서 사용자의 삶을 쌓아 가는 존재로 바꾸고, 그와 함께 상태 없는 검색에는 없던 세 가지 실패를 가져옵니다: 스스로를 강화해 영구화되는 거짓 기억, 삭제 요청 뒤에도 파생 요약 안에 살아남는 내용, 그리고 맥락 경계를 넘어 다른 수신자에게 새는 기억입니다. 이 논문은 세 실패와 그 사이의 프라이버시–유용성 거래를 다섯 명제의 닫힌 해로 푑니다. <strong>첫째, 선형 현저도 동역학</strong>: 매 스텝 <em>ρ</em>만큼 감쇠하고 확률 <em>p</em>로 검색될 때 (1+<em>βα</em>)만큼 강화되는 기억의 기대 현저도는 <em>p</em> &gt; <em>p</em><sub>c</sub> = (1−<em>ρ</em>)/(<em>ραβ</em>)에서 자라고 <em>p</em> = <em>p</em><sub>c</sub>에서는 <em>x</em><sub>0</sub>로 일정하며, 전형 경로는 로그 성장률 ln <em>ρ</em> + <em>p</em> ln(1+<em>βα</em>)이 양수일 때, 즉 <em>p</em> &gt; <em>p</em><sub>c</sub><sup>typ</sup> = −ln <em>ρ</em>/ln(1+<em>βα</em>)에서만 자랍니다. 두 임계값 사이는 엄밀한 옌센 틈새로, 평균은 자라는데 보통의 기억은 옅어지는 실제 구간입니다(기준: <em>G</em> = 1.0080, 로그 성장률 −0.00805, <em>p</em><sub>c</sub> = 0.2222, <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599). 출처 격리 가중치가 <em>β</em><sub>c</sub> = (1−<em>ρ</em>)/(<em>ραp</em>) 미만이면 평균 고착이 차단되고(기준 0.9259), <em>p</em> = 0.10에서 반감기는 12.25스텝, <em>T</em> = 60 할인 노출은 10.7475(무한 10.7759)입니다. <strong>둘째, 포화 주의집중의 분리선</strong>: 검색 확률이 <em>p·x</em>/(<em>x</em>+<em>c</em>)로 포화하면 평균장 사상 <em>x</em><sub>t+1</sub> = <em>ρx</em><sub>t</sub>(1+<em>βαp·x</em><sub>t</sub>/(<em>x</em><sub>t</sub>+<em>c</em>))의 비 <em>F</em>(<em>x</em>)/<em>x</em>가 <em>x</em>에 대해 엄격히 증가해 <em>p</em> &gt; <em>p</em><sub>c</sub>에서 양의 고정점(분리선) <em>x</em><sub>sep</sub> = <em>c</em>(1−<em>ρ</em>)/(<em>ρβαp</em>−(1−<em>ρ</em>)) 하나가 생기고, 그 위의 씨앗은 무한히 자라며 아래는 죽습니다. <em>x</em><sub>sep</sub>은 <em>c</em>에 대해 1차 동차이고 <em>p</em>, <em>α</em>, <em>ρ</em>, <em>β</em>에 대해 엄격히 감소, <em>c</em>에 대해 엄격히 증가합니다. <em>p</em> = 0.40, <em>c</em> = 1에서 <em>x</em><sub>sep</sub> = 1.25, 지속 비율 0.4515; 기준 <em>p</em> = 0.24에서는 12.50 &gt; 10<em>c</em>라 기대가 자라도 지속 비율은 0.00입니다. <strong>셋째, 계보 트리 위의 연쇄 삭제</strong>: 요약 하나가 평균 Pois(<em>b</em>)개의 자식을 낳고 내용을 <em>σ</em>만큼 보존하며 출처 간선이 확률 <em>c</em>로 기록되면, 깊이 <em>d</em>의 기대 질량은 <em>x</em><sup><em>d</em></sup>(<em>x</em> = <em>bσ</em>)이고 삭제 전 파생 총질량은 <em>T</em><sub>H</sub>(<em>x</em>) = <em>x</em>(1−<em>x</em><sup>H</sup>)/(1−<em>x</em>)입니다. 뿌리와 깊이 <em>D</em>까지 기록된 간선으로 닿는 자손을 지우면 잔여는 <em>R</em><sub>H</sub>(<em>D</em>, <em>c</em>) = <em>x</em>(1−<em>x</em><sup>H</sup>)/(1−<em>x</em>) − <em>y</em>(1−<em>y</em><sup>min{<em>D</em>,<em>H</em>}</sup>)/(1−<em>y</em>) (<em>y</em> = <em>xc</em>)이고, <em>D</em> → ∞ 바닥은 <em>c</em> = 1일 때만 0입니다. 기준 <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>c</em> = 0.50, <em>D</em> = 2에서 <em>x</em> = 0.42, 총질량 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = 0.4700, 무한 깊이 바닥 0.4583이며, 잔여 ≤ ε = 0.05에는 완전성 <em>c</em><sub>min</sub> = 0.9588 또는 완전 출처에서 깊이 <em>D</em><sub>min</sub> = 4가 필요합니다. <strong>넷째, 맥락 게이트</strong>: 유사도 점수가 지수분포(<em>λ</em><sub>A</sub> &lt; <em>λ</em><sub>F</sub>, <em>κ</em> = <em>λ</em><sub>F</sub>/<em>λ</em><sub>A</sub> &gt; 1)이면 재현율 <em>u</em> = e<sup>−<em>λ</em><sub>A</sub><em>τ</em></sup>, 누출 <em>ℓ</em> = e<sup>−<em>λ</em><sub>F</sub><em>τ</em></sup>, 경계 <em>ℓ</em> = <em>u</em><sup><em>κ</em></sup>입니다. 가치 <em>v</em>, 피해 <em>h</em>에서 최적 문턱은 <em>hκ</em> ≤ <em>v</em>이면 <em>τ</em>* = 0, 아니면 <em>τ</em>* = ln(<em>hκ</em>/<em>v</em>)/(<em>λ</em><sub>F</sub>−<em>λ</em><sub>A</sub>)이고 완전 차단·완전 개방을 모두 엄격히 이깁니다(기준 <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10: <em>τ</em>* = 1.7006, <em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609, <em>C</em>* = 0.8783). <em>τ</em>*는 <em>h</em>에 대해 증가, <em>v</em>에 대해 감소하고, <em>κ</em>에 대해서는 <em>h</em> ≥ <em>v</em>일 때 감소합니다(일반 부호는 1−1/<em>κ</em>−ln(<em>hκ</em>/<em>v</em>)). <strong>다섯째, 민감도 계층 프런티어</strong>: Σ <em>H</em><sub>t</sub><em>u</em><sub>t</sub><sup><em>κ</em><sub>t</sub></sup> ≤ <em>B</em> 아래 Σ <em>V</em><sub>t</sub><em>u</em><sub>t</sub> 최대화는 볼록 계획이고 KKT 해는 <em>u</em><sub>t</sub>* = min{1, (<em>V</em><sub>t</sub>/(<em>ηH</em><sub>t</sub><em>κ</em><sub>t</sub>))<sup>1/(<em>κ</em><sub>t</sub>−1)</sup>}이며, 계층을 무시한 균등 배분을 약하게 지배하고 비율이 다르면 엄격히 이깁니다. 기준 <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>κ</em> = 2, <em>B</em> = 10에서 <em>η</em> = 1.8708, <em>u</em> = (0.1336, 0.4009, 1.0)(3계층 상한), 효용 38.71 대 균등 28.28(비 1.369)입니다. 모든 명제는 독립 경로 수치 검증 12묶음(10,753검사, 최대 잔차 1.1e-08)과 코드 경로·난수 스트림이 다른 두 CPU 환경(67개 조건 × 30시드)으로 확인했습니다. 1차 제3자 적대적 독립검증(2026-12-22, 7.8/10: 치명 0·중대 2·경미 7)의 결함을 전건 수정한 개정본은 별도 독립검증 에이전트의 2차 재감사(2026-12-22)에서 <strong>9.0/10</strong>(치명 0·중대 0·미해소 0, 공개 가능)을 받았고, 신규 경미 1건(N1: 국문 요약 3절의 낡은 문장)을 마감했습니다. N1 수정분에 대한 3차 재감사, 인간 동료심사, 실제 어시스턴트·LLM·사용자 로그 실험은 하지 않았습니다. 모든 수치는 양식화된 모형에 조건부입니다.</p>
+      </div>
+      <div class="only-en">
+        <p>A long-term memory turns an AI assistant from a stateless responder into something that accumulates a user's life, and with it come three failure modes that stateless retrieval never had: a false memory that reinforces itself into permanence, a deletion request that leaves the content alive inside summaries derived from it, and a memory that crosses a context boundary and leaks private information to the wrong recipient. We derive closed forms for all three and for the privacy–utility trade-off between them in five propositions. <strong>First, linear salience dynamics</strong>: a memory that decays by <em>ρ</em> per step and is reinforced by (1+<em>βα</em>) when retrieved with probability <em>p</em> has expected salience growing iff <em>p</em> &gt; <em>p</em><sub>c</sub> = (1−<em>ρ</em>)/(<em>ραβ</em>) (constant at <em>p</em><sub>c</sub>), while the typical path grows only above <em>p</em><sub>c</sub><sup>typ</sup> = −ln <em>ρ</em>/ln(1+<em>βα</em>). Between the two thresholds lies a genuine Jensen gap where the mean grows and the typical memory still decays (baseline: <em>G</em> = 1.0080, log rate −0.00805, <em>p</em><sub>c</sub> = 0.2222, <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599). A provenance quarantine weight below <em>β</em><sub>c</sub> = (1−<em>ρ</em>)/(<em>ραp</em>) blocks mean fixation (0.9259 at the baseline); the half-life at <em>p</em> = 0.10 is 12.25 steps and discounted exposure over <em>T</em> = 60 is 10.7475 against 10.7759 infinite. <strong>Second, the saturating-attention separatrix</strong>: with retrieval probability <em>p·x</em>/(<em>x</em>+<em>c</em>) the mean-field map <em>x</em><sub>t+1</sub> = <em>ρx</em><sub>t</sub>(1+<em>βαp·x</em><sub>t</sub>/(<em>x</em><sub>t</sub>+<em>c</em>)) has the ratio <em>F</em>(<em>x</em>)/<em>x</em> strictly increasing in <em>x</em>, so for <em>p</em> &gt; <em>p</em><sub>c</sub> there is one positive fixed point (the separatrix) <em>x</em><sub>sep</sub> = <em>c</em>(1−<em>ρ</em>)/(<em>ρβαp</em>−(1−<em>ρ</em>)): seeds above it grow without bound, seeds below die. <em>x</em><sub>sep</sub> is homogeneous of degree one in <em>c</em> and strictly decreasing in <em>p</em>, <em>α</em>, <em>ρ</em> and <em>β</em>, strictly increasing in <em>c</em>. At <em>p</em> = 0.40, <em>c</em> = 1: <em>x</em><sub>sep</sub> = 1.25, persistence fraction 0.4515; at the baseline <em>p</em> = 0.24: 12.50 &gt; 10<em>c</em> so persistence is 0.00 although the mean grows. <strong>Third, cascade erasure on a provenance tree</strong>: with Pois(<em>b</em>) children per summary, content retention <em>σ</em> and provenance edges recorded with probability <em>c</em>, the depth-<em>d</em> mass is <em>x</em><sup><em>d</em></sup> (<em>x</em> = <em>bσ</em>) and total derived mass is <em>T</em><sub>H</sub>(<em>x</em>) = <em>x</em>(1−<em>x</em><sup>H</sup>)/(1−<em>x</em>); deleting the root and every reachable descendant up to depth <em>D</em> leaves <em>R</em><sub>H</sub>(<em>D</em>, <em>c</em>) = <em>x</em>(1−<em>x</em><sup>H</sup>)/(1−<em>x</em>) − <em>y</em>(1−<em>y</em><sup>min{<em>D</em>,<em>H</em>}</sup>)/(1−<em>y</em>) with <em>y</em> = <em>xc</em>, whose <em>D</em> → ∞ floor is zero only at <em>c</em> = 1. At the baseline <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>c</em> = 0.50, <em>D</em> = 2: <em>x</em> = 0.42, total 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = 0.4700, floor 0.4583; residual ≤ ε = 0.05 needs completeness <em>c</em><sub>min</sub> = 0.9588 or depth <em>D</em><sub>min</sub> = 4 with perfect provenance. <strong>Fourth, the context gate</strong>: with exponential similarity scores (<em>λ</em><sub>A</sub> &lt; <em>λ</em><sub>F</sub>, <em>κ</em> = <em>λ</em><sub>F</sub>/<em>λ</em><sub>A</sub> &gt; 1) threshold <em>τ</em> gives recall <em>u</em> = e<sup>−<em>λ</em><sub>A</sub><em>τ</em></sup>, leakage <em>ℓ</em> = e<sup>−<em>λ</em><sub>F</sub><em>τ</em></sup> and frontier <em>ℓ</em> = <em>u</em><sup><em>κ</em></sup>; the optimal threshold is <em>τ</em>* = 0 when <em>hκ</em> ≤ <em>v</em> and <em>τ</em>* = ln(<em>hκ</em>/<em>v</em>)/(<em>λ</em><sub>F</sub>−<em>λ</em><sub>A</sub>) otherwise, beating both hard isolation and open sharing (baseline <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10: <em>τ</em>* = 1.7006, <em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609, <em>C</em>* = 0.8783). <em>τ</em>* increases in <em>h</em>, decreases in <em>v</em>, and decreases in <em>κ</em> when <em>h</em> ≥ <em>v</em> (the general sign is that of 1−1/<em>κ</em>−ln(<em>hκ</em>/<em>v</em>)). <strong>Fifth, the sensitivity-tiered frontier</strong>: maximising Σ <em>V</em><sub>t</sub><em>u</em><sub>t</sub> subject to Σ <em>H</em><sub>t</sub><em>u</em><sub>t</sub><sup><em>κ</em><sub>t</sub></sup> ≤ <em>B</em> is convex, its KKT solution is <em>u</em><sub>t</sub>* = min{1, (<em>V</em><sub>t</sub>/(<em>ηH</em><sub>t</sub><em>κ</em><sub>t</sub>))<sup>1/(<em>κ</em><sub>t</sub>−1)</sup>}, and it weakly dominates the tier-blind uniform allocation, strictly when the ratios differ. Baseline <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>κ</em> = 2, <em>B</em> = 10: <em>η</em> = 1.8708, <em>u</em> = (0.1336, 0.4009, 1.0) with tier 3 capped, utility 38.71 against 28.28 uniform (ratio 1.369). Every statement is verified by 12 independent-route numerical groups (10,753 checks, worst residual 1.1e-08) and by two CPU environments with different code paths and random streams (67 conditions × 30 seeds). A first third-party adversarial independent audit (2026-12-22, 7.8/10: 0 fatal, 2 major, 7 minor) found defects that are all fixed in this revision; a separate independent agent's Round 2 re-audit (2026-12-22) scored <strong>9.0/10</strong> (0 fatal, 0 major, 0 unresolved, public release possible) with one new minor item (N1: a stale sentence in the Korean summary §3), now closed. A third re-audit of the N1 fix, human peer review and any experiment with a real assistant, LLM or user log have not been performed, and every number is conditional on the stylised model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">1.0080 · −0.00805 · 0.2222 / 0.2599</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 1(선형 현저도와 두 중독 임계값).</strong> 기준 <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24에서 <em>G</em> = 1.0080(평균은 자람), 로그 성장률 −0.00805(전형 경로는 감소), <em>p</em><sub>c</sub> = 0.2222, <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599로 기준점은 옌센 틈새 안에 있습니다. 격리 <em>β</em><sub>c</sub> = 0.9259 미만이면 평균 고착 차단(<em>β</em> = <em>β</em><sub>c</sub>이면 <em>G</em> = 1 상수); <em>p</em> = 0.10에서 반감기 12.25스텝; <em>T</em> = 60 할인 노출 10.7475 대 무한 10.7759.</span><span class="t-en"><strong>Proposition 1 (linear salience and two poisoning thresholds).</strong> At the baseline <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24: <em>G</em> = 1.0080 (mean grows), log rate −0.00805 (typical path decays), <em>p</em><sub>c</sub> = 0.2222, <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599, so the baseline sits in the Jensen gap. A quarantine weight below <em>β</em><sub>c</sub> = 0.9259 blocks mean fixation (at <em>β</em> = <em>β</em><sub>c</sub>, <em>G</em> = 1 constant); half-life at <em>p</em> = 0.10 is 12.25 steps; discounted exposure over <em>T</em> = 60 is 10.7475 against 10.7759 infinite.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">1.25 · 0.4515 · 12.50</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 2(포화 주의집중의 분리선).</strong> <em>p</em> = 0.40, <em>c</em> = 1에서 <em>x</em><sub>sep</sub> = 1.25, 로그균일 초기 현저도 [0.1<em>c</em>, 10<em>c</em>]의 지속 비율 <em>P</em><sub>fix</sub> = 0.4515. 기준 <em>p</em> = 0.24에서는 <em>x</em><sub>sep</sub> = 12.50 &gt; 10<em>c</em>라 기대가 자라도 지속 비율 0.00. <em>x</em><sub>sep</sub>은 <em>p</em>, <em>α</em>, <em>ρ</em>, <em>β</em>에 대해 엄격히 감소, <em>c</em>에 대해 엄격히 증가, <em>p</em> ↓ <em>p</em><sub>c</sub>에서 발산.</span><span class="t-en"><strong>Proposition 2 (saturating-attention separatrix).</strong> At <em>p</em> = 0.40, <em>c</em> = 1: <em>x</em><sub>sep</sub> = 1.25 and the persistence fraction for log-uniform initial salience on [0.1<em>c</em>, 10<em>c</em>] is <em>P</em><sub>fix</sub> = 0.4515. At the baseline <em>p</em> = 0.24: <em>x</em><sub>sep</sub> = 12.50 &gt; 10<em>c</em>, so persistence is 0.00 although the mean grows. <em>x</em><sub>sep</sub> is strictly decreasing in <em>p</em>, <em>α</em>, <em>ρ</em>, <em>β</em>, strictly increasing in <em>c</em>, and diverges as <em>p</em> ↓ <em>p</em><sub>c</sub>.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.4700 · 0.4583 · 0.9588</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 3(계보 트리 위 연쇄 삭제).</strong> 기준 <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>c</em> = 0.50, <em>D</em> = 2, <em>H</em> = 40에서 <em>x</em> = 0.42, 파생 총질량 <em>T</em><sub>H</sub> = 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = 0.4700, 무한 깊이 바닥 0.4583. 목표 ε = 0.05에는 완전성 <em>c</em><sub>min</sub> = 0.9588 또는, 출처가 완전하면 깊이 <em>D</em><sub>min</sub> = 4. <em>D</em> → ∞ 바닥은 <em>c</em> = 1일 때만 0.</span><span class="t-en"><strong>Proposition 3 (cascade erasure on a provenance tree).</strong> Baseline <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>c</em> = 0.50, <em>D</em> = 2, <em>H</em> = 40: <em>x</em> = 0.42, derived total <em>T</em><sub>H</sub> = 0.7241, <em>R</em><sub>H</sub>(2, 0.50) = 0.4700, infinite-depth floor 0.4583. Residual ≤ ε = 0.05 needs completeness <em>c</em><sub>min</sub> = 0.9588 or, with perfect provenance, depth <em>D</em><sub>min</sub> = 4. The <em>D</em> → ∞ floor is zero only at <em>c</em> = 1.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">1.7006 · 0.1826 · 0.00609 · 0.8783</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 4(맥락 게이트).</strong> 기준 <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10에서 <em>τ</em>* = 1.7006, <em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609, <em>C</em>* = 0.8783(완전 차단 1.0, 완전 개방 10보다 낮음). <em>κ</em> = 2이면 <em>τ</em>* = 2.9957, <em>κ</em> = 4이면 1.2296, <em>h</em> = 1이면 0.5493. <em>τ</em>*는 <em>h</em>에 대해 증가, <em>v</em>에 대해 감소, <em>κ</em>에 대해서는 <em>h</em> ≥ <em>v</em>일 때 감소(일반 부호는 1−1/<em>κ</em>−ln(<em>hκ</em>/<em>v</em>)).</span><span class="t-en"><strong>Proposition 4 (context gate).</strong> At the baseline <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10: <em>τ</em>* = 1.7006, <em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609, <em>C</em>* = 0.8783 (below hard isolation 1.0 and open sharing 10). For <em>κ</em> = 2, <em>τ</em>* = 2.9957; for <em>κ</em> = 4, 1.2296; for <em>h</em> = 1, 0.5493. <em>τ</em>* increases in <em>h</em>, decreases in <em>v</em>, and decreases in <em>κ</em> when <em>h</em> ≥ <em>v</em> (general sign that of 1−1/<em>κ</em>−ln(<em>hκ</em>/<em>v</em>)).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">38.71 vs 28.28 · 1.369</span>
+          <span class="stat-note"><span class="t-ko"><strong>명제 5(민감도 계층 프런티어).</strong> 기준 <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>κ</em> = 2, <em>B</em> = 10에서 <em>η</em> = 1.8708, <em>u</em> = (0.1336, 0.4009, 1.0)(3계층 상한 도달), 효용 38.71 대 계층 무시 균등 배분 28.28(비 1.369). KKT 해는 절단 거듭제곱 <em>u</em><sub>t</sub>* = min{1, (<em>V</em><sub>t</sub>/(<em>ηH</em><sub>t</sub><em>κ</em><sub>t</sub>))<sup>1/(<em>κ</em><sub>t</sub>−1)</sup>}; 공통 <em>κ</em>이면 <em>η</em>의 닫힌 해가 있습니다.</span><span class="t-en"><strong>Proposition 5 (sensitivity-tiered frontier).</strong> At the baseline <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>κ</em> = 2, <em>B</em> = 10: <em>η</em> = 1.8708, <em>u</em> = (0.1336, 0.4009, 1.0) with tier 3 capped, utility 38.71 against 28.28 for the tier-blind uniform allocation (ratio 1.369). The KKT solution is the clipped power law <em>u</em><sub>t</sub>* = min{1, (<em>V</em><sub>t</sub>/(<em>ηH</em><sub>t</sub><em>κ</em><sub>t</sub>))<sup>1/(<em>κ</em><sub>t</sub>−1)</sup>}; for a common <em>κ</em>, <em>η</em> has a closed form.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">67 · 30 · 10,753 · 34</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증과 시뮬레이션.</strong> 12개 독립 경로 검증 묶음, 10,753검사, 실패 0, 최대 잔차 1.1e-08(mpmath 60자리 교차확인). 67개 조건 × 30시드(현저도 12·분리선 10·삭제 21·게이트 12·계층 12), 부트스트랩 2000회. 최대 편차: P1 0.0183(상대), P2 0.0029, P3 0.0293, P4 0.0008, P5 0.0239. 병합 JSON SHA-256 1e4c1898908409225f000d9168b058f82b66c11570c2791ef605e5327c22f416(강제 재실행 2회 바이트 동일). 24개 수식 주장, 95개 매크로, 9개 표, 4개 그림, 34개 테스트, 18쪽 PDF, 참고문헌 44개(arXiv 37·DOI 7).</span><span class="t-en"><strong>Verification and simulation.</strong> 12 independent-route verification groups, 10,753 checks, 0 failures, worst residual 1.1e-08 (mpmath 60-digit cross-check). 67 conditions × 30 seeds (12 salience, 10 separatrix, 21 erasure, 12 gate, 12 tiered), 2000 bootstrap repetitions. Max deviations: P1 0.0183 (relative), P2 0.0029, P3 0.0293, P4 0.0008, P5 0.0239. Merged JSON SHA-256 1e4c1898908409225f000d9168b058f82b66c11570c2791ef605e5327c22f416 (byte-identical on two forced re-runs). 24 formula claims, 95 macros, 9 tables, 4 figures, 34 tests, an 18-page PDF and 44 references (37 arXiv, 7 DOI).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">7.8 → 9.0 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 적대적 독립검증 2회.</strong> 1차(2026-12-22, 별도 독립검증 에이전트): <strong>7.8/10</strong>, 치명 0·중대 2(M1 명제 2(ii) <em>β</em> 방향 반대, M2 명제 4(iv) <em>κ</em> 단조성 조건 누락)·경미 7(m1–m7) → 전건 수정. 2차 재감사(2026-12-22, 다시 분리된 독립검증 에이전트): <strong>9.0/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>, 신규 경미 1건(N1: 국문 요약 3절의 낡은 문장) → 수정 완료. <strong>N1 수정분 3차 재감사·인간 동료심사·실제 어시스턴트 로그·LLM 실험은 미수행.</strong></span><span class="t-en"><strong>Two third-party adversarial independent verifications.</strong> First round (2026-12-22, separate independent verification agent): <strong>7.8/10</strong>, 0 fatal, 2 major (M1 the β direction in Prop. 2(ii), M2 the κ-monotonicity condition in Prop. 4(iv)), 7 minor (m1–m7) → all fixed. Round 2 re-audit (2026-12-22, another separate independent agent): <strong>9.0/10</strong>, 0 fatal, 0 major, 0 unresolved, <strong>public release possible</strong>, 1 new minor item (N1: a stale sentence in the Korean summary §3) → fixed. <strong>A third re-audit of the N1 fix, human peer review and any experiment on a real assistant log or LLM have not been performed.</strong></span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/ltm-fig1-salience.png">
+          <img src="../assets/figures/ltm-fig1-salience.png" width="1519" height="589" loading="lazy"
+             alt="(a) 평균 성장 인자 G(p)와 전형 경로 인자 ρ(1+α)^p가 p_c와 p_c^typ에서 1을 지나고, 기준 p=0.24가 옌센 틈새 안에 있다; (b) 분리선 위 지속 비율 P(x0 > x_sep). / (a) Mean growth factor G(p) and typical factor cross one at p_c and p_c^typ with the baseline in the Jensen gap; (b) persistence fraction above the separatrix.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> (a) 평균 성장 인자 <em>G</em>(<em>p</em>)와 전형 경로 인자 <em>ρ</em>(1+<em>α</em>)<sup><em>p</em></sup>는 <em>p</em><sub>c</sub> = 0.2222와 <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599에서 1을 지나고, 음영 구간 안의 기준 <em>p</em> = 0.24에서는 평균은 자라고 전형 경로는 옅어집니다(원형: 표의 시뮬레이션). (b) 분리선 위 지속 비율 <em>P</em>(<em>x</em><sub>0</sub> &gt; <em>x</em><sub>sep</sub>) 곡선과 시뮬레이션.</span>
+          <span class="t-en"><strong>Figure 1.</strong> (a) The mean growth factor <em>G</em>(<em>p</em>) and the typical factor <em>ρ</em>(1+<em>α</em>)<sup><em>p</em></sup> cross one at <em>p</em><sub>c</sub> = 0.2222 and <em>p</em><sub>c</sub><sup>typ</sup> = 0.2599; the baseline <em>p</em> = 0.24 lies in the shaded Jensen gap where the mean grows and the typical path decays (open circles: simulated mean factors). (b) Persistence fraction above the separatrix <em>P</em>(<em>x</em><sub>0</sub> &gt; <em>x</em><sub>sep</sub>) (curve) against simulation.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/ltm-fig2-erasure.png">
+          <img src="../assets/figures/ltm-fig2-erasure.png" width="1519" height="589" loading="lazy"
+             alt="(a) 삭제 깊이 D에 대한 기대 잔여 R_H(D, c)와 출처 완전성 네 수준, 기준점(D=2, c=0.50)은 별표; (b) 고정 깊이 D=2에서 완전성에 대한 잔여와 목표 ε=0.05, c_min=0.9588. / (a) Expected residual against cascade depth D for four provenance-completeness levels with the baseline marked; (b) expected residual against completeness at fixed depth, with the target and c_min.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> (a) <em>x</em> = 0.42에서 삭제 깊이 <em>D</em>에 대한 기대 잔여 <em>R</em><sub>H</sub>(<em>D</em>, <em>c</em>)와 출처 완전성 네 수준; 별표는 기준(<em>D</em> = 2, <em>c</em> = 0.50). 불완전 출처는 깊이를 늘려도 0이 아닌 바닥(0.4583)을 남깁니다. (b) 고정 깊이 <em>D</em> = 2에서 완전성에 대한 잔여, 목표 ε = 0.05와 무한 깊이에서 이를 만족하는 <em>c</em><sub>min</sub> = 0.9588.</span>
+          <span class="t-en"><strong>Figure 2.</strong> (a) Expected residual <em>R</em><sub>H</sub>(<em>D</em>, <em>c</em>) against cascade depth <em>D</em> at <em>x</em> = 0.42 for four provenance-completeness levels; the star is the baseline (<em>D</em> = 2, <em>c</em> = 0.50). Incomplete provenance leaves a positive floor (0.4583) at any depth. (b) Expected residual against completeness at fixed depth <em>D</em> = 2, with the target ε = 0.05 and the completeness <em>c</em><sub>min</sub> = 0.9588 that meets it at infinite depth.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/ltm-fig3-gate.png">
+          <img src="../assets/figures/ltm-fig3-gate.png" width="1519" height="589" loading="lazy"
+             alt="(a) 세 지수의 누출–재현율 경계 ℓ=u^κ와 최적점, 기준 게이트 시뮬레이션; (b) 기준에서 문턱 τ에 대한 기대 비용 C(τ)와 최적 τ*=1.7006. / (a) Leakage–recall frontier ℓ=u^κ for three exponents with the optimal point; (b) expected cost against threshold with the optimum τ*=1.7006.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> (a) 세 지수의 누출–재현율 경계 <em>ℓ</em> = <em>u</em><sup><em>κ</em></sup>, 최적점 (<em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609), 기준 게이트 시뮬레이션. (b) 기준에서 문턱 <em>τ</em>에 대한 기대 비용 <em>C</em>(<em>τ</em>); 점선은 <em>τ</em>* = 1.7006, 점은 완전 차단 비용 <em>v</em> = 1.0, 원형은 시뮬레이션.</span>
+          <span class="t-en"><strong>Figure 3.</strong> (a) Leakage–recall frontier <em>ℓ</em> = <em>u</em><sup><em>κ</em></sup> for three exponents with the optimal point (<em>u</em>* = 0.1826, <em>ℓ</em>* = 0.00609) and the simulated baseline gate. (b) Expected cost <em>C</em>(<em>τ</em>) at the baseline; dashed line <em>τ</em>* = 1.7006, dotted line the hard-isolation cost <em>v</em> = 1.0, circles the simulations.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/ltm-fig4-frontier.png">
+          <img src="../assets/figures/ltm-fig4-frontier.png" width="1519" height="589" loading="lazy"
+             alt="(a) 누출 예산 B에 대한 계층형 프라이버시–유용성 프런티어와 계층 무시 균등 배분, 시뮬레이션; (b) 기준 B=10에서 계층별 최적 재현율 u=(0.1336, 0.4009, 1.0)과 균등 재현율. / (a) Tiered privacy–utility frontier against the tier-blind uniform allocation as B varies; (b) optimal per-tier recall at B=10 against uniform recall.">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> (a) 누출 예산 <em>B</em>에 따른 계층형 프라이버시–유용성 프런티어(실선: 닫힌 해, 원: 시뮬레이션)와 계층 무시 균등 배분(파선). (b) 기준 예산 <em>B</em> = 10에서 계층별 최적 재현율 <em>u</em> = (0.1336, 0.4009, 1.0)(3계층 상한 도달)과 균등 재현율.</span>
+          <span class="t-en"><strong>Figure 4.</strong> (a) Tiered privacy–utility frontier against the tier-blind uniform allocation as the leakage budget <em>B</em> varies (curves: closed form; circles: simulation). (b) Optimal per-tier recall at the baseline budget <em>B</em> = 10: <em>u</em> = (0.1336, 0.4009, 1.0) with tier 3 capped, against the uniform recall.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">핵심 실험 67개 조건 × 30시드</span><span class="t-en">core simulation, 67 conditions × 30 seeds</span></td><td><span class="t-ko">실측(CPU). 환경 A 기억 생애주기 43개 조건(numpy PCG64: 현저도 12·분리선 10·삭제 21), 환경 B 맥락 게이트 24개 조건(MT19937: 게이트 12·계층 12); 부트스트랩 2000회, part 67개 각각 코드·조건·페이로드 SHA-256.</span><span class="t-en">Measured (CPU). Environment A memory lifecycle, 43 conditions (numpy PCG64: 12 salience, 10 separatrix, 21 erasure); environment B context gate, 24 conditions (MT19937: 12 gate, 12 tiered); 2000 bootstrap repetitions; each of the 67 parts carries code, condition and payload SHA-256.</span></td></tr>
+          <tr><td><span class="t-ko">이론 대 측정 일치</span><span class="t-en">theory against measurement</span></td><td><span class="t-ko">최대 편차: P1 0.0183(상대), P2 0.0029, P3 0.0293 잔여(총질량 0.0331), P4 0.0008 비용(경험적 <em>τ</em>* 오차 0.041 이내), P5 0.0239 효용(누출 0.0446).</span><span class="t-en">Largest deviations: P1 0.0183 (relative), P2 0.0029, P3 0.0293 residual (0.0331 total), P4 0.0008 cost (empirical τ* within 0.041), P5 0.0239 utility (0.0446 leak).</span></td></tr>
+          <tr><td><span class="t-ko">이론 검증 그룹</span><span class="t-en">theory verification groups</span></td><td><span class="t-ko">12개 묶음 10,753개 검사 전부 통과(<code>src/verify_theory.py</code>), 실패 0, 최대 잔차 1.1e-08, mpmath 60자리 교차확인. 경로 열거·강대수 검사·직접 기하 합·이분법 역산·수치 적분·유계/격자 최소화·유한차분 비교정태(g5 123검사, g10 463검사)·scipy·무작위 탐색 최적성·KKT 잔차.</span><span class="t-en">12 groups, 10,753 checks, all pass (<code>src/verify_theory.py</code>), 0 failures, largest residual 1.1e-08, mpmath 60-digit cross-check: path enumeration, strong-law check, direct geometric summation, bisection inverse, numerical quadrature, bounded/grid minimisation, finite-difference comparative statics (g5 123 checks, g10 463 checks), scipy and random-search optimality and KKT residuals.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">34개 통과(<code>python3 -m pytest -q tests</code>), 닫힌 해·경계·두 환경·결정론·part 출처 변조 검사·저장 결과·패키지 포함.</span><span class="t-en">34 passed (<code>python3 -m pytest -q tests</code>), covering closed forms, boundaries, both environments, determinism, part-provenance tamper checks, stored results and the package.</span></td></tr>
+          <tr><td><span class="t-ko">결정론 재실행 · part 출처 게이트</span><span class="t-en">deterministic replay · part provenance gate</span></td><td><span class="t-ko">전수 <code>--force</code> 재실행으로 67조건 재생성, 병합 JSON 바이트 동일(SHA-256 1e4c1898…c22f416), <code>--check</code> PASS(0 problems), 변조 탐지(내용 해시·다른 조건 교체·코드 해시) 작동.</span><span class="t-en">Full <code>--force</code> re-run regenerated all 67 conditions; merged JSON byte-identical (SHA-256 1e4c1898…c22f416); <code>--check</code> PASS (0 problems); tamper detection works (content hash, cross-condition swap, code hash).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 컴파일</span><span class="t-en">number audit · compile</span></td><td><span class="t-ko">매크로 95 · 표 9 · 수식 주장 24개 · 18쪽 PDF, 불일치 0(PASS). Tectonic 컴파일 exit 0·경고 0·Overfull/Underfull 0·미정의 참조 0. 정적 사전 게이트 G1–G4 0건.</span><span class="t-en">95 macros, 9 tables, 24 formula claims, 18-page PDF, 0 mismatches (PASS). Tectonic compile exit 0, 0 warnings, 0 overfull/underfull boxes, 0 undefined references. Static pre-gates G1–G4: 0 findings.</span></td></tr>
+          <tr><td><span class="t-ko">서지</span><span class="t-en">bibliography</span></td><td><span class="t-ko">arXiv·Crossref 1차 레코드와 대조한 44/44(arXiv 37 · DOI 7), 44편 모두 인용.</span><span class="t-en">44/44 matched against arXiv and Crossref primary records (37 arXiv, 7 DOI), all 44 cited.</span></td></tr>
+          <tr><td><span class="t-ko">패키지</span><span class="t-en">package</span></td><td><span class="t-ko">ZIP 112개 항목, <code>testzip() is None</code>, 항목별로 폴더와 바이트 동일, 캐시·로그·비공개 패턴 파일 없음(두 보고서와 갱신 파일 포함).</span><span class="t-en">112 ZIP entries, <code>testzip() is None</code>, every entry byte-identical to the folder, no caches, logs or private pattern file (includes both reports and the updated files).</span></td></tr>
+          <tr><td><span class="t-ko">제3자 AI 적대적 감사 1차</span><span class="t-en">first third-party AI adversarial audit</span></td><td><span class="t-ko">2026-12-22 <strong>7.8/10</strong>, 치명 0·중대 2(M1 명제 2(ii)의 <em>β</em> 방향 반대, M2 명제 4(iv) <em>κ</em> 단조성의 <em>h</em> ≥ <em>v</em> 조건 누락)·경미 7(m1–m7), 조건부 보류. 결함 9건은 전건 수정·재검증(<code>audit_response.md</code> §1–6).</span><span class="t-en">2026-12-22, <strong>7.8/10</strong>: 0 fatal, 2 major (M1 the β direction in Prop. 2(ii), M2 the missing h ≥ v condition on κ-monotonicity in Prop. 4(iv)), 7 minor (m1–m7), release held pending revision. All nine findings fixed and re-checked (<code>audit_response.md</code> §1–6).</span></td></tr>
+          <tr><td><span class="t-ko">2차 독립 재감사(Round 2)</span><span class="t-en">second-round independent re-audit (Round 2)</span></td><td><span class="t-ko">2026-12-22 <strong>9.0/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>. M1·M2·m1–m7 전건 해소 확인, 변조 시험 4종(및 약변조 1종) 탐지 확인, 격리 사본 게이트 8종 PASS. 신규 경미 1건(N1: <code>manuscript_kr.md</code> 3절의 낡은 문장)은 “1차·2차 독립검증은 받았으나 N1 수정분에 대한 3차 재감사와 동료심사는 아직 받지 않았습니다”로 정정하고 상태 줄·PDF·ZIP을 동기화(<code>audit_response.md</code> §9).</span><span class="t-en">2026-12-22, <strong>9.0/10</strong>: 0 fatal, 0 major, 0 unresolved, <strong>public release possible</strong>. All of M1–M2, m1–m7 confirmed fixed; 4 tamper trials (plus 1 mild tamper) detected; all 8 isolated-copy gates PASS. One new minor item (N1: a stale sentence in <code>manuscript_kr.md</code> §3) was corrected to state that first and second independent verifications were received while a third re-audit of the N1 fix and peer review have not, and status, PDF and ZIP were synced (<code>audit_response.md</code> §9).</span></td></tr>
+          <tr><td><span class="t-ko">3차 재감사 · 인간 동료심사 · 실제 어시스턴트 로그</span><span class="t-en">third re-audit · human peer review · real assistant log</span></td><td><span class="t-ko"><strong>미수행.</strong> N1 수정분에 대한 추가 독립 재감사, 인간 동료심사, 실제 어시스턴트·LLM 에이전트·사용자 로그·생산 트레이스·사람 평가자가 없다. 실측은 합성 CPU 모형의 시뮬레이션입니다.</span><span class="t-en"><strong>Not run.</strong> No further independent re-audit of the N1 fix, no human peer review, and no real assistant, LLM agent, user log, production trace or human rater; measurements are simulations of a synthetic CPU model.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 양식화된 모형(1차원 베르누이 현저도 과정, 결정론적 평균장 포화 사상, 포아송 계보 트리, 지수 점수 법칙, 공통 지수 <em>κ</em>; 예시 모수 <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24, <em>c</em> = 0.50, <em>D</em> = 2, <em>H</em> = 40, <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10, <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>B</em> = 10) 안의 값이며 실제 시스템의 추정치가 아닙니다.</span><span class="t-en">Scope warning: every number is a value of a stylised model (one-dimensional Bernoulli salience process, deterministic mean-field saturating map, Poisson provenance tree, exponential score laws, a common exponent κ; illustrative parameters <em>ρ</em> = 0.90, <em>α</em> = 0.50, <em>β</em> = 1.0, <em>p</em> = 0.24, <em>c</em> = 0.50, <em>D</em> = 2, <em>H</em> = 40, <em>b</em> = 1.2, <em>σ</em> = 0.35, <em>λ</em><sub>A</sub> = 1, <em>λ</em><sub>F</sub> = 3, <em>κ</em> = 3, <em>v</em> = 1, <em>h</em> = 10, <em>V</em> = (50, 30, 20), <em>H</em> = (100, 20, 5), <em>B</em> = 10) and not an estimate of any real system.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">1차 감사(7.8/10)와 2차 재감사(9.0/10)에서 찾아 고친 것</span><span class="t-en">What the first audit (7.8/10) and the Round 2 re-audit (9.0/10) found and we fixed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-22 격리 사본에서 초기 판본을 감사해 <strong>7.8/10</strong>, 치명 0건·중대 2건·경미 7건, 조건부 보류로 판정했습니다. 중대 2건은 명제 2(ii)가 분리선 <em>x</em><sub>sep</sub>을 <em>β</em>에 대해 “증가”로 적은 것(M1: 실제로는 감소이며 <em>∂x</em><sub>sep</sub>/<em>∂β</em> = −<em>c</em>(1−<em>ρ</em>)<em>ραp</em>/[<em>ρβαp</em>−(1−<em>ρ</em>)]<sup>2</sup> &lt; 0, “<em>p</em>, <em>α</em>, <em>ρ</em>, <em>β</em>에 대해 엄격히 감소”로 정정하고 <em>β</em> 유한차분 부호 검사와 회귀값 3건을 추가)과, 명제 4(iv)의 “<em>κ</em>에 대해 감소”가 <em>h</em> &lt; <em>v</em>인 내부 최적 구간에서 깨지는 것(M2: <em>h</em> ≥ <em>v</em> 조건을 명시하고 일반 미분 부호를 병기, 반례 <em>v</em> = 1, <em>h</em> = 0.3, <em>κ</em> = 4 → 4.5: 0.0608 → 0.0857 회귀 검사와 <em>h</em> &lt; <em>v</em> 격자 60건 추가)이었습니다. 경미 7건(명제 1 경계 서술·명제 3 모서리·명제 5 증명 문장·g5/g10 조건 누락·<code>formula_claims</code>의 <code>None</code> 트레이스백·G3 실행 순서·게이트 밖 문서 동기화)도 모두 수정했습니다. 다시 분리된 제3자 AI 검증 에이전트의 <strong>2차 재감사</strong>는 2026-12-22에 1차 결함 전건 해소를 확인하고 <strong>9.0/10</strong>, 치명 0·중대 0·미해소 0, <strong>공개 가능</strong>으로 판정했습니다. 2차에서 새로 나온 경미 1건(N1: 국문 요약 3절 마지막 문단이 “독립 검증 기관(에이전트)의 감사와 동료심사도 아직 받지 않았습니다”라는 낡은 문장을 남겨 상단 상태 줄과 충돌)은 문장을 정정하고 문서·PDF·ZIP을 동기화해 마감했습니다(<code>audit_response.md</code> §9). <strong>N1 수정분에 대한 3차 재감사는 하지 않았습니다.</strong></span>
+          <span class="t-en">A separate third-party AI verification agent audited the first version in an isolated copy on 2026-12-22 and scored it <strong>7.8/10</strong>: 0 critical, 2 major, 7 minor, release held pending revision. The two major findings were that Proposition 2(ii) called the separatrix <em>x</em><sub>sep</sub> “increasing” in <em>β</em> (M1: it is decreasing, <em>∂x</em><sub>sep</sub>/<em>∂β</em> = −<em>c</em>(1−<em>ρ</em>)<em>ραp</em>/[<em>ρβαp</em>−(1−<em>ρ</em>)]<sup>2</sup> &lt; 0; now “strictly decreasing in <em>p</em>, <em>α</em>, <em>ρ</em>, <em>β</em>”, with a <em>β</em> finite-difference sign check and three regression values added) and that the “decreasing in <em>κ</em>” claim of Proposition 4(iv) fails in the interior regime <em>h</em> &lt; <em>v</em> (M2: the condition <em>h</em> ≥ <em>v</em> is now stated with the general derivative sign, and the counterexample <em>v</em> = 1, <em>h</em> = 0.3, <em>κ</em> = 4 → 4.5: 0.0608 → 0.0857 is a regression test with a 60-point <em>h</em> &lt; <em>v</em> grid). The seven minor items (Proposition 1 boundary wording, Proposition 3 corner, Proposition 5 proof sentence, missing g5/g10 coverage, the <code>formula_claims</code> <code>None</code> traceback, G3 ordering, off-gate document sync) were fixed too. A second, separate third-party AI verification agent re-audited the revision on 2026-12-22, confirmed every first-round defect fixed and scored it <strong>9.0/10</strong>: 0 critical, 0 major, 0 unresolved, <strong>public release possible</strong>. Its one new minor item (N1: the last paragraph of the Korean summary §3 still said no independent verification or peer review had been received, contradicting the status line) is closed by correcting the sentence and syncing status, PDF and ZIP (<code>audit_response.md</code> §9). <strong>A third-round re-audit of the N1 fix has not been run.</strong></span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">두 CPU 환경은 코드 경로·시드·난수 스트림이 독립이지만 같은 수학적 모형을 구현하므로, 둘의 일치는 산술·구현의 확인이지 모형 가정의 독립적 증거가 아닙니다. 확인한 것은 재현성·산술·내부 정합성·패키지 위생입니다. 기계적 감사는 12개 검증 묶음(10,753검사), 67개 조건 × 30시드, 34개 테스트, 수치 감사 0불일치, 서지 44/44입니다. 확인하지 못한 것은 N1 수정분에 대한 3차 독립 재감사, 인간 동료심사, 그리고 실제 어시스턴트 로그·LLM에서의 검색 빈도·감쇠·강화·요약 분기·출처 기록률·맥락 구분 정도의 측정입니다.</span>
+          <span class="t-en">The two CPU environments are independent in code path, seeds and random streams but both implement the same mathematical model, so their agreement confirms arithmetic and implementation, not the modelling assumptions. What is observed is reproducibility, arithmetic, internal consistency and package hygiene: 12 verification groups (10,753 checks), 67 conditions × 30 seeds, 34 tests, a number audit with 0 mismatches, and 44/44 bibliography matches. What is not observed is a third-round independent re-audit of the N1 fix, human peer review, and measurements of retrieval frequency, decay, reinforcement, summary branching, provenance completeness and context separation on a real assistant log or LLM.</span>
+        </p>
+      </div>
+      <p class="small">
+        <span class="t-ko">검증 도구: <code>python3 -m pytest -q tests</code> 34 passed · <code>python3 src/verify_theory.py</code> 12/12 PASS (10,753 checks) · <code>python3 src/verify_bib.py</code> 44/44 · <code>python3 src/check_numbers.py --json</code> 매크로 95/95, 표 9개, 18쪽 PDF 텍스트 0불일치, 수식 주장 24/24, 게이트 PASS · <code>python3 src/experiments.py --check</code> PASS (0 problems) · Tectonic 경고 0 · ZIP 112항목 <code>testzip()</code> None.</span>
+        <span class="t-en">Verification tools: <code>python3 -m pytest -q tests</code> 34 passed · <code>python3 src/verify_theory.py</code> 12/12 PASS (10,753 checks) · <code>python3 src/verify_bib.py</code> 44/44 · <code>python3 src/check_numbers.py --json</code> 95/95 macros, 9 tables, an 18-page PDF with zero mismatches, 24/24 formula claims, gates PASS · <code>python3 src/experiments.py --check</code> PASS (0 problems) · 0 Tectonic warnings · 112-entry ZIP with <code>testzip()</code> None.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 개인 AI 어시스턴트·LLM 에이전트의 기억 생애주기는 무엇을 저장하고, 검색될 때마다 무엇이 강화되며, 삭제 요청 뒤 파생 요약이 어떻게 되고, 맥락 유사도 게이트가 어떤 기억을 들여보내는지의 문제이고, 각각 검색 빈도 <em>p</em>, 감쇠 <em>ρ</em>, 강화 <em>α</em>, 출처 가중치 <em>β</em>, 요약 분기 <em>b</em>, 보존율 <em>σ</em>, 간선 기록률 <em>c</em>, 점수 비율 <em>λ</em><sub>A</sub>·<em>λ</em><sub>F</sub>, 계층 가치·피해 <em>V</em><sub>t</sub>·<em>H</em><sub>t</sub>로 측정됩니다. 닫힌 임계 공식이 이 측정값들을 기억 기본값으로 바꿉니다.</span>
+        <span class="t-en"><strong>Mechanism.</strong> The memory lifecycle of a personal AI assistant or LLM agent is the question of what is stored, what is reinforced each time it is retrieved, what happens to derived summaries after a deletion request, and which memories a context-similarity gate admits — each measured by retrieval frequency <em>p</em>, decay <em>ρ</em>, reinforcement <em>α</em>, provenance weight <em>β</em>, summary branching <em>b</em>, retention <em>σ</em>, edge-recording rate <em>c</em>, score rates <em>λ</em><sub>A</sub>, <em>λ</em><sub>F</sub> and tier values and harms <em>V</em><sub>t</sub>, <em>H</em><sub>t</sub>. The closed-form thresholds turn those measurements into memory defaults.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 기억 기본값을 정하는 어시스턴트·에이전트 프레임워크 개발자, 삭제와 맥락 게이팅 메커니즘을 설계하는 프라이버시·안전 엔지니어, 요청하면 잊고 비밀을 맥락 안에 두길 원하는 사용자.</span>
+        <span class="t-en"><strong>Who benefits.</strong> Assistant and agent-framework developers who choose memory defaults, privacy and safety engineers who size deletion and context-gating mechanisms, and users who want a memory that forgets when asked.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정된 모수 조건부).</strong> (i) 검색을 강화로 세라: 미검증 기억의 출처 가중치를 <em>β</em><sub>c</sub> = 0.9259 아래로 두거나 초기 현저도를 분리선 아래로; 검색 빈도 <em>p</em>를 <em>p</em><sub>c</sub> = 0.2222와 비교하되 평균·전형 임계가 다름을 기억하라. (ii) 삭제를 약속하기 전에 출처 완전성을 감사하라: 잔여 ≤ 0.05에는 무한 깊이에서 <em>c</em> ≥ 0.9588, 완전 출처라면 <em>D</em> ≥ 4가 필요하고, 기록되지 않은 요약은 어떤 삭제 깊이도 없애지 못하는 바닥(0.4583)을 남긴다. (iii) 맥락 게이트 문턱은 측정한 비율과 비용으로 정하라(기준 <em>τ</em>* = 1.7006); 맥락 분포가 구분되지 않게 되면(<em>κ</em> → 1) <em>τ</em>*는 발산하며 기억은 경계를 넘지 않아야 한다. (iv) 누출 예산은 민감도 계층 사이에 한계 피해 기준으로 배분하라(KKT 규칙); 계층 무시 균등 배분은 효용을 27% 잃는다(B = 10에서 38.71 대 28.28).</span>
+        <span class="t-en"><strong>What decision changes (conditional on measured parameters).</strong> (i) Count retrieval as reinforcement: keep unverified memories' provenance weight below <em>β</em><sub>c</sub> = 0.9259 (baseline) or their initial salience below the separatrix; watch retrieval frequency <em>p</em> against <em>p</em><sub>c</sub> = 0.2222 and remember that the mean and typical thresholds differ. (ii) Audit provenance completeness before promising deletion: residual ≤ 0.05 needs <em>c</em> ≥ 0.9588 at infinite depth, or <em>D</em> ≥ 4 with perfect provenance; an unlogged summary leaves a floor (0.4583 at the baseline) that no cascade depth removes. (iii) Set the context-gate threshold from measured rates and costs (<em>τ</em>* = 1.7006 at the baseline); as the context distributions become indistinguishable (<em>κ</em> → 1) <em>τ</em>* diverges and the memory must not cross the boundary at all. (iv) Allocate a leakage budget across sensitivity tiers by marginal harm (the KKT rule): the tier-blind uniform allocation loses 27% utility (38.71 against 28.28 at B = 10).</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 실제 어시스턴트 로그·LLM에서 <em>p</em>, <em>ρ</em>, <em>α</em>, <em>b</em>, <em>σ</em>, <em>c</em>, <em>λ</em><sub>A</sub>/<em>λ</em><sub>F</sub>, <em>V</em><sub>t</sub>, <em>H</em><sub>t</sub>를 측정해 이 닫힌 임계 공식이 맞는지 대조하는 일입니다. 모든 수치는 합성 CPU 모형과 예시 모수에 조건부이며, LLM 어시스턴트·사용자 로그·생산 트레이스·사람 평가자·인간 동료심사·N1 수정분 3차 재감사가 없습니다.</span>
+        <span class="t-en"><strong>What this does not yet do.</strong> Measure <em>p</em>, <em>ρ</em>, <em>α</em>, <em>b</em>, <em>σ</em>, <em>c</em>, <em>λ</em><sub>A</sub>/<em>λ</em><sub>F</sub>, <em>V</em><sub>t</sub> and <em>H</em><sub>t</sub> on a real assistant log or LLM and test whether the closed-form thresholds hold. Every number is conditional on a synthetic CPU model with illustrative parameters, and there is no LLM assistant, user log, production trace, human rater, human peer review or third-round re-audit of the N1 fix.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">다섯 모형 모두 양식화되었다(1차원 베르누이 현저도 과정, 결정론적 평균장 포화 사상, 포아송 계보 트리, 지수 점수 법칙, 공통 지수 <em>κ</em>, 예시 모수). 실제 어시스턴트 로그·LLM 어시스턴트·생산 트레이스·사람 평가자는 쓰지 않았다.</span><span class="t-en">All five models are stylised (one-dimensional Bernoulli salience process, deterministic mean-field saturating map, Poisson provenance tree, exponential score laws, common exponent κ, illustrative parameters); no real assistant log, LLM assistant, production trace or human rater was used.</span></li>
+        <li><span class="t-ko">두 CPU 환경은 같은 수학적 모형을 코드 경로·난수 스트림만 독립으로 구현한다; 둘의 일치는 모형 가정에 대한 독립적 증거가 아니다.</span><span class="t-en">The two CPU environments implement the same mathematical model by independent code paths and random streams; their agreement is not independent evidence for the model assumptions.</span></li>
+        <li><span class="t-ko">명제 2의 포화 사상은 결정론적 평균장이라 잡음이 씨앗을 분리선 너머로 옮길 수 있고, 여러 출처를 섞은 요약은 계보 트리를 DAG로 바꾸며 잔여는 트리 공식보다 크거나 같다.</span><span class="t-en">The saturating map of Proposition 2 is a deterministic mean field, so noise can move a seed across the separatrix; mixed-source summaries turn the provenance tree into a DAG where residual is at least as large as the tree formula.</span></li>
+        <li><span class="t-ko">이질적 누출 지수는 닫힌 해가 아니라 수치로 푼다.</span><span class="t-en">Heterogeneous leakage exponents are solved numerically rather than in closed form.</span></li>
+        <li><span class="t-ko">초기 판본은 제3자 적대적 독립감사 1회(7.8/10; 치명 0·중대 2·경미 7, 전건 수정)와 2차 독립 재감사(9.0/10; 치명 0·중대 0·미해소 0, 신규 경미 1건 N1 마감)를 받았으나, N1 수정분에 대한 3차 재감사·인간 동료심사·실제 어시스턴트 로그나 LLM 실험은 받지 않았다.</span><span class="t-en">The first version received a third-party adversarial independent audit (7.8/10; 0 fatal, 2 major, 7 minor, all fixed) and a second-round independent re-audit (9.0/10; 0 fatal, 0 major, 0 unresolved; one new minor item N1 closed), but the N1 fix has had no third-round re-audit, no human peer review and no experiment on a real assistant log or LLM.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory.</em> Independent Researcher, 22 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Memory That Will Not Let Go: Poisoning Fixation, Cascade Erasure Failure and the Privacy–Utility Frontier of Long-Term AI Memory.</em> Independent Researcher, 22 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 모형 정식화, 구현, 실험, 분석, 그림, 표, 원고 초안, 수치 검증을 수행했고 저자가 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed the model formulation, implementation, experiments, analysis, figures, tables, drafting and number verification under the author's direction; the author reviewed the results and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·CPU 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, CPU-only</span></p>
+  </div>
+</footer>
+</body>
+</html>

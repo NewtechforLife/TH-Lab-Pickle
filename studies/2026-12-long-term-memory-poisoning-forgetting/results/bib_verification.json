@@ -1,0 +1,850 @@
+{
+ "checked": "2026-12-22",
+ "entries": {
+  "greshake2023not": {
+   "id": "2302.12173",
+   "arxiv_id_full": "2302.12173v2",
+   "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "authors": [
+    "Kai Greshake",
+    "Sahar Abdelnabi",
+    "Shailesh Mishra",
+    "Christoph Endres",
+    "Thorsten Holz",
+    "Mario Fritz"
+   ],
+   "published": "2023-02-23",
+   "source": "arxiv",
+   "bib_key": "greshake2023not",
+   "match": true
+  },
+  "perez2022ignore": {
+   "id": "2211.09527",
+   "arxiv_id_full": "2211.09527v1",
+   "title": "Ignore Previous Prompt: Attack Techniques For Language Models",
+   "authors": [
+    "Fábio Perez",
+    "Ian Ribeiro"
+   ],
+   "published": "2022-11-17",
+   "source": "arxiv",
+   "bib_key": "perez2022ignore",
+   "match": true
+  },
+  "chen2024agentpoison": {
+   "id": "2407.12784",
+   "arxiv_id_full": "2407.12784v1",
+   "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+   "authors": [
+    "Zhaorun Chen",
+    "Zhen Xiang",
+    "Chaowei Xiao",
+    "Dawn Song",
+    "Bo Li"
+   ],
+   "published": "2024-07-17",
+   "source": "arxiv",
+   "bib_key": "chen2024agentpoison",
+   "match": true
+  },
+  "zou2024poisonedrag": {
+   "id": "2402.07867",
+   "arxiv_id_full": "2402.07867v3",
+   "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+   "authors": [
+    "Wei Zou",
+    "Runpeng Geng",
+    "Binghui Wang",
+    "Jinyuan Jia"
+   ],
+   "published": "2024-02-12",
+   "source": "arxiv",
+   "bib_key": "zou2024poisonedrag",
+   "match": true
+  },
+  "park2023generative": {
+   "id": "2304.03442",
+   "arxiv_id_full": "2304.03442v2",
+   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+   "authors": [
+    "Joon Sung Park",
+    "Joseph C. O'Brien",
+    "Carrie J. Cai",
+    "Meredith Ringel Morris",
+    "Percy Liang",
+    "Michael S. Bernstein"
+   ],
+   "published": "2023-04-07",
+   "source": "arxiv",
+   "bib_key": "park2023generative",
+   "match": true
+  },
+  "packer2023memgpt": {
+   "id": "2310.08560",
+   "arxiv_id_full": "2310.08560v2",
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "authors": [
+    "Charles Packer",
+    "Sarah Wooders",
+    "Kevin Lin",
+    "Vivian Fang",
+    "Shishir G. Patil",
+    "Ion Stoica",
+    "Joseph E. Gonzalez"
+   ],
+   "published": "2023-10-12",
+   "source": "arxiv",
+   "bib_key": "packer2023memgpt",
+   "match": true
+  },
+  "zhong2023memorybank": {
+   "id": "2305.10250",
+   "arxiv_id_full": "2305.10250v3",
+   "title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+   "authors": [
+    "Wanjun Zhong",
+    "Lianghong Guo",
+    "Qiqi Gao",
+    "He Ye",
+    "Yanlin Wang"
+   ],
+   "published": "2023-05-17",
+   "source": "arxiv",
+   "bib_key": "zhong2023memorybank",
+   "match": true
+  },
+  "lewis2020rag": {
+   "id": "2005.11401",
+   "arxiv_id_full": "2005.11401v4",
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "authors": [
+    "Patrick Lewis",
+    "Ethan Perez",
+    "Aleksandra Piktus",
+    "Fabio Petroni",
+    "Vladimir Karpukhin",
+    "Naman Goyal",
+    "Heinrich Küttler",
+    "Mike Lewis",
+    "Wen-tau Yih",
+    "Tim Rocktäschel",
+    "Sebastian Riedel",
+    "Douwe Kiela"
+   ],
+   "published": "2020-05-22",
+   "source": "arxiv",
+   "bib_key": "lewis2020rag",
+   "match": true
+  },
+  "liu2023lost": {
+   "id": "2307.03172",
+   "arxiv_id_full": "2307.03172v3",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "authors": [
+    "Nelson F. Liu",
+    "Kevin Lin",
+    "John Hewitt",
+    "Ashwin Paranjape",
+    "Michele Bevilacqua",
+    "Fabio Petroni",
+    "Percy Liang"
+   ],
+   "published": "2023-07-06",
+   "source": "arxiv",
+   "bib_key": "liu2023lost",
+   "match": true
+  },
+  "zhang2024memorysurvey": {
+   "id": "2404.13501",
+   "arxiv_id_full": "2404.13501v1",
+   "title": "A Survey on the Memory Mechanism of Large Language Model based Agents",
+   "authors": [
+    "Zeyu Zhang",
+    "Xiaohe Bo",
+    "Chen Ma",
+    "Rui Li",
+    "Xu Chen",
+    "Quanyu Dai",
+    "Jieming Zhu",
+    "Zhenhua Dong",
+    "Ji-Rong Wen"
+   ],
+   "published": "2024-04-21",
+   "source": "arxiv",
+   "bib_key": "zhang2024memorysurvey",
+   "match": true
+  },
+  "maharana2024locomo": {
+   "id": "2402.17753",
+   "arxiv_id_full": "2402.17753v1",
+   "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+   "authors": [
+    "Adyasha Maharana",
+    "Dong-Ho Lee",
+    "Sergey Tulyakov",
+    "Mohit Bansal",
+    "Francesco Barbieri",
+    "Yuwei Fang"
+   ],
+   "published": "2024-02-27",
+   "source": "arxiv",
+   "bib_key": "maharana2024locomo",
+   "match": true
+  },
+  "wang2023agentsurvey": {
+   "id": "2308.11432",
+   "arxiv_id_full": "2308.11432v7",
+   "title": "A Survey on Large Language Model based Autonomous Agents",
+   "authors": [
+    "Lei Wang",
+    "Chen Ma",
+    "Xueyang Feng",
+    "Zeyu Zhang",
+    "Hao Yang",
+    "Jingsen Zhang",
+    "Zhiyuan Chen",
+    "Jiakai Tang",
+    "Xu Chen",
+    "Yankai Lin",
+    "Wayne Xin Zhao",
+    "Zhewei Wei",
+    "Ji-Rong Wen"
+   ],
+   "published": "2023-08-22",
+   "source": "arxiv",
+   "bib_key": "wang2023agentsurvey",
+   "match": true
+  },
+  "bourtoule2021unlearning": {
+   "id": "1912.03817",
+   "arxiv_id_full": "1912.03817v3",
+   "title": "Machine Unlearning",
+   "authors": [
+    "Lucas Bourtoule",
+    "Varun Chandrasekaran",
+    "Christopher A. Choquette-Choo",
+    "Hengrui Jia",
+    "Adelin Travers",
+    "Baiwu Zhang",
+    "David Lie",
+    "Nicolas Papernot"
+   ],
+   "published": "2019-12-09",
+   "source": "arxiv",
+   "bib_key": "bourtoule2021unlearning",
+   "match": true
+  },
+  "eldan2023harrypotter": {
+   "id": "2310.02238",
+   "arxiv_id_full": "2310.02238v2",
+   "title": "Who's Harry Potter? Approximate Unlearning in LLMs",
+   "authors": [
+    "Ronen Eldan",
+    "Mark Russinovich"
+   ],
+   "published": "2023-10-03",
+   "source": "arxiv",
+   "bib_key": "eldan2023harrypotter",
+   "match": true
+  },
+  "jang2023knowledge": {
+   "id": "2210.01504",
+   "arxiv_id_full": "2210.01504v2",
+   "title": "Knowledge Unlearning for Mitigating Privacy Risks in Language Models",
+   "authors": [
+    "Joel Jang",
+    "Dongkeun Yoon",
+    "Sohee Yang",
+    "Sungmin Cha",
+    "Moontae Lee",
+    "Lajanugen Logeswaran",
+    "Minjoon Seo"
+   ],
+   "published": "2022-10-04",
+   "source": "arxiv",
+   "bib_key": "jang2023knowledge",
+   "match": true
+  },
+  "maini2024tofu": {
+   "id": "2401.06121",
+   "arxiv_id_full": "2401.06121v1",
+   "title": "TOFU: A Task of Fictitious Unlearning for LLMs",
+   "authors": [
+    "Pratyush Maini",
+    "Zhili Feng",
+    "Avi Schwarzschild",
+    "Zachary C. Lipton",
+    "J. Zico Kolter"
+   ],
+   "published": "2024-01-11",
+   "source": "arxiv",
+   "bib_key": "maini2024tofu",
+   "match": true
+  },
+  "yao2023llmunlearning": {
+   "id": "2310.10683",
+   "arxiv_id_full": "2310.10683v2",
+   "title": "Large Language Model Unlearning",
+   "authors": [
+    "Yuanshun Yao",
+    "Xiaojun Xu",
+    "Yang Liu"
+   ],
+   "published": "2023-10-14",
+   "source": "arxiv",
+   "bib_key": "yao2023llmunlearning",
+   "match": true
+  },
+  "liu2024rethinking": {
+   "id": "2402.08787",
+   "arxiv_id_full": "2402.08787v6",
+   "title": "Rethinking Machine Unlearning for Large Language Models",
+   "authors": [
+    "Sijia Liu",
+    "Yuanshun Yao",
+    "Jinghan Jia",
+    "Stephen Casper",
+    "Nathalie Baracaldo",
+    "Peter Hase",
+    "Yuguang Yao",
+    "Chris Yuhao Liu",
+    "Xiaojun Xu",
+    "Hang Li",
+    "Kush R. Varshney",
+    "Mohit Bansal",
+    "Sanmi Koyejo",
+    "Yang Liu"
+   ],
+   "published": "2024-02-13",
+   "source": "arxiv",
+   "bib_key": "liu2024rethinking",
+   "match": true
+  },
+  "carlini2021extracting": {
+   "id": "2012.07805",
+   "arxiv_id_full": "2012.07805v2",
+   "title": "Extracting Training Data from Large Language Models",
+   "authors": [
+    "Nicholas Carlini",
+    "Florian Tramer",
+    "Eric Wallace",
+    "Matthew Jagielski",
+    "Ariel Herbert-Voss",
+    "Katherine Lee",
+    "Adam Roberts",
+    "Tom Brown",
+    "Dawn Song",
+    "Ulfar Erlingsson",
+    "Alina Oprea",
+    "Colin Raffel"
+   ],
+   "published": "2020-12-14",
+   "source": "arxiv",
+   "bib_key": "carlini2021extracting",
+   "match": true
+  },
+  "carlini2019secretsharer": {
+   "id": "1802.08232",
+   "arxiv_id_full": "1802.08232v3",
+   "title": "The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks",
+   "authors": [
+    "Nicholas Carlini",
+    "Chang Liu",
+    "Úlfar Erlingsson",
+    "Jernej Kos",
+    "Dawn Song"
+   ],
+   "published": "2018-02-22",
+   "source": "arxiv",
+   "bib_key": "carlini2019secretsharer",
+   "match": true
+  },
+  "xie2026canagentsforget": {
+   "id": "2610.18052",
+   "arxiv_id_full": "2610.18052v1",
+   "title": "Can Agents Forget When Asked? A Benchmark for Memory Unlearning in LLM Agents",
+   "authors": [
+    "Bofan Xie",
+    "Chaokun Wang",
+    "Guanchen Ge",
+    "Songyao Wang",
+    "Fang Niu",
+    "Hang Zhang",
+    "Wei Wang"
+   ],
+   "published": "2026-10-13",
+   "source": "arxiv",
+   "bib_key": "xie2026canagentsforget",
+   "match": true
+  },
+  "saleh2026afterdeletebench": {
+   "id": "2610.31366",
+   "arxiv_id_full": "2610.31366v2",
+   "title": "AfterDeleteBench: Auditing Post-Deletion Information Persistence in LLM Agents",
+   "authors": [
+    "Ehsan Saleh",
+    "Roozbeh Nahavandi",
+    "Sama Salarian",
+    "Raef Bassily",
+    "Andrew Perrault"
+   ],
+   "published": "2026-10-22",
+   "source": "arxiv",
+   "bib_key": "saleh2026afterdeletebench",
+   "match": true
+  },
+  "wang2026pacmi": {
+   "id": "2610.05732",
+   "arxiv_id_full": "2610.05732v1",
+   "title": "PACMI: Provenance-Aware Cascading Memory Invalidation for Long-Term LLM Agents",
+   "authors": [
+    "Yiqi Wang",
+    "Jiaqi Liu",
+    "Jiaqi Zhang",
+    "Zhangkai Wu",
+    "Yiqun Duan",
+    "Mingkai Zheng",
+    "Taotao Cai"
+   ],
+   "published": "2026-10-05",
+   "source": "arxiv",
+   "bib_key": "wang2026pacmi",
+   "match": true
+  },
+  "xu2026laundering": {
+   "id": "2607.29167",
+   "arxiv_id_full": "2607.29167v1",
+   "title": "Memory Provenance Laundering in LLM Agents: A Non-Amplification Firewall for Persistent Memory",
+   "authors": [
+    "Jinghan Xu",
+    "Yiyong Xiao",
+    "Wanru Shao",
+    "Hankai Liu",
+    "Xinjin Li"
+   ],
+   "published": "2026-07-31",
+   "source": "arxiv",
+   "bib_key": "xu2026laundering",
+   "match": true
+  },
+  "zhang2026memcut": {
+   "id": "2610.21405",
+   "arxiv_id_full": "2610.21405v1",
+   "title": "MemCut: Every Secret Leaves a Trail in the Long-Term Memory of LLM Agents",
+   "authors": [
+    "Cheng Zhang",
+    "Xuanning Cao",
+    "Zhicheng Zheng",
+    "Hui Xiong"
+   ],
+   "published": "2026-10-15",
+   "source": "arxiv",
+   "bib_key": "zhang2026memcut",
+   "match": true
+  },
+  "farisi2026uproot": {
+   "id": "2612.21492",
+   "arxiv_id_full": "2612.21492v1",
+   "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+   "authors": [
+    "Muhammad Salman Al Farisi",
+    "Tian Huat Tan"
+   ],
+   "published": "2026-12-14",
+   "source": "arxiv",
+   "bib_key": "farisi2026uproot",
+   "match": true
+  },
+  "lin2026lifecyclesurvey": {
+   "id": "2604.16548",
+   "arxiv_id_full": "2604.16548v7",
+   "title": "A Survey on Long-Term Memory Security in LLM Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle",
+   "authors": [
+    "Zehao Lin",
+    "Xixuan Hao",
+    "Renyu Fu",
+    "Shaobo Cui",
+    "Kai Chen",
+    "Chunyu Li",
+    "Zhiyu Li",
+    "Feiyu Xiong"
+   ],
+   "published": "2026-04-17",
+   "source": "arxiv",
+   "bib_key": "lin2026lifecyclesurvey",
+   "match": true
+  },
+  "wei2026learning": {
+   "id": "2612.30670",
+   "arxiv_id_full": "2612.30670v1",
+   "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+   "authors": [
+    "Qianshan Wei",
+    "Zheming Zhang",
+    "Zechen Li",
+    "Jiaming Wang",
+    "Xueliang Yang",
+    "Chunzheng Zhu",
+    "Ziqi Zhou",
+    "Kai Ruan",
+    "Jiaming He",
+    "Hanwei Zhu",
+    "Qixin Zhang",
+    "Yi Yu",
+    "Qi Li"
+   ],
+   "published": "2026-12-18",
+   "source": "arxiv",
+   "bib_key": "wei2026learning",
+   "match": true
+  },
+  "yang2026memorydojo": {
+   "id": "2611.09721",
+   "arxiv_id_full": "2611.09721v1",
+   "title": "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory",
+   "authors": [
+    "David H. Yang",
+    "Blake Bullwinkel",
+    "Amanda Minnich",
+    "Mohammad Mohammadi Amiri",
+    "Giorgio Severi"
+   ],
+   "published": "2026-11-06",
+   "source": "arxiv",
+   "bib_key": "yang2026memorydojo",
+   "match": true
+  },
+  "zhao2026accept": {
+   "id": "2610.41056",
+   "arxiv_id_full": "2610.41056v1",
+   "title": "Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents",
+   "authors": [
+    "Runze Zhao",
+    "Dongruo Zhou",
+    "Sumit Kumar Jha",
+    "Nathaniel D. Bastian",
+    "Ankit Shah"
+   ],
+   "published": "2026-10-29",
+   "source": "arxiv",
+   "bib_key": "zhao2026accept",
+   "match": true
+  },
+  "xu2026mute": {
+   "id": "2612.25873",
+   "arxiv_id_full": "2612.25873v1",
+   "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+   "authors": [
+    "Xiaoyu Xu",
+    "Minxin Du",
+    "Zi Liang",
+    "Yulin Jin",
+    "Shiming Wang",
+    "Zhicong Huang",
+    "Cheng Hong",
+    "Qingqing Ye",
+    "Haibo Hu"
+   ],
+   "published": "2026-12-15",
+   "source": "arxiv",
+   "bib_key": "xu2026mute",
+   "match": true
+  },
+  "liu2026contextualprivacy": {
+   "id": "2612.19624",
+   "arxiv_id_full": "2612.19624v1",
+   "title": "Measuring Contextual Privacy in Post-Trained LLM Agents: From Probabilistic Decisions to Tool Actions",
+   "authors": [
+    "Siyang Liu",
+    "Yanni Han",
+    "Bo Li",
+    "Wenqi Wei"
+   ],
+   "published": "2026-12-12",
+   "source": "arxiv",
+   "bib_key": "liu2026contextualprivacy",
+   "match": true
+  },
+  "sharma2026looselips": {
+   "id": "2610.14071",
+   "arxiv_id_full": "2610.14071v1",
+   "title": "Loose Lips: Understanding Privacy Leakage in Agentic Dialogue",
+   "authors": [
+    "Soumya Sharma",
+    "Ayana Hussain",
+    "Heber Hwang Arcolezi",
+    "Ulrich Aïvodji",
+    "Spandana Gella",
+    "Adriana Romero-Soriano",
+    "Golnoosh Farnadi"
+   ],
+   "published": "2026-10-07",
+   "source": "arxiv",
+   "bib_key": "sharma2026looselips",
+   "match": true
+  },
+  "lv2026adam": {
+   "id": "2604.09747",
+   "arxiv_id_full": "2604.09747v1",
+   "title": "ADAM: A Systematic Data Extraction Attack on Agent Memory via Adaptive Querying",
+   "authors": [
+    "Xingyu Lyu",
+    "Jianfeng He",
+    "Ning Wang",
+    "Yidan Hu",
+    "Tao Li",
+    "Danjue Chen",
+    "Shixiong Li",
+    "Yimin Chen"
+   ],
+   "published": "2026-04-10",
+   "source": "arxiv",
+   "bib_key": "lv2026adam",
+   "match": true
+  },
+  "vonmaltzan2026governing": {
+   "id": "2612.05616",
+   "arxiv_id_full": "2612.05616v1",
+   "title": "Governing model memory: the operationalisation of enforcement of the right to erasure under the GDPR",
+   "authors": [
+    "Stephanie von Maltzan"
+   ],
+   "published": "2026-12-03",
+   "source": "arxiv",
+   "bib_key": "vonmaltzan2026governing",
+   "match": true
+  },
+  "thornton2026privacyconductor": {
+   "id": "2610.15804",
+   "arxiv_id_full": "2610.15804v1",
+   "title": "Privacy Conductor: An Architectural Enforcement of Contextual Integrity in LLM-Based Document Retrieval",
+   "authors": [
+    "Ryan Thornton",
+    "Mir Mehedi A. Pritom",
+    "Maanak Gupta",
+    "Jessee Roberts"
+   ],
+   "published": "2026-10-11",
+   "source": "arxiv",
+   "bib_key": "thornton2026privacyconductor",
+   "match": true
+  },
+  "ren2026gatemem": {
+   "id": "2606.18829",
+   "arxiv_id_full": "2606.18829v1",
+   "title": "GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents",
+   "authors": [
+    "Zhe Ren",
+    "Yibo Yang",
+    "Yimeng Chen",
+    "Zijun Zhao",
+    "Benshuo Fu",
+    "Zhihao Shu",
+    "Bingjie Zhang",
+    "Yangyang Xu",
+    "Dandan Guo",
+    "Shuicheng Yan"
+   ],
+   "published": "2026-06-17",
+   "source": "arxiv",
+   "bib_key": "ren2026gatemem",
+   "match": true
+  },
+  "nissenbaum2009privacy": {
+   "doi": "10.1515/9780804772891",
+   "title": "Privacy in Context",
+   "authors": [
+    "Helen Nissenbaum"
+   ],
+   "year": 2009,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "nissenbaum2009privacy",
+   "match": true
+  },
+  "dwork2014algorithmic": {
+   "doi": "10.1561/0400000042",
+   "title": "The Algorithmic Foundations of Differential Privacy",
+   "authors": [
+    "Cynthia Dwork",
+    "Aaron Roth"
+   ],
+   "year": 2014,
+   "source": "crossref",
+   "container": "Foundations and Trends® in Theoretical Computer Science",
+   "bib_key": "dwork2014algorithmic",
+   "match": true
+  },
+  "dwork2006calibrating": {
+   "doi": "10.1007/11681878_14",
+   "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+   "authors": [
+    "Cynthia Dwork",
+    "Frank McSherry",
+    "Kobbi Nissim",
+    "Adam Smith"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Lecture Notes in Computer Science",
+   "bib_key": "dwork2006calibrating",
+   "match": true
+  },
+  "french1999catastrophic": {
+   "doi": "10.1016/S1364-6613(99)01294-2",
+   "title": "Catastrophic forgetting in connectionist networks",
+   "authors": [
+    "R French"
+   ],
+   "year": 1999,
+   "source": "crossref",
+   "container": "Trends in Cognitive Sciences",
+   "bib_key": "french1999catastrophic",
+   "match": true
+  },
+  "mccloskey1989catastrophic": {
+   "doi": "10.1016/S0079-7421(08)60536-8",
+   "title": "Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem",
+   "authors": [
+    "Michael McCloskey",
+    "Neal J. Cohen"
+   ],
+   "year": 1989,
+   "source": "crossref",
+   "container": "Psychology of Learning and Motivation",
+   "bib_key": "mccloskey1989catastrophic",
+   "match": true
+  },
+  "embi2012evaluating": {
+   "doi": "10.1136/amiajnl-2011-000743",
+   "title": "Evaluating alert fatigue over time to EHR-based clinical trial alerts: findings from a randomized controlled study",
+   "authors": [
+    "P. J. Embi",
+    "A. C. Leonard"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Journal of the American Medical Informatics Association",
+   "bib_key": "embi2012evaluating",
+   "match": true
+  },
+  "jiang2026ebbinghaus": {
+   "doi": "10.1145/3803291.3803294",
+   "title": "Ebbinghaus Forgetting Curve and Large Language Model Memory Management: A Cognitive Science-Driven Long-Context Enhancement Framework Design and Prospects",
+   "authors": [
+    "Linxuan Jiang",
+    "Yuyang Cheng"
+   ],
+   "year": 2026,
+   "source": "crossref",
+   "container": "Proceedings of the 2026 9th International Conference on Information and Computer Technologies",
+   "bib_key": "jiang2026ebbinghaus",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 44,
+ "n_matched": 44,
+ "n_arxiv": 37,
+ "n_doi": 7,
+ "n_cited": 44,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "bourtoule2021unlearning",
+  "carlini2019secretsharer",
+  "carlini2021extracting",
+  "chen2024agentpoison",
+  "dwork2006calibrating",
+  "dwork2014algorithmic",
+  "eldan2023harrypotter",
+  "embi2012evaluating",
+  "farisi2026uproot",
+  "french1999catastrophic",
+  "greshake2023not",
+  "jang2023knowledge",
+  "jiang2026ebbinghaus",
+  "lewis2020rag",
+  "lin2026lifecyclesurvey",
+  "liu2023lost",
+  "liu2024rethinking",
+  "liu2026contextualprivacy",
+  "lv2026adam",
+  "maharana2024locomo",
+  "maini2024tofu",
+  "mccloskey1989catastrophic",
+  "nissenbaum2009privacy",
+  "packer2023memgpt",
+  "park2023generative",
+  "perez2022ignore",
+  "ren2026gatemem",
+  "saleh2026afterdeletebench",
+  "sharma2026looselips",
+  "thornton2026privacyconductor",
+  "vonmaltzan2026governing",
+  "wang2023agentsurvey",
+  "wang2026pacmi",
+  "wei2026learning",
+  "xie2026canagentsforget",
+  "xu2026laundering",
+  "xu2026mute",
+  "yang2026memorydojo",
+  "yao2023llmunlearning",
+  "zhang2024memorysurvey",
+  "zhang2026memcut",
+  "zhao2026accept",
+  "zhong2023memorybank",
+  "zou2024poisonedrag"
+ ],
+ "bib_keys": [
+  "bourtoule2021unlearning",
+  "carlini2019secretsharer",
+  "carlini2021extracting",
+  "chen2024agentpoison",
+  "dwork2006calibrating",
+  "dwork2014algorithmic",
+  "eldan2023harrypotter",
+  "embi2012evaluating",
+  "farisi2026uproot",
+  "french1999catastrophic",
+  "greshake2023not",
+  "jang2023knowledge",
+  "jiang2026ebbinghaus",
+  "lewis2020rag",
+  "lin2026lifecyclesurvey",
+  "liu2023lost",
+  "liu2024rethinking",
+  "liu2026contextualprivacy",
+  "lv2026adam",
+  "maharana2024locomo",
+  "maini2024tofu",
+  "mccloskey1989catastrophic",
+  "nissenbaum2009privacy",
+  "packer2023memgpt",
+  "park2023generative",
+  "perez2022ignore",
+  "ren2026gatemem",
+  "saleh2026afterdeletebench",
+  "sharma2026looselips",
+  "thornton2026privacyconductor",
+  "vonmaltzan2026governing",
+  "wang2023agentsurvey",
+  "wang2026pacmi",
+  "wei2026learning",
+  "xie2026canagentsforget",
+  "xu2026laundering",
+  "xu2026mute",
+  "yang2026memorydojo",
+  "yao2023llmunlearning",
+  "zhang2024memorysurvey",
+  "zhang2026memcut",
+  "zhao2026accept",
+  "zhong2023memorybank",
+  "zou2024poisonedrag"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "878695170e5abd71b60a20c5dc23fbfef372f5f1efe1a58c54cc1a1676a483dc",
+  "main_tex_sha256": "2331dd9f5bfb0756e2712ed359254acd84f33522e84ffd36fe622b25f6c4b720"
+ }
+}

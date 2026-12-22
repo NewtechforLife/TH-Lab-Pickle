@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Part 2 saturating-attention map ($\LtmNSeeds$ seeds $\times$ \LtmMPtwo{} log-uniform initial saliences on $[0.1c,10c]$, $T=\LtmTstepsPtwo$): separatrix $x_{\rm sep}$, predicted persistence fraction $P(x_0>x_{\rm sep})$ and simulated fraction (path persists iff $x_T>x_0$). Maximum absolute deviation $\LtmPtwoDev$.}\label{tab:p2sep}
+\begin{tabular}{lccccccc}
+\toprule
+Condition & $p$ & $\alpha$ & $\beta$ & $c$ & $x_{\rm sep}$ & $P_{\rm fix}$ th. & sim. \\
+\midrule
+p2\_p15 & 0.15 & 0.50 & 1.00 & 1.0 & -- & 0.0000 & 0.0000 \\
+p2\_p24 & 0.24 & 0.50 & 1.00 & 1.0 & 12.500 & 0.0000 & 0.0000 \\
+p2\_p30 & 0.30 & 0.50 & 1.00 & 1.0 & 2.857 & 0.2720 & 0.2717 \\
+p2\_p40 & 0.40 & 0.50 & 1.00 & 1.0 & 1.250 & 0.4515 & 0.4521 \\
+p2\_p50 & 0.50 & 0.50 & 1.00 & 1.0 & 0.800 & 0.5485 & 0.5513 \\
+p2\_p60 & 0.60 & 0.50 & 1.00 & 1.0 & 0.588 & 0.6152 & 0.6174 \\
+p2\_c2 & 0.40 & 0.50 & 1.00 & 2.0 & 2.500 & 0.4515 & 0.4533 \\
+p2\_alpha025 & 0.50 & 0.25 & 1.00 & 1.0 & 8.000 & 0.0485 & 0.0473 \\
+p2\_beta05 & 0.60 & 0.50 & 0.50 & 1.0 & 2.857 & 0.2720 & 0.2705 \\
+p2\_rho080 & 0.60 & 0.50 & 1.00 & 1.0 & 5.000 & 0.1505 & 0.1476 \\
+\bottomrule
+\end{tabular}
+\end{table}

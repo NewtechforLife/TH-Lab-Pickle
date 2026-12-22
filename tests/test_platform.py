@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,17 @@ def _load(name: str, filename: str):
 audit_repo = _load("thlab_audit_repo", "audit_repo.py")
 new_study = _load("thlab_new_study", "new_study.py")
 publish_study = _load("thlab_publish_study", "publish_study.py")
+
+
+def _load_file(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+validate_site = _load_file("thlab_validate_site", ROOT / "docs" / "validate_site.py")
 
 
 # --------------------------------------------------------------------------
@@ -108,6 +120,48 @@ def test_site_validator_strict_passes() -> None:
     assert res["errors"] == [], res["errors"][:3]
 
 
+def test_html_hygiene_flags_escaped_quotes_nested_tags_and_raw_math() -> None:
+    bad_quote = '<p>라벨 \\"Harm budget\\" 라고 적었습니다</p>'
+    assert validate_site.find_escaped_quote_leaks(bad_quote) == [1]
+    # JSON-LD / script blocks are excluded: JSON escaping there is legitimate
+    script_only = ('<head><script type="application/ld+json">'
+                   '{"name": "a \\"b\\" c"}</script></head><body><p>본문</p></body>')
+    assert validate_site.find_escaped_quote_leaks(script_only) == []
+    # attribute leaks are caught too
+    assert validate_site.find_escaped_quote_leaks('<p title="\\"x\\"">t</p>') == [1]
+
+    nested_sub = "<p>u = 0.20, x<sub>−(0.60) = 0.6566, x<sub>q</sub> = 2.00</p>"
+    assert validate_site.find_nested_tag_leaks(nested_sub, "sub") == [1]
+    nested_sup = "<p>e<sup>2<sup>3</sup></sup></p>"
+    assert validate_site.find_nested_tag_leaks(nested_sup, "sup") == [1]
+    clean = "<p>x<sub>q</sub> = 2.00, y<sup>2</sup>, a<sub>b</sub><sup>c</sup></p>"
+    assert validate_site.find_nested_tag_leaks(clean, "sub") == []
+    assert validate_site.find_nested_tag_leaks(clean, "sup") == []
+
+    raw_math = "<p>값은 $x^* = 1$ 이고 $\\alpha$ 입니다</p>"
+    assert validate_site.find_raw_math_leaks(raw_math) == [1]
+    assert validate_site.find_raw_math_leaks("<p>정상 본문 100%</p>") == []
+    # script content does not count as a raw-$ leak
+    assert validate_site.find_raw_math_leaks('<script>var s = "$";</script><p>ok</p>') == []
+    # legacy pages (early `$...$` convention) are exempt; new pages are not
+    legacy = "papers/ai-control-protocol-pareto.html"
+    assert validate_site.html_hygiene_findings(legacy, raw_math) == []
+    assert validate_site.html_hygiene_findings("papers/new-study.html", raw_math)
+    # escaped-quote and nested-tag findings are never exempt
+    assert validate_site.html_hygiene_findings(legacy, bad_quote)
+    assert validate_site.html_hygiene_findings("papers/new-study.html", nested_sub)
+
+
+def test_deployed_site_html_hygiene_is_clean() -> None:
+    docs = ROOT / "docs"
+    pages = sorted(docs.rglob("*.html"))
+    assert pages
+    for page in pages:
+        rel = page.relative_to(docs).as_posix()
+        findings = validate_site.html_hygiene_findings(rel, page.read_text(encoding="utf-8"))
+        assert findings == [], (rel, findings)
+
+
 # --------------------------------------------------------------------------
 # new_study CLI / skeleton
 # --------------------------------------------------------------------------
@@ -117,7 +171,7 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                                   "Does the demo study work?", month="2027-01")
     assert dest == (tmp_path / "studies" / "2027-01-demo-study")
     for rel in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md",
-                "src/check_numbers.py", "tests/test_skeleton.py"):
+                "src/check_numbers.py", "src/verify_theory.py", "tests/test_skeleton.py"):
         assert (dest / rel).is_file(), rel
     en = (dest / "README.md").read_text(encoding="utf-8")
     ko = (dest / "README.ko.md").read_text(encoding="utf-8")
@@ -134,6 +188,12 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                           cwd=str(dest), capture_output=True, text=True, timeout=60)
     assert stub.returncode != 0
     assert "NOT IMPLEMENTED" in stub.stdout
+    # the verify_theory template carries the comparative-statics / boundary helpers
+    vt = (dest / "src" / "verify_theory.py").read_text(encoding="utf-8")
+    assert "def check_param_signs" in vt and "def both_sides" in vt
+    vt_run = subprocess.run([sys.executable, "src/verify_theory.py"],
+                            cwd=str(dest), capture_output=True, text=True, timeout=60)
+    assert vt_run.returncode != 0 and "NOT IMPLEMENTED" in vt_run.stdout
 
 
 def test_create_study_rejects_bad_input_and_overwrite(tmp_path: Path) -> None:
@@ -154,6 +214,30 @@ def test_create_study_rejects_bad_input_and_overwrite(tmp_path: Path) -> None:
     dest2 = new_study.create_study(tmp_path, "dup", "Dup 3", month="2027-02", force=True)
     assert dest2 == dest
     assert "Dup 3" in (dest2 / "README.md").read_text(encoding="utf-8")
+
+
+def test_verify_theory_template_helpers_enforce_coverage_and_boundaries() -> None:
+    ns: dict = {"__name__": "thlab_verify_theory_template"}
+    exec(new_study.VERIFY_THEORY_STUB, ns)  # noqa: S102 - trusted in-repo template string
+    check_param_signs = ns["check_param_signs"]
+    both_sides = ns["both_sides"]
+    f = lambda x: 2.0 * x[0] - 0.5 * x[1]  # d/dx0 = +2, d/dx1 = -0.5
+    check_param_signs(f, [1.0, 1.0], ["a", "b"], {"a": 1, "b": -1})
+    try:  # omitting a proposition parameter must fail
+        check_param_signs(f, [1.0, 1.0], ["a", "b"], {"a": 1})
+    except AssertionError as exc:
+        assert "missing parameters" in str(exc)
+    else:
+        raise AssertionError("omitting a proposition parameter must fail")
+    try:  # wrong sign must fail
+        check_param_signs(f, [1.0, 1.0], ["a", "b"], {"a": 1, "b": 1})
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("wrong sign must fail")
+    pts = both_sides(lambda d: [10.0 + d, 0.5], eps=0.05)
+    assert pts[0][0] > 0 and pts[0][1][0] >= 10.0  # h >= v side
+    assert pts[1][0] < 0 and pts[1][1][0] < 10.0  # h < v side
 
 
 def test_new_study_cli(tmp_path: Path) -> None:
@@ -307,12 +391,47 @@ def test_publish_study_s18_dry_run_is_idempotent(capsys) -> None:
     assert report["changes"] == []
 
 
+def _paper_page_path(root: Path, st: dict) -> Path | None:
+    """Path of the published paper page for an index entry, or None when not yet published."""
+    landing = str(st.get("landing_page") or "")
+    if landing.startswith("docs/"):
+        cand = root / landing
+        if cand.is_file():
+            return cand
+    folder_name = Path(str(st.get("folder", "")).rstrip("/")).name
+    slug = re.sub(r"^\d{4}-\d{2}-", "", folder_name)
+    for rel in (f"docs/papers/{slug}.html", f"docs/kit/{slug}.html"):
+        cand = root / rel
+        if cand.is_file():
+            return cand
+    return None
+
+
 def test_publish_study_all_entries_up_to_date() -> None:
     data = publish_study.load_index(ROOT)
+    checked = 0
     for st in data["studies"]:
+        # A locally complete study registered in RESEARCH_INDEX.json before its paper page
+        # exists has nothing to sync yet: only published studies are checked for up_to_date.
+        if _paper_page_path(ROOT, st) is None:
+            continue
         plan = publish_study.plan_publish(ROOT, st)
         assert plan["ok"], (st["id"], plan["errors"])
         assert plan["changes"] == [], (st["id"], plan["changes"])
+        checked += 1
+    assert checked >= 20, checked
+
+
+def test_unpublished_study_is_skipped_by_the_up_to_date_check(tmp_path: Path) -> None:
+    (tmp_path / "docs" / "papers").mkdir(parents=True)
+    published = {"id": "S1", "folder": "studies/2026-12-demo", "landing_page": "docs/papers/demo.html"}
+    local_only = {"id": "S2", "folder": "studies/2026-12-local-only",
+                  "landing_page": "studies/2026-12-local-only/README.md"}
+    (tmp_path / "docs" / "papers" / "demo.html").write_text("<html></html>", encoding="utf-8")
+    assert _paper_page_path(tmp_path, published) is not None
+    assert _paper_page_path(tmp_path, local_only) is None
+    (tmp_path / "docs" / "papers" / "local-only.html").write_text("<html></html>", encoding="utf-8")
+    assert _paper_page_path(tmp_path, local_only) is not None
 
 
 def _mini_site(tmp_path: Path) -> dict:

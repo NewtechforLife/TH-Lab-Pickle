@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Simulation summary: \LtmNCond{} conditions $\times$ \LtmNSeeds{} seeds, maximum absolute (Part 1: relative) deviation of the simulated mean from the closed form by part. Part 3 also has a total-mass deviation of $\LtmPthreeTotDev$ and Part 4 a threshold deviation of $\LtmPfourTauDev$.}\label{tab:simsummary}
+\begin{tabular}{llcc}
+\toprule
+Part & Conditions & Metric & Max deviation \\
+\midrule
+Part 1 (salience) & \LtmNcondPone & max relative salience deviation & \LtmPoneDev \\
+Part 2 (separatrix) & \LtmNcondPtwo & max persistence deviation & \LtmPtwoDev \\
+Part 3 (erasure) & \LtmNcondPthree & max residual deviation & \LtmPthreeDev \\
+Part 4 (gate) & \LtmNcondPfour & max cost deviation & \LtmPfourDev \\
+Part 5 (tiered) & \LtmNcondPfive & max utility deviation & \LtmPfiveDev \\
+Total & \LtmNCond & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

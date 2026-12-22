@@ -3478,6 +3478,133 @@
     "studies/2026-12-agent-least-privilege-pareto/agent_least_privilege_package.zip"
    ],
    "updated": "2026-12-22"
+  },
+  {
+   "id": "S20",
+   "study_group": "2026-12-long-term-memory-poisoning-forgetting",
+   "title": "Memory that will not let go: poisoning fixation, cascade erasure failure and the privacy-utility frontier of long-term AI memory",
+   "title_ko": "장기 기억 AI: 기억 중독 고착, 연쇄 삭제 실패, 프라이버시–유용성 경계",
+   "folder": "studies/2026-12-long-term-memory-poisoning-forgetting/",
+   "landing_page": "studies/2026-12-long-term-memory-poisoning-forgetting/README.md",
+   "pdf": "studies/2026-12-long-term-memory-poisoning-forgetting/paper/main.pdf",
+   "package": "studies/2026-12-long-term-memory-poisoning-forgetting/long_term_memory_package.zip",
+   "question": "In a single user's long-term memory assistant, when does a poisoned memory fixate, how much sensitive content survives a cascade deletion request, and where is the context-gate privacy-utility frontier?",
+   "method": "Closed-form theory (Propositions 1-5: linear salience dynamics with mean and typical thresholds; saturating-attention separatrix; cascade erasure on a provenance tree; exponential context gate; sensitivity-tiered KKT frontier), two CPU environments (PCG64 memory lifecycle, MT19937 context gate), 67 conditions x 30 seeds, 12 independent-route verification groups, 24 statement-level formula claims, 9 generated tables, 4 figures.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "linear salience dynamics and thresholds (P1, baseline rho=0.90, alpha=0.50, beta=1.0, p=0.24)",
+     "value": "G = 1.0080 (mean grows), log rate = -0.00805 (typical path decays), p_c = 0.2222, p_c^typ = 0.2599; quarantine beta_c = 0.9259; half-life at p=0.10 = 12.25 steps; discounted exposure T=60 10.7475 vs infinite 10.7759",
+     "grade": "A"
+    },
+    {
+     "label": "saturating attention separatrix (P2)",
+     "value": "p=0.40, c=1: x_sep = 1.25, persistence fraction 0.4515; at p=0.24: x_sep = 12.50 > 10c, persistence 0.00 although the mean grows; p <= p_c has no positive fixed point",
+     "grade": "A"
+    },
+    {
+     "label": "cascade erasure residual (P3, baseline b=1.2, sigma=0.35, c=0.50, D=2, H=40)",
+     "value": "x = 0.42, derived total 0.7241, R_H(2, 0.50) = 0.4700, infinite-depth floor 0.4583; target eps = 0.05 needs completeness c_min = 0.9588 or, with perfect provenance, depth D_min = 4",
+     "grade": "A"
+    },
+    {
+     "label": "context gate optimum (P4, baseline lambda_A=1, lambda_F=3, kappa=3, v=1, h=10)",
+     "value": "tau* = 1.7006, u* = 0.1826, leak* = 0.00609, cost* = 0.8783 vs hard isolation 1.0 and open sharing 10; kappa=2 tau* = 2.9957, kappa=4 tau* = 1.2296, h=1 tau* = 0.5493",
+     "grade": "A"
+    },
+    {
+     "label": "sensitivity-tiered privacy-utility frontier (P5, baseline V=(50,30,20), H=(100,20,5), kappa=2, B=10)",
+     "value": "eta = 1.8708, u = (0.1336, 0.4009, 1.0) with tier 3 capped, utility 38.71 vs 28.28 tier-blind uniform (ratio 1.369)",
+     "grade": "A"
+    },
+    {
+     "label": "verification and simulation",
+     "value": "12 independent-route verification groups, 10753 checks, 0 failures, worst residual 1.1e-08 (mpmath 60-digit cross-check); 67 conditions x 30 seeds (12 salience, 10 separatrix, 21 erasure, 12 gate, 12 tiered); max deviations P1 0.0183 relative, P2 0.0029, P3 0.0293, P4 0.0008, P5 0.0239; 34 pytest tests passed; 24 formula claims; 95 macros, 9 tables, 4 figures, 18-page PDF; bibliography 44 entries (37 arXiv, 7 DOI) all matched and cited; merged JSON SHA-256 1e4c1898908409225f000d9168b058f82b66c11570c2791ef605e5327c22f416",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All five models are stylised (one-dimensional Bernoulli salience process, deterministic mean-field saturating map, Poisson provenance tree, exponential score laws, common exponent kappa) with illustrative parameters; no real assistant log, LLM assistant, production trace or human rater was used.",
+    "The two CPU environments implement the same mathematical model by independent code paths and random streams; their agreement is not independent evidence for the model assumptions.",
+    "The saturating map of Proposition 2 is a deterministic mean field, so noise can move a seed across the separatrix; mixed-source summaries turn the provenance tree into a DAG where residual is at least as large as the tree formula.",
+    "Heterogeneous leakage exponents are solved numerically rather than in closed form.",
+    "A first independent third-party adversarial verification (2026-12-22) scored 7.8/10 (0 fatal, 2 major M1-M2, 7 minor m1-m7) and a separate independent agent's Round 2 re-audit of the revised release scored 9.0/10 (0 fatal, 0 major, 0 unresolved, public release possible) with one new minor item (N1, a stale sentence in manuscript_kr.md section 3) now fixed; a third re-audit of the N1 fix, human peer review and a real-assistant experiment have not been performed, and all numerical checks remain author-side."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-5) proved in the appendix and re-derived by 12 independent-route verification groups: 10753 checks, 0 failures, worst residual 1.1e-08 (path enumeration, strong-law check, direct geometric summation, bisection inverse, numerical quadrature, bounded/grid minimisation, finite-difference comparative statics, scipy + random-search optimality, KKT residuals, mpmath 60-digit cross-check)",
+     "environment A (memory lifecycle, PCG64: 12 salience, 10 separatrix and 21 erasure conditions) and environment B (context gate, MT19937: 12 single-type gate and 12 tiered frontier conditions), 67 conditions x 30 seeds, 2000 bootstrap repetitions; maximum deviations P1 0.0183 (relative), P2 0.0029, P3 0.0293 residual (0.0331 total), P4 0.0008 cost (empirical tau* within 0.041), P5 0.0239 utility (0.0446 leak)",
+     "part provenance: all 67 parts carry code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; tamper tests included; merged JSON SHA-256 1e4c1898908409225f000d9168b058f82b66c11570c2791ef605e5327c22f416, byte-identical on two forced re-runs",
+     "number audit PASS with 0 mismatches (95 macros, 9 generated tables, 24 formula claims, 18-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings)",
+     "bibliography: 44 entries (37 arXiv eprints, 7 DOI), 44 matched to arXiv/Crossref, 44 cited",
+     "unit tests: 34 passed (including provenance tamper checks)",
+     "Tectonic build: paper/main.pdf, 18 pages, zero warnings, no overfull boxes",
+     "independent third-party adversarial verification in two rounds: Round 1 (separate independent agent, 2026-12-22) 7.8/10 (0 fatal, 2 major M1-M2, 7 minor m1-m7), all defects fixed; Round 2 independent re-audit of the revised release (another separate independent agent, 2026-12-22) 9.0/10 (0 fatal, 0 major, 0 unresolved, public release possible) with 1 new minor item (N1, stale sentence in manuscript_kr.md section 3) fixed after the re-audit; evidence in independent_verification_report.md (Round 1 and Round 2) and audit_response.md (sections 1-9); published as Study 20 in TH-Lab-Pickle (docs/papers/long-term-memory-poisoning-forgetting.html)"
+    ],
+    "not_run": [
+     "third re-audit of the N1 fix by a separate independent agent (the Round 2 re-audit 9.0/10 covered the revision before the N1 sentence fix)",
+     "human peer review",
+     "experiment on a real assistant, LLM agent, user log or production trace"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure retrieval frequency p, decay rho, reinforcement alpha, summary branching b, retention sigma, edge-recording completeness c, score rates lambda_A/lambda_F and tier values/harms from real assistant logs and test the thresholds against them",
+    "replace Bernoulli retrieval by correlated retrieval processes and the deterministic mean-field map by a stochastic attention model with noise-driven separatrix crossing",
+    "provenance DAGs with mixed-source summaries instead of a tree, and heterogeneous per-tier exponents in closed form",
+    "third re-audit of the N1 fix by an independent agent and human peer review, then a sandbox or real-assistant test of the proposed defaults"
+   ],
+   "artefacts": [
+    "studies/2026-12-long-term-memory-poisoning-forgetting/README.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/README.ko.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/manuscript_kr.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/AUDIT_CHECKLIST.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/audit_response.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/independent_verification_report.md",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/main.pdf",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/main.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/macros.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/refs.bib",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/theory.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/env_memory.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/env_context.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/experiments.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/verify_theory.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/formula_claims.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/build_tables.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/check_numbers.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/verify_bib.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/make_figures.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/src/build_package.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/tests/test_ltm.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/tests/test_skeleton.py",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/requirements.txt",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/results/ltm_results.json",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/results/theory_verification.json",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/results/bib_verification.json",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/results/macro_claims.json",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/long_term_memory_package.zip",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p1_sweep.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p2_sep.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p3_erasure.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p4_gate.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p5_budget.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_p5_variants.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_params.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_sim_summary.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/tables/tab_verify.tex",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/figures/fig1_salience.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/figures/fig2_erasure.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/figures/fig3_gate.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/figures/fig4_frontier.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/figures/fig1_salience.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/figures/fig2_erasure.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/figures/fig3_gate.png",
+    "studies/2026-12-long-term-memory-poisoning-forgetting/paper/figures/fig4_frontier.png"
+   ],
+   "updated": "2026-12-22"
   }
  ]
 }

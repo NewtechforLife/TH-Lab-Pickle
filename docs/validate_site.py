@@ -115,6 +115,10 @@ PAPERS = {
         "pdf": "assets/agent-least-privilege-pareto.pdf",
         "title_fragment": "Least Privilege for AI Agents",
     },
+    "papers/long-term-memory-poisoning-forgetting.html": {
+        "pdf": "assets/long-term-memory-poisoning-forgetting.pdf",
+        "title_fragment": "Memory That Will Not Let Go",
+    },
 }
 REQUIRED_SCHOLAR = (
     "citation_title",
@@ -275,6 +279,81 @@ def resolve(target_file: Path, url: str) -> Path | None:
     return candidate.resolve()
 
 
+# ---------------------------------------------------------------------------
+# HTML syntax hygiene (2026-12-22): catch mistakes that caused double pushes
+# and Pages rebuilds before commit.
+# ---------------------------------------------------------------------------
+# These pages were published 2026-12-16/17 under the early `$...$` math convention
+# (before Study 10 moved to Unicode/<sub>/<sup>). They are grandfathered so the gate
+# does not error on existing HTML; every other page must have zero raw `$` math.
+LEGACY_RAW_MATH_PAGES = {
+    "papers/reward-hacking-goodhart.html",
+    "papers/deceptive-alignment-sandbagging.html",
+    "papers/scalable-oversight-debate.html",
+    "papers/sycophancy-truthfulness-collapse.html",
+    "papers/delegation-chain-moral-hazard.html",
+    "papers/ai-control-protocol-pareto.html",
+}
+_NON_CONTENT_BLOCK_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1\s*>", re.S | re.I)
+_RAW_DOLLAR_RE = re.compile(r"\$")
+
+
+def strip_non_content(html_text: str) -> str:
+    """Blank out <script> (incl. JSON-LD) and <style> blocks, keeping line count intact."""
+    return _NON_CONTENT_BLOCK_RE.sub(lambda m: "\n" * m.group(0).count("\n"), html_text)
+
+
+def _line_of(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def find_escaped_quote_leaks(html_text: str) -> list[int]:
+    """Line numbers of literal backslash-quote (\") leaked into HTML body/attributes.
+
+    Script blocks (JSON-LD) are excluded because JSON escaping there is legitimate.
+    """
+    content = strip_non_content(html_text)
+    return sorted({_line_of(content, m.start()) for m in re.finditer(r'\\"', content)})
+
+
+def find_nested_tag_leaks(html_text: str, tag: str) -> list[int]:
+    """Line numbers of same-type nested tags such as <sub>...<sub> or <sup>...<sup>."""
+    content = strip_non_content(html_text)
+    rx = re.compile(rf"<\s*(/?)\s*{tag}\b[^>]*>", re.I)
+    depth = 0
+    lines: list[int] = []
+    for m in rx.finditer(content):
+        if m.group(1):
+            depth = max(0, depth - 1)
+        elif m.group(0).rstrip().endswith("/>"):
+            continue
+        else:
+            if depth > 0:
+                lines.append(_line_of(content, m.start()))
+            depth += 1
+    return lines
+
+
+def find_raw_math_leaks(html_text: str) -> list[int]:
+    """Line numbers of raw `$` math delimiters left unrendered in the HTML body."""
+    content = strip_non_content(html_text)
+    return sorted({_line_of(content, m.start()) for m in _RAW_DOLLAR_RE.finditer(content)})
+
+
+def html_hygiene_findings(rel: str, html_text: str) -> list[str]:
+    """All HTML syntax-hygiene findings for one page (empty list = clean)."""
+    out: list[str] = []
+    for ln in find_escaped_quote_leaks(html_text):
+        out.append(f'리터럴 \\" 이스케이프 누수 (줄 {ln})')
+    for tag in ("sub", "sup"):
+        for ln in find_nested_tag_leaks(html_text, tag):
+            out.append(f"중첩 <{tag}> 태그 (줄 {ln})")
+    if rel not in LEGACY_RAW_MATH_PAGES:
+        for ln in find_raw_math_leaks(html_text):
+            out.append(f"렌더링되지 않는 생 $ 수식 누수 (줄 {ln})")
+    return out
+
+
 def check_page(rel: str) -> None:
     path = SITE / rel
     if not path.exists():
@@ -301,6 +380,11 @@ def check_page(rel: str) -> None:
     dupes = {i for i in parser.ids if parser.ids.count(i) > 1}
     if dupes:
         err(f"{rel}: 중복 id {sorted(dupes)}")
+
+    # --- HTML syntax hygiene (escaped quotes, nested sub/sup, raw $ math)
+    for finding in html_hygiene_findings(rel, path.read_text(encoding="utf-8")):
+        err(f"{rel}: HTML 위생: {finding}")
+    ok()
 
     # --- internal links
     for tag, url in parser.links:
@@ -479,6 +563,7 @@ def check_citations_consistency() -> None:
         "papers/open-weight-tamper-resistance.html": ["0.4167", "65.4", "0.7357", "14.34", "0.4918", "0.5152", "0.6159", "0.6547", "1.0000", "0.1250", "0.6325", "0.9200", "1.4852", "0.4852", "1.5285", "0.5285", "0.5718", "0.5892", "0.2777", "0.5000", "0.5824", "0.2828", "2.1515", "0.1972", "0.0097", "0.4590", "0.7249", "0.6326", "0.1293", "0.3424", "0.1546", "0.2963", "0.8109", "0.0799", "0.2262", "42.8%", "0.5510", "4.26", "0.1326", "0.9494", "1.7756", "0.0114", "107/107", "0.0008", "0.0178", "0.0092", "0.0105", "0.0540", "1.42", "1287", "43", "224", "108", "24/24", "0f0c7caa", "dcbb1", "8.0", "23", "22", "1273", "39", "169", "97", "72", "4.3e-05", "2e-08", "1.7e-11", "1.9e-08", "1e-09", "8.0", "19", "16", "24"],
         "papers/multi-agent-cascading-failure-circuit-breakers.html": ["0.8607", "1.2910", "0.9259", "1.646", "0.3333", "0.1481", "0.6566", "0.4215", "0.6641", "0.6347", "0.2471", "0.4280", "0.5774", "0.0750", "0.6667", "0.7324", "0.3937", "40.9%", "0.8552", "1.3370", "0.2560", "5.3%", "0.2642", "0.0916", "2.2370", "3.3438", "2.7825", "0.7966", "0.3162", "3.1623", "10.6491", "1.1111", "0.9080", "0.8733", "0.8608", "1.291", "1.055", "4.8745", "4.9305", "0.0597", "0.4300", "10.9728", "44.0000", "75.1%", "177/177", "0.0247", "0.0034", "0.0044", "0.0521", "0.0194", "1572", "2.0e-07", "40", "220", "158", "28", "388c08f2", "ca29975", "7.5", "9.0", "R2-n1", "R2-n5", "21", "167", "80", "87", "30"],
         "papers/agent-least-privilege-pareto.html": ["60.00", "16.67", "14.4", "1.5648", "2.000", "21.8", "48.6", "0.00263", "0.01579", "0.02895", "1.548", "0.6349", "0.4186", "0.6126", "46.2066", "46.4480", "0.1017", "11.18", "0.00419", "0.106", "0.0171", "0.0109", "16,097", "108", "27", "35", "94", "423b0b9d", "c692b5a", "8.5", "9.5", "n1", "49", "30"],
+        "papers/long-term-memory-poisoning-forgetting.html": ["1.0080", "−0.00805", "0.2222", "0.2599", "0.9259", "12.25", "10.7475", "10.7759", "1.25", "0.4515", "12.50", "0.7241", "0.4700", "0.4583", "0.9588", "1.7006", "0.1826", "0.00609", "0.8783", "2.9957", "1.2296", "0.5493", "38.71", "28.28", "1.369", "1.8708", "0.1336", "0.4009", "10,753", "1.1e-08", "0.0183", "0.0029", "0.0293", "0.0008", "0.0239", "1e4c1898", "c22f416", "7.8", "9.0", "N1", "67", "30", "112", "18", "44", "34", "95"],
         "kit/repro-kit.html": ["18", "7,900", "46.8", "69"],
     }
     for rel, needles in facts.items():

@@ -6,7 +6,8 @@ Usage:
         --question "The research question in one sentence?"
 
 The folder is studies/<YYYY-MM>-<slug>/ and contains the standard skeleton:
-    README.md, README.ko.md, AUDIT_CHECKLIST.md, src/check_numbers.py, tests/
+    README.md, README.ko.md, AUDIT_CHECKLIST.md, src/check_numbers.py,
+    src/verify_theory.py (comparative-statics / boundary helpers), tests/
 """
 
 from __future__ import annotations
@@ -390,6 +391,82 @@ if __name__ == "__main__":
     sys.exit(main())
 '''
 
+VERIFY_THEORY_STUB = r'''#!/usr/bin/env python3
+"""Reusable helpers for comparative-statics and boundary checks (verify_theory.py).
+
+Copy into this study's verify_theory.py and adapt. Two release-blocking rules came
+from Study 20 (M1, M2) and apply to every proposition:
+
+  1. Comparative statics: EVERY parameter that appears in a proposition must have a
+     finite-difference sign check.  An omitted parameter is a FAIL (a wrong sign on
+     beta was missed because g5 never varied beta).  Use `check_param_signs`.
+  2. Interior optimum: sample BOTH sides of a boundary condition (e.g. h >= v AND
+     h < v).  Sampling only h > v*kappa missed an increasing branch.  Use `both_sides`.
+
+This stub prints NOT IMPLEMENTED and exits 1 until replaced by the real checks.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+
+def central_diff(f, x, i, rel=1e-6):
+    """Central finite-difference partial of f w.r.t. x[i]."""
+    step = rel * max(1.0, abs(x[i]))
+    xp = list(x)
+    xp[i] += step
+    xm = list(x)
+    xm[i] -= step
+    return (f(xp) - f(xm)) / (2.0 * step)
+
+
+def sign(v, tol=1e-8):
+    return 1 if v > tol else (-1 if v < -tol else 0)
+
+
+def check_param_signs(f, x0, names, expected, rel=1e-6):
+    """Rule 1: finite-difference sign for EVERY proposition parameter.
+
+    names: every parameter symbol appearing in the proposition (list, in x0 order).
+    expected: {name: +1 | -1 | 0}.  A missing name is a FAIL, never silently skipped.
+    """
+    missing = [n for n in names if n not in expected]
+    if missing:
+        raise AssertionError(f"comparative-statics check missing parameters: {missing}")
+    for i, name in enumerate(names):
+        d = central_diff(f, x0, i, rel=rel)
+        got = sign(d)
+        if got != expected[name]:
+            raise AssertionError(
+                f"d f / d {name} = {d:+.6g} (sign {got:+d}), expected {expected[name]:+d}"
+            )
+
+
+def both_sides(boundary_side, eps=1e-3):
+    """Rule 2: cross-sample an interior-optimum boundary on both sides.
+
+    boundary_side(delta) builds a parameter vector at signed distance delta from the
+    boundary.  Example (h >= v): boundary_side = lambda d: [v + d, ...] -> h = v +/- eps.
+    Returns [(+eps, point_plus), (-eps, point_minus)] so the test covers both regimes.
+    """
+    return [(+eps, boundary_side(+eps)), (-eps, boundary_side(-eps))]
+
+
+def main() -> int:
+    print(json.dumps({
+        "verdict": "NOT IMPLEMENTED",
+        "detail": "Implement verify_theory.py using check_param_signs (every proposition "
+                  "parameter) and both_sides (interior-optimum boundary) before release.",
+    }, ensure_ascii=False))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'''
+
 TEST_SKELETON = '''"""Skeleton test: replace or extend with tests of the study's claims."""
 
 from pathlib import Path
@@ -426,6 +503,8 @@ Tick every item or write the reason for the waiver. The same rules are in `AGENT
 - [ ] Unit tests for every theoretical identity, update rule, index definition and boundary case (`python3 -m pytest -q tests`)
 - [ ] Benchmark values evaluated at both ends to catch index-direction mistakes
 - [ ] Prose definitions match the implementation (metrics, exception cell lists, counts)
+- [ ] Comparative statics: EVERY parameter appearing in a proposition has a finite-difference sign check (`check_param_signs` in `src/verify_theory.py`; an omitted parameter is a FAIL)
+- [ ] Interior optimum: sample BOTH sides of the boundary condition (e.g. `h >= v` AND `h < v`, `both_sides` in `src/verify_theory.py`) — never only the baseline side
 
 ## Number audit and build
 - [ ] `python3 src/check_numbers.py --json` → PASS, 0 mismatches (regeneration, claims, PDF text, macro-digit typos)
@@ -481,6 +560,8 @@ def create_study(root: Path, slug: str, title: str, question: str = "",
     (dest / "AUDIT_CHECKLIST.md").write_text(AUDIT_CHECKLIST, encoding="utf-8")
     (dest / "src" / "check_numbers.py").write_text(CHECK_NUMBERS_STUB, encoding="utf-8")
     (dest / "src" / "check_numbers.py").chmod(0o755)
+    (dest / "src" / "verify_theory.py").write_text(VERIFY_THEORY_STUB, encoding="utf-8")
+    (dest / "src" / "verify_theory.py").chmod(0o755)
     (dest / "tests" / "test_skeleton.py").write_text(TEST_SKELETON, encoding="utf-8")
     (dest / "figures" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "results" / ".gitkeep").write_text("", encoding="utf-8")

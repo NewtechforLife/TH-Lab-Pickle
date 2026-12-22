@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Part 4 context gate ($\LtmNSeeds$ seeds $\times$ \LtmMgate{} score pairs): recall $u(\tau)$, leakage $\ell(\tau)$ and cost $v(1-u)+h\ell$ at the threshold $\tau$ (theory and simulation). Maximum absolute cost deviation $\LtmPfourDev$; largest difference between the empirical cost-minimising threshold and $\tau^{\star}$ is $\LtmPfourTauDev$.}\label{tab:p4gate}
+\begin{tabular}{lccccccccc}
+\toprule
+Condition & $\tau$ & $\kappa$ & $h$ & $u$ th. & $u$ sim. & $\ell$ th. & $\ell$ sim. & $C$ th. & $C$ sim. \\
+\midrule
+p4\_base & 1.7006 & 3.00 & 10.0 & 0.1826 & 0.1826 & 0.00609 & 0.00611 & 0.8783 & 0.8785 \\
+p4\_tau00 & 0.0000 & 3.00 & 10.0 & 1.0000 & 1.0000 & 1.00000 & 1.00000 & 10.0000 & 10.0000 \\
+p4\_tau05 & 0.5000 & 3.00 & 10.0 & 0.6065 & 0.6062 & 0.22313 & 0.22306 & 2.6248 & 2.6244 \\
+p4\_tau10 & 1.0000 & 3.00 & 10.0 & 0.3679 & 0.3677 & 0.04979 & 0.04969 & 1.1300 & 1.1292 \\
+p4\_tau25 & 2.5000 & 3.00 & 10.0 & 0.0821 & 0.0823 & 0.00055 & 0.00055 & 0.9234 & 0.9233 \\
+p4\_h3 & 1.0986 & 3.00 & 3.0 & 0.3333 & 0.3331 & 0.03704 & 0.03688 & 0.7778 & 0.7775 \\
+p4\_h1 & 0.5493 & 3.00 & 1.0 & 0.5774 & 0.5771 & 0.19245 & 0.19266 & 0.6151 & 0.6156 \\
+p4\_h03 & 0.0000 & 3.00 & 0.3 & 1.0000 & 1.0000 & 1.00000 & 1.00000 & 0.3000 & 0.3000 \\
+p4\_h30 & 2.2499 & 3.00 & 30.0 & 0.1054 & 0.1055 & 0.00117 & 0.00116 & 0.9297 & 0.9294 \\
+p4\_k2 & 2.9957 & 2.00 & 10.0 & 0.0500 & 0.0499 & 0.00250 & 0.00249 & 0.9750 & 0.9750 \\
+p4\_k4 & 1.2296 & 4.00 & 10.0 & 0.2924 & 0.2923 & 0.00731 & 0.00728 & 0.7807 & 0.7805 \\
+p4\_lam05 & 3.4012 & 3.00 & 10.0 & 0.1826 & 0.1825 & 0.00609 & 0.00609 & 0.8783 & 0.8784 \\
+\bottomrule
+\end{tabular}
+\end{table}

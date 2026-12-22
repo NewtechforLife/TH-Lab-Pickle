@@ -2040,15 +2040,93 @@ the proof so the reader need not re-derive them.
   the check was `num in flat_json` (35 occurs inside 0.4352), and changing the last hex
   character of the 64-char SHA-256 passed because only the first 8 characters were
   compared. A tampered merged JSON then made the number audit exit with a raw
-  `make_figures.py` traceback (`yerr` negative) instead of a clear FAIL report.
+  `make_figures.py` traceback (`yerr` negative) instead of a clear FAIL report. In a
+  later study a formula verifier received `None` from a tampered helper and died at
+  `abs(a-b)` with a `TypeError` traceback instead of naming the failed claim.
 - **Root cause.** Substring containment was used for two kinds of tokens that need exact
   identity, and the regeneration step was not wrapped, so an inconsistent input surfaced
-  as a crash rather than a gate finding.
+  as a crash rather than a gate finding. Numeric comparisons also assumed both operands
+  were finite numbers.
 - **Defence rule.** Compare hashes as full tokens (prefix check only for explicit
   ellipsis forms) and match numbers as whole numeric tokens with boundary regexes after
   removing thousands commas, in both the study gate and the platform gate. Wrap every
   regeneration/render call in the auditor so any exception becomes a named FAIL reason,
-  and keep tamper unit tests plus an isolated negative test (edit one digit, one hash
-  character, one JSON value) in the release checklist.
+  guard every `(a, b)` comparison against `None`/non-finite/non-numeric values as a
+  named FAIL row (NaN must fail, not pass an `abs(a-b) > tol` test), and keep tamper unit
+  tests plus an isolated negative test (edit one digit, one hash character, one JSON
+  value, one helper output) in the release checklist.
 
-*Next id: L-131.*
+*Next id: L-135.*
+
+### L-131 · A multiplicative reinforcement loop has two different fixation thresholds — the mean recursion and the almost-sure log drift — and the Jensen gap between them is a real regime, not an error (long-term-memory-poisoning-forgetting, 2026-12-22)
+- **Symptom.** The first verification test asserted $p_c^{\rm typ}\ge p_c$ for every random
+  parameter draw. Random draws gave $p_c=1.16>p_c^{\rm typ}=1.13$ and even $p_c=19.1>
+  p_c^{\rm typ}=13.7$, failing 39 of 783 checks. Separately, at the baseline $p=0.24$ the
+  mean recursion grows ($G=1.0080$) while the typical path decays ($\ln\rho+p\ln(1+\beta\alpha)
+  =-0.00805$), so a single "fixation threshold" sentence was wrong.
+- **Root cause.** For a multiplicative i.i.d.\ process $\mathbb{E}[x_t]=x_0G^t$ and
+  $t^{-1}\ln x_t\to\ln\rho+p\ln(1+\beta\alpha)$ are different quantities (strict Jensen:
+  $\mathbb{E}\ln(1+\beta\alpha B)<\ln(1+\beta\alpha p)$ for $p\in(0,1)$), and the chord
+  inequality behind $p_c\le p_c^{\rm typ}$ needs $p\in[0,1]$: $p_c\le1$ iff
+  $p_c^{\rm typ}\le1$, and only then does the order hold; when $p_c>1$ both thresholds are
+  $>1$ and neither criterion is feasible.
+- **Defence rule.** For every multiplicative / recursive process state and test both the
+  mean criterion and the almost-sure log-drift criterion; write the domain of any Jensen or
+  chord argument explicitly ($p\in[0,1]$), test the feasibility equivalence of the two
+  boundaries, and pin a point inside the gap as a regression test.
+
+### L-132 · A mean-field fixed point is a separatrix, not a convergence target; guard its critical boundary with a relative tolerance and classify simulations by a neutral observable (long-term-memory-poisoning-forgetting, 2026-12-22)
+- **Symptom.** At $p=p_c$ the closed form $x_{\rm sep}=c(1-\rho)/(\rho\beta\alpha p-(1-\rho))$
+  had a floating-point denominator of order $10^{-17}$ and returned a finite $x_{\rm sep}
+  \approx10^{16}$ instead of "no positive fixed point"; the boundary test failed. The first
+  simulation draft would also have flagged a seed as persisting by $x_T>x_{\rm sep}$, i.e.\ by
+  comparing trajectories with the very formula under test.
+- **Root cause.** A positive fixed point need not attract: here $F'(x_{\rm sep})>1$, so the
+  fixed point separates growth from decay and the map's ratio $F(x)/x$ (not the fixed-point
+  equation alone) carries the threshold. A threshold written as a quotient has a $0/0$
+  corner at the critical probability where a bare `den > 0` test is not numerically safe.
+- **Defence rule.** Derive the threshold from the monotonicity of $F(x)/x$; report $F'(x)$
+  at the fixed point to label it stable or unstable; guard the critical boundary with a
+  relative tolerance ($\mathrm{den}\le10^{-14}\max(1,\text{terms})$) and test it directly;
+  define the simulated event on a theory-free observable ($x_T>x_0$) whose equivalence to the
+  theoretical classification is proved in the text, never by comparing to the theoretical
+  threshold.
+
+### L-133 · Comparative-statics checks must cover every parameter printed in the closed form and sample both sides of each regime boundary (long-term-memory-poisoning-forgetting, 2026-12-22)
+- **Symptom.** Two proposition signs passed the author-side verifier yet were false. The
+  separatrix $x_{\rm sep}=c(1-\rho)/(\rho\beta\alpha p-(1-\rho))$ was checked for
+  $p,\alpha,\rho,c$ but not $\beta$, so the claim "strictly increasing in $\beta$"
+  survived although $\partial x_{\rm sep}/\partial\beta<0$ (the study's own table shows
+  $\beta=0.5\to2.857$ against $\beta=1\to0.588$ at $p=0.60$). The context-gate claim
+  "$\tau^\star$ decreasing in $\kappa$" was tested only on draws with
+  $h>1.05\,v\kappa$ (hence $h>v$), so no draw touched the interior regime $h<v$; there
+  the counterexample $v=1$, $h=0.3$, $\kappa=4\to4.5$ raises $\tau^\star$ from $0.0608$ to
+  $0.0857$.
+- **Root cause.** Derivative-test parameter lists were transcribed from the prose
+  statement instead of the formula, and random sampling was conditioned to one side of
+  the interior boundary ($h\kappa>v$ with $h>v$), so no draw crossed the point where
+  $\ln(h\kappa/v)$ falls below $1-1/\kappa$ and the derivative flips sign. A sign that
+  holds only under an unstated side condition ($h\ge v$) read as general in the text.
+- **Defence rule.** Enumerate the parameters to test from the closed-form expression
+  itself and flag any parameter present in the formula with no comparative-statics check;
+  for every threshold or piecewise condition ($h\ge v$, $\kappa>v/h$, $p>p_c$, $x<1$)
+  sample explicitly on both sides, including a pinned counterexample where the sign
+  differs; state the side condition in the proposition and print the general sign
+  formula; make the regression check assert the counterexample values, not only signs on
+  one side.
+
+### L-134 · A static gate that compares on-disk artefacts must run before any step that regenerates them in place (long-term-memory-poisoning-forgetting, 2026-12-22)
+- **Symptom.** Tampering with a figure PNG was caught on the first audit run only as
+  `regenerated_mismatches`; G3 reported zero findings because the number audit called
+  `regenerate()` (which rewrites tables, macros and figures in place) before
+  `static_pregate()`/`check_figures()`. The tampered file had already been restored, so
+  the gate responsible for figure integrity stayed silent on the exact evidence it was
+  meant to check.
+- **Root cause.** The gate read the working tree after an earlier step in the same
+  script had repaired it; ordering erased the specific diagnostic even though the overall
+  verdict stayed FAIL.
+- **Defence rule.** Run every read-only/static comparison gate on the untouched inputs
+  before any regeneration or in-place rewrite; if regeneration must run in the same
+  script, keep the pre-regeneration findings and the changed-file reason both in the
+  report; add an isolated tamper test for the ordering (tamper once, and a single run
+  must name the specific gate, not only a generic regeneration mismatch).

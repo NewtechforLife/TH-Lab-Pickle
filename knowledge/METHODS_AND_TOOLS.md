@@ -84,6 +84,43 @@ Create one with `python3 platform/new_study.py --slug <slug> --title "<title>"`.
   diagonal.
 - Run per component from its folder: `python3 -m pytest -q tests` (~5–25 s each).
 
+### Comparative statics and interior-optimum boundaries (2026-12-22, Study 20 M1/M2)
+
+Two checks are mandatory for every proposition — each catches a defect an independent
+audit found only after release:
+
+1. **All proposition parameters.** Run a finite-difference sign check for *every*
+   parameter that appears in the proposition; omitting one (e.g. `beta`) is a FAIL.
+   Never check only the parameters you happened to vary.
+2. **Both sides of a boundary.** When a sign holds only under a condition such as
+   `h >= v`, cross-sample inside and outside it (`h >= v` AND `h < v`), not only the
+   baseline regime (`h > v*kappa` misses an increasing branch).
+
+`platform/new_study.py` writes these helpers into `src/verify_theory.py`:
+
+```python
+def central_diff(f, x, i, rel=1e-6):
+    h = rel * max(1.0, abs(x[i]))
+    xp = list(x); xp[i] += h
+    xm = list(x); xm[i] -= h
+    return (f(xp) - f(xm)) / (2.0 * h)
+
+def check_param_signs(f, x0, names, expected, rel=1e-6):
+    missing = [n for n in names if n not in expected]
+    assert not missing, f"missing finite-difference sign check: {missing}"
+    for i, name in enumerate(names):
+        d = central_diff(f, x0, i, rel=rel)
+        got = 1 if d > 1e-8 else (-1 if d < -1e-8 else 0)
+        assert got == expected[name], (name, d, expected[name])
+
+def both_sides(boundary_side, eps=1e-3):
+    # e.g. h >= v: boundary_side = lambda d: [v + d, ...] -> v+eps and v-eps
+    return [(+eps, boundary_side(+eps)), (-eps, boundary_side(-eps))]
+```
+
+Example: `check_param_signs(f, x0, ["alpha", "beta", "p"], {"alpha": -1, "beta": -1, "p": 1})`
+and `for _, x in both_sides(lambda d: [v + d, kappa, ...]): ...`.
+
 ---
 
 ## 5. LaTeX with Tectonic
