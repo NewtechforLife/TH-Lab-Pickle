@@ -1,0 +1,126 @@
+{
+ "id": "p2_A150",
+ "kind": "cooling",
+ "group": "P2",
+ "seed": 2026122223,
+ "hyper": {
+  "A": 150.0,
+  "p0": 0.02,
+  "kappa": 1.2,
+  "c": 5.0,
+  "tau_max": 6.0,
+  "tau_eval": 0.0
+ },
+ "theory": {
+  "tau_star": 0.0,
+  "survival": 1.0,
+  "harm": 3.0,
+  "cost": 3.0,
+  "capped": 0.0,
+  "tau_uncapped": 0.0,
+  "adoption_amount": 208.33333333333334,
+  "positive": 0.0
+ },
+ "meas": {
+  "hot_frac": {
+   "mean": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "cost": {
+   "mean": 3.0,
+   "lo": 3.0,
+   "hi": 3.0,
+   "seed": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ]
+  }
+ },
+ "provenance": {
+  "code_sha256": "bfcff001b18859e3dac66dae87f8aee9772a346fb2162c686bb4795a1ba1a98f",
+  "code_files": {
+   "theory.py": "957769f5808c30114a85f5f5fc5662a62663f53948abb130d65784c450dac532",
+   "env_markov.py": "1453e2cce0afc7e447c72289411e1128caa25ad33a06c78275b54b2cb372b12c",
+   "env_market.py": "937ecb46e8ac2f138d4e42b4e34e50ed5c1cfd4f96422a4805df3a442d0653f7",
+   "experiments.py": "4697fee1789de86394335f819bf042a4de3116c1c02988de49fe1a4ce454d993"
+  },
+  "condition_sha256": "1c7183567a8f7d3583aa0cadddbd92b83431cea381f3ba77d7c519d7cc0fae65",
+  "constants": {
+   "N_SEEDS": 30,
+   "B_BOOT": 2000,
+   "SEED_BASE": 2026122202,
+   "CONSTANTS": {
+    "N_SEEDS": 30,
+    "B_BOOT": 2000,
+    "M_AGENTS": 20000,
+    "N_MICRO": 250,
+    "T_LONG": 24.0,
+    "M_ATTACK": 200000,
+    "M_REQ": 200000,
+    "M_HARM": 200000
+   }
+  },
+  "part_sha256": "c08ed0ec190c5568fcb9c023289dccfa68a2348e610a711838f9bea0a5a42768"
+ }
+}

@@ -2275,3 +2275,94 @@ the proof so the reader need not re-derive them.
   all insertions and apply them from the end backwards. Add a regression test that runs the
   whole multi-insertion plan and asserts every existing `<li>` line of the block is still a
   complete line, not just that the new links exist.
+
+### L-143 · A post-run convenience helper in a hashed source file invalidates every part's code hash even when the simulation path is untouched (ai-phishing-cooling-defense, 2026-12-22)
+- **Symptom.** After all 80 part files had been generated, a helper (`attack_raw_profit`,
+  used only by the formula-claim transcription) was added to `src/theory.py`. The unit
+  test `meta.code_sha256 == ex.code_sha256()` failed and `provenance_problems()` flagged
+  all 80 parts as "produced by different code"; the merged JSON SHA-256 (and every macro
+  and manuscript status token that prints it) also changed, so the run had to be redone
+  with `--force`, merged again and all downstream SHA tokens regenerated.
+- **Root cause.** Provenance hashes the whole text of every `CODE_FILES` entry, not only
+  the functions the simulation imports or calls. A helper added for presentation, tests
+  or manual inspection changes the hash and invalidates parts that are mathematically
+  identical to the new code.
+- **Defence rule.** Finish every edit to hashed source files—including helpers that only
+  serve tables, formula claims or tests—before the simulation run. Pin the code-hash
+  equality in a test and treat any post-run hash change as full invalidation: re-run
+  `--force`, merge, rebuild macros/figures and re-sync the SHA tokens in the status
+  paragraph and `RESEARCH_INDEX.json` in one pass. Keep display/test-only helpers in a
+  separate, non-hashed module when the provenance contract allows it.
+
+### L-144 · A cap and an interior sign-change boundary of the same closed form can be mutually exclusive (ai-phishing-cooling-defense, 2026-12-22)
+- **Symptom.** In P2 the uncapped delay $\tau^{\star}=\ln(Ap_0\kappa/c)/\kappa$ has a
+  sign-change boundary in $\kappa$ at $\kappa_b=ec/(Ap_0)$, where $\tau^{\star}=1/\kappa_b$.
+  The cap condition is $Ap_0\kappa_b e^{-\kappa_b\tau_{\max}}>c$, which is equivalent to
+  $\tau_{\max}<1/\kappa_b$: the cap binds at the boundary exactly when the boundary is
+  clipped. With the baseline cap ($\tau_{\max}=6<7.36$) the "both sides of the sign
+  boundary" check could not be satisfied by the capped formula, and with a large cap the
+  cap can never bind for any $\kappa$ (since $\max_\kappa Ap_0\kappa e^{-\kappa\tau_{\max}}=Ap_0/(e\tau_{\max})<c$).
+- **Root cause.** One parameter ($\kappa$) controls both the location of the interior
+  optimum and whether it is clipped, so the two boundary conditions are linked by the
+  same inequality rather than independent.
+- **Defence rule.** Before writing both-sides checks for two boundaries of one closed
+  form, derive whether they can co-occur. When a cap/floor removes an interior
+  sign-change region (or vice versa), test the sign boundary on parameter values where
+  the cap is slack and the cap boundary on values where it binds, state the
+  incompatibility in the proposition or a remark, and add a regression test of the
+  implication (cap binds $\Rightarrow$ the sign boundary lies beyond the cap).
+
+### L-145 · Wall-clock timing fields written into a packaged result file break the ZIP byte-identity gate on a plain re-run (ai-phishing-cooling-defense, 2026-12-23)
+- **Symptom.** `src/verify_theory.py` wrote per-group `seconds` values into
+  `results/theory_verification.json`. The shipped ZIP matched the folder byte for byte,
+  but following `README.md`'s reproduction order (verify_theory → … → check_numbers)
+  rewrote that JSON with new timings, and `src/check_numbers.py` failed with
+  `zip_identity: zip entry differs byte-wise: results/theory_verification.json` until the
+  package was rebuilt. The Korean README used the opposite order (build_package →
+  check_numbers), so the two documents disagreed on whether the gate passed.
+- **Root cause.** A nondeterministic wall-clock value was persisted into an artefact
+  that is both inside the deterministic publication package and compared byte-wise by
+  the read-only gate; the order of mutating steps existed only in prose.
+- **Defence rule.** A result file that enters a hash claim or a package contains only
+  deterministic fields: print timing to stdout only, never write it into JSON, and pin
+  a regression test that the persisted verification record has no timing key. Keep one
+  reproduction order in every document, ending with packaging as the final mutating step
+  and the audit gate afterwards.
+
+### L-146 · A relative saving has two bases; name the base in every percentage and carry the proposition's conditions into the plain-language conclusion (ai-phishing-cooling-defense, 2026-12-23)
+- **Symptom.** The Korean conclusion said the water-filling allocation "reduced residual
+  harm by about 15% (64.6 vs 87.2)", while (87.2−64.6)/87.2 = 25.9%; the 15.1% was the
+  ratio of reductions measured against the 237.0 baseline harm (172.4 vs 149.8). The
+  English abstract and READMEs printed an undefined "ratio 1.1509". In the same summary
+  the P2 sentence stated "the faster urgency decays, the shorter the wait" without the
+  non-monotone condition (∂τ*/∂κ>0 for κ<0.1359) and called the per-unit friction c the
+  "social cost".
+- **Root cause.** One comparison was reported on two denominators (residual harm vs
+  baseline saving) and one of them was left undefined; the summary was written apart from
+  the proposition's hypotheses and symbol definitions, and no gate compares prose
+  percentages with the printed pairs.
+- **Defence rule.** State both relative measures side by side with their bases
+  ("residual harm 25.9% lower" and "harm saved relative to baseline 15.1% larger"), emit
+  each as a macro computed from the results, and make every abstract/conclusion
+  percentage agree with its printed numbers. A plain-language conclusion inherits every
+  condition and sign boundary of the proposition it summarises and uses the same symbol
+  names (c = friction per unit delay, C = total social cost).
+
+### L-147 · A conditional payoff that can be negative is not the payoff with the stay-out option; name both and print the chosen one (ai-phishing-cooling-defense, 2026-12-23)
+- **Symptom.** `attack_profit` returned the profit at the best intensity $z^\star=\min\{1,\eta L/c_a\}$
+  even when it was negative (e.g. $-1.333$ at $c_a=120$), but its docstring said
+  "Maximised attacker profit per target $\Pi^\star(c_a)$ (0 if the attacker stays out)". The
+  paper then wrote "at $c_a=120$ the maximised profit is $-1.333$, so the attacker stays
+  out" while the P1 table printed $\Pi^\star_{\rm th}=0.0000$ for the same row (the chosen
+  payoff, including the option to stay out). A reader comparing text and table sees two
+  different "maximised profits" for one condition.
+- **Root cause.** A participation/outside option of zero clips the value function but the
+  function itself was left unclipped; the same symbol $\Pi^\star$ was used for the raw
+  conditional maximum and for $\max\{0,\Pi^\star\}$, and prose, docstring and table each
+  picked a different one without saying so.
+- **Defence rule.** Keep the unclipped conditional value and the chosen payoff as two named
+  quantities ($\Pi^\star_{\rm cond}$ vs $\max\{0,\Pi^\star_{\rm cond}\}$), state which one
+  a function returns in its docstring and which one every table column and sentence
+  prints, and add a table note wherever an entry or stay-out threshold makes the two
+  differ. When a wording fix touches a hashed source file only in a docstring, treat the
+  code hash as changed and re-run the forced replay and SHA-token sync in the same pass.

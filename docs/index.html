@@ -56,6 +56,7 @@
       <a href="papers/agent-least-privilege-pareto.html"><span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a>
       <a href="papers/long-term-memory-poisoning-forgetting.html"><span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a>
       <a href="papers/ai-deskilling-error-transfer.html"><span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a>
+      <a href="papers/ai-phishing-cooling-defense.html"><span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a>
       <a href="kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
       <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
         <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
@@ -319,6 +320,15 @@
           <a class="card-link" href="papers/ai-deskilling-error-transfer.html"><span class="t-ko">Study 21 상세 보기</span><span class="t-en">Read Study 21</span></a>
         </li>
         <li class="card">
+          <span class="card-tag">Study 22 · <span class="t-ko">닫힌 해 이론·CPU 시뮬레이션</span><span class="t-en">Closed-form theory &amp; CPU simulation</span></span>
+          <h3><span class="t-ko">미끼를 식히기: AI 맞춤형 피싱·사기 설득 공격과 냉각(지연) 방어의 게임이론</span><span class="t-en">Cooling the hook: game theory of AI-personalized phishing, persuasion decay and friction-minimal delay defences</span></h3>
+          <p>
+            <span class="t-ko">AI가 사람마다 다른 사기 대본을 싸게 만들 때 공격 시장은 AI 비용 계수 c<sub>a</sub><sup>crit</sup> = 100.0 아래에서 갑자기 켜지고(기준 z* = 0.6667, p* = 0.0733), 급박함이 식는 상황의 최적 냉각 지연은 τ* = 2.6484시간(도입 금액 A<sub>cool</sub> = 208.3)입니다. 경고 단독은 A<sub>WD</sub> = 1568.6 위에서 지연+이차 확인으로, A<sub>DP</sub> = 4597.4 위에서 2인 승인으로 바뀌고(취약 계층 980.4 / 2873.4), 계층별 KKT 물 채우기 배분은 잔여 피해 64.5829로 균등 배분 87.1874보다 25.9% 적습니다(절감량 기준 15.1% 더, 비 1.1509). 끈질긴 재접촉은 냉각 바닥값 0.2000을 만들고 최적 지연을 2.7726시간으로 줄입니다. 80개 조건 × 30시드의 두 CPU 환경, 14개 검증 묶음 1,293검사, 49개 테스트, 17쪽 PDF로 확인했고, 제3자 감사 1차 8.0/10의 결함 6건을 전건 수정한 뒤 Round 2 재감사 9.4/10(공개 가능, 치명 0·중대 0, N-1·N-2 마감)을 받았습니다. N-1·N-2 마감본의 3차 재감사·인간 동료심사·실제 현장 로그·LLM 실험은 하지 않았습니다.</span>
+            <span class="t-en">When generative AI makes a tailored scam script cheap, the attack market switches on abruptly below the AI cost scale c<sub>a</sub><sup>crit</sup> = 100.0 (baseline z* = 0.6667, p* = 0.0733), and the optimal cooling delay under urgency decay is τ* = 2.6484 h (adoption amount A<sub>cool</sub> = 208.3). A warning alone gives way to delay plus confirmation above A<sub>WD</sub> = 1568.6 and to two-person approval above A<sub>DP</sub> = 4597.4 (vulnerable group 980.4 / 2873.4); KKT water-filling across tiers leaves residual harm 64.5829 against 87.1874 for uniform allocation (25.9% lower; 15.1% more harm saved relative to baseline, ratio 1.1509). Persistent re-engagement puts a floor of 0.2000 under cooling and shortens the optimal delay to 2.7726 h. Checked on 80 conditions × 30 seeds in two CPU environments, 14 verification groups (1,293 checks), 49 tests and a 17-page PDF; a first third-party audit (8.0/10) fixed all six findings and a separate Round 2 re-audit scored 9.4/10 (publicly releasable, 0 critical, 0 major, N-1–N-2 closed). No third re-audit, human peer review, real field log or LLM experiment.</span>
+          </p>
+          <a class="card-link" href="papers/ai-phishing-cooling-defense.html"><span class="t-ko">Study 22 상세 보기</span><span class="t-en">Read Study 22</span></a>
+        </li>
+        <li class="card">
           <span class="card-tag">Kit · <span class="t-ko">실험 설계</span><span class="t-en">Experiment design</span></span>
           <h3><span class="t-ko">GPU 통제 재현 키트</span><span class="t-en">Controlled reproduction kit</span></h3>
           <p>
@@ -453,9 +463,14 @@
           <span class="stat-value">0.6364 · 0.520 · 0.1129</span>
           <span class="stat-note"><span class="t-ko">Study 21: 고위험 AI 보조 아래 인간 역량 저하·복원과 오판 전이 역전 임계. 기준 λ = 0.40, d = 0.05, γ = 0.15에서 역량은 a<sub>c</sub> = 0.6364 이상에서 0으로 붕괴하며, 의존율 0.40의 정상상태는 0.5417(무보조 0.8750, ρ = 0.76)입니다. AI 오류율 e = 0.03, v<sub>0</sub> = 0.10, v<sub>1</sub> = 0.80, q<sub>0</sub> = 0.02에서 보조 팀은 a<sub>rev</sub> = 0.520을 넘으면 혼자 일하는 사람보다 나빠지고(E<sub>T</sub>(0.40) = 0.015625로 0.78배, E<sub>T</sub>(0.60) = 0.024375로 1.22배), e<sub>low</sub> = 0.0222 아래면 역전이 사라지며 e<sub>high</sub> = 0.0696 위면 모든 양의 의존율이 더 나쁩니다. 더 정확해질수록 e = 0.025에서 a<sub>rev</sub> = 0.5942로 올라가고, 덜 정확해질수록 0.3778(0.04)·0.2432(0.05)로 내려갑니다. 역량 바닥 0.60에는 블라인드 연습 r<sub>min</sub> = 0.1129, 1% 오차 상한에는 1회 검토 시 s<sub>req</sub>(1) = 0.8095·r<sub>req</sub>(1) = 0.7105, 2회면 s<sub>req</sub>(2) = 0.4609로 충분하며 전환 가격은 c<sub>k</sub>* = 0.7105입니다. 계층 배분은 잔여 피해 54.6498 대 균등 73.5759(1.1497배), 회복 반감기는 2.5257라운드, 안전 의존 상한은 a<sub>max</sub>(0,1) = 0.1158에서 a<sub>max</sub>(0.2,2) = 0.5662까지 오릅니다. 96개 조건 × 30시드의 두 CPU 환경, 12개 검증 묶음 3,867검사, pytest 35개, 18쪽 PDF, ZIP 141항목으로 확인했고, 제3자 감사 1차 6.5/10의 결함을 전건 수정한 뒤 별도 독립검증 에이전트의 2차 재감사 9.1/10(치명 0·중대 0)을 받아 신규 경미 N1·N2를 마감했으며, N1·N2·N5 마감본 3차 재감사·인간 동료심사·실제 현장 로그·LLM 실험은 아직 없습니다.</span><span class="t-en">Study 21: human deskilling, restoration and the error-transfer reversal threshold under high-risk AI assistance. At the baseline λ = 0.40, d = 0.05, γ = 0.15 skill collapses to zero at a<sub>c</sub> = 0.6364, with steady-state skill 0.5417 at reliance 0.40 (unassisted 0.8750; ρ = 0.76). With AI error rate e = 0.03, v<sub>0</sub> = 0.10, v<sub>1</sub> = 0.80 and q<sub>0</sub> = 0.02, the assisted team is worse than the unassisted human once reliance exceeds a<sub>rev</sub> = 0.520 (E<sub>T</sub>(0.40) = 0.015625, 0.78×; E<sub>T</sub>(0.60) = 0.024375, 1.22×); below e<sub>low</sub> = 0.0222 no reversal remains and above e<sub>high</sub> = 0.0696 every positive reliance is worse. A more accurate assistant raises a<sub>rev</sub> to 0.5942 at e = 0.025; a less accurate one lowers it to 0.3778 (0.04) and 0.2432 (0.05). A skill floor of 0.60 needs blind practice r<sub>min</sub> = 0.1129; a 1% error ceiling needs s<sub>req</sub>(1) = 0.8095 and r<sub>req</sub>(1) = 0.7105 with one review, or s<sub>req</sub>(2) = 0.4609 with two, at switching price c<sub>k</sub>* = 0.7105. Tier allocation leaves residual harm 54.6498 against 73.5759 uniform (1.1497×); the half-life is 2.5257 rounds and the safe reliance ceiling rises from a<sub>max</sub>(0,1) = 0.1158 to a<sub>max</sub>(0.2,2) = 0.5662. Checked on 96 conditions × 30 seeds in two CPU environments, 12 verification groups with 3,867 checks, 35 pytest tests, an 18-page PDF and a 141-entry ZIP; after the first third-party audit (6.5/10) all defects are fixed, the Round 2 independent re-audit scored 9.1/10 (0 fatal, 0 major) with new minor items N1, N2 closed, while a third re-audit of the closing revision, human peer review and real workflow-log or LLM experiments remain absent.</span></span>
         </li>
-      </ul>
+      
+        <li>
+          <span class="stat-value">100.0 · 2.6484 · 1568.6</span>
+          <span class="stat-note"><span class="t-ko">Study 22: AI 맞춤형 피싱·사기 설득 공격과 냉각(지연) 방어. AI 비용 계수 c<sub>a</sub>가 c<sub>a</sub><sup>crit</sup> = 100.0 아래로 내려가면 공격 시장이 갑자기 켜지고(기준 z* = 0.6667, p* = 0.0733, 이익 5.3333), 급박함 감쇠 κ = 1.2에서 최적 냉각 지연은 τ* = 2.6484시간(잔여 피해 4.1667, 도입 금액 A<sub>cool</sub> = 208.3, κ 부호 경계 0.1359)입니다. 경고 단독은 A<sub>WD</sub> = 1568.6에서 지연+이차 확인으로, A<sub>DP</sub> = 4597.4에서 2인 승인으로 바뀌며(취약 계층 980.4 / 2873.4), 계층별 KKT 물 채우기는 잔여 피해 64.5829로 균등 배분 87.1874보다 25.9% 적습니다(절감량 비 1.1509, 15.1% 더 절감). 재접촉은 바닥 0.2000을 만들고 최적 지연을 2.7726시간으로 줄입니다. 80개 조건 × 30시드, 14묶음 1,293검사, 49 테스트, 17쪽 PDF, ZIP 125항목; 제3자 감사 8.0/10 전건 수정 → Round 2 재감사 9.4/10 공개 가능(N-1·N-2 마감), 마감본 3차 재감사·인간 동료심사·실제 로그/LLM 실험 미수행.</span><span class="t-en">Study 22: AI-personalized phishing, persuasion decay and cooling-delay defences. The attack market switches on abruptly below the AI cost scale c<sub>a</sub><sup>crit</sup> = 100.0 (baseline z* = 0.6667, p* = 0.0733, profit 5.3333), and at decay κ = 1.2 the optimal cooling delay is τ* = 2.6484 h (residual harm 4.1667, adoption amount A<sub>cool</sub> = 208.3, κ sign boundary 0.1359). A warning alone gives way to delay plus confirmation at A<sub>WD</sub> = 1568.6 and to two-person approval at A<sub>DP</sub> = 4597.4 (vulnerable group 980.4 / 2873.4), and KKT water-filling leaves residual harm 64.5829 against 87.1874 for uniform allocation (25.9% lower; saving ratio 1.1509, 15.1% more saved). Re-engagement creates a floor of 0.2000 and shortens the optimal delay to 2.7726 h. 80 conditions × 30 seeds, 14 groups 1,293 checks, 49 tests, 17-page PDF, 125-entry ZIP; third-party audit 8.0/10 all fixed → Round 2 re-audit 9.4/10 publicly releasable (N-1–N-2 closed), with no third re-audit, human peer review or real-log/LLM experiment.</span></span>
+        </li>
+</ul>
 
-      <h3><span class="t-ko">스물세 문장으로 요약하면</span><span class="t-en">In twenty-three sentences</span></h3>
+      <h3><span class="t-ko">스물네 문장으로 요약하면</span><span class="t-en">In twenty-four sentences</span></h3>
       <ol>
         <li>
           <span class="t-ko"><strong>결측은 무작위가 아니다.</strong> 평가 조건 가운데 시뮬레이터 버전(100% 누락)과 최대 스텝(98.6%)이 거의 보고되지 않아, 표만으로는 측정 조건을 복원할 수 없다.</span>
@@ -548,7 +563,11 @@
           <span class="t-ko"><strong>AI가 대부분 맞아도, 그 오류를 잡을 실력을 잃으면 보조가 사람을 앞지른다.</strong> Study 21에서 고위험 AI 보조 아래 역량은 다섯 명제의 닫힌 해로 풀립니다. 매 결정의 40%를 AI에 맡기면 실력은 0.54로 내려앉고 64%를 넘기면 0에 가까워집니다. AI가 3% 확률로 중대한 실수를 할 때 맡기는 비율이 52%를 넘으면 보조 팀의 오류가 혼자 일하는 사람보다 커지고, 이 선은 AI가 더 정확해질수록 64% 쪽으로 올라가며 오류율이 2.2% 아래면 역전이 사라집니다. 실력 0.60을 지키려면 일의 약 11%를 AI 없이 하는 블라인드 연습이, 실수를 1% 아래로 막으려면 이중 검토(전환 가격 0.71) 또는 1회 검토에 일의 71%를 블라인드 연습하는 쪽이 필요합니다. 검토 인력을 계층에 똑같이 나누면 남는 피해가 73.6이지만, 피해가 큰 세 계층에 몰아 주면 54.6까지 줄어듭니다. 96개 조건 × 30시드의 두 CPU 환경과 12개 검증 묶음 3,867검사로 확인했고, 제3자 감사 6.5/10 → 2차 재감사 9.1/10(치명 0·중대 0, 신규 경미 N1·N2 마감) 뒤 N1·N2·N5 마감본 3차 재감사·인간 동료심사·실제 현장 로그나 LLM 실험은 아직 없습니다.</span>
           <span class="t-en"><strong>Even when the AI is right most of the time, an assistant beats the person alone once the checker loses the skill to catch its errors.</strong> In Study 21 deskilling under high-risk AI assistance is solved in five closed-form propositions. Giving 40% of decisions to the AI drops skill to 0.54, and past 64% skill approaches zero. When the AI makes a severe error with probability 3%, the assisted team's error exceeds that of a person working alone once reliance passes 52%; the line rises toward 64% as the AI becomes more accurate, and below a 2.2% error rate no reversal remains. Holding a skill of 0.60 needs about 11% blind practice; holding errors below 1% needs dual review (switching price 0.71) or, with one review, 71% blind practice. Splitting reviewers evenly across four tiers leaves residual harm 73.6, while concentrating them on the three high-harm tiers cuts it to 54.6. Checked on 96 conditions × 30 seeds in two CPU environments and 12 verification groups with 3,867 checks; after a third-party audit of 6.5/10 and a Round 2 re-audit of 9.1/10 (0 fatal, 0 major, new minor items N1 and N2 closed), a third re-audit of the closing revision, human peer review and real workflow-log or LLM experiments remain absent.</span>
         </li>
-      </ol>
+              <li>
+          <span class="t-ko"><strong>미끼를 식히는 시간은 계산할 수 있지만, 공격자가 다시 달구면 바닥이 생긴다.</strong> AI 비용 계수가 100 아래로 떨어지면 공격 시장이 켜지고, 급박함이 식는 만큼 기다리게 하되 금액이 작으면 오히려 역효과다(도입 금액 208.3). 경고는 1,569단위 위에서 지연+확인으로, 4,597단위 위에서 2인 승인으로 바뀌며, 취약 계층에서는 그 경계가 980 · 2,873단위로 내려온다. 검증 예산은 계층에 똑같이 나누지 말고 피해가 큰 곳에 몰아주며, 재접촉이 있으면 냉각만으로는 부족하다.</span>
+          <span class="t-en"><strong>A cooling time can be computed, but a persistent attacker puts a floor under it.</strong> The attack market switches on when the AI cost scale falls below 100; delay pays only above an adoption amount (208.3). Warning gives way to delay plus confirmation above 1,569 units and to two-person approval above 4,597, and a vulnerable group switches earlier at 980 and 2,873. Do not split verification evenly: concentrate it where harm is largest, and when attackers re-engage, cooling alone is not enough.</span>
+        </li>
+</ol>
     </div>
   </section>
 
@@ -791,6 +810,16 @@
               <td><span class="t-ko">합성 CPU 모형의 두 환경만 실험(LLM API·GPU·실제 현장 로그·사람 평가자 미사용). 매개변수(λ = 0.40, d = 0.05, γ = 0.15, a = 0.40, v<sub>0</sub> = 0.10, v<sub>1</sub> = 0.80, q<sub>0</sub> = 0.02, e = 0.03, s<sub>floor</sub> = 0.60, τ = 0.01, h = (100, 60, 30, 10), κ = 1.0, B = 4, s<sub>init</sub> = 0.10, r = 0.2, k = 2 등)는 예시값이고 두 환경은 같은 수학적 모형을 구현한다. N1·N2·N5 마감본 3차 재감사와 인간 동료심사도 미수행.</span><span class="t-en">Only the two environments of a synthetic CPU model were run (no LLM API, GPU, real workflow log or human rater); parameters (λ = 0.40, d = 0.05, γ = 0.15, a = 0.40, v<sub>0</sub> = 0.10, v<sub>1</sub> = 0.80, q<sub>0</sub> = 0.02, e = 0.03, s<sub>floor</sub> = 0.60, τ = 0.01, h = (100, 60, 30, 10), κ = 1.0, B = 4, s<sub>init</sub> = 0.10, r = 0.2, k = 2) are illustrative, and both environments implement the same mathematical model. A third re-audit of the closing revision and human peer review have not been performed either.</span></td>
             </tr>
             <tr>
+              <td><span class="t-ko">Study 22 AI 맞춤형 피싱·사기 설득 공격과 냉각(지연) 방어 — 다섯 명제의 닫힌 해</span><span class="t-en">Study 22 AI-personalized phishing, persuasion decay and cooling-delay defences — five closed-form propositions</span></td>
+              <td><span class="tag-ok"><span class="t-ko">실측</span><span class="t-en">measured</span></span></td>
+              <td><span class="t-ko">조건 80개(공격 진입 18·냉각 18·프로토콜 메뉴 16·계층 배분 13·재접촉 15) × 30시드, pytest 49개, 이론 검증 14묶음 1,293검사(최대 잔차 8.3e-07), 수치 감사 0불일치(매크로 173·표 10·17쪽 PDF, 수식 주장 23건), 서지 36/36(arXiv 28·DOI 8), 전수 재실행 병합 JSON 바이트 동일(SHA-256 b71a92e2…b5e3fe9e9)·part 80개 출처 PASS, ZIP 125항목. 제3자 감사 1차 8.0/10(치명 0·중대 1·경미 5) 결함 전건 수정, Round 2 재감사 9.4/10(치명 0·중대 0·미해소 0, N-1·N-2 마감) 공개 가능.</span><span class="t-en">80 conditions (18 attacker entry, 18 cooling, 16 protocol menu, 13 tier allocation, 15 re-engagement) × 30 seeds, 49 pytest tests, 14 verification groups 1,293 checks (worst residual 8.3e-07), number audit 0 mismatches (173 macros, 10 tables, 17-page PDF, 23 formula claims), bibliography 36/36 (28 arXiv, 8 DOI), forced replay merged JSON byte-identical (SHA-256 b71a92e2…b5e3fe9e9), 80 parts provenance PASS, ZIP 125 entries. First third-party audit 8.0/10 (0 fatal, 1 major, 5 minor) all fixed; Round 2 re-audit 9.4/10 (0 critical, 0 major, 0 unresolved, N-1–N-2 closed), publicly releasable.</span></td>
+            </tr>
+            <tr>
+              <td><span class="t-ko">Study 22 실제 금융·피싱 현장 로그·LLM·인간 피험자 실험·인간 동료심사</span><span class="t-en">Study 22 real financial or phishing field log, LLM and human-subject experiment, human peer review</span></td>
+              <td><span class="tag-no"><span class="t-ko">미실행</span><span class="t-en">not run</span></span></td>
+              <td><span class="t-ko">합성 CPU 모형의 두 환경만 실험(LLM API·GPU·실제 현장 로그·사람 평가자 미사용). 매개변수(L = 500, p<sub>0</sub> = 0.02, η = 0.08, c<sub>f</sub> = 18, c<sub>a</sub> = 60, A = 5000, κ = 1.2, c = 5, τ<sub>max</sub> = 6, ρ = 0.05, θ = 1, q<sub>C</sub> = 0.30, h = (120, 70, 35, 12), B = 4, α = 0.8, μ = 0.2 등)는 예시값이고 두 환경은 같은 수학적 모형을 구현한다. N-1·N-2 마감본 3차 재감사와 인간 동료심사도 미수행.</span><span class="t-en">Synthetic CPU model in two environments only (no LLM API, GPU, real field log or human rater). Parameters (L = 500, p<sub>0</sub> = 0.02, η = 0.08, c<sub>f</sub> = 18, c<sub>a</sub> = 60, A = 5000, κ = 1.2, c = 5, τ<sub>max</sub> = 6, ρ = 0.05, θ = 1, q<sub>C</sub> = 0.30, h = (120, 70, 35, 12), B = 4, α = 0.8, μ = 0.2 etc.) are illustrative and both environments implement the same mathematical model. No third re-audit of the N-1–N-2 closing revision and no human peer review.</span></td>
+            </tr>
+            <tr>
               <td><span class="t-ko">GPU 키트 CPU 검증</span><span class="t-en">GPU kit, CPU validation</span></td>
               <td><span class="tag-ok"><span class="t-ko">통과</span><span class="t-en">pass</span></span></td>
               <td><span class="t-ko">pytest 69/69, <code>--dry-run</code>·<code>--backend mock</code> 전 구간</span><span class="t-en">pytest 69/69, full <code>--dry-run</code> and <code>--backend mock</code> path</span></td>
@@ -874,6 +903,7 @@
         <a class="btn btn--ghost" href="papers/agent-least-privilege-pareto.html"><span class="t-ko">Study 19 최소 권한 논문 보기</span><span class="t-en">Open the Study 19 least-privilege page</span></a>
         <a class="btn btn--ghost" href="papers/long-term-memory-poisoning-forgetting.html"><span class="t-ko">Study 20 논문 보기</span><span class="t-en">Open the Study 20 page</span></a>
         <a class="btn btn--ghost" href="papers/ai-deskilling-error-transfer.html"><span class="t-ko">Study 21 논문 보기</span><span class="t-en">Open the Study 21 page</span></a>
+        <a class="btn btn--ghost" href="papers/ai-phishing-cooling-defense.html"><span class="t-ko">Study 22 논문 보기</span><span class="t-en">Open the Study 22 page</span></a>
         <a class="btn btn--ghost" href="kit/repro-kit.html"><span class="t-ko">GPU 키트</span><span class="t-en">GPU kit</span></a>
       </div>
     </div>
@@ -909,6 +939,7 @@
       <li><a href="papers/agent-least-privilege-pareto.html">Least privilege</a></li>
       <li><a href="papers/long-term-memory-poisoning-forgetting.html">Long-term memory</a></li>
       <li><a href="papers/ai-deskilling-error-transfer.html">Deskilling</a></li>
+      <li><a href="papers/ai-phishing-cooling-defense.html">Phishing</a></li>
       <li><a href="kit/repro-kit.html">Kit</a></li>
       <li><a href="assets/r1-libero-audit.pdf">R1 PDF</a></li>
       <li><a href="assets/r3-chunk-latency.pdf">R3 PDF</a></li>
@@ -932,6 +963,7 @@
       <li><a href="assets/agent-least-privilege-pareto.pdf">Least-privilege PDF</a></li>
       <li><a href="assets/long-term-memory-poisoning-forgetting.pdf">Long-term memory PDF</a></li>
       <li><a href="assets/ai-deskilling-error-transfer.pdf">Deskilling PDF</a></li>
+      <li><a href="assets/ai-phishing-cooling-defense.pdf">Phishing PDF</a></li>
       <li><a href="sitemap.xml">sitemap.xml</a></li>
     </ul>
     <p class="small mb-0">© <span data-year>2026</span> TechforHuman (@NewtechforLife). <span class="t-ko">그림·PDF의 재사용 조건은 아직 정해지지 않았습니다.</span><span class="t-en">Reuse terms for figures and PDFs are not yet set.</span></p>

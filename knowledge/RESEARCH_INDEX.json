@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "repository": "https://github.com/NewtechforLife/TH-Lab-Pickle",
  "site": "https://newtechforlife.github.io/TH-Lab-Pickle/",
  "author": "TechforHuman (@NewtechforLife) · Independent Researcher",
@@ -3733,6 +3733,135 @@
     "studies/2026-12-ai-deskilling-error-transfer/paper/figures/fig4_allocation.png"
    ],
    "updated": "2026-12-22"
+  },
+  {
+   "id": "S22",
+   "study_group": "2026-12-ai-phishing-cooling-defense",
+   "title": "Cooling the Hook: Game Theory of AI-Personalized Phishing, Persuasion Decay and Friction-Minimal Delay Defences",
+   "title_ko": "미끼를 식히기: AI 맞춤형 피싱·사기 설득 공격과 냉각(지연) 방어의 게임이론",
+   "folder": "studies/2026-12-ai-phishing-cooling-defense/",
+   "landing_page": "studies/2026-12-ai-phishing-cooling-defense/README.md",
+   "pdf": "studies/2026-12-ai-phishing-cooling-defense/paper/main.pdf",
+   "package": "studies/2026-12-ai-phishing-cooling-defense/phishing_cooling_package.zip",
+   "question": "When does the collapse of AI personalization cost trigger a phishing market, how long should a cooling delay be under urgency decay, when do warning, delay-plus-confirmation and two-person approval switch by amount, risk and vulnerability, and how should friction be allocated across risk and age tiers?",
+   "method": "Closed-form theory (Propositions 1-5: attacker entry threshold under collapsing personalization cost; optimal cooling delay with urgency decay and harm-friction Pareto frontier; protocol menu switching thresholds by amount, risk and vulnerability; KKT water-filling across risk/age tiers; re-engagement hot-chain floor and delay boundary), two CPU environments (PCG64 two-state Markov victim, MT19937 discrete attacker/menu/tier market), 80 conditions x 30 seeds, 14 independent-route verification groups, 23 statement-level formula claims, 10 generated tables, 4 figures.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "P1 attacker entry under collapsing personalization cost (baseline L=500, p0=0.02, eta=0.08, cf=18, ca=60)",
+     "value": "z* = min{1, eta L/ca}; ca_crit = (eta L)^2/(2(cf-Lp0)) = 100.0; z* = 0.6667; p* = 0.0733; profit 5.3333; cap kink at cf = 30.0; capped threshold 20.0 at cf = 40; thresholds 192.0 (L=600), 51.2 (L=400), 156.2 (eta=0.10), 66.7 (cf=22); max success-rate deviation 0.00030 over 18 conditions (profit deviation 0.151)",
+     "grade": "A"
+    },
+    {
+     "label": "P2 cooling delay and harm-friction frontier (baseline A=5000, p0=0.02, kappa=1.2, c=5, tau_max=6)",
+     "value": "tau* = 2.6484 h; survival 0.0417; harm 4.1667; cost C* = 17.4086; adoption amount A_cool = 208.3; frontier H(Phi)=A p0 exp(-(kappa/c) Phi) with slope -kappa H/c and optimum at slope -1; kappa sign boundary 0.1359; capped case tau*=6.00 with cost 84.88 at kappa=0.10; max hot-fraction deviation 0.00124 (cost deviation 0.1240) over 18 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "P3 protocol menu (baseline rho=0.05, theta=1, p0=0.05, eta_W=0.35, q_C=0.30, q1=0.80, q2=0.90, tau=2, kappa=1.2, f_W=0.2, F_D=0.5, c=1, F_P=3)",
+     "value": "sigma_W = 0.6500; sigma_D = 0.0635; sigma_P = 0.0200; f_D = 2.50; A_WD = 1568.6; A_DP = 4597.4; A_WP = 1777.8; consistency left 3.922 < right 11.494; vulnerable theta=1.6: 980.4 / 2873.4; low-vulnerability theta=0.6: 2614.4 / 7662.4; high risk rho=0.10: 784.3 / 2298.7; short delay tau=1.0: 1184.1 / 3144.1; strong confirmation q_C=0.50: 1521.6 / 7886.8; max compliance deviation 0.00025 (chosen cost 0.0455) over 16 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "P4 risk/age-tier water-filling allocation (baseline h=(120,70,35,12), kappa=1.0, B=4.0)",
+     "value": "h_cut = 17.5276; x* = (1.9237, 1.3847, 0.6916, 0.0); R* = 64.5829 vs R_unif = 87.1874 (harm saved vs baseline 237.0: 172.4171 vs 149.8126, saving ratio 1.1509 i.e. 15.1% more saved; residual harm 25.9% lower than uniform); shadow price kappa h_cut = 17.5276; activation budgets 0.5390, 1.9253, 5.1366; max absolute harm deviation 0.0292 (relative 0.00060), uniform deviation 0.0644 over 13 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "P5 attacker re-engagement (baseline A=5000, p0=0.02, alpha=0.8, mu=0.2, c=5)",
+     "value": "tau* = 2.7726 h; P_hot = 0.2500; P_floor = mu/(alpha+mu) = 0.2000; floor harm 20.00; C* = 38.8629; tau* = 3.4657 at mu=0; tau* = 2.1328 at mu=0.5; alpha sign boundary 0.2786; max hot deviation 0.00115 (floor 0.00103, cost 0.1150) over 15 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "verification, simulation, audit and reproducibility",
+     "value": "14 independent-route verification groups, 1293 checks, 0 failures, worst residual 8.3e-07 (finite-difference comparative statics for every proposition parameter, both-sides boundary checks, matrix-exponential and SLSQP and mpmath 60-digit routes); 80 conditions x 30 seeds (18 P1, 18 P2, 16 P3, 13 P4, 15 P5), 2000 bootstrap resamples; 49 pytest tests passed; 23 formula claims; 173 macros; 10 generated tables; 4 figures; 17-page PDF; bibliography 36 entries (28 arXiv, 8 DOI) all matched and cited; merged JSON SHA-256 b71a92e2d62ce580796a6911e7f4c88cf9f6c2f98db4e4ed54287c5b5e3fe9e9, byte-identical on 2 forced re-runs; static pre-gates G1-G4 with 0 findings; ZIP byte-identity gate 0 issues; first-round third-party independent adversarial verification (2026-12-22, separate independent agent): 8.0/10, conditional hold, 1 major (M-1 P4 percentage wording) and 5 minor (m-1..m-5), all six fixed and re-verified (audit_response.md), round-2 re-audit by a separate independent agent (2026-12-23, isolated copy): 9.4/10, publicly releasable, 0 critical / 0 major / 0 unresolved, all previous minor items resolved, new minor items N-1 (conditional maximised profit wording and attack_profit docstring) and N-2 (audit_response changed-condition wording) closed (audit_response.md section 8); no third re-audit of the N-1-N-2 closing revision",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All five models are stylised: linear success in personalization intensity with convex quadratic cost, constant-rate two-state Markov victim, independent confirmation/approvers, one common tier curvature kappa, and illustrative parameters only; no real financial or phishing log, no language model and no human subject was used.",
+    "The two CPU environments use independent generators and code paths but implement the same mathematical model, so their agreement is an implementation check, not independent evidence for the model assumptions.",
+    "The cap on the cooling delay and the non-monotone kappa sign boundary cannot both be interior: a binding cap implies Ap0 > e c tau_max and hence the boundary tau=1/kappa lies beyond the cap; the verification samples each boundary with parameter values where it exists.",
+    "Third-party independent adversarial verification was run twice. Round 1 (2026-12-22, separate independent agent) scored the first release 8.0/10 with a conditional hold: 1 major defect (M-1: P4 saving percentage stated on the wrong base, \"about 15%\" vs 25.9% residual-harm reduction) and 5 minor defects (m-1 reproducible-order ZIP gate broken by a wall-clock field; m-2 P1 tie at ca=ca_crit treated as entry and non-entry z* display; m-3 theta>=1 declared but theta<1 evaluated; m-4 Korean conclusion missing the P2 non-monotone condition and mislabelling c; m-5 ca=120 wording and 2-decimal z*), all six fixed and re-verified with regression tests. Round 2 re-audit (2026-12-23, separate independent agent, isolated copy) scored the revised release 9.4/10, publicly releasable: 0 critical, 0 major, 0 unresolved; new minor items N-1 and N-2 closed in the closing revision; 9 tampering trials all detected. A third re-audit of the N-1-N-2 closing revision, human peer review, a real field-log or LLM experiment and human-subject experiments have NOT been performed; all numerical checks remain author-side."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-5) proved in Appendix A and re-derived by 14 independent-route verification groups: 1293 checks, 0 failures, worst residual 8.3e-07 (bounded numerical optimisation, bisection roots, ODE residual and matrix-exponential route, SLSQP water-filling, complete grid enumeration of the menu, mpmath 60-digit cross-check, both-sides checks of entry thresholds, cap kink, adoption amount, cap roots, ln(Ap0 kappa/c)=1 boundary, protocol switches, consistency boundary, sigma-domain boundaries, activation budgets and ln(Ap0 alpha/c)=1+mu/alpha boundary)",
+     "comparative statics: central finite-difference sign checks for every parameter of every proposition (P1 4+4+3+4+5, P2 4+4, P3 9+9+10+11, P4 1+4+4+6, P5 5+5+4+2); conditional signs located and sampled on both sides (P2 kappa, P5 alpha, P3 tau)",
+     "environment A (PCG64 two-state Markov victim: 18 P2 and 15 P5 conditions) and environment B (MT19937 discrete market: 18 P1, 16 P3 and 13 P4 conditions), 80 conditions x 30 seeds, 2000 bootstrap resamples; max deviations P1 0.00030 (profit 0.151), P2 0.00124 (cost 0.1240), P3 0.00025 (chosen cost 0.0455, warning cost 0.0940), P4 0.0292 (relative 0.00060, uniform 0.0644), P5 0.00115 (floor 0.00103, cost 0.1150)",
+     "part provenance: all 80 parts carry code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; tamper tests included; merged JSON SHA-256 b71a92e2d62ce580796a6911e7f4c88cf9f6c2f98db4e4ed54287c5b5e3fe9e9, byte-identical on 2 forced re-runs",
+     "number audit PASS with 0 mismatches (173 macros, 10 generated tables, 4 figures, 23 statement-level formula claims, 17-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings, ZIP byte-identity gate 0 issues)",
+     "bibliography: 36 entries (28 arXiv eprints, 8 DOI), 36 matched live to arXiv/Crossref, 36 cited",
+     "unit tests: 49 passed (identities, boundaries, determinism, provenance tamper checks, static gates)",
+     "Tectonic build: paper/main.pdf, 17 pages, zero warnings, no overfull boxes",
+     "round-1 third-party independent adversarial verification (separate independent agent, 2026-12-22, isolated copy): 8.0/10, conditional hold — 1 major (M-1) and 5 minor (m-1..m-5) defects, all six fixed and re-verified with regression tests (audit_response.md); evidence in independent_verification_report.md (unmodified)",
+     "round-2 third-party independent re-audit (separate independent agent, 2026-12-23, isolated copy): 9.4/10, publicly releasable — 0 critical, 0 major, 0 unresolved; all round-1 minor items confirmed resolved; new minor items N-1 and N-2 closed in the closing revision (audit_response.md section 8); all gates re-run PASS (49 tests, 1293 checks, 36/36 bibliography live, number audit 0 mismatches, G1-G4 0, Tectonic 17 pages, ZIP 125/125 byte-identical, privacy 0 hits) and 9 tampering trials detected"
+    ],
+    "not_run": [
+     "third re-audit of the N-1-N-2 closing revision (2026-12-23) by a separate independent agent (rule 5); rounds 1 (8.0/10, conditional hold) and 2 (9.4/10, publicly releasable) are recorded in independent_verification_report.md and audit_response.md",
+     "human peer review",
+     "real financial/phishing field log, language model experiment or human-subject experiment (illustrative parameters only)"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure attacker cost scale ca, personalization gain eta, fixed cost cf, urgency decay alpha, verification rate beta, confirmation catch probability q_C, fraud prior rho, vulnerability theta and tier harms h_i on a real payment channel or phishing dataset and test the thresholds against them",
+    "endogenise attacker adaptation to the delay (re-engagement decision, timing) and victim heterogeneity beyond a single vulnerability multiplier",
+    "correlated approvers and confirmation channels, nonlinear compliance, heterogeneous tier curvatures kappa and a Stackelberg timing game between attacker and defender in closed form",
+    "third independent re-audit of the N-1-N-2 closing revision, human peer review, then a sandbox or field test of the proposed cooling and two-person-approval protocols"
+   ],
+   "artefacts": [
+    "studies/2026-12-ai-phishing-cooling-defense/README.md",
+    "studies/2026-12-ai-phishing-cooling-defense/README.ko.md",
+    "studies/2026-12-ai-phishing-cooling-defense/manuscript_kr.md",
+    "studies/2026-12-ai-phishing-cooling-defense/AUDIT_CHECKLIST.md",
+    "studies/2026-12-ai-phishing-cooling-defense/independent_verification_report.md",
+    "studies/2026-12-ai-phishing-cooling-defense/audit_response.md",
+    "studies/2026-12-ai-phishing-cooling-defense/requirements.txt",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/main.pdf",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/main.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/macros.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/refs.bib",
+    "studies/2026-12-ai-phishing-cooling-defense/src/theory.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/env_markov.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/env_market.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/experiments.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/verify_theory.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/formula_claims.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/build_tables.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/check_numbers.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/verify_bib.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/make_figures.py",
+    "studies/2026-12-ai-phishing-cooling-defense/src/build_package.py",
+    "studies/2026-12-ai-phishing-cooling-defense/tests/test_cooling.py",
+    "studies/2026-12-ai-phishing-cooling-defense/tests/test_skeleton.py",
+    "studies/2026-12-ai-phishing-cooling-defense/results/cooling_results.json",
+    "studies/2026-12-ai-phishing-cooling-defense/results/theory_verification.json",
+    "studies/2026-12-ai-phishing-cooling-defense/results/bib_verification.json",
+    "studies/2026-12-ai-phishing-cooling-defense/results/macro_claims.json",
+    "studies/2026-12-ai-phishing-cooling-defense/phishing_cooling_package.zip",
+    "studies/2026-12-ai-phishing-cooling-defense/figures/fig1_attack.png",
+    "studies/2026-12-ai-phishing-cooling-defense/figures/fig2_cooling.png",
+    "studies/2026-12-ai-phishing-cooling-defense/figures/fig3_menu.png",
+    "studies/2026-12-ai-phishing-cooling-defense/figures/fig4_allocation.png",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/figures/fig1_attack.png",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/figures/fig2_cooling.png",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/figures/fig3_menu.png",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/figures/fig4_allocation.png",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_params.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p1_attack.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p1_threshold.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p2_cooling.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p3_menu.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_menu_switch.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p4_alloc.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_p5_reengage.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_verify.tex",
+    "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_sim_summary.tex"
+   ],
+   "updated": "2026-12-23"
   }
  ]
 }

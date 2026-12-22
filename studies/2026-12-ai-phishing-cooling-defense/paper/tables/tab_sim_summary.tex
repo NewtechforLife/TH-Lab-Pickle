@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Simulation summary: \CoolNCond{} conditions $\times$ \CoolNSeeds{} seeds across two CPU environments, maximum absolute deviation of the simulated mean from the closed form by group. P1 profit deviation $\CoolPoneProfitDev$; P2 cost deviation $\CoolPtwoCostDev$; P3 chosen-cost deviation $\CoolPthreeCostDev$; P4 relative deviation $\CoolPfourRelDev$; P5 floor deviation $\CoolPfiveFloorDev$ and cost deviation $\CoolPfiveCostDev$.}\label{tab:simsummary}
+\begin{tabular}{llcc}
+\toprule
+Group & Conditions & Metric & Max deviation \\
+\midrule
+P1 (attack entry) & \CoolNcondPone & max success-rate deviation & \CoolPoneDev \\
+P2 (cooling) & \CoolNcondPtwo & max hot-fraction deviation & \CoolPtwoDev \\
+P3 (menu) & \CoolNcondPthree & max compliance deviation & \CoolPthreeDev \\
+P4 (tiers) & \CoolNcondPfour & max absolute harm deviation & \CoolPfourDev \\
+P5 (re-engagement) & \CoolNcondPfive & max hot-fraction deviation & \CoolPfiveDev \\
+Total & \CoolNCond & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

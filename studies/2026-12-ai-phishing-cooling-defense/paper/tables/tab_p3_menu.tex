@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P3 protocol menu (environment B, $\CoolNSeeds$ seeds $\times$ \CoolMreq{} requests): amount $A$, fraud prior $\rho$, vulnerability $\theta$, delay $\tau$, delay-confirmation multiplier $\sigma_D$, switch amounts $A_{WD}$ and $A_{DP}$, chosen protocol, and conditional compliance probability (theory and simulation). Maximum compliance deviation $\CoolPthreeDev$; chosen-cost deviation $\CoolPthreeCostDev$; warning-baseline cost deviation $\CoolPthreeWDev$.}\label{tab:p3menu}
+\begin{tabular}{lcccccccccl}
+\toprule
+Condition & $A$ & $\rho$ & $\theta$ & $\tau$ & $\sigma_D$ & $A_{WD}$ & $A_{DP}$ & choice & compl. th. & sim. \\
+\midrule
+p3\_A1000 & 1000 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & W & 0.0325 & 0.0327 \\
+p3\_A1500 & 1500 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & W & 0.0325 & 0.0326 \\
+p3\_A1600 & 1600 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & D & 0.0032 & 0.0032 \\
+p3\_A3000 & 3000 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & D & 0.0032 & 0.0031 \\
+p3\_A4500 & 4500 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & D & 0.0032 & 0.0031 \\
+p3\_A4700 & 4700 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & P & 0.0010 & 0.0010 \\
+p3\_A6000 & 6000 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & P & 0.0010 & 0.0010 \\
+p3\_A12000 & 12000 & 0.05 & 1.0 & 2.0 & 0.0635 & 1568.6 & 4597.4 & P & 0.0010 & 0.0010 \\
+p3\_rho10 & 3000 & 0.10 & 1.0 & 2.0 & 0.0635 & 784.3 & 2298.7 & P & 0.0010 & 0.0011 \\
+p3\_rho02 & 3000 & 0.02 & 1.0 & 2.0 & 0.0635 & 3921.6 & 11493.6 & W & 0.0325 & 0.0326 \\
+p3\_theta16 & 3000 & 0.05 & 1.6 & 2.0 & 0.0635 & 980.4 & 2873.4 & P & 0.0016 & 0.0017 \\
+p3\_theta06 & 3000 & 0.05 & 0.6 & 2.0 & 0.0635 & 2614.4 & 7662.4 & D & 0.0019 & 0.0020 \\
+p3\_tau1 & 3000 & 0.05 & 1.0 & 1.0 & 0.2108 & 1184.1 & 3144.1 & D & 0.0105 & 0.0103 \\
+p3\_tau15 & 3000 & 0.05 & 1.0 & 1.5 & 0.1157 & 1347.6 & 4179.3 & D & 0.0058 & 0.0057 \\
+p3\_rho10\_theta15 & 3000 & 0.10 & 1.5 & 2.0 & 0.0635 & 522.9 & 1532.5 & P & 0.0015 & 0.0017 \\
+p3\_qC50 & 3000 & 0.05 & 1.0 & 2.0 & 0.0454 & 1521.6 & 7886.8 & D & 0.0023 & 0.0023 \\
+\bottomrule
+\end{tabular}
+\end{table}

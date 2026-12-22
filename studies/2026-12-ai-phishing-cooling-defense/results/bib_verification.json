@@ -1,0 +1,617 @@
+{
+ "checked": "2026-12-22",
+ "entries": {
+  "hazell2023spear": {
+   "id": "2305.06972",
+   "arxiv_id_full": "2305.06972v3",
+   "title": "Spear Phishing With Large Language Models",
+   "authors": [
+    "Julian Hazell"
+   ],
+   "published": "2023-05-11",
+   "source": "arxiv",
+   "bib_key": "hazell2023spear",
+   "match": true
+  },
+  "heiding2023devising": {
+   "id": "2308.12287",
+   "arxiv_id_full": "2308.12287v2",
+   "title": "Devising and Detecting Phishing: Large Language Models vs. Smaller Human Models",
+   "authors": [
+    "Fredrik Heiding",
+    "Bruce Schneier",
+    "Arun Vishwanath",
+    "Jeremy Bernstein",
+    "Peter S. Park"
+   ],
+   "published": "2023-08-23",
+   "source": "arxiv",
+   "bib_key": "heiding2023devising",
+   "match": true
+  },
+  "raoy2023chatgpt": {
+   "id": "2305.05133",
+   "arxiv_id_full": "2305.05133v1",
+   "title": "Generating Phishing Attacks using ChatGPT",
+   "authors": [
+    "Sayak Saha Roy",
+    "Krishna Vamsi Naragam",
+    "Shirin Nilizadeh"
+   ],
+   "published": "2023-05-09",
+   "source": "arxiv",
+   "bib_key": "raoy2023chatgpt",
+   "match": true
+  },
+  "bethany2024lateral": {
+   "id": "2401.09727",
+   "arxiv_id_full": "2401.09727v2",
+   "title": "Lateral Phishing With Large Language Models: A Large Organization Comparative Study",
+   "authors": [
+    "Mazal Bethany",
+    "Athanasios Galiopoulos",
+    "Emet Bethany",
+    "Mohammad Bahrami Karkevandi",
+    "Nicole Beebe",
+    "Nishant Vishwamitra",
+    "Peyman Najafirad"
+   ],
+   "published": "2024-01-18",
+   "source": "arxiv",
+   "bib_key": "bethany2024lateral",
+   "match": true
+  },
+  "figueiredo2024vishing": {
+   "id": "2409.13793",
+   "arxiv_id_full": "2409.13793v2",
+   "title": "On the Feasibility of Fully AI-automated Vishing Attacks",
+   "authors": [
+    "João Figueiredo",
+    "Afonso Carvalho",
+    "Daniel Castro",
+    "Daniel Gonçalves",
+    "Nuno Santos"
+   ],
+   "published": "2024-09-20",
+   "source": "arxiv",
+   "bib_key": "figueiredo2024vishing",
+   "match": true
+  },
+  "heiding2024fully": {
+   "id": "2412.00586",
+   "arxiv_id_full": "2412.00586v1",
+   "title": "Evaluating Large Language Models' Capability to Launch Fully Automated Spear Phishing Campaigns: Validated on Human Subjects",
+   "authors": [
+    "Fred Heiding",
+    "Simon Lermen",
+    "Andrew Kao",
+    "Bruce Schneier",
+    "Arun Vishwanath"
+   ],
+   "published": "2024-11-30",
+   "source": "arxiv",
+   "bib_key": "heiding2024fully",
+   "match": true
+  },
+  "chen2025sok": {
+   "id": "2508.21457",
+   "arxiv_id_full": "2508.21457v4",
+   "title": "SoK: Systematizing Generation, Characteristics, and Defenses in LLM-Generated Phishing",
+   "authors": [
+    "Fengchao Chen",
+    "Tingmin Wu",
+    "Van Nguyen",
+    "Carsten Rudolph"
+   ],
+   "published": "2025-08-29",
+   "source": "arxiv",
+   "bib_key": "chen2025sok",
+   "match": true
+  },
+  "afane2024next": {
+   "id": "2411.13874",
+   "arxiv_id_full": "2411.13874v1",
+   "title": "Next-Generation Phishing: How LLM Agents Empower Cyber Attackers",
+   "authors": [
+    "Khalifa Afane",
+    "Wenqi Wei",
+    "Ying Mao",
+    "Junaid Farooq",
+    "Juntao Chen"
+   ],
+   "published": "2024-11-21",
+   "source": "arxiv",
+   "bib_key": "afane2024next",
+   "match": true
+  },
+  "schmitt2023digital": {
+   "id": "2310.13715",
+   "arxiv_id_full": "2310.13715v1",
+   "title": "Digital Deception: Generative Artificial Intelligence in Social Engineering and Phishing",
+   "authors": [
+    "Marc Schmitt",
+    "Ivan Flechais"
+   ],
+   "published": "2023-10-15",
+   "source": "arxiv",
+   "bib_key": "schmitt2023digital",
+   "match": true
+  },
+  "lain2021organizations": {
+   "id": "2112.07498",
+   "arxiv_id_full": "2112.07498v1",
+   "title": "Phishing in Organizations: Findings from a Large-Scale and Long-Term Study",
+   "authors": [
+    "Daniele Lain",
+    "Kari Kostiainen",
+    "Srdjan Capkun"
+   ],
+   "published": "2021-12-14",
+   "source": "arxiv",
+   "bib_key": "lain2021organizations",
+   "match": true
+  },
+  "lain2025url": {
+   "id": "2502.20234",
+   "arxiv_id_full": "2502.20234v1",
+   "title": "URL Inspection Tasks: Helping Users Detect Phishing Links in Emails",
+   "authors": [
+    "Daniele Lain",
+    "Yoshimichi Nakatsuka",
+    "Kari Kostiainen",
+    "Gene Tsudik",
+    "Srdjan Capkun"
+   ],
+   "published": "2025-02-27",
+   "source": "arxiv",
+   "bib_key": "lain2025url",
+   "match": true
+  },
+  "baki2021sixteen": {
+   "id": "2109.04661",
+   "arxiv_id_full": "2109.04661v1",
+   "title": "Sixteen Years of Phishing User Studies: What Have We Learned?",
+   "authors": [
+    "Shahryar Baki",
+    "Rakesh Verma"
+   ],
+   "published": "2021-09-10",
+   "source": "arxiv",
+   "bib_key": "baki2021sixteen",
+   "match": true
+  },
+  "houtti2024survey": {
+   "id": "2407.12896",
+   "arxiv_id_full": "2407.12896v1",
+   "title": "A Survey of Scam Exposure, Victimization, Types, Vectors, and Reporting in 12 Countries",
+   "authors": [
+    "Mo Houtti",
+    "Abhishek Roy",
+    "Venkata Narsi Reddy Gangula",
+    "Ashley Marie Walker"
+   ],
+   "published": "2024-07-17",
+   "source": "arxiv",
+   "bib_key": "houtti2024survey",
+   "match": true
+  },
+  "tijani2025scammer": {
+   "id": "2508.19817",
+   "arxiv_id_full": "2508.19817v1",
+   "title": "Disrupting the scammer lifecycle: A dynamically-consistent numerical analysis of a compartment model for scam-victim dynamics",
+   "authors": [
+    "Y. O. Tijani",
+    "I. Ghosh",
+    "S. D. Oloniiju",
+    "H. O. Fatoyinbo"
+   ],
+   "published": "2025-08-27",
+   "source": "arxiv",
+   "bib_key": "tijani2025scammer",
+   "match": true
+  },
+  "xiao2025felt": {
+   "id": "2510.02680",
+   "arxiv_id_full": "2510.02680v1",
+   "title": "\"It Felt Real\" Victim Perspectives on Platform Design and Longer-Running Scams",
+   "authors": [
+    "Jingjia Xiao",
+    "Qing Xiao",
+    "Hong Shen"
+   ],
+   "published": "2025-10-03",
+   "source": "arxiv",
+   "bib_key": "xiao2025felt",
+   "match": true
+  },
+  "oak2025anna": {
+   "id": "2503.20821",
+   "arxiv_id_full": "2503.20821v2",
+   "title": "\"Hello, is this Anna?\": Unpacking the Lifecycle of Pig-Butchering Scams",
+   "authors": [
+    "Rajvardhan Oak",
+    "Zubair Shafiq"
+   ],
+   "published": "2025-03-25",
+   "source": "arxiv",
+   "bib_key": "oak2025anna",
+   "match": true
+  },
+  "khadka2024survey": {
+   "id": "2412.18488",
+   "arxiv_id_full": "2412.18488v1",
+   "title": "A Survey on the Principles of Persuasion as a Social Engineering Strategy in Phishing",
+   "authors": [
+    "Kalam Khadka",
+    "Abu Barkat Ullah",
+    "Wanli Ma",
+    "Elisa Martinez Marroquin"
+   ],
+   "published": "2024-12-24",
+   "source": "arxiv",
+   "bib_key": "khadka2024survey",
+   "match": true
+  },
+  "khadka2024persuasion": {
+   "id": "2412.18485",
+   "arxiv_id_full": "2412.18485v1",
+   "title": "Persuasion and Phishing: Analysing the Interplay of Persuasion Tactics in Cyber Threats",
+   "authors": [
+    "Kalam Khadka"
+   ],
+   "published": "2024-12-24",
+   "source": "arxiv",
+   "bib_key": "khadka2024persuasion",
+   "match": true
+  },
+  "vanderzee2019gift": {
+   "id": "1911.08253",
+   "arxiv_id_full": "1911.08253v1",
+   "title": "The gift of the gab: Are rental scammers skilled at the art of persuasion?",
+   "authors": [
+    "Sophie Van Der Zee",
+    "Richard Clayton",
+    "Ross Anderson"
+   ],
+   "published": "2019-11-19",
+   "source": "arxiv",
+   "bib_key": "vanderzee2019gift",
+   "match": true
+  },
+  "heiding2025elderly": {
+   "id": "2511.11759",
+   "arxiv_id_full": "2511.11759v1",
+   "title": "Can AI Models be Jailbroken to Phish Elderly Victims? An End-to-End Evaluation",
+   "authors": [
+    "Fred Heiding",
+    "Simon Lermen"
+   ],
+   "published": "2025-11-13",
+   "source": "arxiv",
+   "bib_key": "heiding2025elderly",
+   "match": true
+  },
+  "cau2025explain": {
+   "id": "2507.07916",
+   "arxiv_id_full": "2507.07916v2",
+   "title": "Can Large Language Models Automate Phishing Warning Explanations? A Controlled Experiment on Effectiveness and User Perception",
+   "authors": [
+    "Federico Maria Cau",
+    "Giuseppe Desolda",
+    "Francesco Greco",
+    "Lucio Davide Spano",
+    "Luca Viganò"
+   ],
+   "published": "2025-07-10",
+   "source": "arxiv",
+   "bib_key": "cau2025explain",
+   "match": true
+  },
+  "raoy2025explaindont": {
+   "id": "2505.06836",
+   "arxiv_id_full": "2505.06836v2",
+   "title": "\"Explain, Don't Just Warn!\" -- A Real-Time Framework for Generating Phishing Warnings with Contextual Cues",
+   "authors": [
+    "Sayak Saha Roy",
+    "Cesar Torres",
+    "Shirin Nilizadeh"
+   ],
+   "published": "2025-05-11",
+   "source": "arxiv",
+   "bib_key": "raoy2025explaindont",
+   "match": true
+  },
+  "liu2025dangerous": {
+   "id": "2504.10430",
+   "arxiv_id_full": "2504.10430v1",
+   "title": "LLM Can be a Dangerous Persuader: Empirical Study of Persuasion Safety in Large Language Models",
+   "authors": [
+    "Minqian Liu",
+    "Zhiyang Xu",
+    "Xinyi Zhang",
+    "Heajun An",
+    "Sarvech Qadir",
+    "Qi Zhang",
+    "Pamela J. Wisniewski",
+    "Jin-Hee Cho",
+    "Sang Won Lee",
+    "Ruoxi Jia",
+    "Lifu Huang"
+   ],
+   "published": "2025-04-14",
+   "source": "arxiv",
+   "bib_key": "liu2025dangerous",
+   "match": true
+  },
+  "kong2025persuasion": {
+   "id": "2505.12248",
+   "arxiv_id_full": "2505.12248v1",
+   "title": "Persuasion and Safety in the Era of Generative AI",
+   "authors": [
+    "Haein Kong"
+   ],
+   "published": "2025-05-18",
+   "source": "arxiv",
+   "bib_key": "kong2025persuasion",
+   "match": true
+  },
+  "pakianathan2024ssl": {
+   "id": "2403.02145",
+   "arxiv_id_full": "2403.02145v2",
+   "title": "'SSL?! What on earth is that?': Towards Designing Age-Inclusive Secure Smartphone Browsing",
+   "authors": [
+    "Pavithren V. S. Pakianathan",
+    "L. Siddharth",
+    "Sujithra Raviselvam",
+    "Kristin L. Wood",
+    "Hyowon Lee",
+    "Pin Sym Foong",
+    "Jianying Zhou",
+    "Simon Tangi Perrault"
+   ],
+   "published": "2024-03-04",
+   "source": "arxiv",
+   "bib_key": "pakianathan2024ssl",
+   "match": true
+  },
+  "grabovski2025asrjam": {
+   "id": "2506.11125",
+   "arxiv_id_full": "2506.11125v1",
+   "title": "ASRJam: Human-Friendly AI Speech Jamming to Prevent Automated Phone Scams",
+   "authors": [
+    "Freddie Grabovski",
+    "Gilad Gressel",
+    "Yisroel Mirsky"
+   ],
+   "published": "2025-06-10",
+   "source": "arxiv",
+   "bib_key": "grabovski2025asrjam",
+   "match": true
+  },
+  "laszka2017ransomware": {
+   "id": "1707.06247",
+   "arxiv_id_full": "1707.06247v3",
+   "title": "On the Economics of Ransomware",
+   "authors": [
+    "Aron Laszka",
+    "Sadegh Farhang",
+    "Jens Grossklags"
+   ],
+   "published": "2017-07-19",
+   "source": "arxiv",
+   "bib_key": "laszka2017ransomware",
+   "match": true
+  },
+  "deng2026experiencer": {
+   "id": "2601.12324",
+   "arxiv_id_full": "2601.12324v2",
+   "title": "Experiencer, Helper, or Observer: Online Fraud Intervention for Older Adults Through Role-based Simulation",
+   "authors": [
+    "Yue Deng",
+    "Xiaowei Chen",
+    "Junxiang Liao",
+    "Bo Li",
+    "Yixin Zou"
+   ],
+   "published": "2026-01-18",
+   "source": "arxiv",
+   "bib_key": "deng2026experiencer",
+   "match": true
+  },
+  "gordon2002economics": {
+   "doi": "10.1145/581271.581274",
+   "title": "The economics of information security investment",
+   "authors": [
+    "Lawrence A. Gordon",
+    "Martin P. Loeb"
+   ],
+   "year": 2002,
+   "source": "crossref",
+   "container": "ACM Transactions on Information and System Security",
+   "bib_key": "gordon2002economics",
+   "match": true
+  },
+  "anderson2006economics": {
+   "doi": "10.1126/science.1130992",
+   "title": "The Economics of Information Security",
+   "authors": [
+    "Ross Anderson",
+    "Tyler Moore"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Science",
+   "bib_key": "anderson2006economics",
+   "match": true
+  },
+  "sunstein2020sludge": {
+   "doi": "10.1017/bpp.2019.32",
+   "title": "Sludge Audits",
+   "authors": [
+    "CASS R. SUNSTEIN"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "Behavioural Public Policy",
+   "bib_key": "sunstein2020sludge",
+   "match": true
+  },
+  "judges2017cognition": {
+   "doi": "10.3389/fpsyg.2017.00588",
+   "title": "The Role of Cognition, Personality, and Trust in Fraud Victimization in Older Adults",
+   "authors": [
+    "Rebecca A. Judges",
+    "Sara N. Gallant",
+    "Lixia Yang",
+    "Kang Lee"
+   ],
+   "year": 2017,
+   "source": "crossref",
+   "container": "Frontiers in Psychology",
+   "bib_key": "judges2017cognition",
+   "match": true
+  },
+  "auton2025pressure": {
+   "doi": "10.1108/ics-07-2024-0163",
+   "title": "Persuasion under pressure: the influence of persuasion principles and time constraints on phishing email susceptibility",
+   "authors": [
+    "Jaime Claire Auton",
+    "Daniel Sturman"
+   ],
+   "year": 2025,
+   "source": "crossref",
+   "container": "Information &amp; Computer Security",
+   "bib_key": "auton2025pressure",
+   "match": true
+  },
+  "braithwaite2024app": {
+   "doi": "10.1093/jfr/fjae006",
+   "title": "‘Authorized Push Payment’ Bank Fraud: What Does an Effective Regulatory Response Look Like?",
+   "authors": [
+    "Jo Braithwaite"
+   ],
+   "year": 2024,
+   "source": "crossref",
+   "container": "Journal of Financial Regulation",
+   "bib_key": "braithwaite2024app",
+   "match": true
+  },
+  "buchanan2013romance": {
+   "doi": "10.1080/1068316x.2013.772180",
+   "title": "The online dating romance scam: causes and consequences of victimhood",
+   "authors": [
+    "Tom Buchanan",
+    "Monica T. Whitty"
+   ],
+   "year": 2013,
+   "source": "crossref",
+   "container": "Psychology, Crime &amp; Law",
+   "bib_key": "buchanan2013romance",
+   "match": true
+  },
+  "buono2023warnings": {
+   "doi": "10.1145/3544549.3585802",
+   "title": "Let warnings interrupt the interaction and explain: designing and evaluating phishing email warnings",
+   "authors": [
+    "Paolo Buono",
+    "Giuseppe Desolda",
+    "Francesco Greco",
+    "Antonio Piccinno"
+   ],
+   "year": 2023,
+   "source": "crossref",
+   "container": "Extended Abstracts of the 2023 CHI Conference on Human Factors in Computing Systems",
+   "bib_key": "buono2023warnings",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 36,
+ "n_matched": 36,
+ "n_arxiv": 28,
+ "n_doi": 8,
+ "n_cited": 36,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "afane2024next",
+  "anderson2006economics",
+  "auton2025pressure",
+  "baki2021sixteen",
+  "bethany2024lateral",
+  "braithwaite2024app",
+  "buchanan2013romance",
+  "buono2023warnings",
+  "cau2025explain",
+  "chen2025sok",
+  "deng2026experiencer",
+  "figueiredo2024vishing",
+  "gordon2002economics",
+  "grabovski2025asrjam",
+  "hazell2023spear",
+  "heiding2023devising",
+  "heiding2024fully",
+  "heiding2025elderly",
+  "houtti2024survey",
+  "judges2017cognition",
+  "khadka2024persuasion",
+  "khadka2024survey",
+  "kong2025persuasion",
+  "lain2021organizations",
+  "lain2025url",
+  "laszka2017ransomware",
+  "liu2025dangerous",
+  "oak2025anna",
+  "pakianathan2024ssl",
+  "raoy2023chatgpt",
+  "raoy2025explaindont",
+  "schmitt2023digital",
+  "sunstein2020sludge",
+  "tijani2025scammer",
+  "vanderzee2019gift",
+  "xiao2025felt"
+ ],
+ "bib_keys": [
+  "afane2024next",
+  "anderson2006economics",
+  "auton2025pressure",
+  "baki2021sixteen",
+  "bethany2024lateral",
+  "braithwaite2024app",
+  "buchanan2013romance",
+  "buono2023warnings",
+  "cau2025explain",
+  "chen2025sok",
+  "deng2026experiencer",
+  "figueiredo2024vishing",
+  "gordon2002economics",
+  "grabovski2025asrjam",
+  "hazell2023spear",
+  "heiding2023devising",
+  "heiding2024fully",
+  "heiding2025elderly",
+  "houtti2024survey",
+  "judges2017cognition",
+  "khadka2024persuasion",
+  "khadka2024survey",
+  "kong2025persuasion",
+  "lain2021organizations",
+  "lain2025url",
+  "laszka2017ransomware",
+  "liu2025dangerous",
+  "oak2025anna",
+  "pakianathan2024ssl",
+  "raoy2023chatgpt",
+  "raoy2025explaindont",
+  "schmitt2023digital",
+  "sunstein2020sludge",
+  "tijani2025scammer",
+  "vanderzee2019gift",
+  "xiao2025felt"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "41d681b5211ddf8888c7ab0db1d19b698bae0a48606de687ead14f822f1f9266",
+  "main_tex_sha256": "c416e14aa4c17068bba310b319e6cc2d71089692b7adb8ab0c1664b898e6dcd0"
+ }
+}

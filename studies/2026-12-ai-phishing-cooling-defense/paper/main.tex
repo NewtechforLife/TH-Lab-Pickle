@@ -1,0 +1,786 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf Cooling the Hook:\\[2pt]
+\large Game Theory of AI-Personalized Phishing, Persuasion Decay and Friction-Minimal
+Delay Defences}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generative AI has collapsed the cost of writing a personalized lure, a cloned voice call or
+a tailored investment pitch. A warning sentence competes with an urgency script written for
+one person in one moment, and evidence on warnings and persuasion shows why text alone is
+a weak defence. This study builds a five-proposition closed-form model of the whole
+exchange---attacker entry, cooling delay, a menu of three defences, risk/age-tier budget
+allocation and attacker re-engagement---and checks every closed form by independent-route
+numerics and two CPU simulation environments. At the baseline an attacker enters as soon
+as the AI cost scale falls below $c_a^{\rm crit}=\CoolCacrit$ (interior personalization
+$z^{\star}=\CoolZstar$, success probability $p^{\star}=\CoolPstar$); the entry switches on
+discontinuously and the threshold rises with the loss $L$, the personalization gain $\eta$
+and baseline compliance $p_0$ and falls with the fixed cost $c_f$. With urgency decay rate
+$\alpha=\CoolAlpha$ and verification rate $\beta=\CoolBeta$ ($\kappa=\CoolKappa$), the
+optimal cooling delay is $\tau^{\star}=\CoolTauStar$ hours at an amount $A=\CoolAtwo$,
+friction $c=\CoolCtwo$ and cap $\tau_{\max}=\CoolTaumax$; a delay is worth imposing only
+above the adoption amount $A_{\rm cool}=\CoolACool$, and the harm--friction frontier has
+slope $-\kappa H/c$, so the optimum sits at residual harm $H^{\star}=\CoolHarmStar$ where
+friction and harm balance. A warning-only regime gives way to delay plus confirmation above
+$A_{WD}=\CoolAWD$ and to two-person approval above $A_{DP}=\CoolADP$ (direct warning to
+approval at $A_{WP}=\CoolAWP$); higher risk $\rho$ and vulnerability $\theta$ scale every
+switch amount by $1/(\rho\theta p_0)$, so a vulnerable group ($\theta=1.6$) switches at
+$A_{WD}=\CoolAWDvuln$ and $A_{DP}=\CoolADPvuln$. KKT water-filling across four risk/age
+tiers leaves residual harm $R^{\star}=\CoolRstar$ against $R_{\rm unif}=\CoolRunif$ for
+uniform allocation (cutoff $h_{\rm cut}=\CoolHcut$): relative to the baseline harm
+$\CoolBaseline$ the harm saved is $\CoolRedTier$ against $\CoolRedUnif$ (saving ratio
+$\CoolRedRatio$, i.e.\ $\CoolRedRatioPct\%$ more saved), so the residual harm is
+$\CoolRedResidPct\%$ lower than under uniform allocation.
+When a persistent attacker re-heats a cooled victim at rate $\mu=\CoolMu$, the hot
+probability has floor $\mu/(\alpha+\mu)=\CoolFloor$, the optimal delay falls to
+$\tau^{\star}=\CoolTauStarFive$ hours, and its derivative in the decay rate changes sign
+at $\alpha=\CoolAlphaBound$. Every statement is re-derived by $\CoolVerifGroups$
+independent-route verification groups ($\CoolVerifChecks$ checks, $\CoolVerifFail$
+failures, largest residual $\CoolVerifWorst$) and cross-checked by two CPU environments
+($\CoolNCond$ conditions $\times$ $\CoolNSeeds$ seeds). All parameters are illustrative;
+no real financial or phishing log, no language model and no human subject was used. A
+first round of third-party independent adversarial verification (score $8.0/10$:
+$1$ major, $5$ minor) was answered in the audit response, and a separate independent
+agent's Round 2 re-audit of the revised release scored $9.4/10$ ($0$ critical, $0$ major,
+$0$ unresolved; new minor items N-1 and N-2 closed in the closing revision), while a
+third re-audit of the closing revision, human peer review, a real field-log experiment
+and a language-model or human-subject experiment have not been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A phishing message used to be a template sent to a million inboxes. Generative language
+models now write a message for one recipient, in that person's language, referring to that
+person's employer, recent purchase or family situation, at a cost of cents
+\citep{hazell2023spear,heiding2023devising,raoy2023chatgpt,bethany2024lateral}. The same
+shift has reached voice: fully automated vishing calls and cloned voices are feasible
+\citep{figueiredo2024vishing,heiding2024fully,heiding2025elderly}, and surveys of
+LLM-generated phishing now systematize both generation and defence
+\citep{chen2025sok,afane2024next,schmitt2023digital}. If the attacker's marginal cost
+falls far enough, the number of attacks and the probability that each succeeds no longer
+sit at the old ``generic spam'' levels: the market can switch on abruptly.
+
+The defence literature has responded mainly with detection (of messages, URLs and voices)
+and with warnings. Detection is a filter, and the attacker can adapt
+\citep{lain2021organizations,lain2025url,baki2021sixteen}. Warning text asks a person
+under time pressure to stop, re-read and resist a persuasion script that is often built
+around exactly that pressure \citep{auton2025pressure,khadka2024survey,khadka2024persuasion}.
+The empirical record shows that persuasion principles and time constraints matter
+\citep{auton2025pressure}, that warnings are more useful when they interrupt the
+interaction and explain the cue \citep{buono2023warnings,cau2025explain,raoy2025explaindont},
+and that scam victims describe a long, emotionally real interaction rather than a single
+bad click \citep{xiao2025felt,oak2025anna,vanderzee2019gift}. Victimization concentrates in
+older and more vulnerable people \citep{judges2017cognition,pakianathan2024ssl,deng2026experiencer},
+and the payment side of authorized push-payment fraud has become a regulatory problem in
+its own right \citep{braithwaite2024app,buchanan2013romance}.
+
+A different class of defence does not try to detect the message at all: it inserts
+\emph{friction}. A mandatory cooling delay lets urgency decay; an independent confirmation
+step (callback, app check) gives the victim a second channel; two-person approval makes a
+trusted relative or an agency co-sign the transfer. In consumer policy the deliberate use
+of friction has been formalized as ``sludge'' and its careful, non-manipulative use has
+been argued for \citep{sunstein2020sludge}. The economics of information security has long
+modelled attacker entry and defensive investment \citep{gordon2002economics,anderson2006economics}
+and the economics of ransomware shows how attacker cost shifts change the equilibrium
+\citep{laszka2017ransomware}; scam dynamics have been studied by compartment models
+\citep{tijani2025scammer}, victim surveys \citep{houtti2024survey} and intervention
+experiments \citep{deng2026experiencer}, while technical countermeasures such as jamming
+automated scam calls \citep{grabovski2025asrjam} and persuasion-safety evaluation of
+language models \citep{liu2025dangerous,kong2025persuasion,heiding2025elderly} round out
+the picture. What is missing is one small arithmetic that connects these pieces: when a
+cheaper lure turns the attack on, how long the cooling should last, when the defence
+should switch from a warning to a delay to a second person, and where the friction budget
+should go across risk and age tiers.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Attacker entry under collapsing AI cost (Proposition~\ref{prop:p1}).} A
+convex personalization effort model yields a closed-form entry threshold
+$c_a^{\rm crit}=\CoolCacrit$ with a kink between interior and capped personalization, and
+an attack that switches on discontinuously as the cost scale falls.
+\item \textbf{Optimal cooling and the harm--friction frontier
+(Proposition~\ref{prop:p2}).} Urgency decay $\alpha$ and verification accumulation
+$\beta$ give a net decay $\kappa=\alpha+\beta$; the optimal mandatory delay
+$\tau^{\star}=\CoolTauStar$ hours and the adoption amount $A_{\rm cool}=\CoolACool$ are
+closed form, and the Pareto frontier has a constant-slope rule ($dH/d\Phi=-\kappa H/c$)
+that puts the optimum where residual harm equals $c/\kappa$.
+\item \textbf{Protocol menu by amount, risk and vulnerability
+(Proposition~\ref{prop:p3}).} The lower envelope of warning, delay plus confirmation and
+two-person approval has closed-form switch amounts $A_{WD}=\CoolAWD$,
+$A_{DP}=\CoolADP$, a consistency condition, and a $1/(\rho\theta p_0)$ scaling that makes
+vulnerable groups switch much earlier.
+\item \textbf{Risk/age-tier friction allocation (Proposition~\ref{prop:p4}).} KKT
+water-filling across tiers gives a cutoff $h_{\rm cut}=\CoolHcut$, allocation
+$x^{\star}$, residual harm $R^{\star}=\CoolRstar$ against $R_{\rm unif}=\CoolRunif$ for
+uniform sharing and shadow price $\kappa h_{\rm cut}$.
+\item \textbf{Attacker re-engagement (Proposition~\ref{prop:p5}).} If a persistent
+attacker re-contacts at rate $\mu$, the victim's hot probability has a positive floor
+$\mu/(\alpha+\mu)$; the optimal delay shrinks with $\mu$, and the delay's comparative
+static in $\alpha$ changes sign at $\alpha=\CoolAlphaBound$.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.}
+The practical decision the model informs is a payment-system or bank policy choice: for a
+request of amount $A$, fraud prior $\rho$ and customer vulnerability $\theta$, should the
+system show a warning, impose a cooling delay with an independent callback, or require a
+second approver; and how should a fixed verification budget be split across high-loss and
+vulnerable segments. The result is a small set of thresholds that can be checked against
+intake statistics: a delay is not worth imposing below $A_{\rm cool}$; a two-person
+approval is not worth its friction below $A_{DP}$; and both switch amounts move down in
+proportion to risk and vulnerability. Everyday users and account holders benefit from
+fewer successful scams at lower friction on ordinary transactions; banks and payment
+providers benefit from a rule that says when adding friction pays; and regulators
+designing push-payment rules obtain a transparent benchmark for why a cooling period,
+callback confirmation and a trusted-person check are complements rather than substitutes.
+All numbers below are illustrative settings, not estimates of a real system.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{AI-generated social engineering.} Hazell compared LLM-written spear phishing
+with human-written messages and flagged the cost drop \citep{hazell2023spear}; Heiding et
+al.\ tested LLM generation against smaller human models and later ran fully automated
+campaigns against human subjects \citep{heiding2023devising,heiding2024fully}. Saha Roy et
+al.\ generated phishing attacks with ChatGPT \citep{raoy2023chatgpt}, Bethany et al.\
+studied lateral phishing at organizational scale \citep{bethany2024lateral}, and
+Figueiredo et al.\ showed fully AI-automated vishing to be feasible
+\citep{figueiredo2024vishing}. Afane et al.\ survey how LLM agents empower attackers
+\citep{afane2024next}, Chen et al.\ systematize generation, characteristics and defences
+\citep{chen2025sok}, Schmitt and Flechais place generative AI in social engineering
+\citep{schmitt2023digital}, and Heiding et al.\ evaluate jailbreaks aimed at elderly
+victims \citep{heiding2025elderly}. We take the cost drop in the attacker's success
+production function as the primitive of Proposition~\ref{prop:p1} rather than comparing
+detectors.
+
+\paragraph{Warnings, persuasion and urgency.} Baki and Verma review sixteen years of
+phishing user studies \citep{baki2021sixteen}; Lain et al.\ report a large long-term
+organizational study \citep{lain2021organizations} and test URL inspection tasks
+\citep{lain2025url}. Buono et al.\ design warnings that interrupt the interaction and
+explain the cue \citep{buono2023warnings}; Cau et al.\ test LLM-generated warning
+explanations \citep{cau2025explain}; Saha Roy et al.\ generate contextual warnings
+\citep{raoy2025explaindont}. Khadka surveys persuasion principles in phishing
+\citep{khadka2024survey,khadka2024persuasion}; Auton and Sturman show experimentally that
+persuasion principles and time constraints raise susceptibility \citep{auton2025pressure};
+Van Der Zee et al.\ study the persuasiveness of real scam conversations
+\citep{vanderzee2019gift}; Liu et al.\ and Kong examine persuasive capability and safety
+of language models \citep{liu2025dangerous,kong2025persuasion}. This line motivates the
+urgency-decay parameter $\alpha$ and the warning heed probability $\eta_W$ in our model.
+
+\paragraph{Scams, victimization and payment fraud.} Houtti et al.\ survey scam exposure
+and victimization across countries \citep{houtti2024survey}; Xiao et al.\ report victim
+perspectives on long-running scams \citep{xiao2025felt}; Oak and Shafiq unpack
+pig-butchering scam lifecycles \citep{oak2025anna}; Buchanan and Whitty analyse the
+online dating romance scam \citep{buchanan2013romance}; Judges et al.\ link cognition,
+personality and trust to fraud victimization in older adults \citep{judges2017cognition};
+Pakianathan et al.\ study age-inclusive secure smartphone browsing
+\citep{pakianathan2024ssl}; Deng et al.\ evaluate a role-based fraud intervention for
+older adults \citep{deng2026experiencer}; Tijani et al.\ model scam-victim dynamics as
+compartments \citep{tijani2025scammer}; Braithwaite analyses the regulatory response to
+authorized push-payment fraud \citep{braithwaite2024app}. Our vulnerability multiplier
+$\theta$ and risk/age tiers in Propositions~\ref{prop:p3}--\ref{prop:p4} are a stylized
+counterpart of this evidence.
+
+\paragraph{Economics of security and friction.} Gordon and Loeb model security investment
+with a breach-probability function \citep{gordon2002economics}; Anderson and Moore
+survey the economics of information security \citep{anderson2006economics}; Laszka et al.\
+model ransomware economics \citep{laszka2017ransomware}; Sunstein formalizes ``sludge'' as
+costly friction and argues for sludge audits \citep{sunstein2020sludge}; Grabovski et al.\
+propose speech jamming against automated call scams \citep{grabovski2025asrjam}. We
+combine attacker cost economics with explicit friction costs and a protocol menu; to our
+knowledge no prior closed-form treatment unifies the cost collapse threshold, urgency
+decay, the three-protocol menu, tier water-filling and re-engagement in one model.
+
+\section{Model and propositions}\label{sec:model}
+
+All models are deliberately small, with closed forms and boundaries that can be checked
+numerically. Table~\ref{tab:params} lists the baseline parameters. Throughout, $A$ is the
+amount at stake, $p_0$ the baseline compliance probability, $\rho$ the prior probability
+that a request is fraudulent, $\theta>0$ a vulnerability multiplier ($\theta=1$ the
+baseline group, $\theta>1$ more vulnerable and $0<\theta<1$ less vulnerable), and $c$ the
+friction cost of one unit of delay per request.
+
+\input{tables/tab_params}
+
+\subsection{Attacker entry under collapsing personalization cost}
+
+An attacker targeting one victim chooses a personalization intensity $z\in[0,1]$ (from a
+generic lure at $z=0$ to a fully AI-tailored lure at $z=1$). Success probability is linear
+in intensity and the cost of intensity is convex:
+\begin{equation}\label{eq:attackpay}
+p(z)=p_0+\eta z,\qquad \Pi(z)=L\left(p_0+\eta z\right)-c_f-\frac{c_a}{2}z^2
+\end{equation}
+where $L$ is the loss per success, $\eta$ the personalization gain, $c_f$ the fixed cost
+of an attempt and $c_a$ the AI cost scale. Generative AI lowers $c_a$.
+
+\begin{proposition}[Attacker entry threshold]\label{prop:p1}
+For $c_a>0$ the optimal intensity is
+\begin{equation}\label{eq:zstar}
+z^{\star}(c_a)=\min\left\{1,\frac{\eta L}{c_a}\right\},
+\end{equation}
+and in the interior regime $c_a\ge \eta L$ (so $z^{\star}\le 1$) the maximised profit is
+\begin{equation}\label{eq:profitstar}
+\Pi^{\star}(c_a)=Lp_0-c_f+\frac{(\eta L)^2}{2c_a}.
+\end{equation}
+If $c_f\le Lp_0$ the attacker enters for every $c_a>0$. If $Lp_0<c_f<Lp_0+\eta L/2$ the
+attack exists iff $c_a<c_a^{\rm crit}$ with
+\begin{equation}\label{eq:cacrit}
+c_a^{\rm crit}=\frac{(\eta L)^2}{2\left(c_f-Lp_0\right)};
+\end{equation}
+if $Lp_0+\eta L/2\le c_f<L(p_0+\eta)$ the threshold is the capped-regime value
+$2[L(p_0+\eta)-c_f]$; if $c_f\ge L(p_0+\eta)$ there is no entry for any $c_a$. In the
+interior regime $c_a^{\rm crit}$ is strictly increasing in $L$, $\eta$ and $p_0$ and
+strictly decreasing in $c_f$.
+\end{proposition}
+
+At the baseline ($L=\CoolL$, $p_0=\CoolPzero$, $\eta=\CoolEta$, $c_f=\CoolCf$,
+$c_a=\CoolCa$) the threshold is $c_a^{\rm crit}=\CoolCacrit$, with $z^{\star}=\CoolZstar$
+and $p^{\star}=\CoolPstar$; at $c_a=120$ (just above $c_a^{\rm crit}=\CoolCacrit$) the
+conditional maximised profit (before the option to stay out) is $\CoolProfitHigh$ and the
+attacker stays out with chosen payoff $0$, while at $c_a$ just
+below $c_a^{\rm crit}$ the attack appears at once. The kink sits at $c_f=Lp_0+\eta L/2=\CoolCapCf$ (between $\CoolLpzero$ and
+$\CoolUpperCf$), where the threshold reaches $\eta L=\CoolEtaL$; in the capped regime
+($c_f=40$) the threshold is $\CoolCacritCap$ and $z^{\star}=\CoolZCap$. The comparative
+statics of the interior threshold are direct: a larger loss or personalization gain raises
+the cost an attacker can bear; a larger fixed cost lowers it; and a larger baseline
+compliance raises it because the fixed cost is then covered more often.
+
+\subsection{Cooling delay with urgency decay}
+
+A request of amount $A$ with baseline compliance $p_0$ is subjected to a mandatory cooling
+delay $\tau\ge 0$. During the delay urgency decays at rate $\alpha$ and independent
+verification accumulates at rate $\beta$; the effective rate is $\kappa=\alpha+\beta$ and
+the success probability falls to $p_0 e^{-\kappa\tau}$. Delay also imposes friction $c\tau$
+on every request, so the social cost is
+\begin{equation}\label{eq:coolcost}
+C(\tau)=Ap_0e^{-\kappa\tau}+c\tau .
+\end{equation}
+
+\begin{proposition}[Optimal cooling and the harm--friction frontier]\label{prop:p2}
+The optimal delay is
+\begin{equation}\label{eq:taustar}
+\tau^{\star}=\frac{1}{\kappa}\ln\frac{Ap_0\kappa}{c}
+\end{equation}
+whenever $c<Ap_0\kappa\le c\,e^{\kappa\tau_{\max}}$; it is $0$ when $Ap_0\kappa\le c$ and
+it is capped at $\tau_{\max}$ when $Ap_0\kappa e^{-\kappa\tau_{\max}}>c$. In the interior
+the minimised cost is
+\begin{equation}\label{eq:coststar}
+C^{\star}=\frac{c}{\kappa}\left[1+\ln\frac{Ap_0\kappa}{c}\right],
+\end{equation}
+and the adoption amount above which a positive delay is optimal is
+\begin{equation}\label{eq:acool}
+A_{\rm cool}=\frac{c}{p_0\kappa}.
+\end{equation}
+Parameterised by the friction $\Phi=c\tau$, the harm--friction frontier is
+\begin{equation}\label{eq:frontier}
+H(\Phi)=Ap_0\exp\left[-\frac{\kappa}{c}\Phi\right],\qquad \frac{dH}{d\Phi}=-\frac{\kappa}{c}H .
+\end{equation}
+In the uncapped interior, $\tau^{\star}$ is increasing in $A$ and $p_0$ and decreasing in
+$c$; its derivative in $\kappa$ is positive iff $\ln(Ap_0\kappa/c)<1$ (equivalently
+$\tau^{\star}<1/\kappa$) and negative otherwise. The minimised cost $C^{\star}$ is
+increasing in $A$, $p_0$ and $c$ and decreasing in $\kappa$.
+\end{proposition}
+
+The optimum equalizes marginal harm reduction and friction, $Ap_0\kappa e^{-\kappa\tau^{\star}}=c$,
+so at the optimum the residual harm equals $c/\kappa=\CoolHarmStar$. At the baseline
+$\tau^{\star}=\CoolTauStar$ hours (survival $e^{-\kappa\tau^{\star}}=\CoolSurvStar$,
+cost $C^{\star}=\CoolCostStar$), and cooling starts to pay only above
+$A_{\rm cool}=\CoolACool$. The non-monotone comparative static in $\kappa$ is worth
+noting: a faster decay rate shortens the optimal delay once the log term exceeds one, and
+the sign boundary is $\kappa=\CoolKappaBound$. With a cap, the cap can bind only when that
+boundary lies beyond the capped region, so the non-monotone branch is either interior or
+replaced by the cap. Table~\ref{tab:p2cooling} reports the conditions, including capped
+cases such as $\tau^{\star}=\CoolTauCapped$ and $C^{\star}=\CoolCostCapped$ at
+$\kappa=0.10$.
+
+\subsection{Protocol menu: warning, delay plus confirmation, two-person approval}
+
+Every request has fraud prior $\rho$, vulnerability multiplier $\theta$ and amount $A$.
+Three protocols are available:
+\begin{equation}\label{eq:sigmas}
+\sigma_W=1-\eta_W,\qquad \sigma_D=(1-q_C)e^{-\kappa\tau},\qquad \sigma_P=(1-q_1)(1-q_2)
+\end{equation}
+are the residual success multipliers of warning alone ($W$; $\eta_W$ is the probability
+that the warning is heeded), delay $\tau$ plus an independent confirmation channel that
+catches the fraud with probability $q_C$ ($D$), and two-person approval in which the
+account holder catches a fraud with probability $q_1$ and the trusted second approver
+(family member or agency) with probability $q_2$ ($P$). The expected cost is
+\begin{equation}\label{eq:menucost}
+J_i(A)=\rho\theta p_0A\sigma_i+f_i,\qquad f_D=F_D+c\tau,\qquad f_P=F_P .
+\end{equation}
+
+\begin{proposition}[Protocol switching thresholds]\label{prop:p3}
+Assume $\sigma_W>\sigma_D>\sigma_P$ and $f_W<f_D<f_P$. Then the lower envelope of the
+three protocols is warning alone below $A_{WD}$, delay plus confirmation between $A_{WD}$
+and $A_{DP}$, and two-person approval above $A_{DP}$, provided the menu is consistent
+($A_{WD}<A_{DP}$), with
+\begin{equation}\label{eq:awd}
+A_{WD}=\frac{f_D-f_W}{\rho\theta p_0\left(\sigma_W-\sigma_D\right)},
+\end{equation}
+\begin{equation}\label{eq:adp}
+A_{DP}=\frac{f_P-f_D}{\rho\theta p_0\left(\sigma_D-\sigma_P\right)} .
+\end{equation}
+The direct warning--approval crossing is
+\begin{equation}\label{eq:awp}
+A_{WP}=\frac{f_P-f_W}{\rho\theta p_0\left(\sigma_W-\sigma_P\right)},
+\end{equation}
+and consistency is equivalent to
+\begin{equation}\label{eq:consistency}
+A_{WD}<A_{DP}\iff\frac{f_D-f_W}{\sigma_W-\sigma_D}<\frac{f_P-f_D}{\sigma_D-\sigma_P}.
+\end{equation}
+Every switch amount scales as $1/(\rho\theta p_0)$: higher fraud risk $\rho$ and higher
+vulnerability $\theta$ lower all of them. Holding the other parameters fixed, $A_{WD}$ is
+increasing in $f_D$, $c$, $\tau$ and $\sigma_D$ and decreasing in $\rho$, $\theta$, $p_0$,
+$\sigma_W$ and $f_W$; $A_{DP}$ is increasing in $f_P$ and $\sigma_P$ and decreasing in
+$\rho$, $\theta$, $p_0$, $\sigma_D$, $f_D$, $c$ and $\tau$. Once $\sigma_D=(1-q_C)e^{-\kappa\tau}$
+is substituted, a longer delay $\tau$ has an ambiguous effect on both switch amounts: it
+raises $A_{WD}$ iff $c(\sigma_W-\sigma_D)>(f_D-f_W)\kappa(1-q_C)e^{-\kappa\tau}$, and
+raises $A_{DP}$ iff $(f_P-f_D)\kappa(1-q_C)e^{-\kappa\tau}>c(\sigma_D-\sigma_P)$.
+\end{proposition}
+
+At the baseline ($\rho=\CoolRho$, $\theta=\CoolTheta$, $p_0=\CoolPthreeZero$,
+$\eta_W=\CoolEtaW$, $q_C=\CoolQC$, $q_1=\CoolQone$, $q_2=\CoolQtwo$, $\tau=\CoolTauD$,
+$\kappa=\CoolKappa$, $f_W=\CoolFW$, $F_D=\CoolFD$, $c=\CoolCthree$, $F_P=\CoolFP$) the
+multipliers are $\sigma_W=\CoolSigmaW$, $\sigma_D=\CoolSigmaD$, $\sigma_P=\CoolSigmaP$,
+$f_D=\CoolFtotD$, and the switch amounts are $A_{WD}=\CoolAWD$, $A_{DP}=\CoolADP$ and
+$A_{WP}=\CoolAWP$; at the amount $A=\CoolAthree$ the costs are $\CoolCostBaseW$ (warning),
+$\CoolCostBaseD$ (delay plus confirmation) and $\CoolCostBaseP$ (approval), so the chosen
+protocol is delay plus confirmation. Consistency holds with left side $\CoolConsLhs$ and
+right side $\CoolConsRhs$. A vulnerable group ($\theta=1.6$) switches at
+$A_{WD}=\CoolAWDvuln$ and $A_{DP}=\CoolADPvuln$, a low-vulnerability group
+($\theta=0.6$) at $\CoolAWDyoung$ and $\CoolADPyoung$, and a higher fraud prior
+($\rho=0.10$) at $\CoolAWDrho$ and $\CoolADPrho$. Shorter delays and stronger
+confirmation move the thresholds as in Table~\ref{tab:menuswitch}.
+
+\subsection{Risk- and age-tier friction allocation}
+
+A defender has friction/verification budget $B$ and $n$ risk or age tiers with baseline
+expected harms $h_1,\dots,h_n$. Allocating $x_i\ge 0$ to tier $i$ reduces its harm to
+$h_i e^{-\kappa x_i}$.
+
+\begin{proposition}[KKT water-filling across tiers]\label{prop:p4}
+With $\sum_i x_i\le B$ and $x_i\ge 0$, the minimum residual harm is attained at
+\begin{equation}\label{eq:tieropt}
+x_i^{\star}=\frac{1}{\kappa}\ln\frac{h_i}{h_{\rm cut}},\qquad h_{\rm cut}=\exp\left[\frac{\sum_{i\in A}\ln h_i-\kappa B}{|A|}\right]
+\end{equation}
+for the active set $A=\{i:h_i>h_{\rm cut}\}$, with $x_i^{\star}=0$ otherwise. The
+residual harm and the tier-blind uniform benchmark are
+\begin{equation}\label{eq:tierres}
+R^{\star}=\sum_i\min\{h_i,h_{\rm cut}\},\qquad R_{\rm unif}=\sum_i h_i e^{-\kappa B/n}
+\end{equation}
+with $R^{\star}\le R_{\rm unif}$, equality iff all harms are equal (or $B=0$). The shadow
+price satisfies
+\begin{equation}\label{eq:tierkkt}
+\frac{\partial R^{\star}}{\partial B}=-\kappa h_{\rm cut},
+\end{equation}
+$\partial R^{\star}/\partial h_i=h_{\rm cut}/h_i$ for an active tier and $1$ for an
+inactive tier; $R^{\star}$ is increasing in each $h_i$ and decreasing in $B$ and $\kappa$.
+Sorting harms in descending order, tier $m$ joins the active set once $B$ exceeds
+\begin{equation}\label{eq:tieract}
+B_m=\frac{1}{\kappa}\sum_{j<m}\ln\frac{h_{(j)}}{h_{(m)}}.
+\end{equation}
+\end{proposition}
+
+With four illustrative age/risk tiers $h=(\CoolHone,\CoolHtwo,\CoolHthree,\CoolHfour)$,
+$\kappa=\CoolKappaFour$ and $B=\CoolBFour$, the active set has $\CoolActiveN$ tiers with
+$h_{\rm cut}=\CoolHcut$ and allocation $x^{\star}=(\CoolXone,\CoolXtwo,\CoolXthree,\CoolXfour)$.
+Residual harm is $R^{\star}=\CoolRstar$ against $R_{\rm unif}=\CoolRunif$ for the uniform
+rule. Relative to the baseline harm $\CoolBaseline$, the harm saved is $\CoolRedTier$
+against $\CoolRedUnif$, a saving ratio of $\CoolRedRatio$ ($\CoolRedRatioPct\%$ more harm
+saved than uniform); equivalently, the residual harm is $\CoolRedResidPct\%$ lower than
+$R_{\rm unif}$. The shadow price is $\kappa h_{\rm cut}=\CoolEtaFour$ and
+the activation budgets are $\CoolBtwo$, $\CoolBthree$ and $\CoolBfour$.
+
+\subsection{Attacker re-engagement and when cooling fails}
+
+A victim is either hot (urgently persuaded) or cool. Hot turns cool at rate $\alpha$; a
+persistent attacker re-contacts at rate $\mu$ and turns a cool victim hot again. Starting
+hot, the probability of being hot after delay $\tau$ is
+\begin{equation}\label{eq:hot}
+P_{\rm hot}(\tau)=\frac{\mu}{\alpha+\mu}+\frac{\alpha}{\alpha+\mu}e^{-(\alpha+\mu)\tau}
+\end{equation}
+with long-run floor
+\begin{equation}\label{eq:rfloor}
+P_{\rm floor}=\frac{\mu}{\alpha+\mu}.
+\end{equation}
+With social cost $C(\tau)=A p_0 P_{\rm hot}(\tau)+c\tau$:
+
+\begin{proposition}[Re-engagement and the boundary of cooling]\label{prop:p5}
+The optimal delay is $\tau^{\star}=0$ if $Ap_0\alpha\le c$ and otherwise
+\begin{equation}\label{eq:retaustar}
+\tau^{\star}=\frac{1}{\alpha+\mu}\ln\frac{Ap_0\alpha}{c}.
+\end{equation}
+In the interior the minimised cost is
+\begin{equation}\label{eq:recost}
+C^{\star}=\frac{Ap_0\mu}{\alpha+\mu}+\frac{c}{\alpha+\mu}\left[1+\ln\frac{Ap_0\alpha}{c}\right].
+\end{equation}
+The adoption boundary $Ap_0\alpha=c$ does not depend on $\mu$. In the interior
+$\tau^{\star}$ is decreasing in $\mu$ and $c$ and increasing in $A$ and $p_0$; its
+derivative in $\alpha$ is positive iff $\ln(Ap_0\alpha/c)<1+\mu/\alpha$ and negative
+above that boundary. $C^{\star}$ is increasing in $\mu$, $c$, $A$ and $p_0$ and decreasing
+in $\alpha$.
+\end{proposition}
+
+At the baseline ($A=\CoolAfive$, $p_0=\CoolPfiveZero$, $\alpha=\CoolAlphaFive$,
+$\mu=\CoolMu$, $c=\CoolCfive$) the optimal delay is $\tau^{\star}=\CoolTauStarFive$ hours
+(hot probability $\CoolHotStar$), the floor is $P_{\rm floor}=\CoolFloor$ and the
+minimised cost is $C^{\star}=\CoolCostStarFive$; without re-engagement ($\mu=0$) the
+optimal delay would be $\CoolTauMuZero$ hours. With $\mu=0.5$ it falls to
+$\CoolTauMuHalf$ hours and the minimised cost is $\CoolCostMuHalf$. The sign boundary for
+the $\alpha$ derivative is $\alpha=\CoolAlphaBound$: at $\alpha=0.2$ the delay is
+$\CoolTauAlphaPos$ (derivative positive) and at $\alpha=1.0$ it is $\CoolTauAlphaNeg$
+(derivative negative). Re-engagement, not urgency decay alone, is what makes a finite
+delay insufficient at the floor $\mu/(\alpha+\mu)$.
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+\paragraph{Environment A (Markov victim, PCG64).} A population of $\CoolMagents$
+simulated victims is stepped through $\CoolNmicro$ micro-steps over a delay using the
+exact two-state transition probabilities of the hot/cool chain (Appendix~\ref{app:proofs}).
+For P2 the rate is $\kappa=\alpha+\beta$ with $\mu=0$ and the measured statistic is the
+hot fraction at $\tau^{\star}$; for P5 both transitions are active and the hot fraction is
+measured at $\tau^{\star}$ and again at a long horizon $\CoolTlong$ to check the floor.
+The generator is numpy's PCG64.
+
+\paragraph{Environment B (discrete market, MT19937).} For P1 each of $\CoolMattack$
+targets is attacked at $z^{\star}$ (or not attacked when the attacker stays out) and the
+simulated success rate and profit per target are recorded. For P3 each of $\CoolMreq$
+requests is fraudulent with probability $\rho$; conditional on fraud the victim complies
+with probability $\theta p_0\sigma_i$, and the protocol friction is paid on every request.
+Common random numbers make compliance nested across protocols. For P4 each tier of
+$\CoolMharm$ draws suffers a Bernoulli harm event with probability $e^{-\kappa x_i}$.
+All draws use numpy's RandomState (MT19937).
+
+\paragraph{Conditions, seeds and provenance.} There are $\CoolNCond$ conditions
+($\CoolNcondPone$ for P1, $\CoolNcondPtwo$ for P2, $\CoolNcondPthree$ for P3,
+$\CoolNcondPfour$ for P4, $\CoolNcondPfive$ for P5), each with one explicit seed and
+$\CoolNSeeds$ seeds. Every condition is written as a resumable part JSON recording the
+code hash, a hash of the condition and a payload hash; the merge refuses any stale or
+edited part. Bootstrap intervals use $\CoolBboot$ resamples over the seeds. The merged
+result file has SHA-256 \texttt{\CoolResShaFull} (first eight characters
+\texttt{\CoolResSha}) and was byte-identical on two forced re-runs of every condition.
+The two environments use different generators and code paths, but they implement the same
+mathematical model, so their agreement is a check of the implementation, not independent
+evidence for the model assumptions.
+
+\section{Results}\label{sec:results}
+
+Tables~\ref{tab:p1attack}--\ref{tab:p5reengage} list every condition with its closed-form
+prediction and simulated mean; Table~\ref{tab:simsummary} summarises the deviations and
+Figures~\ref{fig:attack}--\ref{fig:allocation} show the four main relationships.
+
+\input{tables/tab_p1_attack}
+\input{tables/tab_p1_threshold}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_attack.png}
+\caption{Attacker entry under collapsing AI personalization cost (P1). (a) Maximised
+profit per target rises as the cost scale $c_a$ falls and switches on at
+$c_a^{\rm crit}=\CoolCacrit$; the cap boundary is $\eta L=\CoolEtaL$. (b) Optimal
+personalization intensity $z^{\star}$ and success probability $p(z^{\star})$, with
+simulated success rates (circles).}
+\label{fig:attack}
+\end{figure}
+
+\paragraph{P1: entry switch.} Across the $c_a$ sweep the attack is absent above
+$c_a^{\rm crit}=\CoolCacrit$ and present below it; $z^{\star}$ rises as $\eta L/c_a$
+until it hits the cap at $c_a=\eta L=\CoolEtaL$. The interior formula \eqref{eq:cacrit}
+evaluates to $\CoolCacritInt$, the baseline maximised profit is $\CoolProfit$, and at
+$c_a=120$ the conditional maximised profit (before the option to stay out) is
+$\CoolProfitHigh$, so the attacker stays out with $z^{\star}=0$ and chosen payoff $0$
+(the conditional maximiser $\eta L/c_a$ is $\CoolZstarHigh$; the $\Pi^{\star}$ th. column
+of Table~\ref{tab:p1attack} reports the chosen payoff $\max\{0,\Pi^{\star}(c_a)\}$).
+Changing $L$
+to $600$ raises the threshold to $\CoolCacritLsix$; changing it to $400$ lowers it to
+$\CoolCacritLfour$, below the baseline $c_a$, so the attacker stays out. Raising $\eta$
+to $0.10$ raises the threshold to $\CoolCacritEta$; raising the fixed cost to
+$c_f=22$ lowers it to $\CoolCacritCf$; and at $c_f=40$ the threshold is the capped value
+$\CoolCacritCap$ ($z^{\star}=1$). Maximum simulated success-rate deviation from the
+closed form is $\CoolPoneDev$ and maximum profit deviation is $\CoolPoneProfitDev$ per
+target (Monte-Carlo noise of the Bernoulli success count).
+
+\input{tables/tab_p2_cooling}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_cooling.png}
+\caption{Cooling delay and the harm--friction frontier (P2). (a) Social cost
+$C(\tau)=Ap_0e^{-\kappa\tau}+c\tau$ across decay rates; stars mark $\tau^{\star}$ and
+circles are simulated costs at $\tau^{\star}$. (b) Harm--friction frontier $H(\Phi)$ at
+$\kappa=\CoolKappa$; the optimum sits where the slope is $-1$.}
+\label{fig:cooling}
+\end{figure}
+
+\paragraph{P2: optimal delay and frontier.} At the baseline the optimum is
+$\tau^{\star}=\CoolTauStar$ hours, with survival $\CoolSurvStar$ and cost
+$\CoolCostStar$; the harm falls from $\CoolHarmZero$ to $\CoolHarmStar$ (a reduction of
+$\CoolHarmRed$, or a fraction $\CoolHarmRedFrac$). Below $A_{\rm cool}=\CoolACool$ the
+optimum is zero delay, and just above it the delay rises continuously. The uncapped
+optimum is $\CoolTauUncap$ hours; at $\kappa=0.06$ the optimum is $\CoolTauKzeroSix$
+hours, and at $\kappa=0.20$ with a cap of $12$ hours it is $\CoolTauKtwo$ hours with cost
+$\CoolCostKtwo$. Capped conditions (for example $\kappa=0.10$ with
+$\tau_{\max}=\CoolTaumax$) clip at $\tau_{\max}$ with cost $\CoolCostCapped$. Maximum
+simulated hot-fraction deviation is $\CoolPtwoDev$ and maximum cost deviation is
+$\CoolPtwoCostDev$.
+
+\input{tables/tab_p3_menu}
+\input{tables/tab_menu_switch}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_menu.png}
+\caption{Protocol menu (P3). (a) Expected costs of warning, delay plus confirmation and
+two-person approval at baseline; the lower envelope switches at $A_{WD}=\CoolAWD$ and
+$A_{DP}=\CoolADP$. (b) Switch amounts as functions of fraud prior $\rho$ for $\theta=1$
+and $\theta=1.6$ (log scale); condition points are circles.}
+\label{fig:menu}
+\end{figure}
+
+\paragraph{P3: who gets which protocol.} At baseline the switch amounts are
+$A_{WD}=\CoolAWD$ and $A_{DP}=\CoolADP$ with direct crossing $A_{WP}=\CoolAWP$; the
+middle band has width $\CoolMenuGap$ (ratio $\CoolMenuGapRatio$). Raising the fraud prior
+to $\rho=0.10$ lowers the switches to $\CoolAWDrho$ and $\CoolADPrho$, and raising
+vulnerability to $\theta=1.6$ lowers them to $\CoolAWDvuln$ and $\CoolADPvuln$; together
+they are $\CoolAWDboth$ and $\CoolADPboth$. The common factor is
+$K=\rho\theta p_0=\CoolKscale$, the conditional compliance probabilities of the three
+protocols are $\CoolCompBaseW$, $\CoolCompBaseD$ and $\CoolCompBaseP$, and consistency
+requires $F_P>\CoolFpcrit$. Shorter delays move the switches to $\CoolAWDtauOne$ and
+$\CoolADPtauOne$ at $\tau=1.0$ and to $\CoolAWDtauFifteen$ and $\CoolADPtauFifteen$ at
+$\tau=1.5$; stronger confirmation ($q_C=0.50$) moves them to $\CoolAWDqC$ and
+$\CoolADPqC$. The conditional compliance of the chosen protocol is matched by simulation
+with maximum deviation $\CoolPthreeDev$; the chosen expected cost deviates by at most
+$\CoolPthreeCostDev$ and the warning-baseline cost by at most $\CoolPthreeWDev$.
+
+\input{tables/tab_p4_alloc}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_allocation.png}
+\caption{Risk/age-tier friction allocation (P4). (a) Residual harm $R^{\star}(B)$ and the
+uniform benchmark $R_{\rm unif}(B)$ with simulated means. (b) Optimal water-filling
+allocation $x^{\star}$ against uniform $B/n$ at the baseline budget $B=\CoolBFour$.}
+\label{fig:allocation}
+\end{figure}
+
+\paragraph{P4: water-filling.} With the baseline tiers the cutoff is
+$h_{\rm cut}=\CoolHcut$; the allocation is
+$x^{\star}=(\CoolXone,\CoolXtwo,\CoolXthree,\CoolXfour)$ and the residual harm is
+$\CoolRstar$ against $\CoolRunif$ for uniform sharing. Maximum simulated residual-harm
+deviation is $\CoolPfourDev$ (relative $\CoolPfourRelDev$), and the uniform benchmark
+deviates by $\CoolPfourUnifDev$.
+
+\input{tables/tab_p5_reengage}
+
+\paragraph{P5: re-engagement.} The optimal delay is $\CoolTauStarFive$ hours at baseline,
+against $\CoolTauMuZero$ hours without re-engagement ($\mu=0$) and
+$\CoolTauMuHalf$ hours at $\mu=0.5$. The simulated hot fraction matches
+$P_{\rm hot}(\tau^{\star})=\CoolHotStar$ (maximum deviation $\CoolPfiveDev$), the
+simulated long-run floor at horizon $\CoolTlong$ matches
+$P_{\rm floor}=\CoolFloor$ (maximum deviation $\CoolPfiveFloorDev$), the floor harm is
+$\CoolFloorHarm$ (against $\CoolFloorHarmMuZero$ without re-engagement), and the simulated
+cost matches the closed form with maximum deviation $\CoolPfiveCostDev$.
+
+\input{tables/tab_sim_summary}
+
+\section{Verification and audit}\label{sec:verify}
+
+\paragraph{Independent-route numerical verification.} Every closed form is re-derived by
+a route different from the helper it checks: bounded numerical optimisation for the
+attacker intensity and the cooling and re-engagement delays, bisection for every
+threshold and cutoff, an ODE residual and a matrix-exponential check for
+$P_{\rm hot}$, SLSQP for the water-filling allocation, complete grid enumeration of the
+protocol menu, and an mpmath $60$-digit cross-check. Table~\ref{tab:verify} summarises
+$\CoolVerifGroups$ groups, $\CoolVerifChecks$ checks, $\CoolVerifFail$ failures and the
+largest residual $\CoolVerifWorst$. Every proposition parameter has a central
+finite-difference sign check (an omitted parameter is itself a failure); every boundary
+is sampled on both sides: the entry thresholds and the cap kink in P1, the adoption
+boundary and the cap roots and the $\ln(Ap_0\kappa/c)=1$ sign boundary in P2, the
+protocol-switch boundaries and the consistency boundary and the signature-domain
+boundaries in P3, the activation budgets in P4, and the adoption boundary and the
+$\ln(Ap_0\alpha/c)=1+\mu/\alpha$ sign boundary in P5.
+
+\input{tables/tab_verify}
+
+\paragraph{Formula, number, bibliography and package gates.} The manuscript prints
+$\CoolNFormClaims$ display formulas that are checked statement by statement against the
+theory at three parameter points; every number is a macro generated from the results
+JSON, and the number audit re-generates macros, tables and figures byte-wise, resolves
+every macro claim and checks every used macro value in the compiled PDF text. The
+bibliography has $\CoolNBib$ entries ($\CoolNBibArxiv$ arXiv, $\CoolNBibDoi$ DOI) and
+all $\CoolNBibMatched$ were matched to their primary arXiv or Crossref records and
+$\CoolNBibCited$ were cited. There are $\CoolNTables$ generated tables and
+$\CoolNFigs$ figures; the merged result SHA-256 is a $\CoolShabits$-bit provenance hash.
+There are $\CoolNTests$ unit tests covering identities, boundaries, determinism and
+provenance tampering; the static pre-audit gates (vacuous assertions, manuscript status
+against the research index, figure provenance and privacy/path scan) report zero findings,
+and the public package archive is compared entry by entry with the folder after the final
+build.
+
+\paragraph{Honest status.} All numerical checks are author-side: independent code paths,
+exact numerical optimisation, grid enumeration and high-precision cross-checks. A first
+round of third-party independent adversarial verification by a separate agent scored
+$8.0/10$ (conditional hold: $1$ major, $5$ minor); all six findings were fixed and
+recorded in the audit response, and a separate independent agent's Round 2 re-audit of
+the revised release scored $9.4/10$ (publicly releasable: $0$ critical, $0$ major,
+$0$ unresolved; new minor items N-1 and N-2 closed in the closing revision). A third
+re-audit of the closing revision has not been performed. Human peer review has not been
+performed, and no real financial or phishing field log, no language model and no human
+subject experiment was used. These are stated as not run rather than estimated.
+
+\section{Limitations}\label{sec:limits}
+
+The models are stylised. Compliance is linear in personalization intensity and attacker
+cost is quadratic; the victim's state is a two-state Markov chain with constant rates;
+reviewers and confirmation channels are independent; the water-filling model uses one
+common curvature; and all parameters are illustrative. Real attackers adapt to defences
+(including to the delay itself), and real victims differ in ways a single vulnerability
+multiplier cannot capture. The two CPU environments share the same mathematical model, so
+their agreement is an implementation check, not independent evidence for the assumptions.
+The model does not estimate the base rates needed in practice; it says what to measure
+(attacker cost scale and personalization gain, urgency decay, verification rates, fraud
+priors, vulnerability, tier harms) and how the thresholds move with them.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The paper reduces a policy conversation about ``fighting AI scams'' to five closed-form
+rules that fit on one page. An attack market can switch on abruptly when the cost of a
+personalized lure falls below a computable threshold. A cooling delay should last until
+marginal harm reduction equals marginal friction, and it is worth imposing only above an
+adoption amount that depends on urgency decay and compliance. A warning gives way to a
+delay with confirmation and then to a second approver at amounts that scale inversely with
+fraud risk and vulnerability. A fixed friction budget should be concentrated on the
+highest-harm tiers by the water-filling rule. And when a persistent attacker re-heats
+cooled victims, the delay's value shrinks and its floor rises, so cooling must be paired
+with blocking re-contact or with the stronger protocols. Measuring the parameters of these
+rules on real payment data is the natural next step.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.} $\Pi(z)$ in \eqref{eq:attackpay} is strictly
+concave in $z$ because $\partial^2\Pi/\partial z^2=-c_a<0$. The unconstrained maximiser
+solves $L\eta-c_a z=0$, giving $z=\eta L/c_a$; projecting on $[0,1]$ gives
+\eqref{eq:zstar}. Substituting an interior $z^{\star}$ into $\Pi(z)$ gives
+$Lp_0-c_f+\tfrac{1}{2}(\eta L)^2/c_a$, i.e.\ \eqref{eq:profitstar}. Entry requires
+$\Pi^{\star}>0$. If $c_f\le Lp_0$ then $\Pi^{\star}\ge (\eta L)^2/(2c_a)>0$ for all
+$c_a>0$. If $c_f>Lp_0$, \eqref{eq:profitstar} positive is equivalent to
+$c_a<(\eta L)^2/[2(c_f-Lp_0)]$, which lies in the interior regime $c_a\ge\eta L$ iff
+$c_f\le Lp_0+\eta L/2$. For $c_a<\eta L$ the cap binds, $z^{\star}=1$, and
+$\Pi=L(p_0+\eta)-c_f-c_a/2$, positive iff $c_a<2[L(p_0+\eta)-c_f]$; the two branches
+meet at $c_f=Lp_0+\eta L/2$ where both equal $\eta L$. For $c_f\ge L(p_0+\eta)$ the
+profit is non-positive even at $c_a=0$, so there is no entry. The derivatives of
+\eqref{eq:cacrit} in its four arguments have the stated signs on $c_f>Lp_0$ (checked
+numerically with central differences).
+
+\paragraph{Proposition~\ref{prop:p2}.} Differentiating \eqref{eq:coolcost}: $C'(\tau)=-Ap_0\kappa e^{-\kappa\tau}+c$,
+$C''(\tau)=Ap_0\kappa^2e^{-\kappa\tau}>0$. $C'$ is strictly increasing, so the minimiser
+is $0$ if $C'(0)\le 0$ (i.e.\ $Ap_0\kappa\le c$), the unique root of $C'=0$ if it lies
+below $\tau_{\max}$, and $\tau_{\max}$ otherwise; the root is \eqref{eq:taustar} and the
+capped cases match the proposition. Substituting $\tau^{\star}$ in \eqref{eq:coolcost}
+uses $Ap_0e^{-\kappa\tau^{\star}}=c/\kappa$ and yields \eqref{eq:coststar};
+$A_{\rm cool}$ solves $Ap_0\kappa=c$. For the frontier set $\Phi=c\tau$, so
+$\tau=\Phi/c$ and $H(\Phi)=Ap_0e^{-(\kappa/c)\Phi}$; differentiation gives
+$H'(\Phi)=-(\kappa/c)H$ and $H''(\Phi)=(\kappa/c)^2H>0$. At the interior optimum
+$H^{\star}=c/\kappa$, so $H'(\Phi^{\star})=-1$. The derivatives of $\tau^{\star}$ are
+$\partial\tau^{\star}/\partial A=1/(\kappa A)>0$,
+$\partial\tau^{\star}/\partial p_0=1/(\kappa p_0)>0$,
+$\partial\tau^{\star}/\partial c=-1/(\kappa c)<0$ and
+$\partial\tau^{\star}/\partial\kappa=[1-\ln(Ap_0\kappa/c)]/\kappa^2$, positive iff
+$\ln(Ap_0\kappa/c)<1$. The derivatives of $C^{\star}$ are
+$\partial C^{\star}/\partial A=c/(\kappa A)>0$,
+$\partial C^{\star}/\partial p_0=c/(\kappa p_0)>0$,
+$\partial C^{\star}/\partial c=\ln(Ap_0\kappa/c)/\kappa>0$ and
+$\partial C^{\star}/\partial\kappa=-c\ln(Ap_0\kappa/c)/\kappa^2<0$ in the interior.
+
+\paragraph{Proposition~\ref{prop:p3}.} Write $K=\rho\theta p_0$. Each $J_i(A)=K A\sigma_i+f_i$
+is affine with slope $K\sigma_i$ and intercept $f_i$; the assumed orderings make the
+slopes and intercepts strictly ordered, so the lower envelope visits the protocols in
+order $W,D,P$. Adjacent crossings are $J_W=J_D$, giving \eqref{eq:awd}, and $J_D=J_P$,
+giving \eqref{eq:adp}; the direct crossing $J_W=J_P$ is \eqref{eq:awp}. All three have
+the common factor $1/K=1/(\rho\theta p_0)$. The middle band is non-empty iff
+$A_{WD}<A_{DP}$; multiplying through by the positive denominators
+$\sigma_W-\sigma_D$ and $\sigma_D-\sigma_P$ gives \eqref{eq:consistency}, and one checks
+that $A_{WD}<A_{WP}<A_{DP}$ in that case. Derivative signs in the explicit parameters
+follow from the quotient rule. With $\sigma_D=(1-q_C)e^{-\kappa\tau}$ substituted, the
+numerator and denominator of $A_{WD}$ both depend on $\tau$: $(cD-ND')/D^2>0$ iff
+$c(\sigma_W-\sigma_D)>(f_D-f_W)\kappa(1-q_C)e^{-\kappa\tau}$, and the corresponding
+condition for $A_{DP}$ is $(f_P-f_D)\kappa(1-q_C)e^{-\kappa\tau}>c(\sigma_D-\sigma_P)$;
+both signs occur, which is why the proposition states them as conditions.
+
+\paragraph{Proposition~\ref{prop:p4}.} The problem is convex (the objective is a sum of
+convex decreasing exponentials over a simplex). The KKT conditions are
+$h_i\kappa e^{-\kappa x_i}=\lambda+\mu_i$ with $\mu_i\ge 0$, $\mu_i x_i=0$ and
+$\sum_i x_i=B$ (all budget is used when some $h_i>0$). An active tier has $x_i>0$ and
+$h_i\kappa e^{-\kappa x_i}=\lambda$, so $h_i>\lambda/\kappa\equiv h_{\rm cut}$ and
+$x_i=\ln(h_i/h_{\rm cut})/\kappa$; an inactive tier has $x_i=0$ and $h_i\kappa\le\lambda$,
+i.e.\ $h_i\le h_{\rm cut}$. Summing $x_i$ over the active set $A$ gives
+$\sum_{i\in A}\ln h_i-|A|\ln h_{\rm cut}=\kappa B$, which rearranges to the formula for
+$h_{\rm cut}$ in \eqref{eq:tieropt}. The residual is
+$\sum_{i\in A}h_i e^{-\kappa x_i^{\star}}+\sum_{i\notin A}h_i=\sum_i\min\{h_i,h_{\rm cut}\}$.
+Since the uniform allocation is feasible, $R^{\star}\le R_{\rm unif}$; if all $h_i$ equal
+then $x_i=B/n$ is optimal and the two coincide, and if some $h_i$ differ the strict
+convexity of the exponential and the equal-marginal condition give a strictly lower
+objective. The envelope theorem gives $\partial R^{\star}/\partial B=-\lambda=-\kappa h_{\rm cut}$
+and $\partial R^{\star}/\partial h_i=h_{\rm cut}/h_i$ for an active tier (and $1$ for an
+inactive one). Tier $m$ (sorted descending) enters when $h_{\rm cut}=h_{(m)}$ with active
+set $\{1,\dots,m-1\}$, which gives \eqref{eq:tieract}.
+
+\paragraph{Proposition~\ref{prop:p5}.} Let $P_h(\tau)$ be the probability of being hot.
+The forward equation for the two-state chain is $P_h'=-\alpha P_h+\mu(1-P_h)=\mu-(\alpha+\mu)P_h$
+with $P_h(0)=1$. The solution is \eqref{eq:hot}, with limit \eqref{eq:rfloor} and
+derivative $P_h'(\tau)=-\alpha e^{-(\alpha+\mu)\tau}$. The cost derivative is
+$C'(\tau)=-Ap_0\alpha e^{-(\alpha+\mu)\tau}+c$, strictly increasing in $\tau$ (second
+derivative $Ap_0\alpha(\alpha+\mu)e^{-(\alpha+\mu)\tau}>0$), giving \eqref{eq:retaustar}
+when $Ap_0\alpha>c$ and $\tau^{\star}=0$ otherwise; the adoption boundary is independent
+of $\mu$. Substituting $\tau^{\star}$ in $C(\tau)$ and using
+$Ap_0\alpha e^{-(\alpha+\mu)\tau^{\star}}=c$ gives \eqref{eq:recost}. The derivatives are
+$\partial\tau^{\star}/\partial A>0$, $\partial\tau^{\star}/\partial p_0>0$,
+$\partial\tau^{\star}/\partial\mu=-\ln(Ap_0\alpha/c)/(\alpha+\mu)^2<0$,
+$\partial\tau^{\star}/\partial c<0$ and
+$\partial\tau^{\star}/\partial\alpha=[(\alpha+\mu)/\alpha-\ln(Ap_0\alpha/c)]/(\alpha+\mu)^2$,
+positive iff $\ln(Ap_0\alpha/c)<1+\mu/\alpha$. For $C^{\star}$, the derivatives in $A$,
+$p_0$, $c$ are positive, $\partial C^{\star}/\partial\mu=Ap_0\alpha/(\alpha+\mu)^2-c[1+\ln(Ap_0\alpha/c)]/(\alpha+\mu)^2\ge 0$
+in the interior (since $x-1\ge\ln x$), and
+$\partial C^{\star}/\partial\alpha=-[\mu(Ap_0-c/\alpha)+c\ln(Ap_0\alpha/c)]/(\alpha+\mu)^2<0$.
+
+\section{Hot-chain transition probabilities used in Environment A}\label{app:sim}
+
+Over a micro-step $dt$ the exact two-state transition probabilities are
+$P(h\to h)=\mu/(\alpha+\mu)+[\alpha/(\alpha+\mu)]e^{-(\alpha+\mu)dt}$ and
+$P(c\to h)=[\mu/(\alpha+\mu)][1-e^{-(\alpha+\mu)dt}]$. For P2 the rate is
+$\kappa=\alpha+\beta$ with $\mu=0$, so $P(h\to h)=e^{-\kappa dt}$ and $P_h(\tau)=e^{-\kappa\tau}$,
+which is the survival probability used in Proposition~\ref{prop:p2}.
+
+\end{document}

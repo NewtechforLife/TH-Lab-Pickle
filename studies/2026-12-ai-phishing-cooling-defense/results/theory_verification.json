@@ -1,0 +1,106 @@
+{
+ "groups": {
+  "g1_attack_routes": {
+   "name": "g1_attack_routes",
+   "checks": 72,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.8734028883748977e-08
+  },
+  "g1_entry_boundaries": {
+   "name": "g1_entry_boundaries",
+   "checks": 76,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.842170943040401e-14
+  },
+  "g1_comparative_statics": {
+   "name": "g1_comparative_statics",
+   "checks": 80,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g2_cooling_routes": {
+   "name": "g2_cooling_routes",
+   "checks": 114,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 8.33332916413352e-07
+  },
+  "g2_cap_boundary": {
+   "name": "g2_cap_boundary",
+   "checks": 16,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g2_comparative_statics": {
+   "name": "g2_comparative_statics",
+   "checks": 55,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 3.3534988119754416e-08
+  },
+  "g2_frontier": {
+   "name": "g2_frontier",
+   "checks": 16,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.5372068462582433e-07
+  },
+  "g3_menu_routes": {
+   "name": "g3_menu_routes",
+   "checks": 155,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 8.881784197001252e-16
+  },
+  "g3_comparative_statics": {
+   "name": "g3_comparative_statics",
+   "checks": 97,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4_waterfilling_routes": {
+   "name": "g4_waterfilling_routes",
+   "checks": 187,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 3.58852503268281e-10
+  },
+  "g4_boundaries_and_statics": {
+   "name": "g4_boundaries_and_statics",
+   "checks": 70,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.350497313978849e-08
+  },
+  "g5_reengagement_routes": {
+   "name": "g5_reengagement_routes",
+   "checks": 271,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 9.700359537845316e-08
+  },
+  "g5_comparative_statics": {
+   "name": "g5_comparative_statics",
+   "checks": 71,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 4.460423141949832e-10
+  },
+  "g_high_precision": {
+   "name": "g_high_precision",
+   "checks": 13,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 5.997273838032186e-15
+  }
+ },
+ "n_checks": 1293,
+ "n_fail": 0,
+ "worst_residual": 8.33332916413352e-07,
+ "verdict": "PASS"
+}

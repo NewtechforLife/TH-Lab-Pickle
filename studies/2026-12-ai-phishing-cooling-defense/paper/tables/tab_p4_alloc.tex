@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P4 risk/age-tier allocation (environment B, $\CoolNSeeds$ seeds $\times$ \CoolMharm{} draws per tier): budget $B$, curvature $\kappa$, cutoff $h_{\rm cut}$, optimal allocation $x^{\star}$, residual $R^{\star}$ (theory and simulation) and tier-blind uniform residual $R_{\rm unif}$. Baseline harms $h=(\CoolHone,\CoolHtwo,\CoolHthree,\CoolHfour)$ except \texttt{p4\_alt} $(100,50,50,20)$ and \texttt{p4\_flat} $(30,30,30,30)$. Maximum absolute deviation $\CoolPfourDev$ (relative $\CoolPfourRelDev$); uniform deviation $\CoolPfourUnifDev$.}\label{tab:p4alloc}
+\begin{tabular}{lcccccccccc}
+\toprule
+Condition & $B$ & $\kappa$ & $h_{\rm cut}$ & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $R^{\star}$ th. & $R^{\star}$ sim. & $R_{\rm unif}$ \\
+\midrule
+p4\_B05 & 0.5 & 1.0 & 72.784 & 0.500 & 0.000 & 0.000 & 0.000 & 189.784 & 189.795 & 209.152 \\
+p4\_B1 & 1.0 & 1.0 & 55.589 & 0.769 & 0.231 & 0.000 & 0.000 & 158.179 & 158.182 & 184.576 \\
+p4\_B19 & 1.9 & 1.0 & 35.445 & 1.219 & 0.681 & 0.000 & 0.000 & 117.891 & 117.897 & 147.387 \\
+p4\_B2 & 2.0 & 1.0 & 34.139 & 1.257 & 0.718 & 0.025 & 0.000 & 114.417 & 114.417 & 143.748 \\
+p4\_B4 & 4.0 & 1.0 & 17.528 & 1.924 & 1.385 & 0.692 & 0.000 & 64.583 & 64.586 & 87.187 \\
+p4\_B51 & 5.1 & 1.0 & 12.147 & 2.290 & 1.751 & 1.058 & 0.000 & 48.442 & 48.471 & 66.225 \\
+p4\_B6 & 6.0 & 1.0 & 9.670 & 2.518 & 1.979 & 1.286 & 0.216 & 38.681 & 38.698 & 52.882 \\
+p4\_B8 & 8.0 & 1.0 & 5.865 & 3.018 & 2.479 & 1.786 & 0.716 & 23.461 & 23.472 & 32.074 \\
+p4\_B12 & 12.0 & 1.0 & 2.158 & 4.018 & 3.479 & 2.786 & 1.716 & 8.631 & 8.632 & 11.800 \\
+p4\_k05 & 4.0 & 0.5 & 34.139 & 2.514 & 1.436 & 0.050 & 0.000 & 114.417 & 114.400 & 143.748 \\
+p4\_k2 & 4.0 & 2.0 & 5.865 & 1.509 & 1.240 & 0.893 & 0.358 & 23.461 & 23.474 & 32.074 \\
+p4\_alt & 4.0 & 1.0 & 17.396 & 1.749 & 1.056 & 1.056 & 0.139 & 69.584 & 69.592 & 80.933 \\
+p4\_flat & 4.0 & 1.0 & 11.036 & 1.000 & 1.000 & 1.000 & 1.000 & 44.146 & 44.162 & 44.146 \\
+\bottomrule
+\end{tabular}
+\end{table}

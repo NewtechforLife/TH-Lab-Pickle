@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P1 attacker entry (environment B, $\CoolNSeeds$ seeds $\times$ \CoolMattack{} targets): loss $L$, personalization gain $\eta$, fixed cost $c_f$, AI cost scale $c_a$, optimal intensity $z^{\star}$, entry flag, success probability $p(z)$ and profit per target (theory and simulation). Maximum success-rate deviation $\CoolPoneDev$; maximum profit deviation $\CoolPoneProfitDev$.}\label{tab:p1attack}
+\begin{tabular}{lcccccccccc}
+\toprule
+Condition & $L$ & $\eta$ & $c_f$ & $c_a$ & $z^{\star}$ & entry & $p^{\star}$ th. & sim. & $\Pi^{\star}$ th. & sim. \\
+\midrule
+p1\_ca020 & 500 & 0.08 & 18 & 20 & 1.0000 & yes & 0.1000 & 0.0999 & 22.0000 & 21.9742 \\
+p1\_ca040 & 500 & 0.08 & 18 & 40 & 1.0000 & yes & 0.1000 & 0.0999 & 12.0000 & 11.9695 \\
+p1\_ca060 & 500 & 0.08 & 18 & 60 & 0.6667 & yes & 0.0733 & 0.0733 & 5.3333 & 5.3228 \\
+p1\_ca080 & 500 & 0.08 & 18 & 80 & 0.5000 & yes & 0.0600 & 0.0600 & 2.0000 & 2.0128 \\
+p1\_ca095 & 500 & 0.08 & 18 & 95 & 0.4211 & yes & 0.0537 & 0.0537 & 0.4211 & 0.4264 \\
+p1\_ca100 & 500 & 0.08 & 18 & 100 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_ca105 & 500 & 0.08 & 18 & 105 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_ca120 & 500 & 0.08 & 18 & 120 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_ca160 & 500 & 0.08 & 18 & 160 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_ca240 & 500 & 0.08 & 18 & 240 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_L600 & 600 & 0.08 & 18 & 60 & 0.8000 & yes & 0.0840 & 0.0838 & 13.2000 & 13.1100 \\
+p1\_L400 & 400 & 0.08 & 18 & 60 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_eta10 & 500 & 0.10 & 18 & 60 & 0.8333 & yes & 0.1033 & 0.1031 & 12.8333 & 12.7161 \\
+p1\_cf16 & 500 & 0.08 & 16 & 60 & 0.6667 & yes & 0.0733 & 0.0731 & 7.3333 & 7.2350 \\
+p1\_cf22 & 500 & 0.08 & 22 & 60 & 0.6667 & yes & 0.0733 & 0.0731 & 1.3333 & 1.2252 \\
+p1\_cap15 & 500 & 0.08 & 40 & 15 & 1.0000 & yes & 0.1000 & 0.0997 & 2.5000 & 2.3495 \\
+p1\_cap25 & 500 & 0.08 & 40 & 25 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+p1\_cf55 & 500 & 0.08 & 55 & 10 & 0.0000 & no & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize For non-entry rows $z^{\star}=0$: the attacker stays out (an exact tie at $c_a=c_a^{\rm crit}$ is treated as no entry), so the conditional maximiser $\min\{1,\eta L/c_a\}$ is not chosen. The $\Pi^{\star}$ th. column is the chosen payoff $\max\{0,\Pi^{\star}(c_a)\}$ (0 for non-entry rows); the conditional maximised profit before the stay-out option can be negative (e.g. $\CoolProfitHigh$ at $c_a=120$).
+\end{table}
