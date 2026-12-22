@@ -1,0 +1,121 @@
+{
+ "id": "p1_a085",
+ "kind": "skill",
+ "group": "P1",
+ "seed": 2026122211,
+ "hyper": {
+  "a": 0.85,
+  "lam": 0.4,
+  "d": 0.05,
+  "gam": 0.15
+ },
+ "theory": {
+  "s_star": 0.0,
+  "a_crit": 0.6363636363636364,
+  "rho": 0.94,
+  "collapsed": 1.0
+ },
+ "meas": {
+  "s_final": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "seed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "collapse_frac": {
+   "mean": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "provenance": {
+  "code_sha256": "023f2df49d9ce93ab5f2d64596e4d8b10cdd02efee5506aa48865d397d0c90ae",
+  "code_files": {
+   "theory.py": "328b059d3e53987efb12423571a5da2dd914d17120832e57152d6eed314c0786",
+   "env_deskill.py": "8c5c69f0b30fb3c45284d2180e33225427ce500f1f2ec6f13b7905807c816b05",
+   "env_team.py": "4afb080517d1b41c6a5138cae98b6b39452167ac39eb5a1d9ed4d9d51cfbae7f",
+   "experiments.py": "5619caa90fd921c41a87a61f6acf167536eb358af8b02fb2b01685dbe9347ba4"
+  },
+  "condition_sha256": "3985fa17d67f87f2be9cc057edcee9ff40ec9da7e9d3cd8118c09f05d2d7bab3",
+  "constants": {
+   "N_SEEDS": 30,
+   "B_BOOT": 2000,
+   "SEED_BASE": 2026122201,
+   "CONSTANTS": {
+    "N_SEEDS": 30,
+    "B_BOOT": 2000,
+    "T_STEPS": 100,
+    "T_TRANS": 30,
+    "M_AGENTS": 400,
+    "N_MICRO": 400,
+    "INIT_SKILL": 0.5,
+    "M_DEC": 20000,
+    "M_HARM": 100000
+   }
+  },
+  "part_sha256": "82ce1d68a4da60fef0ecbe5b63f85e8c8fbc62406637576fb6e17796f90532f8"
+ }
+}

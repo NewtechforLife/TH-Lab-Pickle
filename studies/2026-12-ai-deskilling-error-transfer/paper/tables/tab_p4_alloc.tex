@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P4 risk-tiered allocation (environment B, $\DeskNSeeds$ seeds $\times$ \DeskMharm{} decisions per tier): budget $B$, curvature $\kappa$, cutoff $h_{\rm cut}$, optimal allocation $x^{\star}$, residual $R^{\star}$ (theory and simulation) and the tier-blind uniform residual $R_{\rm unif}$. Baseline harms $h=(\DeskHone,\DeskHtwo,\DeskHthree,\DeskHfour)$ except \texttt{p4\_alt} $(80,50,50,20)$ and \texttt{p4\_flat} $(25,25,25,25)$. Maximum absolute deviation $\DeskPfourDev$ (relative $\DeskPfourRelDev$); uniform deviation $\DeskPfourUnifDev$.}\label{tab:p4alloc}
+\begin{tabular}{lcccccccccc}
+\toprule
+Condition & $B$ & $\kappa$ & $h_{\rm cut}$ & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $R^{\star}$ th. & $R^{\star}$ sim. & $R_{\rm unif}$ \\
+\midrule
+p4\_B05 & 0.5 & 1.0 & 60.653 & 0.500 & 0.000 & 0.000 & 0.000 & 160.653 & 160.654 & 176.499 \\
+p4\_B1 & 1.0 & 1.0 & 46.982 & 0.755 & 0.245 & 0.000 & 0.000 & 133.963 & 133.942 & 155.760 \\
+p4\_B2 & 2.0 & 1.0 & 28.989 & 1.238 & 0.727 & 0.034 & 0.000 & 96.966 & 96.961 & 121.306 \\
+p4\_B4 & 4.0 & 1.0 & 14.883 & 1.905 & 1.394 & 0.701 & 0.000 & 54.650 & 54.610 & 73.576 \\
+p4\_B5 & 5.0 & 1.0 & 10.664 & 2.238 & 1.727 & 1.034 & 0.000 & 41.993 & 42.019 & 57.301 \\
+p4\_B6 & 6.0 & 1.0 & 8.173 & 2.504 & 1.994 & 1.300 & 0.202 & 32.692 & 32.705 & 44.626 \\
+p4\_B8 & 8.0 & 1.0 & 4.957 & 3.004 & 2.494 & 1.800 & 0.702 & 19.828 & 19.833 & 27.067 \\
+p4\_B12 & 12.0 & 1.0 & 1.824 & 4.004 & 3.494 & 2.800 & 1.702 & 7.294 & 7.295 & 9.957 \\
+p4\_k05 & 4.0 & 0.5 & 28.989 & 2.477 & 1.455 & 0.069 & 0.000 & 96.966 & 96.966 & 121.306 \\
+p4\_k2 & 4.0 & 2.0 & 4.957 & 1.502 & 1.247 & 0.900 & 0.351 & 19.828 & 19.832 & 27.067 \\
+p4\_alt & 4.0 & 1.0 & 16.452 & 1.582 & 1.112 & 1.112 & 0.195 & 65.808 & 65.804 & 73.576 \\
+p4\_flat & 4.0 & 1.0 & 9.197 & 1.000 & 1.000 & 1.000 & 1.000 & 36.788 & 36.809 & 36.788 \\
+\bottomrule
+\end{tabular}
+\end{table}

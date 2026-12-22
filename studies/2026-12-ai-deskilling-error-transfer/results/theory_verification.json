@@ -1,0 +1,105 @@
+{
+ "groups": {
+  "g1_steady_state": {
+   "name": "g1_steady_state",
+   "checks": 48,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.220446049250313e-16,
+   "seconds": 0.0
+  },
+  "g1_collapse_boundary": {
+   "name": "g1_collapse_boundary",
+   "checks": 66,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.1102230246251565e-16,
+   "seconds": 0.01
+  },
+  "g1_comparative_statics": {
+   "name": "g1_comparative_statics",
+   "checks": 108,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.0455181165269778e-10,
+   "seconds": 0.0
+  },
+  "g2_reversal_routes": {
+   "name": "g2_reversal_routes",
+   "checks": 223,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.220446049250313e-16,
+   "seconds": 0.0
+  },
+  "g2_comparative_statics": {
+   "name": "g2_comparative_statics",
+   "checks": 115,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.6023236959483716e-09,
+   "seconds": 0.0
+  },
+  "g3_protocol_routes": {
+   "name": "g3_protocol_routes",
+   "checks": 103,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.7755575615628914e-16,
+   "seconds": 0.0
+  },
+  "g3_comparative_statics": {
+   "name": "g3_comparative_statics",
+   "checks": 84,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0,
+   "seconds": 0.0
+  },
+  "g4_waterfilling": {
+   "name": "g4_waterfilling",
+   "checks": 2385,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 4.6472243107691896e-11,
+   "seconds": 0.3
+  },
+  "g4_boundaries_statics": {
+   "name": "g4_boundaries_statics",
+   "checks": 41,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 3.9312897381904577e-10,
+   "seconds": 0.0
+  },
+  "g5_transient": {
+   "name": "g5_transient",
+   "checks": 527,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.220446049250313e-16,
+   "seconds": 0.0
+  },
+  "g5_ceiling": {
+   "name": "g5_ceiling",
+   "checks": 153,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.220446049250313e-16,
+   "seconds": 0.0
+  },
+  "g_high_precision": {
+   "name": "g_high_precision",
+   "checks": 14,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0,
+   "seconds": 0.08
+  }
+ },
+ "n_checks": 3867,
+ "n_fail": 0,
+ "worst_residual": 1.6023236959483716e-09,
+ "seconds": {},
+ "verdict": "PASS"
+}

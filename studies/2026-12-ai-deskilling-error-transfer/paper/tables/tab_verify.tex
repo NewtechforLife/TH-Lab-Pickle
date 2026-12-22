@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Independent-route numerical verification: \DeskVerifGroups{} groups, \DeskVerifChecks{} checks, \DeskVerifFail{} failures, largest residual $\DeskVerifWorst$. Every proposition parameter has a finite-difference sign check and every boundary is sampled on both sides.}\label{tab:verify}
+\begin{tabular}{lccc}
+\toprule
+Group & Checks & Fails & Max residual \\
+\midrule
+g1\_steady\_state & 48 & 0 & 2.22e-16 \\
+g1\_collapse\_boundary & 66 & 0 & 1.11e-16 \\
+g1\_comparative\_statics & 108 & 0 & 1.05e-10 \\
+g2\_reversal\_routes & 223 & 0 & 2.22e-16 \\
+g2\_comparative\_statics & 115 & 0 & 1.60e-09 \\
+g3\_protocol\_routes & 103 & 0 & 2.78e-16 \\
+g3\_comparative\_statics & 84 & 0 & 0.00e+00 \\
+g4\_waterfilling & 2385 & 0 & 4.65e-11 \\
+g4\_boundaries\_statics & 41 & 0 & 3.93e-10 \\
+g5\_transient & 527 & 0 & 2.22e-16 \\
+g5\_ceiling & 153 & 0 & 2.22e-16 \\
+g\_high\_precision & 14 & 0 & 0.00e+00 \\
+\bottomrule
+\end{tabular}
+\end{table}

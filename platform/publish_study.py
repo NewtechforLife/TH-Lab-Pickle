@@ -374,9 +374,16 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
                 changes.append({"kind": "index_cite", "detail": f"add cite-section button linking papers/{paper_name}"})
 
         # footer links (paper page + PDF)
-        foot_start = idx_text.find('<footer class="site-footer">')
-        if foot_start >= 0:
-            foot_end = idx_text.find("</footer>", foot_start)
+        def _footer_span(text: str) -> tuple[int, int] | None:
+            start = text.find('<footer class="site-footer">')
+            if start < 0:
+                return None
+            end = text.find("</footer>", start)
+            return (start, end) if end > start else None
+
+        foot_span = _footer_span(idx_text)
+        if foot_span is not None:
+            foot_start, foot_end = foot_span
             foot = idx_text[foot_start:foot_end]
             fl_label = footer_label or (entry.get("id") or label)
             if f'href="papers/{paper_name}"' not in foot:
@@ -386,8 +393,13 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
                 idx_text = idx_text[:pos] + li + idx_text[pos:]
                 changes.append({"kind": "index_footer", "detail": f"add footer link to papers/{paper_name}"})
                 drafts.append(f"footer link label '{fl_label}' — set --footer-label to a short English name if needed")
+            # The first insertion shifted every offset after it: re-read the footer
+            # span before the PDF link, otherwise a stale offset splits an existing <li>.
+            foot_span = _footer_span(idx_text)
+            foot_start, foot_end = foot_span if foot_span is not None else (-1, -1)
+            foot = idx_text[foot_start:foot_end] if foot_span is not None else ""
             pdf_name = res["pdf_dest"].name if res["pdf_dest"] else ""
-            if pdf_name and f'href="assets/{pdf_name}"' not in foot:
+            if pdf_name and foot and f'href="assets/{pdf_name}"' not in foot:
                 pdf_li_short = footer_label or pdf_name.replace(".pdf", "")
                 li = f'      <li><a href="assets/{pdf_name}">{html.escape(pdf_li_short)} PDF</a></li>\n'
                 sm_li = re.search(r'[ \t]*<li><a href="sitemap\.xml">', foot)

@@ -532,3 +532,31 @@ def test_publish_study_plans_and_applies_new_study_idempotently(tmp_path: Path) 
     plan2 = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
     assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
     assert publish_study.main(["--root", str(tmp_path), "--id", "S19", "--check", "--json"]) == 0
+
+
+def test_publish_study_footer_insertions_keep_every_li_line_intact(tmp_path: Path) -> None:
+    """Both footer links are inserted in one run; the second insertion must not use a
+    stale offset and split an existing footer <li> (Study 20 release regression)."""
+    entry = _mini_site(tmp_path)
+    hub_path = tmp_path / "docs" / "index.html"
+    hub = hub_path.read_text(encoding="utf-8")
+    assert '<li><a href="sitemap.xml">sitemap.xml</a></li>\n' in hub
+    hub = hub.replace(
+        '<li><a href="sitemap.xml">sitemap.xml</a></li>\n',
+        '<li><a href="assets/old-study.pdf">Old study PDF</a></li>\n'
+        '<li><a href="sitemap.xml">sitemap.xml</a></li>\n',
+    )
+    hub_path.write_text(hub, encoding="utf-8")
+    plan = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
+    assert plan["ok"], plan["errors"]
+    kinds = [c["kind"] for c in plan["changes"]]
+    assert "index_footer" in kinds and "index_footer_pdf" in kinds, kinds
+    publish_study.apply_plan(tmp_path, plan)
+    text = hub_path.read_text(encoding="utf-8")
+    footer = text[text.find('<footer class="site-footer">'):text.find("</footer>")]
+    for line in footer.splitlines():
+        if "<li>" in line:
+            assert line.strip().startswith("<li>") and line.strip().endswith("</li>"), repr(line)
+    assert '<li><a href="assets/old-study.pdf">Old study PDF</a></li>' in footer
+    assert '<li><a href="papers/demo-study.html">Demo</a></li>' in footer
+    assert '<li><a href="assets/demo-study.pdf">Demo PDF</a></li>' in footer

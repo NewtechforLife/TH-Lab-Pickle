@@ -1,0 +1,949 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf The Helper That Erodes the Checker:\\[2pt]
+\large Human Deskilling, Restoration and the Error-Transfer Reversal Threshold under
+High-Risk AI Assistance}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+High-risk AI assistants (clinical decision support, disaster triage, flight operations and
+credit decisions) are adopted because they are usually right. This study asks when being
+usually right is not enough: when long-run reliance erodes the human skill needed to catch
+a rare severe AI error far enough that the assisted team becomes \emph{worse} than an
+unassisted human. A five-proposition closed-form model links reliance $a$, practice
+restoration $\lambda$, skill depreciation $d$ and reliance erosion $\gamma$ to the
+steady-state skill $s^{\star}(a)$; skill collapses to zero once reliance exceeds
+$a_c=\DeskAcrit$ at the baseline. An AI that errs with probability $e$ and is caught with
+probability $v(s)=v_0+(v_1-v_0)s$ makes the team worse than the human alone
+($q_0=\DeskQzero$) once $a>a_{\rm rev}=\DeskArBase$ at $e=\DeskE$; as the AI becomes more
+accurate, $a_{\rm rev}$ moves toward $a_c$; once $e$ falls to $e_{\rm low}=\DeskElow$ no reliance
+level is strictly worse than the human alone, while above
+$e_{\rm high}=\DeskEhigh$ every positive reliance is. Holding a skill floor $s_{\min}=\DeskSfloor$ needs a blind-practice fraction
+$r_{\min}=\DeskRminBase$, and holding a team-error ceiling $\tau=\DeskTarget$ needs skill
+$s_{\rm req}(1)=\DeskSreqOne$ with one review ($r=\DeskRreqOne$) or $s_{\rm req}(2)=\DeskSreqTwo$
+with two independent reviews ($r=\DeskRreqTwo$), so dual review beats blind practice
+whenever a reviewer costs less than $c_k^{\star}=\DeskCsSwitch$. Allocating a review
+budget $B=\DeskB$ across risk tiers by the KKT water-filling rule leaves residual harm
+$R^{\star}=\DeskRstar$ against $R_{\rm unif}=\DeskRunif$ for a tier-blind uniform
+allocation (reduction ratio $\DeskRedRatio$), cuts the marginal harm of the protected
+tiers to $h_{\rm cut}/h_i$, and has shadow price $\kappa h_{\rm cut}=\DeskEta$. The
+recovery half-life is $t_{1/2}=\DeskThalfBase$ rounds at the baseline and a blind fraction
+$r=\DeskRprot$ with $k=\DeskKprot$ reviews lifts the safe reliance ceiling from
+$\DeskAmaxRzeroKone$ (single review, no blind practice) to $\DeskAmaxRtwentyKtwo$. Every
+statement is re-derived by $\DeskVerifGroups$ independent-route verification groups
+($\DeskVerifChecks$ checks, $\DeskVerifFail$ failures, largest residual $\DeskVerifWorst$)
+and cross-checked by two CPU environments ($\DeskNCond$ conditions $\times$
+$\DeskNSeeds$ seeds). The study is CPU-only, uses illustrative parameters and no language
+model, no real clinical or operational log and no human rater. A first independent
+third-party adversarial verification (score $6.5/10$: $1$ fatal, $2$ major, $7$ minor)
+is answered in the audit response, and a separate independent agent's Round 2 re-audit of
+the revised release scored $9.1/10$ ($0$ fatal, $0$ major; new minor items N1 and N2
+closed), while a third re-audit of the closing revision, human peer review and a real-log
+or LLM experiment have not been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An assistant that is right almost all the time is a good assistant, unless the person
+using it stops being able to notice the time it is wrong. In clinical decision support,
+emergency dispatch, flight decks and credit underwriting the assistant handles the routine
+decision and the human is kept ``in the loop'' as the check. The check is only as good as
+the checker's skill, and skill is maintained by doing the work independently
+\citep{arthur1998factors}. The design problem is therefore not only how accurate the
+assistant is; it is how much independent practice and review the workflow preserves.
+
+The concern has a long history. Bainbridge's ironies of automation described operators
+whose monitoring skill decays precisely because the machine handles the task
+\citep{bainbridge1983ironies}; Parasuraman and Riley separated use, misuse, disuse and
+abuse of automation \citep{parasuraman1997humans}; complacency and bias in human use of
+automation were integrated with attention theory \citep{parasuraman2010complacency};
+automation bias in a decision task was shown experimentally \citep{skitka1999does}; and
+the out-of-the-loop performance problem with automated authority was documented
+\citep{endsley1995outoftheloop}. Recent evidence sharpens the same mechanism for
+large language models and modern decision aids: AI assistance can reduce persistence and
+hurt independent performance \citep{liu2026persistence}; AI changes the skill formation of
+learners \citep{shen2026skill}; deskilling and addictive reliance on generative assistants
+are named as overlooked risks \citep{chalkidis2026brainrot}; metacognitive feedback can
+reduce cognitive offloading back to the assistant \citep{maier2026designing}; deskilling
+of healthcare professionals and the trust loop with language models are analyzed
+\citep{choudhury2024deskilling}; freelancers move from producing to validating
+\citep{rajpal2026validating}; comprehension debt accumulates in AI-assisted teams
+\citep{zhang2025comprehension}; engineers show shallow cognitive engagement with agentic
+coding assistants \citep{catalan2026reading}; and skill-sustaining reliance is posed as an
+open design question \citep{dejong2026open}.
+
+A second line concerns how people rely on the assistant when it is imperfect: automation
+bias under time pressure in computational pathology \citep{rosbach2024automation} and its
+anchoring mechanism \citep{rosbach2026stuck}; the automation-bias curve in national
+security decisions \citep{horowitz2023bending}; human learning as a route to appropriate
+reliance \citep{schemmer2023learning}; the illusion of competence that hinders appropriate
+reliance \citep{he2023knowing}; debugging AI errors as an intervention \citep{he2024toerr};
+uncertainty presentation and user background in AI-assisted decisions
+\citep{cao2024designing}; and measurement constructs that separate trust from appropriate
+reliance \citep{raees2026trust}. A third line studies oversight: human--AI complementarity
+as a goal for amplified oversight \citep{jain2025complementarity}; tight bounds on when
+human--AI teams outperform individuals \citep{guo2026teams}; threat modelling for
+socio-technical oversight \citep{ditz2025secure}; a framework for effective human
+oversight \citep{gaube2026keeping}; whether developers detect AI-agent sabotage
+\citep{ye2026coding}; and how visibility outpaces verification in agentic discourse
+\citep{shi2026visibility}. In high-stakes medicine the same tension appears in what it
+means for a medical AI to be right \citep{gitau2026right}, the structural limits of
+agentic AI in care \citep{aranguiz2026doctor}, the risks of language models in medicine
+\citep{yang2024ensuring}, and the distribution of tasks in medical training
+\citep{tsim2026teammate}.
+
+This paper turns the mechanism into a small arithmetic that a safety lead can use. The
+story is: the assistant's accuracy buys reliance (an extra behavioural assumption outside
+the model, where reliance $a$ is exogenous); reliance erodes the skill that catches
+assistant errors; and a rare severe error transfers into harm more easily than the raw
+error rate suggests. The counter-intuitive part is the direction of the comparison in
+accuracy: as the AI becomes \emph{more} accurate (a smaller error rate $e$), the reliance
+at which the assisted team becomes worse than the unassisted human, $a_{\rm rev}$, moves
+toward the collapse threshold $a_c$---at fixed reliance the skill equilibrium
+$s^{\star}(a)$ does not depend on $e$---until, at a low enough error rate, no reliance
+level is strictly worse again. The design target is therefore non-monotone, and the
+threshold is computed from the catch-probability intercept and slope $v_0,v_1$, the
+human-alone error $q_0$, the restoration rate $\lambda$, the depreciation $d$, the
+erosion rate $\gamma$ and the AI error rate $e$.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Skill dynamics and a collapse threshold (Proposition~\ref{prop:p1}).}
+A linear-in-skill mean-field recursion with reliance $a$ has steady state
+$s^{\star}(a)=1-(d+\gamma a)/\lambda(1-a)$ and collapse at $a_c=(\lambda-d)/(\lambda+\gamma)$;
+the convergence factor is $\rho=1-\lambda(1-a)$ and all four parameter signs are derived.
+\item \textbf{The error-transfer reversal threshold (Proposition~\ref{prop:p2}).}
+With catch probability $v(s)=v_0+(v_1-v_0)s$, the team error $E_T(a)$ is continuous and
+nondecreasing, constant at $e(1-v_0)$ once skill has collapsed. Three regimes in $e$:
+never worse ($e\le e_{\rm low}$), worse at a unique threshold $a_{\rm rev}\in(0,a_c)$
+($e_{\rm low}<e<e_{\rm high}$), worse at every reliance above zero ($e\ge e_{\rm high}$).
+At $e=e_{\rm low}$ the reversal threshold coincides with the collapse threshold $a_c$.
+\item \textbf{Restoration protocol with a closed-form minimum intervention
+(Proposition~\ref{prop:p3}).} A skill floor needs blind-practice fraction $r_{\min}$; an
+error ceiling $\tau$ with $k$ reviews needs required skill $s_{\rm req}(k)$ and blind
+fraction $r_{\rm req}(k)$; dual review beats single review in cost below an explicit
+switching price $c_k^{\star}$.
+\item \textbf{Risk-tiered budget allocation (Proposition~\ref{prop:p4}).} The KKT
+water-filling rule allocates review and training units across tiers, gives the optimal
+residual harm and the tier-blind comparison, and yields the marginal harm sensitivity and
+shadow price of budget.
+\item \textbf{Recovery transient and safe reliance ceiling (Proposition~\ref{prop:p5}).}
+The geometric recovery transient, half-life, time to a skill floor, and the largest
+reliance $a_{\max}(r,k)$ that keeps the error ceiling under blind fraction $r$ and $k$
+reviews---the quantity that combines the protocol and the dynamics.
+\item \textbf{Two CPU environments and independent-route verification.} Environment~A
+(skill lifecycle, PCG64) tests Propositions~\ref{prop:p1}, \ref{prop:p3}a and
+\ref{prop:p5}a; environment~B (discrete team decisions and tier harm events, MT19937)
+tests Propositions~\ref{prop:p2}, \ref{prop:p3}b, \ref{prop:p4} and \ref{prop:p5}b, over
+$\DeskNCond$ conditions $\times$ $\DeskNSeeds$ seeds, with deterministic replay (merged
+JSON SHA hash prefix \DeskResSha) and per-part provenance hashes.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.} The concrete mechanism is the skill
+lifecycle of a high-risk human--AI decision workflow: how often a decision is delegated to
+the assistant (reliance $a$), how quickly independent practice restores competence
+($\lambda$), how fast skill depreciates without use ($d$) and how much delegation itself
+erodes it ($\gamma$), how much of an AI error a person of skill $s$ catches ($v_0,v_1$),
+the human-alone error rate ($q_0$), the AI's severe-error rate ($e$), and the harm weights
+of the decision tiers. Each of these is in principle measurable from workflow logs and
+exercises. The closed forms turn them into design numbers: a maximum safe reliance, a
+minimum blind-practice fraction, a review count, and a tier budget allocation. The people
+who benefit are clinical and aviation safety officers, emergency-operations and
+financial-risk managers, and the product teams that set defaults for AI assistants in
+those settings, plus the patients, travellers and borrowers who bear the rare severe
+error. The limits are equally concrete: the models are stylised, the parameters are
+illustrative, and no real workflow log, language model or human rater was used; the
+numbers below are arithmetic of the model, not estimates for any particular service.
+
+\section{Model and notation}\label{sec:model}
+
+Table~\ref{tab:params} lists the baseline parameters of the five models. Time is discrete
+rounds. Skill $s_t\in[0,1]$ is the probability-like competence of a human decision-maker;
+reliance $a\in[0,1)$ is the fraction of decisions delegated to the assistant; $d$ is the
+per-round depreciation of skill (guideline drift, forgetting), $\lambda$ the rate at which
+independent practice restores skill toward one, and $\gamma$ the erosion incurred per unit
+of reliance. A human of skill $s$ catches an AI error with probability
+$v(s)=v_0+(v_1-v_0)s$, with $0\le v_0<v_1\le1$. The assistant fails on a severe-event
+decision with probability $e$; a human working alone fails with probability $q_0$. For the
+protocol, $r$ is the blind-practice fraction (rounds in which the assistant is withheld),
+$k$ the number of independent human reviews, $\tau$ the team-error ceiling, $c_B$ the cost
+per unit blind fraction and $c_k$ the cost per extra reviewer. For the tiered allocation,
+tier $i$ carries baseline expected harm $h_i$ and curvature $\kappa$; allocating $x_i$
+units of review or training reduces its expected harm to $h_i e^{-\kappa x_i}$; budget
+$B$ satisfies $\sum_i x_i\le B$. All quantities are deterministic expectations or
+closed-form thresholds; the simulations that check them are described in
+Section~\ref{sec:sim}.
+
+\input{tables/tab_params}
+
+\section{Skill dynamics under assistance (Proposition 1)}\label{sec:p1}
+
+Let $s_t\in[0,1]$ be the skill of a decision-maker who relies on the assistant with
+probability $a$ in each round. Independent practice, which happens with probability
+$1-a$, moves skill toward one at rate $\lambda$; depreciation $d$ applies every round and
+erosion $\gamma a$ applies with reliance. The mean-field recursion is
+\begin{equation}\label{eq:skillmap}
+s_{t+1}=s_t+\lambda(1-a)(1-s_t)-d-\gamma a,
+\end{equation}
+with the iterate floored at zero. Its interior fixed point is
+\begin{equation}\label{eq:skillstar}
+s^{\star}(a)=1-\frac{d+\gamma a}{\lambda(1-a)}.
+\end{equation}
+Setting $s^{\star}(a)=0$ gives the collapse threshold
+\begin{equation}\label{eq:acrit}
+a_c=\frac{\lambda-d}{\lambda+\gamma},\qquad s^{\star}(a)\le 0\iff a\ge a_c
+\end{equation}
+when $\lambda>d$, and collapse for every $a\ge0$ when $\lambda\le d$. The unassisted
+steady state is
+\begin{equation}\label{eq:s0}
+s_0=1-\frac{d}{\lambda}.
+\end{equation}
+The comparative static of the steady state in reliance is
+\begin{equation}\label{eq:skillderiv}
+\frac{\partial s^{\star}}{\partial a}=-\frac{d+\gamma}{\lambda(1-a)^2},
+\end{equation}
+and analogously $\partial s^{\star}/\partial d=-1/[\lambda(1-a)]<0$,
+$\partial s^{\star}/\partial\gamma=-a/[\lambda(1-a)]<0$ and
+$\partial s^{\star}/\partial\lambda=(d+\gamma a)/[\lambda^2(1-a)]>0$.
+
+\begin{proposition}[Skill steady state and collapse]\label{prop:p1}
+Let $\lambda,d,\gamma>0$ and $a\in[0,1)$.
+\begin{enumerate}
+\item[(i)] If $\lambda>d$ and $a<a_c$, then $s^{\star}(a)>0$ and the recursion
+\eqref{eq:skillmap} without the floor satisfies $s_t-s^{\star}(a)=\rho(a)^t\,(s_0'-s^{\star}(a))$
+with $\rho(a)=1-\lambda(1-a)$, so it converges to $s^{\star}(a)$ monotonically whenever
+$0<\lambda(1-a)<1$. For $a>a_c$, and for $\lambda<d$ at any $a\ge0$, every starting
+skill reaches zero in finite time; at $a=a_c$ (including $\lambda=d$, $a=0$) it
+converges to zero.
+\item[(ii)] On the interior region, $s^{\star}$ is strictly decreasing in $a$ and $d$,
+strictly in $\gamma$ for $a>0$ (at $a=0$ independent of $\gamma$), and strictly
+increasing in $\lambda$, with the derivatives stated above
+\eqref{eq:skillderiv}.
+\item[(iii)] The unassisted state is $s^{\star}(0)=s_0=1-d/\lambda$ and the collapse
+threshold solves $s^{\star}(a_c)=0$; $a_c\le0$ when $\lambda\le d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}. The fixed point follows by setting $s_{t+1}=s_t$ in
+\eqref{eq:skillmap}; the step map is affine with slope $\rho(a)=1-\lambda(1-a)$; for
+$a\ge a_c$ the drift at zero is $\lambda(1-a)-d-\gamma a\le0$ so zero is absorbing from
+the first crossing, and at $a=a_c$ the constant term vanishes and the map is
+multiplicative. The derivatives are elementary.
+\end{proof}
+
+The unassisted state is $s^{\star}(0)=\DeskSstarAzero$; at the baseline parameters ($\lambda=\DeskLam$, $d=\DeskD$, $\gamma=\DeskGam$) the
+collapse threshold is $a_c=\DeskAcrit$, the unassisted state is $s_0=\DeskSzero$, and the
+baseline reliance $a=\DeskA$ gives $s^{\star}(a)=\DeskSstarBase$ with convergence factor
+$\rho=\DeskRhoBase$. Reliance $a=0.50$ gives $s^{\star}=\DeskSstarFifty$ and reliance
+$a=0.60$ gives $s^{\star}=\DeskSstarSixty$: skill falls steeply as reliance approaches
+$a_c$. Table~\ref{tab:p1skill} and Figure~\ref{fig:skill} show the sweep and the
+simulation agreement (maximum absolute skill deviation $\DeskPoneDev$ over
+$\DeskNcondPone$ conditions). Figure~\ref{fig:skill}(b) shows recovery transients
+discussed in Section~\ref{sec:p5}.
+
+\input{tables/tab_p1_skill}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_skill.png}
+\caption{(a) Steady-state skill $s^{\star}(a)$ of Proposition~\ref{prop:p1} with the
+collapse region $a\ge a_c=\DeskAcrit$; circles are simulation means of environment~A.
+(b) Recovery transients from $s_{\rm init}=\DeskSinit$ under effective reliance $a_1$ of
+Proposition~\ref{prop:p5}; circles are simulated means at the horizon
+$t=\DeskTtransK$.}
+\label{fig:skill}
+\end{figure}
+
+\section{The error-transfer reversal (Proposition 2)}\label{sec:p2}
+
+Suppose the assistant errs on a severe-event decision with probability $e$. When it
+errs, a human of skill $s$ catches the error with probability $v(s)=v_0+(v_1-v_0)s$; the
+assisted team fails only when the assistant errs and the human misses it. In the interior
+$a<a_c$ the team error probability is
+\begin{equation}\label{eq:etraised}
+E_T(a)=e\left[(1-v_1)+(v_1-v_0)\frac{d+\gamma a}{\lambda(1-a)}\right],
+\end{equation}
+and for $a\ge a_c$ skill is zero so $E_T(a)=e(1-v_0)$. A human working alone fails with
+probability $q_0$. Define the two error-rate boundaries
+\begin{equation}\label{eq:ereversal}
+e_{\rm low}=\frac{q_0}{1-v_0},\qquad e_{\rm high}=\frac{q_0}{1-v(s_0)}.
+\end{equation}
+Because $1-v(s_0)<1-v_0$, $e_{\rm low}<e_{\rm high}$ whenever $s_0>0$.
+
+\begin{proposition}[Error-transfer reversal]\label{prop:p2}
+Let $\lambda>d$, $0\le v_0<v_1\le1$, $e,q_0>0$ and $s_0=1-d/\lambda$. Then:
+\begin{enumerate}
+\item[(i)] $E_T$ is continuous and nondecreasing on $[0,1)$, strictly increasing on
+$[0,a_c]$, and constant on $[a_c,1)$ equal to $e(1-v_0)$.
+\item[(ii)] If $e\le e_{\rm low}$, then $E_T(a)\le q_0$ for every $a\in[0,1)$: the
+assisted team is never strictly worse than the human alone. If $e\ge e_{\rm high}$, then
+$E_T(a)\ge q_0$ for every $a$, and strictly worse at every $a>0$ when $e>e_{\rm high}$.
+\item[(iii)] If $e_{\rm low}<e<e_{\rm high}$, there is a unique
+$a_{\rm rev}\in(0,a_c)$ with $E_T(a_{\rm rev})=q_0$, given by
+\begin{equation}\label{eq:arev}
+a_{\rm rev}=\frac{K\lambda-d}{\gamma+K\lambda},\qquad
+K=\frac{q_0/e-(1-v_1)}{v_1-v_0},
+\end{equation}
+and $E_T(a)<q_0$ for $a<a_{\rm rev}$, $E_T(a)=q_0$ at $a_{\rm rev}$, and $E_T(a)>q_0$
+for $a>a_{\rm rev}$: the assisted team is \emph{worse} than the unassisted human once
+reliance passes $a_{\rm rev}$.
+\item[(iv)] $a_{\rm rev}$ is strictly increasing in $q_0$, $v_0$, $v_1$ and $\lambda$,
+and strictly decreasing in $e$, $d$ and $\gamma$; $\lim_{e\downarrow e_{\rm low}}a_{\rm rev}=a_c$
+and $\lim_{e\uparrow e_{\rm high}}a_{\rm rev}=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}. $1-v(s(a))=(1-v_1)+(v_1-v_0)(d+\gamma a)/[\lambda(1-a)]$
+by $1-s^{\star}(a)=(d+\gamma a)/[\lambda(1-a)]$. Its derivative in $a$ is
+$(v_1-v_0)(d+\gamma)/[\lambda(1-a)^2]>0$. At $a=a_c$ the limit from below is
+$e(1-v_0)$, and $E_T(a)\le q_0$ for all $a$ iff $e(1-v_0)\le q_0$. Solving
+$E_T(a)=q_0$ for $a$ gives \eqref{eq:arev}; $K$ decreases in $e$ and the threshold is
+increasing in $K$.
+\end{proof}
+
+\paragraph{The accuracy trap.} The baseline error rate $e=\DeskE$ lies inside the window
+$(e_{\rm low},e_{\rm high})=(\DeskElow,\DeskEhigh)$ and gives $a_{\rm rev}=\DeskArBase$.
+At the baseline reliance $a=\DeskA$ the team error is $E_T=\DeskETBase$, which is
+$\DeskRatioBase$ times the human-alone error $q_0=\DeskQzero$: the team is still better
+than the human alone, and at the threshold itself $E_T(a_{\rm rev})=\DeskETRev=q_0$. At
+$a=0.60$ the error rises to $\DeskETSixty$, a factor
+$\DeskRatioSixty$ of $q_0$; at $a=0.68$ skill has collapsed and the error is
+$\DeskETMax=e(1-v_0)$. Raising the error rate (less accurate) to $e=0.04$ lowers the
+threshold to $a_{\rm rev}=\DeskArEfour$ (baseline-reliance error $\DeskETeFour$) and to
+$e=0.05$ lowers it to $\DeskArEfive$; lowering the error rate to $e=0.025$ pushes it to
+$\DeskArEtwofive$, close to the collapse threshold (error $\DeskETeTwoFive$). Below
+$e_{\rm low}=\DeskElow$ no reliance level is worse than the human alone, and above
+$e_{\rm high}=\DeskEhigh$ every positive reliance is. Figure~\ref{fig:transfer} and
+Table~\ref{tab:p2transfer} show the sweep and the simulation agreement (maximum
+team-error deviation $\DeskPtwoDev$, human-alone deviation $\DeskPtwoHumanDev$ over
+$\DeskNcondPtwo$ conditions). The safe reliance limit is governed by the \emph{ratio} of
+the catch probability to the AI error rate, not by AI accuracy alone: while
+$e>e_{\rm low}$ a more accurate assistant does not make high reliance safe, it only
+moves the threshold toward $a_c$. ``Accuracy trap'' labels a scenario outside the
+model: $a$ is exogenous, so accuracy moves only $a_{\rm rev}$
+(Proposition~\ref{prop:p2}(iv)); a trap through rising trust needs an extra assumption
+such as $a=a(e)$, $a'(e)<0$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_transfer.png}
+\caption{(a) Team error $E_T(a)$ for four AI error rates $e$; stars mark the reversal
+thresholds $a_{\rm rev}$, the dotted line is the human-alone error $q_0=\DeskQzero$, and
+circles are simulated team-error means ($e=\DeskE$). (b) $E_T$ at $a=0.40$ as a function
+of $e$ with the boundaries $e_{\rm low}=\DeskElow$ and $e_{\rm high}=\DeskEhigh$.}
+\label{fig:transfer}
+\end{figure}
+
+\input{tables/tab_p2_transfer}
+
+\section{The restoration protocol (Proposition 3)}\label{sec:p3}
+
+A protocol asks two things: that skill does not fall below a floor $s_{\min}$, and that
+the team error does not exceed a ceiling $\tau$. Blind practice, a fraction $r$ of rounds
+with the assistant withheld, lowers the effective reliance to $q=a(1-r)$. For
+$s_{\min}\le s_0$ define
+\begin{equation}\label{eq:qmax}
+q_{\max}(s_{\min})=\frac{\lambda(1-s_{\min})-d}{\gamma+\lambda(1-s_{\min})},
+\end{equation}
+the largest effective reliance that keeps $s^{\star}(q)\ge s_{\min}$. The minimum blind
+fraction is
+\begin{equation}\label{eq:rmin}
+r_{\min}=\max\left\{0,\,1-\frac{q_{\max}(s_{\min})}{a}\right\}.
+\end{equation}
+For the error ceiling, $k$ independent reviews each catch an AI error with probability
+$v(s)$, so the team error is $e(1-v(s))^k$. The per-review catch probability and skill
+needed to bring it to $\tau$ are
+\begin{equation}\label{eq:vreq}
+v_{\rm req}(k)=1-\left(\frac{\tau}{e}\right)^{1/k},\qquad
+s_{\rm req}(k)=\frac{v_{\rm req}(k)-v_0}{v_1-v_0}.
+\end{equation}
+The ceiling is feasible iff $\tau\ge e(1-v_1)^k$ and needs no skill (and sets
+$s_{\rm req}=0$) when $\tau\ge e(1-v_0)^k$. The blind fraction the ceiling requires is
+$r_{\rm req}(k)=r_{\min}(s_{\rm req}(k))$, defined when $s_{\rm req}(k)\le s_0$.
+
+\begin{proposition}[Minimum restoration protocol]\label{prop:p3}
+Let $\lambda>d>0$, $\gamma>0$, $a\in(0,1)$, $0\le v_0<v_1\le1$.
+\begin{enumerate}
+\item[(i)] For $0<s_{\min}\le s_0$, $s^{\star}(a(1-r))\ge s_{\min}$ iff $r\ge r_{\min}$
+of \eqref{eq:rmin} ($s_{\min}\le0$: vacuous, $r_{\min}=0$); for $s_{\min}>s_0$ no
+$r\in[0,1]$ attains the floor. $q_{\max}$ decreases in $s_{\min}$, $d$, $\gamma$ and
+increases in $\lambda$; $r_{\min}$ increases in $s_{\min}$, $a$, $d$, $\gamma$ and
+decreases in $\lambda$, strictly where interior ($0<s_{\min}<s_0$, $0<r_{\min}<1$) and
+flat where clipped.
+\item[(ii)] For $\tau<e$ and $k>0$, $e(1-v(s))^k\le\tau$ iff $v(s)\ge v_{\rm req}(k)$,
+equivalently $s\ge s_{\rm req}(k)$; the ceiling is infeasible for every $s\in[0,1]$ iff
+$\tau<e(1-v_1)^k$, and $s_{\rm req}(k)=0$ iff $v_{\rm req}(k)\le v_0$. The blind fraction
+$r_{\rm req}(k)$ is defined iff $s_{\rm req}(k)\le s_0$ (for $s_{\rm req}(k)>0$, iff
+$\tau\ge e(1-v(s_0))^k$); it is strictly decreasing in $k$, $\tau$, $v_0$, $v_1$ and
+$\lambda$ and increasing in $e$, $a$, $d$ and $\gamma$ where $0<r_{\rm req}(k)<1$.
+\item[(iii)] Suppose both $r_{\rm req}(1)$ and $r_{\rm req}(2)$ are defined, with total
+cost $c_B r$ for blind practice and $c_k$ per additional reviewer (so $k=1$ costs
+$c_B r_{\rm req}(1)$ and $k=2$ costs $c_k+c_B r_{\rm req}(2)$). Dual review is cheaper
+than single review iff
+\begin{equation}\label{eq:ckswitch}
+c_k^{\star}=c_B\left[r_{\rm req}(1)-r_{\rm req}(2)\right],
+\end{equation}
+$c_k<c_k^{\star}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}. The floor condition rearranges to
+$q\le[\lambda(1-s_{\min})-d]/[\gamma+\lambda(1-s_{\min})]$. The ceiling condition is
+$(1-v(s))^k\le\tau/e$, whose $1/k$-th root gives $v_{\rm req}$. The cost comparison is
+the difference of the two cost expressions.
+\end{proof}
+
+At the baseline the skill floor $s_{\min}=\DeskSfloor$ gives $q_{\max}=\DeskQmaxBase$
+and $r_{\min}=\DeskRminBase$; a floor of $0.70$ needs $r_{\min}=\DeskRminSeventy$ and a
+floor of $0.80$ needs $r_{\min}=\DeskRminEighty$. The error ceiling $\tau=\DeskTarget$
+at $e=\DeskE$ needs $v_{\rm req}(1)=\DeskVreqOne$ (skill $s_{\rm req}(1)=\DeskSreqOne$)
+with a single review, hence $r_{\rm req}(1)=\DeskRreqOne$; with two reviews it needs
+$v_{\rm req}(2)=\DeskVreqTwo$ (skill $s_{\rm req}(2)=\DeskSreqTwo$), which is below the
+baseline skill $\DeskSstarBase$, so $r_{\rm req}(2)=\DeskRreqTwo$: two independent
+reviews alone meet the ceiling at the baseline reliance. With three reviews
+$v_{\rm req}(3)=\DeskVreqThree$ and $s_{\rm req}(3)=\DeskSreqThree$. The switching price
+is $c_k^{\star}=\DeskCsSwitch$, above the baseline reviewer cost $c_k=\DeskCrev$ of
+one; at $c_B=\DeskCblind$ the baseline therefore prefers dual review. A tightening of
+the ceiling to $\tau=\DeskTight$ is infeasible with one review, because even a perfect
+reviewer $v_1=\DeskVone$ leaves $e(1-v_1)=\DeskTightKoneError>\tau$; with two reviews it
+needs $s_{\rm req}(2)=\DeskSreqTightKtwo$. A higher AI error rate $e=0.04$ with one
+review needs $s_{\rm req}(1)=\DeskSreqEfour>s_0$, which no amount of blind practice
+reaches. At the baseline skill $\DeskSstarBase$ the catch probability is
+$\DeskSbaseCatch$ and the two-review error is $\DeskErrBaseKtwo$. Tables~\ref{tab:p3blind}
+and~\ref{tab:p3review} and Figure~\ref{fig:protocol}(a) give the simulation agreement
+(maximum deviations $\DeskPthreeADev$ and $\DeskPthreeBDev$ over $\DeskNcondPthreeA$ and
+$\DeskNcondPthreeB$ conditions).
+
+\input{tables/tab_p3_blind}
+\input{tables/tab_p3_review}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_protocol.png}
+\caption{(a) Minimum blind-practice fraction $r_{\min}$ of Proposition~\ref{prop:p3} for
+three reliance levels $a$; circles are the P3a conditions at $a=\DeskA$. (b) Safe
+reliance ceiling $a_{\max}(r,k)$ of Proposition~\ref{prop:p5} for $k=1,2,3,4$ reviews;
+circles are the P5b conditions, the dotted line is the cap $a_{\max}=1$.}
+\label{fig:protocol}
+\end{figure}
+
+\section{Risk-tiered allocation of review and training (Proposition 4)}\label{sec:p4}
+
+A safety team does not have unlimited reviewers or training hours. Suppose there are $n$
+tiers of decision (for example emergency and intensive care, disaster response, flight
+operations and consumer credit) with baseline expected harms $h_1,\ldots,h_n>0$.
+Allocating $x_i\ge0$ review or training units to tier $i$ reduces its expected harm to
+$h_i e^{-\kappa x_i}$, with curvature $\kappa>0$, at total budget $\sum_i x_i\le B$. The
+problem $\min_{x\ge0}\sum_i h_i e^{-\kappa x_i}$ s.t.\ $\sum_i x_i\le B$ is strictly
+convex. At the optimum the marginal harm reduction $\kappa h_i e^{-\kappa x_i}$ is equal
+across active tiers; this is water-filling.
+
+\begin{proposition}[Optimal tier allocation]\label{prop:p4}
+Let $h_i>0$, $\kappa>0$, $B\ge0$ and $n\ge2$.
+\begin{enumerate}
+\item[(i)] For $B>0$ there is a unique active set $A\subseteq\{1,\ldots,n\}$, nonempty,
+and a cutoff $h_{\rm cut}$ with $h_i>h_{\rm cut}$ for $i\in A$ and $h_i\le h_{\rm cut}$
+for $i\notin A$, such that the unique minimiser is
+\begin{equation}\label{eq:waterfill}
+x_i^{\star}=\frac{1}{\kappa}\ln\frac{h_i}{h_{\rm cut}},\qquad
+h_{\rm cut}=\exp\left(\frac{\sum_{i\in A}\ln h_i-\kappa B}{|A|}\right),
+\end{equation}
+with $x_i^{\star}=0$ for $i\notin A$; the budget binds, $\sum_i x_i^{\star}=B$. For
+$B=0$ the minimiser is $x=0$ (with $h_{\rm cut}=\max_i h_i$).
+\item[(ii)] The minimal residual harm is
+\begin{equation}\label{eq:resopt}
+R^{\star}=\sum_{i}\min\{h_i,h_{\rm cut}\},\qquad
+R_{\rm unif}=\sum_i h_i e^{-\kappa B/n},
+\end{equation}
+$R^{\star}\le R_{\rm unif}$, with equality for $B>0$ iff all $h_i$ are equal; and
+$-\frac{dR^{\star}}{dB}=\kappa h_{\rm cut}$.
+\item[(iii)] The marginal sensitivity of the optimal harm to a tier's baseline harm is
+\begin{equation}\label{eq:drdh}
+\frac{\partial R^{\star}}{\partial h_i}=\frac{h_{\rm cut}}{h_i}
+\end{equation}
+for an active tier $i\in A$ (strictly less than one), and $1$ for an inactive tier.
+Every active allocation $x_i^{\star}$ is increasing in $B$; an inactive tier becomes
+active once $B$ exceeds its activation budget
+$B_m=(\sum_{j\le m}\ln h_{(j)}-m\ln h_{(m+1)})/\kappa$ (harms sorted decreasing).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}. The Lagrangian is
+$\sum_i h_i e^{-\kappa x_i}+\eta(\sum_i x_i-B)-\sum_i\mu_i x_i$; stationarity gives
+$\kappa h_i e^{-\kappa x_i}=\eta$ for $x_i>0$ and $\kappa h_i\le\eta$ for $x_i=0$.
+With $h_{\rm cut}=\eta/\kappa$ this is \eqref{eq:waterfill}; substituting into the budget
+constraint gives the closed form for $h_{\rm cut}$ on the active set; \(\sum_i\min(h_i,h_{\rm cut})\)
+follows by plugging $x_i^{\star}$ into $h_i e^{-\kappa x_i}$; the envelope theorem gives
+the derivatives.
+\end{proof}
+
+At the baseline $h=(\DeskHone,\DeskHtwo,\DeskHthree,\DeskHfour)$, $\kappa=\DeskKappa$
+and $B=\DeskB$ the cutoff is $h_{\rm cut}=\DeskHcut$, the allocation is
+$(x_1^{\star},x_2^{\star},x_3^{\star},x_4^{\star})=(\DeskXone,\DeskXtwo,\DeskXthree,\DeskXfour)$,
+and the residual harm is $R^{\star}=\DeskRstar$ against $R_{\rm unif}=\DeskRunif$ for
+the tier-blind uniform allocation. That is a reduction of $\DeskRedTier$ versus
+$\DeskRedUnif$ from the baseline harm $\DeskBaseline$ (ratio $\DeskRedRatio$), and the
+shadow price of budget is $\kappa h_{\rm cut}=\DeskEta$. The fourth tier stays inactive
+until $B$ exceeds $B_3=\DeskBfour$; the third tier activates at $B_2=\DeskBthree$ and
+the second at $B_1=\DeskBtwo$. Tier 4 is protected at the margin only once the budget
+is large enough, and the harm sensitivity of the three active tiers is reduced by the
+factor $h_{\rm cut}/h_i$. Table~\ref{tab:p4alloc} and Figure~\ref{fig:allocation} show
+the sweep and simulation agreement (maximum absolute deviation $\DeskPfourDev$, relative
+$\DeskPfourRelDev$, uniform deviation $\DeskPfourUnifDev$ over $\DeskNcondPfour$
+conditions; the flat-harm profile shows that uniform is optimal when all harms are equal).
+
+\input{tables/tab_p4_alloc}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_allocation.png}
+\caption{(a) Optimal residual harm $R^{\star}(B)$ and tier-blind uniform residual
+$R_{\rm unif}(B)$ against the budget $B$; circles and squares are the simulated means.
+(b) Optimal allocation $x^{\star}$ versus uniform $B/n$ at the baseline $B=\DeskB$,
+$h=(\DeskHone,\DeskHtwo,\DeskHthree,\DeskHfour)$.}
+\label{fig:allocation}
+\end{figure}
+
+\section{Recovery transient and the safe reliance ceiling (Proposition 5)}\label{sec:p5}
+
+The steady states of Propositions~\ref{prop:p1} and~\ref{prop:p3} say where a protocol
+ends, not how long it takes to get there. Starting from a deskilled level $s_{\rm start}$
+under effective reliance $a_1<a_c$, the recursion is affine and the trajectory is
+\begin{equation}\label{eq:transient}
+s_t=s^{\star}(a_1)+\rho_1^{t}\left(s_{\rm start}-s^{\star}(a_1)\right),\qquad
+\rho_1=1-\lambda(1-a_1).
+\end{equation}
+The half-life and the time to reach a floor $s_{\rm floor}\in(s_{\rm start},s^{\star}(a_1))$
+are
+\begin{equation}\label{eq:thalf}
+t_{1/2}=\frac{\ln(1/2)}{\ln\rho_1},\qquad
+t_{\rm reach}=\frac{\ln\left[(s_{\rm floor}-s^{\star}(a_1))/(s_{\rm start}-s^{\star}(a_1))\right]}{\ln\rho_1}.
+\end{equation}
+Combining the protocol of Proposition~\ref{prop:p3} with the dynamics gives the largest
+reliance at which the error ceiling $\tau$ still holds under blind fraction $r$ and $k$
+reviews:
+\begin{equation}\label{eq:amax}
+a_{\max}(r,k)=\min\left\{1,\frac{q_{\rm safe}(k)}{1-r}\right\},\qquad
+q_{\rm safe}(k)=q_{\max}\left(s_{\rm req}(k)\right),
+\end{equation}
+where $q_{\rm safe}(k)=1$ when $s_{\rm req}(k)=0$ (no skill required), and $a_{\max}(r,k)$
+is defined iff $\tau\ge e(1-v(s_0))^k$ (required skill at most $s_0$), stronger than the
+bound $\tau\ge e(1-v_1)^k$ for some $s\le1$ (Proposition~\ref{prop:p3}(ii)).
+
+\begin{proposition}[Recovery transient and reliance ceiling]\label{prop:p5}
+Let $\lambda>d>0$, $\gamma>0$, $0<\lambda(1-a_1)<1$, $0<a_1<a_c$,
+$s_{\rm start}<s^{\star}(a_1)$.
+\begin{enumerate}
+\item[(i)] The trajectory of \eqref{eq:skillmap} started at $s_{\rm start}$ under
+reliance $a_1$ is \eqref{eq:transient}, increasing toward $s^{\star}(a_1)$; $t_{1/2}$
+satisfies $s_{t_{1/2}}=(s_{\rm start}+s^{\star}(a_1))/2$, and $t_{1/2}$ increases in
+$a_1$ and decreases in $\lambda$.
+\item[(ii)] A floor $s_{\rm floor}$ with $s_{\rm start}<s_{\rm floor}<s^{\star}(a_1)$ is
+reached at $t_{\rm reach}$ of \eqref{eq:thalf} and at the integer round
+$\lceil t_{\rm reach}\rceil$; no finite time reaches a floor at or above
+$s^{\star}(a_1)$, while a floor at or below $s_{\rm start}$ is already met at round $0$
+($t_{\rm reach}=0$). $t_{\rm reach}$
+increases in $s_{\rm floor}$, $a_1$, $d$ and $\gamma$ and decreases in $s_{\rm start}$
+and $\lambda$.
+\item[(iii)] For $\tau\ge e(1-v(s_0))^k$ (undefined below this bound) the largest
+reliance allowing the error ceiling $\tau$ under blind fraction $r<1$ and $k$ reviews is
+$a_{\max}(r,k)$ of \eqref{eq:amax}. When $a_{\max}<1$ the ceiling binds with equality,
+$E_T(a_{\max}(1-r))=e(1-v(s_{\rm req}(k)))^k=\tau$. When $a_{\max}=1$ the cap binds,
+i.e.\ $r\ge1-q_{\rm safe}(k)$: for $s_{\rm req}(k)>0$ the error equals $\tau$ at
+$r=1-q_{\rm safe}(k)$ and is strictly below $\tau$ for $r>1-q_{\rm safe}(k)$. $a_{\max}$
+increases in $r$, $k$, $\tau$, $v_0$, $v_1$, $\lambda$ and decreases in $e$, $d$,
+$\gamma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+See Appendix~\ref{app:proofs}. \eqref{eq:transient} is the closed form of the affine
+recursion; the half-life solves $\rho_1^{t}=1/2$; $t_{\rm reach}$ solves
+\eqref{eq:transient} with $s_t=s_{\rm floor}$. For the ceiling, the effective reliance is
+$q=a(1-r)$ and $E_T(q)\le\tau$ iff $s^{\star}(q)\ge s_{\rm req}(k)$ iff
+$q\le q_{\rm safe}(k)$; solving $a(1-r)\le q_{\rm safe}(k)$ and intersecting with
+$a\le1$ gives \eqref{eq:amax}. The monotonicity signs are those of
+Propositions~\ref{prop:p1}--\ref{prop:p3}.
+\end{proof}
+
+At the baseline reliance $a=\DeskA$ the recovery half-life is $t_{1/2}=\DeskThalfBase$
+rounds; from $s_{\rm init}=\DeskSinit$ the skill reaches the floor $s_{\rm floor}=0.50$
+in $\DeskTreachBase$ rounds and is $s_T=\DeskSTbase$ at the horizon $T=\DeskTtransK$.
+With no reliance at all $t_{1/2}=\DeskThalfQzero$ and the floor is reached in
+$\DeskTreachQzero$ rounds; at effective reliance $a_1=0.20$ it takes
+$\DeskTreachQtwenty$ rounds and at $a_1=0.30$ $\DeskTreachQthirty$ rounds. For the
+ceiling $\tau=\DeskTarget$ at $e=\DeskE$, one review without blind practice allows only
+$a_{\max}(0,1)=\DeskAmaxRzeroKone$ (it needs skill $s_{\rm req}(1)=\DeskSreqOne$, and
+$q_{\rm safe}(1)=\DeskQsafeOne$); two reviews allow
+$a_{\max}(0,2)=\DeskAmaxRzeroKtwo$ with $q_{\rm safe}(2)=\DeskQsafeTwo$, and a blind fraction $r=\DeskRprot$ lifts it to
+$a_{\max}(r,2)=\DeskAmaxRtwentyKtwo$ (three reviews at the same $r$ give
+$\DeskAmaxRtwentyKthree$, four give $\DeskAmaxRtwentyKfour$, and one review only
+$\DeskAmaxRtwentyKone$). The cap binds for $r\ge1-q_{\rm safe}(2)=\DeskRcapTwo$; at
+$r=0.60$ the ceiling is met at $a_{\max}=\DeskAmaxRsixtyKtwo$. Tables~\ref{tab:p5transient}
+and~\ref{tab:p5ceiling}, Figure~\ref{fig:skill}(b) and Figure~\ref{fig:protocol}(b)
+show the simulation agreement (skill deviation $\DeskPfiveADev$
+over $\DeskNcondPfiveA$ transient conditions with crossing-round deviations
+$\DeskPfiveAHalfDev$ and $\DeskPfiveAReachDev$; error deviation $\DeskPfiveBDev$ over
+$\DeskNcondPfiveB$ ceiling conditions).
+
+\input{tables/tab_p5_transient}
+\input{tables/tab_p5_ceiling}
+
+\section{CPU simulations and verification}\label{sec:sim}
+
+Two environments with different code paths and random streams implement the models.
+Environment~A (skill lifecycle, numpy PCG64) simulates the population of
+$\DeskMagents$ decision-makers of Proposition~\ref{prop:p1}: one round is a block of
+$\DeskNmicro$ practice-or-reliance micro-steps whose conditional drift is
+\eqref{eq:skillmap} and whose round noise is the micro-step Gaussian diffusion, so the
+population mean follows the deterministic recursion to low noise while retaining
+individual variation. It runs the skill sweep and collapse conditions (P1, horizon
+$\DeskTsteps$ rounds), the blind-fraction conditions of Proposition~\ref{prop:p3}a, and
+the recovery transients of Proposition~\ref{prop:p5}a (horizon $\DeskTtransK$ rounds).
+Environment~B (team decisions and tier harms, numpy MT19937) simulates $\DeskMdec$
+independent decisions per seed for each of Propositions~\ref{prop:p2},
+\ref{prop:p3}b and \ref{prop:p5}b (assistant errors, $k$ independent review draws, a
+human-alone draw), and $\DeskMharm$ Bernoulli harm events per tier per seed for
+Proposition~\ref{prop:p4}. The registry holds $\DeskNCond$ conditions: $\DeskNcondPone$
+for skill dynamics, $\DeskNcondPtwo$ for the reversal sweep, $\DeskNcondPthreeA$ for the
+blind fraction, $\DeskNcondPthreeB$ for the review ceiling, $\DeskNcondPfour$ for the
+tiered allocation, $\DeskNcondPfiveA$ for the transient and $\DeskNcondPfiveB$ for the
+reliance ceiling; each condition has $\DeskNSeeds$ seeds and $\DeskBboot$ bootstrap
+repetitions.
+
+Table~\ref{tab:simsummary} summarises the agreement. The largest skill deviation is
+$\DeskPoneDev$ (P1), the largest team-error deviation is $\DeskPtwoDev$ (P2; human-alone
+deviation $\DeskPtwoHumanDev$), the largest blind-fraction skill deviation is
+$\DeskPthreeADev$ and review-ceiling error deviation $\DeskPthreeBDev$ (P3), the largest
+absolute harm deviation is $\DeskPfourDev$ with relative deviation $\DeskPfourRelDev$
+and uniform-allocation deviation $\DeskPfourUnifDev$ (P4), the largest transient skill
+deviation is $\DeskPfiveADev$ with crossing-round deviations $\DeskPfiveAHalfDev$ and
+$\DeskPfiveAReachDev$ (P5a), and the largest ceiling error deviation is $\DeskPfiveBDev$
+(P5b). Table~\ref{tab:verify} reports the $\DeskVerifGroups$ independent-route
+verification groups ($\DeskVerifChecks$ checks, $\DeskVerifFail$ failures, largest
+residual $\DeskVerifWorst$): fixed-point iteration, bisection roots and the geometric
+step identity for the skill steady state; a bisection root and a both-sides check at the
+collapse threshold; finite-difference comparative statics for every parameter of every
+proposition (an omitted parameter fails the group); bisection and both-sides checks at
+the regime boundaries $e_{\rm low}$ and $e_{\rm high}$; bisection roots for $r_{\min}$,
+$v_{\rm req}$, $s_{\rm req}$ and $r_{\rm req}$ plus both sides of the floor, the
+feasibility and the cost-switching boundaries; bisection on the cutoff, KKT residuals, a
+scipy optimisation and both sides of the activation boundaries for the tiered
+allocation; direct recursion, half-life and floor-bracketing checks for the transient;
+and a bisection root, cap-boundary both-sides check, an infeasibility both-sides check
+and the reduction of the $k=1$ ceiling to $a_{\rm rev}/(1-r)$ for the reliance ceiling;
+and an mpmath cross-check at sixty decimal digits of every baseline closed form. The
+printed display formulas are checked by a separate statement-level formula gate at three
+parameter points. Every result part records content hashes of the code, of its
+condition and of its payload; two consecutive forced runs merge to byte-identical bytes,
+with merged-JSON SHA-\DeskShabits{} \texttt{\DeskResShaFull} (prefix \DeskResSha{}). The test
+suite holds $\DeskNTests$ test functions. The bibliography has $\DeskNBib$ entries
+($\DeskNBibArxiv$ arXiv eprints and $\DeskNBibDoi$ DOI records), all $\DeskNBibMatched$
+matched to the primary record and all $\DeskNBibCited$ cited in this manuscript.
+
+\input{tables/tab_sim_summary}
+\input{tables/tab_verify}
+
+\section{What decisions change}\label{sec:decisions}
+
+\begin{enumerate}
+\item \textbf{Treat the assistant's accuracy as a reliance budget, not a safety
+guarantee.} From the measured catch-probability intercept and slope $v_0,v_1$, the
+human-alone error $q_0$, the AI severe-error rate $e$ and the skill parameters, compute
+$e_{\rm low}$, $e_{\rm high}$ and, inside the window, $a_{\rm rev}$ of
+\eqref{eq:arev}. At the baseline $a_{\rm rev}=\DeskArBase$ lies below the collapse
+threshold $a_c=\DeskAcrit$: reliance between the two already makes the assisted team
+worse than the unassisted human even though skill has not yet collapsed. The more
+accurate the assistant, the closer $a_{\rm rev}$ moves to $a_c$; above $e_{\rm high}$
+every reliance level is worse, and below $e_{\rm low}$ the comparison is safe at any
+reliance.
+\item \textbf{Schedule independent practice to a floor.} Pick a skill floor $s_{\min}$
+from the task and compute $r_{\min}=\max\{0,1-q_{\max}(s_{\min})/a\}$; at the baseline
+$a=\DeskA$ the floor $\DeskSfloor$ needs $r_{\min}=\DeskRminBase$ of rounds with the
+assistant withheld, and a floor of $0.80$ needs $\DeskRminEighty$. Blind practice is the
+lever that determines the steady state; it does not change the AI error rate.
+\item \textbf{Prefer the cheaper of dual review and blind practice by the switching
+price.} With a ceiling $\tau$ and $k$ reviews, compute $s_{\rm req}(k)$,
+$r_{\rm req}(k)$ and $c_k^{\star}=c_B[r_{\rm req}(1)-r_{\rm req}(2)]$. At the baseline
+$c_k^{\star}=\DeskCsSwitch$; when an additional reviewer costs less than this, two
+reviews replace $\DeskRreqOne$ of blind practice with no blind fraction at all, while a
+tighter ceiling or a noisier assistant can make the ceiling infeasible at any training
+level ($\tau=\DeskTight$ with one review, or $e=0.04$ with one review needing skill
+$\DeskSreqEfour>s_0$).
+\item \textbf{Allocate scarce review capacity by harm sensitivity, not equally.} The
+KKT rule \eqref{eq:waterfill} gives the top tiers $x_1^{\star}=\DeskXone$,
+$x_2^{\star}=\DeskXtwo$, $x_3^{\star}=\DeskXthree$ and leaves the lowest tier at
+$x_4^{\star}=\DeskXfour$ at $B=\DeskB$, cutting residual harm from $\DeskRunif$ to
+$\DeskRstar$ (reduction ratio $\DeskRedRatio$); the shadow price $\DeskEta$ is the
+common marginal harm reduction, and a tier's harm sensitivity is reduced to
+$h_{\rm cut}/h_i$. A tier joins only above its activation budget (tier 4 at
+$B=\DeskBfour$).
+\item \textbf{Plan the recovery and the ceiling together.} After switching to a protocol
+with effective reliance $a_1$, the skill returns geometrically with half-life
+$t_{1/2}=\ln(1/2)/\ln\rho_1$ and reaches a floor at $t_{\rm reach}$ of \eqref{eq:thalf};
+at the baseline $t_{1/2}=\DeskThalfBase$ rounds. The largest reliance that keeps the error
+ceiling is $a_{\max}(r,k)$ of \eqref{eq:amax}: at the baseline it rises from
+$\DeskAmaxRzeroKone$ (one review, no blind practice) to $\DeskAmaxRtwentyKtwo$
+($r=\DeskRprot$, $k=\DeskKprot$), and the cap binds for $r\ge\DeskRcapTwo$.
+\end{enumerate}
+Each recommendation is conditional on the model and on measuring its parameters from a
+real workflow; none of them is an estimate for a particular product, model or hospital.
+
+\section{Limitations}\label{sec:limits}
+
+The models are stylised. Skill is a one-dimensional scalar in $[0,1]$ with an affine
+mean-field recursion; real competence is multidimensional, uneven across tasks, and
+affected by fatigue, turnover and team structure. The reliance rate $a$ is exogenous: the
+model does not endogenise trust, although the reversal threshold can be read as the
+reliance that increasing trust approaches. The catch probability is linear in skill and
+the same $v_0,v_1$ apply at every reliance level. The skill process has a deterministic
+mean field and a small Gaussian micro-step diffusion; near the collapse threshold
+finite-noise smearing makes the simulated mean slightly positive just above $a_c$, which
+is why the simulation grid uses $a=0.68,0.75,0.85$ for collapse. The restoration protocol
+assumes that blind rounds and reviews are independent and that costs are linear. The
+allocation model uses a single common curvature $\kappa$; heterogeneous curvatures are
+solved numerically, not in closed form. The tier harms, parameters and ceilings are
+illustrative, not estimated from a real deployment; no language model, clinical or
+operations log and no human rater was used. The two simulation environments implement
+the same mathematical model through independent code paths and random streams, which is
+not independent evidence for the model assumptions. A first independent third-party
+adversarial verification (score $6.5/10$: $1$ fatal, $2$ major, $7$ minor) and a second,
+separate independent agent's Round 2 re-audit of the revised release (score $9.1/10$:
+$0$ fatal, $0$ major, new minor items N1 and N2 closed) are recorded in the audit
+response; a third re-audit of the closing revision, human peer review and a field
+experiment were not performed. All numerical checks are
+author-side (independent code routes, complete grid enumeration, numerical optimisation,
+high-precision cross-check).
+
+\section{Conclusion}\label{sec:conclusion}
+
+A high-risk assistant is usually right, and that is exactly what makes its rare severe
+errors dangerous. If people stop doing the work independently, the skill that catches an
+assistant error decays: in the baseline model a reliance rate of $\DeskA$ leaves a
+decision-maker with skill $\DeskSstarBase$, and above $a_c=\DeskAcrit$ skill collapses
+altogether. At the baseline AI error rate $e=\DeskE$ the assisted team becomes worse than
+the human working alone once reliance passes $a_{\rm rev}=\DeskArBase$---before skill has
+collapsed---and the less accurate the assistant is (higher $e$), the lower the reliance
+at which this happens; more accuracy moves $a_{\rm rev}$ toward $a_c$
+(Proposition~\ref{prop:p2}(iv)), and below $e_{\rm low}$ no reliance is worse than the
+human alone. The lever a safety lead
+controls is not only the model's accuracy but the protocol: blind practice to hold a skill
+floor ($r_{\min}=\DeskRminBase$ at the baseline), independent reviews to hold an error
+ceiling (two reviews alone meet $\tau=\DeskTarget$ at the baseline reliance), the cheaper
+of the two according to a switching price ($c_k^{\star}=\DeskCsSwitch$), review capacity
+allocated to the tiers by marginal harm (residual harm $\DeskRstar$ instead of
+$\DeskRunif$), and a recovery plan with an explicit half-life ($\DeskThalfBase$ rounds) and
+reliance ceiling ($a_{\max}=\DeskAmaxRtwentyKtwo$ at $r=\DeskRprot$, $k=\DeskKprot$). All
+of it is arithmetic on quantities that a workflow can log; the next step is to measure
+them in a real clinical, emergency or aviation workflow and test whether the thresholds
+move as the model predicts.
+
+\paragraph{Declarations.} Author: TechforHuman (@NewtechforLife) $\cdot$ Independent
+Researcher. Funding: none; the study is CPU-only and uses no paid service, API or tool.
+Data and code: the study folder (code, results, LaTeX, figures) is the artefact; the
+package ZIP is byte-identical to it. AI use: the study was carried out under the author's
+direction with the assistance of an AI agent (model formulation, implementation,
+experiments, analysis, figures, tables, drafting and number verification); the author
+reviewed the results and limitations and takes full responsibility for the content.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.}
+Fixed point: $s_{t+1}=s_t$ in \eqref{eq:skillmap} gives
+$\lambda(1-a)(1-s)=d+\gamma a$, hence $1-s=(d+\gamma a)/[\lambda(1-a)]$ and
+\eqref{eq:skillstar}. The unclamped step map is
+$s_{t+1}=\rho(a)s_t+[\lambda(1-a)-d-\gamma a]$ with $\rho(a)=1-\lambda(1-a)$, whose
+fixed point is $s^{\star}(a)$ and whose solution from $s_0'$ is
+$s_t-s^{\star}=\rho^t(s_0'-s^{\star})$. If $0<\lambda(1-a)<1$ then $0<\rho<1$ and the
+difference decays monotonically. The drift at $s=0$ is
+$\lambda(1-a)-d-\gamma a$, which equals $\lambda(1-a)(a_c-a)$ by
+$a_c=(\lambda-d)/(\lambda+\gamma)$; hence for $a>a_c$ it is negative and the floored map
+reaches $0$ in finite steps; at $a=a_c$ the drift vanishes: for $0<\lambda(1-a_c)<1$ the
+unclamped map $s_{t+1}=\rho(a_c)s_t$ converges to zero, while for $\rho(a_c)\le0$ the
+floor sends any $s>0$ to zero in one step. If $\lambda<d$, $a_c<0$ and $s^{\star}(a)<0$
+for $a>0$; if $\lambda=d$, $a_c=0$ and $a=0$ is the boundary case just described.
+The derivatives: differentiate \eqref{eq:skillstar} in $a$, $d$, $\gamma$, $\lambda$.
+
+\paragraph{Proposition~\ref{prop:p2}.}
+For $a<a_c$, $1-s^{\star}(a)=(d+\gamma a)/[\lambda(1-a)]$, so
+$1-v(s^{\star}(a))=(1-v_1)+(v_1-v_0)(d+\gamma a)/[\lambda(1-a)]$, giving
+\eqref{eq:etraised}. Its derivative in $a$ uses
+$\frac{d}{da}\frac{d+\gamma a}{1-a}=\frac{\gamma(1-a)+(d+\gamma a)}{(1-a)^2}=\frac{\gamma+d}{(1-a)^2}>0$,
+so $E_T$ is strictly increasing on $[0,a_c]$. At $a=a_c$ the first expression equals
+$e(1-v_0)$ because $1-s^{\star}(a_c)=1$; for $a\ge a_c$ skill is zero and
+$E_T=e(1-v_0)$, so $E_T$ is continuous. The maximum of $E_T$ over $[0,1)$ is
+$e(1-v_0)$ (its limit) and its minimum is $E_T(0)=e(1-v(s_0))$. Hence
+$E_T(a)\le q_0$ for all $a$ iff $e(1-v_0)\le q_0$ iff $e\le e_{\rm low}$; and
+$E_T(a)\ge q_0$ for all $a$ iff $e(1-v(s_0))\ge q_0$ iff $e\ge e_{\rm high}$, with
+strict inequality at $a=0$ when $e>e_{\rm high}$. For $e_{\rm low}<e<e_{\rm high}$,
+$E_T(0)<q_0<E_T(a_c)=e(1-v_0)$ and strict monotonicity on $[0,a_c]$ give a unique root
+$a_{\rm rev}\in(0,a_c)$. Solving $E_T(a)=q_0$:
+$(v_1-v_0)\frac{d+\gamma a}{\lambda(1-a)}=\frac{q_0}{e}-(1-v_1)=:K(v_1-v_0)$, so
+$\frac{d+\gamma a}{\lambda(1-a)}=K$, i.e.\ $d+\gamma a=K\lambda(1-a)$, i.e.\
+$a(\gamma+K\lambda)=K\lambda-d$, which is \eqref{eq:arev}. Since $E_T$ is increasing,
+its sign is negative below and positive above $a_{\rm rev}$. For the signs,
+$\partial K/\partial e=-q_0/[e^2(v_1-v_0)]<0$, $\partial K/\partial q_0=1/[e(v_1-v_0)]>0$,
+$\partial K/\partial v_1=(1-v_0-q_0/e)/(v_1-v_0)^2>0$ in the threshold regime
+(because $e>e_{\rm low}$ implies $q_0/e<1-v_0$), $\partial K/\partial v_0=[q_0/e-1+v_1]/(v_1-v_0)^2>0$ (because
+$q_0/e>1-v_1$), and
+$\partial a_{\rm rev}/\partial K=\lambda(\gamma+d)/(\gamma+K\lambda)^2>0$; then
+$\partial a_{\rm rev}/\partial\lambda=K(\gamma+d)/(\gamma+K\lambda)^2>0$,
+$\partial a_{\rm rev}/\partial d=-1/(\gamma+K\lambda)<0$,
+$\partial a_{\rm rev}/\partial\gamma=-(K\lambda-d)/(\gamma+K\lambda)^2<0$ in the
+interior. At $e=e_{\rm low}$, $K=1$ and $a_{\rm rev}=(\lambda-d)/(\gamma+\lambda)=a_c$;
+at $e=e_{\rm high}$ the numerator $K\lambda-d$ vanishes.
+
+\paragraph{Proposition~\ref{prop:p3}.}
+$s^{\star}(q)\ge s_{\min}$ with $q=a(1-r)$ is
+$1-\frac{d+\gamma q}{\lambda(1-q)}\ge s_{\min}$, i.e.\
+$d+\gamma q\le\lambda(1-q)(1-s_{\min})$, i.e.\
+$q[\gamma+\lambda(1-s_{\min})]\le\lambda(1-s_{\min})-d$, which is $q\le q_{\max}(s_{\min})$
+of \eqref{eq:qmax}; the denominator is positive. $q_{\max}\ge0$ iff $s_{\min}\le s_0$.
+Then $a(1-r)\le q_{\max}$ iff $r\ge1-q_{\max}/a$, and clipping at zero gives
+\eqref{eq:rmin}; for $s_{\min}\le0$, $r_{\min}=0$. The derivatives of $q_{\max}$ follow by differentiating
+$[\lambda(1-s)-d]/[\gamma+\lambda(1-s)]$: in $s$ it is
+$-\lambda(\gamma+d)/[\gamma+\lambda(1-s)]^2<0$, in $\lambda$ it is
+$(1-s)(\gamma+d)/[\gamma+\lambda(1-s)]^2>0$, in $d$ it is
+$-1/[\gamma+\lambda(1-s)]<0$, in $\gamma$ it is $-[\lambda(1-s)-d]/[\gamma+\lambda(1-s)]^2<0$;
+the signs of $r_{\min}$ follow from the clipping and the division by $a$. For the
+ceiling, $e(1-v(s))^k\le\tau$ is $(1-v(s))^k\le\tau/e$; taking the $1/k$-th root for
+$\tau<e$ gives $1-v(s)\le(\tau/e)^{1/k}$, i.e.\ $v(s)\ge v_{\rm req}(k)$; the linear
+$v$ inverts to $s\ge(v_{\rm req}-v_0)/(v_1-v_0)$, feasible iff $v_{\rm req}\le v_1$,
+i.e.\ $\tau\ge e(1-v_1)^k$; $v_{\rm req}\le v_0$ makes $s_{\rm req}=0$. The sign of
+$s_{\rm req}$ in $k$ is the sign of $\partial v_{\rm req}/\partial k=(\tau/e)^{1/k}\ln(\tau/e)/k^2<0$;
+$\partial v_{\rm req}/\partial\tau<0$, $\partial v_{\rm req}/\partial e>0$; the signs of
+$\partial s_{\rm req}/\partial v_0=(v_{\rm req}-v_1)/(v_1-v_0)^2\le0$ and
+$\partial s_{\rm req}/\partial v_1=-(v_{\rm req}-v_0)/(v_1-v_0)^2\le0$; and $r_{\rm req}$
+composes $r_{\min}$ with $s_{\rm req}$. Implementability needs $s_{\rm req}(k)\le s_0$, i.e.\
+(for $s_{\rm req}(k)>0$) $\tau\ge e(1-v(s_0))^k$, stronger than $\tau\ge e(1-v_1)^k$; the
+signs are strict on the interior and flat where clipped. Finally
+$c_k<c_B[r_{\rm req}(1)-r_{\rm req}(2)]$ rearranges $c_k+c_B r_{\rm req}(2)<c_B r_{\rm req}(1)$.
+
+\paragraph{Proposition~\ref{prop:p4}.}
+The objective $F(x)=\sum_i h_i e^{-\kappa x_i}$ is strictly convex ($\kappa^2h_ie^{-\kappa x_i}>0$),
+the constraints $x\ge0$, $\sum_ix_i\le B$ are convex, so the minimiser is unique. With
+multiplier $\eta\ge0$ for the budget constraint and $\mu_i\ge0$ for $x_i\ge0$, the KKT
+conditions are $-\kappa h_ie^{-\kappa x_i}+\eta-\mu_i=0$, $\mu_ix_i=0$,
+$\eta(\sum_ix_i-B)=0$. For $B>0$ the budget binds ($\eta>0$): if it slackened, some
+$x_i=0$ could be raised strictly reducing $F$ since $h_i>0$. At an active coordinate
+$x_i>0$, $\mu_i=0$ and $\kappa h_ie^{-\kappa x_i}=\eta$, i.e.\
+$x_i=\kappa^{-1}\ln(\kappa h_i/\eta)=\kappa^{-1}\ln(h_i/h_{\rm cut})$ with
+$h_{\rm cut}=\eta/\kappa$; positive iff $h_i>h_{\rm cut}$. At an inactive coordinate
+$x_i=0$ and the condition is $\kappa h_i\le\eta$, i.e.\ $h_i\le h_{\rm cut}$. Summing
+$x_i$ over the active set $A=\{i:h_i>h_{\rm cut}\}$ and setting the sum equal to $B$
+gives $\sum_{i\in A}\ln(h_i/h_{\rm cut})=\kappa B$, hence the closed form for
+$h_{\rm cut}$ in \eqref{eq:waterfill}; multiplying back by $|A|$ and exponentiating
+reproduces it. Because $h_i$ are fixed, $h_{\rm cut}$ depends only on $B$ and the active
+set, and feasibility of the partition holds for the unique $h_{\rm cut}$ solving
+$\sum_i\max(0,\ln(h_i/h_{\rm cut}))=\kappa B$ (a continuous, strictly decreasing
+function on $(0,\max_ih_i)$ with value $+\infty$ at zero and $0$ at $\max_ih_i$ for
+$B=0$). Residual harm:
+$h_ie^{-\kappa x_i^{\star}}=h_ie^{-\ln(h_i/h_{\rm cut})}=h_{\rm cut}$ for
+$i\in A$ and $h_i$ for $i\notin A$, giving $R^{\star}=\sum_i\min\{h_i,h_{\rm cut}\}$.
+For the envelope theorem, $dR^{\star}/dB=\partial\mathcal{L}/\partial B=-\eta=-\kappa h_{\rm cut}$;
+$\partial R^{\star}/\partial h_i$ equals the direct derivative of $h_ie^{-\kappa x_i^{\star}}$
+in $h_i$ keeping $x^{\star}$ fixed (envelope theorem) which is $e^{-\kappa x_i^{\star}}=h_{\rm cut}/h_i$
+for $i\in A$ and $1$ for $i\notin A$. Uniform comparison: with $x_i=B/n$ all,
+$R_{\rm unif}=\sum_i h_ie^{-\kappa B/n}$; $R^{\star}\le R_{\rm unif}$ since $x^{\star}$
+is the minimiser; equality forces $x^{\star}=x_{\rm unif}$ (strict convexity), i.e.\
+all $h_i$ equal. For $B=0$ all $x_i=0$ is the only feasible point. Monotonicity of
+$x_i^{\star}$ in $B$: on the active set $x_i^{\star}=B/|A|+\kappa^{-1}(\ln h_i-\frac{1}{|A|}\sum_{j\in A}\ln h_j)$,
+which increases with slope $1/|A|>0$; an inactive tier activates when $h_{\rm cut}$
+falls to $h_i$, i.e.\ at $B=(\sum_{j\in A}\ln h_j-|A|\ln h_i)/\kappa$; sorting harms in
+decreasing order gives $B_m$ with $m$ larger tiers active.
+
+\paragraph{Proposition~\ref{prop:p5}.}
+\eqref{eq:transient}: the unclamped recursion is affine with slope $\rho_1$ and fixed
+point $s^{\star}(a_1)$, so $s_t-s^{\star}=\rho_1^t(s_{\rm start}-s^{\star})$; since
+$0<\rho_1<1$ and $s_{\rm start}<s^{\star}$, the difference is negative and increases to
+zero. Setting $s_t=(s_{\rm start}+s^{\star})/2$ gives
+$\rho_1^t=\frac{s^{\star}-(s_{\rm start}+s^{\star})/2}{s^{\star}-s_{\rm start}}=1/2$,
+so $t_{1/2}=\ln(1/2)/\ln\rho_1$; increasing $a_1$ raises $\rho_1$ (closer to one) and
+lengthens $t_{1/2}$, increasing $\lambda$ lowers $\rho_1$ and shortens it. Setting
+$s_t=s_{\rm floor}$ gives $\rho_1^t=(s_{\rm floor}-s^{\star})/(s_{\rm start}-s^{\star})\in(0,1)$,
+so $t_{\rm reach}$ of \eqref{eq:thalf}; it exists iff the ratio lies in $(0,1)$, i.e.\
+$s_{\rm start}<s_{\rm floor}<s^{\star}$; the smallest integer round at or above
+$t_{\rm reach}$ is $\lceil t_{\rm reach}\rceil$ (for $t_{\rm reach}=0$, round zero).
+The signs: $t_{\rm reach}=\ln(A)/\ln\rho_1$ with $A=(s_{\rm floor}-s^{\star})/(s_{\rm start}-s^{\star})>0$;
+$\partial t_{\rm reach}/\partial s_{\rm floor}=1/[(s_{\rm floor}-s^{\star})\ln\rho_1]>0$
+(both numerator and denominator negative? $s_{\rm floor}-s^{\star}<0$ and $\ln\rho_1<0$,
+product positive), $\partial/\partial s_{\rm start}=-1/[(s_{\rm start}-s^{\star})\ln\rho_1]<0$,
+and through $s^{\star}$ and $\rho_1$ the remaining signs are those of
+Propositions~\ref{prop:p1}--\ref{prop:p3}. Ceiling: with effective reliance $q=a(1-r)$,
+$E_T(q)=e(1-v(s^{\star}(q)))^k\le\tau$ iff (Proposition~\ref{prop:p3}(ii))
+$s^{\star}(q)\ge s_{\rm req}(k)$ iff $q\le q_{\rm safe}(k)$ (for $s_{\rm req}(k)>0$,
+this is $q_{\max}(s_{\rm req}(k))$; for $s_{\rm req}=0$ it holds for all $q$ and we set
+$q_{\rm safe}=1$). Solving $a(1-r)\le q_{\rm safe}(k)$ for $a<1$ gives
+$a\le q_{\rm safe}(k)/(1-r)$; capping at one gives \eqref{eq:amax}; if the cap binds
+($r\ge1-q_{\rm safe}$) then $q=1-r\le q_{\rm safe}$ (equal at $r=1-q_{\rm safe}$), so the
+error is at most $\tau$, and strictly below $\tau$ when $s_{\rm req}>0$ and
+$r>1-q_{\rm safe}$. At $a_{\max}<1$ the inequality binds, $q=q_{\rm safe}$,
+$s^{\star}(q)=s_{\rm req}(k)$ and $e(1-v(s_{\rm req}(k)))^k=\tau$ by the definition of
+$v_{\rm req}$. The monotonicity of $a_{\max}$ follows from the sign of $q_{\rm max}\circ s_{\rm req}$
+composed with $(1-r)^{-1}$; the cap binds iff $q_{\rm safe}/(1-r)\ge1$ iff
+$r\ge1-q_{\rm safe}$.
+
+\section{Simulation design, provenance and verification notes}\label{app:sim}
+
+Environment~A (PCG64) draws one standard-normal increment per agent and round with
+variance $[(\lambda(1-s)+\gamma)]^2a(1-a)/N_{\rm micro}$, the weak-noise limit of
+$N_{\rm micro}$ Bernoulli practice micro-steps; the conditional mean drift is
+\eqref{eq:skillmap} exactly. The simulated mean therefore follows the deterministic
+recursion up to the clipping bias near $s=0$. The collapse conditions use
+$a\in\{0.68,0.75,0.85\}$ where the drift at zero is clearly negative; at $a=0.64$, just
+above $a_c$, the reflected noise keeps a small positive mean (about $0.01$), which is
+finite-noise smearing of the deterministic boundary, not a disagreement with
+Proposition~\ref{prop:p1}. Environment~B (MT19937) draws independent uniforms per
+decision for the assistant error, for each of the $k$ reviews and for the human-alone
+benchmark, and per tier for the Bernoulli harm events with probability
+$e^{-\kappa x_i}$ and loss $h_i$. Each condition is one JSON part under
+\texttt{results/parts/} recording \texttt{code\_sha256}, \texttt{condition\_sha256} and
+\texttt{part\_sha256}; \texttt{--merge} refuses any edited or stale part; all
+$\DeskNCond$ parts merge deterministically to \texttt{results/deskilling\_results.json}.
+The number audit re-runs table, macro and figure generation and compares byte-wise,
+resolves every macro against the results JSON, extracts the compiled PDF text, scans for
+control words glued to digits, checks the statement-level formula claims against the
+printed equations, prohibits numeric literals in running prose that are not emitted
+macros, re-checks the bibliography record against the current inputs and runs the four
+static pre-audit gates (no vacuous test assertions, Korean-summary status numbers and
+SHA tokens agreeing with the research index, figures reproduced by the figure script and
+byte-identical to the paper copies, and no personal data or absolute local paths).
+
+\end{document}

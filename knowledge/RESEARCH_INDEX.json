@@ -3605,6 +3605,134 @@
     "studies/2026-12-long-term-memory-poisoning-forgetting/paper/figures/fig4_frontier.png"
    ],
    "updated": "2026-12-22"
+  },
+  {
+   "id": "S21",
+   "study_group": "2026-12-ai-deskilling-error-transfer",
+   "title": "The helper that erodes the checker: human deskilling, restoration and the error-transfer reversal threshold under high-risk AI assistance",
+   "title_ko": "돕는 도구가 검토자를 무디게 한다: 고위험 AI 보조의 인간 역량 저하·복원과 오판 전이 역전 임계",
+   "folder": "studies/2026-12-ai-deskilling-error-transfer/",
+   "landing_page": "studies/2026-12-ai-deskilling-error-transfer/README.md",
+   "pdf": "studies/2026-12-ai-deskilling-error-transfer/paper/main.pdf",
+   "package": "studies/2026-12-ai-deskilling-error-transfer/ai_deskilling_package.zip",
+   "question": "When does long-run reliance on high-accuracy AI assistance erode the human skill needed to catch rare severe AI errors far enough that the assisted team is worse than an unassisted human, and what minimum review-and-practice protocol and risk-tiered allocation keep skill and error inside a safety floor?",
+   "method": "Closed-form theory (Propositions 1-5: affine skill dynamics with collapse threshold; error-transfer reversal threshold with three regimes in AI error rate; blind-practice and review-error-ceiling protocol with dual-review switching price; KKT water-filling allocation across risk tiers; recovery transient and safe reliance ceiling), two CPU environments (PCG64 skill lifecycle, MT19937 discrete team decisions and tier harm events), 96 conditions x 30 seeds, 12 independent-route verification groups, 18 statement-level formula claims, 10 generated tables, 4 figures.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "skill dynamics and collapse threshold (P1, baseline lam=0.40, d=0.05, gam=0.15, a=0.40)",
+     "value": "s*(a) = 1 - (d+gam a)/(lam(1-a)); a_c = 0.6364; s0 = 0.8750; s*(0.40) = 0.5417; s*(0.50) = 0.3750; s*(0.60) = 0.1250; rho = 0.76; max simulation deviation 0.00022 over 16 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "error-transfer reversal threshold (P2, e=0.03, q0=0.02, v0=0.10, v1=0.80)",
+     "value": "e_low = 0.0222; e_high = 0.0696; a_rev = 0.520; E_T(0.40) = 0.015625 (0.7812x q0); E_T(0.60) = 0.024375 (1.2187x q0); E_T max = 0.0270; a_rev(e=0.04) = 0.3778; a_rev(e=0.05) = 0.2432; a_rev(e=0.025) = 0.5942; max team-error deviation 0.00026 over 20 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "restoration protocol (P3, s_floor=0.60, target=0.01, c_B=1.0, c_k=0.5)",
+     "value": "q_max(0.60) = 0.3548; r_min(0.60) = 0.1129 (0.70 -> 0.3519, 0.80 -> 0.6739); v_req(1) = 0.6667, s_req(1) = 0.8095, r_req(1) = 0.7105; v_req(2) = 0.4226, s_req(2) = 0.4609, r_req(2) = 0.00; dual-review switching price c_k* = 0.7105; tight target 0.005 infeasible with one review (0.0060 > 0.005) and needs s_req(2) = 0.7025 with two; e=0.04 with one review needs s_req(1) = 0.9286 > s0; max deviations 0.00020 (13 conditions) and 0.00025 (12 conditions)",
+     "grade": "A"
+    },
+    {
+     "label": "risk-tiered allocation (P4, h=(100,60,30,10), kappa=1.0, B=4.0)",
+     "value": "h_cut = 14.8833; x* = (1.9049, 1.3941, 0.7010, 0.0); R* = 54.6498 vs R_unif = 73.5759 (reduction 145.3502 vs 126.4241, ratio 1.1497; baseline harm 200.0); shadow price kappa h_cut = 14.8833; activation budgets B1 = 0.5108, B2 = 1.8971, B3 = 5.1930; max absolute deviation 0.0401 (relative 0.00073), uniform deviation 0.0573 over 12 conditions",
+     "grade": "A"
+    },
+    {
+     "label": "recovery transient and safe reliance ceiling (P5, s_init=0.10, r=0.2, k=2)",
+     "value": "t_half = 2.5257 rounds at a=0.40; floor 0.50 reached in 9 rounds; t_half(a=0) = 1.3569; a_max(0,1) = 0.1158, a_max(0,2) = 0.4530, a_max(0.2,2) = 0.5662, a_max(0.2,3) = 0.6712, a_max(0.2,4) = 0.7180; q_safe(2) = 0.4530; cap binds for r >= 0.5470 (equality at the boundary r = 0.5470); max deviations 0.00009 skill (11 conditions) and 0.00019 error (12 conditions), crossing-round difference 0",
+     "grade": "A"
+    },
+    {
+     "label": "verification, simulation, audit and reproducibility",
+     "value": "12 independent-route verification groups, 3867 checks, 0 failures, worst residual 1.6e-09 (incl. finite-difference comparative statics for every proposition parameter, finite-difference checks of the intermediate K partials, and both-sides boundary checks); 96 conditions x 30 seeds (16 P1, 20 P2, 13 P3a, 12 P3b, 12 P4, 11 P5a, 12 P5b), 2000 bootstrap repetitions; 35 pytest tests passed; 18 formula claims; 134 macros, 10 tables, 4 figures, 18-page PDF; bibliography 33 entries (27 arXiv, 6 DOI) all matched and cited; merged JSON SHA-256 5061f6b39ec9a3cb92e1d7addd3d0ba7718cd931988bc6535bb7899073c1506f, byte-identical on two forced re-runs; static pre-gates G1-G4 with 0 findings",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All five models are stylised: scalar skill with an affine mean-field recursion, exogenous reliance rate a, linear catch probability v(s) = v0 + (v1-v0)s with the same slope at every skill level, independent reviews with linear costs, and a single common allocation curvature kappa; no real clinical, emergency, aviation or credit log, no LLM assistant and no human rater was used.",
+    "The skill process has a small Gaussian micro-step diffusion; near the collapse threshold finite-noise smearing makes the simulated mean slightly positive just above a_c (a = 0.64 gives about 0.01), so the simulation grid uses a = 0.68, 0.75, 0.85 for collapse.",
+    "All parameters, thresholds and ceilings are illustrative, not estimated from any deployment; the two CPU environments implement the same mathematical model through independent code paths and random streams, which is not independent evidence for the model assumptions.",
+    "A first independent third-party adversarial verification (2026-12-22) scored the first release 6.5/10 with 1 fatal (C1: error-rate direction reversed in intro, mechanism section, conclusion and Korean summary), 2 major (M1: Appendix Proposition 2 dK/dv1 sign; M2: Proposition 5(iii) missing implementability condition tau >= e(1-v(s0))^k) and 7 minor (m1-m7) defects; all ten were fixed and recorded item by item in audit_response.md. A separate independent agent's Round 2 re-audit of the revised release (2026-12-22) scored 9.1/10 (0 fatal, 0 major, existing m1-m7 all resolved, 2 new minor documentation items N1 and N2, both closed: N1 the increase count in audit_response.md 65 -> 68, N2 a stale Korean conclusion sentence; the status N5 synced across all documents and the index). A third re-audit of the N1-N2-N5 closing revision, human peer review and a field experiment have NOT been performed, and all numerical checks remain author-side (independent code routes, complete grid enumeration, numerical optimisation, high-precision cross-check). Published as Study 21 in TH-Lab-Pickle (docs/papers/ai-deskilling-error-transfer.html)."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-5) proved in the appendix and re-derived by 12 independent-route verification groups: 3867 checks, 0 failures, worst residual 1.6e-09 (fixed-point iteration, bisection roots, both-sides checks at a_c, s0, e_low, e_high, feasibility, cost switch, activation budgets and cap, scipy optimisation, KKT residuals, direct recursion, mpmath 60-digit cross-check; regression checks for the K partials and the M2 tau counterexample)",
+     "comparative statics: central finite-difference sign checks for every parameter of every proposition (P1 4, P2 7 plus the 4 partials of K, P3 5+5+9, P4 1+4+4 via dR/dB, dR/dh_i and dx_i/dB, P5 2+6+9); an omitted parameter fails the verifier group",
+     "environment A (skill lifecycle, PCG64: 16 P1, 13 P3a and 11 P5a conditions) and environment B (team decisions and tier harms, MT19937: 20 P2, 12 P3b, 12 P4 and 12 P5b conditions), 96 conditions x 30 seeds, 2000 bootstrap repetitions; maximum deviations P1 0.00022, P2 0.00026 (human-alone 0.00026), P3a 0.00020, P3b 0.00025, P4 0.0401 absolute / 0.00073 relative (uniform 0.0573), P5a 0.00009 with 0 crossing-round difference, P5b 0.00019",
+     "part provenance: all 96 parts carry code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; tamper tests included; merged JSON SHA-256 5061f6b39ec9a3cb92e1d7addd3d0ba7718cd931988bc6535bb7899073c1506f, byte-identical on two forced re-runs",
+     "number audit PASS with 0 mismatches (134 macros, 10 generated tables, 4 figures, 18 statement-level formula claims, 18-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings)",
+     "bibliography: 33 entries (27 arXiv eprints, 6 DOI), 33 matched to arXiv/Crossref live, 33 cited",
+     "unit tests: 35 passed (including provenance tamper checks)",
+     "Tectonic build: paper/main.pdf, 18 pages, zero warnings, no overfull boxes",
+     "independent third-party adversarial verification in two rounds: Round 1 (separate independent agent, 2026-12-22) 6.5/10 (1 fatal C1, 2 major M1-M2, 7 minor m1-m7), all defects fixed; Round 2 independent re-audit of the revised release (another separate independent agent, 2026-12-22) 9.1/10 (0 fatal, 0 major, existing minor items resolved) with 2 new minor documentation items N1 and N2 closed after the re-audit; evidence in independent_verification_report.md (Round 1 and Round 2) and audit_response.md (sections 1-8); published as Study 21 in TH-Lab-Pickle (docs/papers/ai-deskilling-error-transfer.html)"
+    ],
+    "not_run": [
+     "third re-audit of the N1-N2-N5 closing revision by a separate independent agent (the Round 2 re-audit 9.1/10 covered the revision before the N1 and N2 fixes)",
+     "human peer review",
+     "experiment on a real clinical, emergency, aviation or credit workflow, LLM assistant or human subjects (illustrative parameters only)"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure reliance a, restoration rate lambda, depreciation d, reliance erosion gamma, catch-probability slope v0/v1, human-alone error q0, AI severe-error rate e and tier harms h_i in a real clinical, emergency, aviation or credit workflow and test the thresholds against them",
+    "endogenise reliance (trust dynamics) so the reversal threshold becomes an equilibrium condition rather than a design boundary",
+    "multidimensional or heterogeneous skill, nonlinear catch probability, correlated reviews and heterogeneous tier curvatures kappa in closed form",
+    "third re-audit of the N1-N2-N5 closing revision by an independent agent, human peer review, then a sandbox or field test of the proposed protocols"
+   ],
+   "artefacts": [
+    "studies/2026-12-ai-deskilling-error-transfer/README.md",
+    "studies/2026-12-ai-deskilling-error-transfer/README.ko.md",
+    "studies/2026-12-ai-deskilling-error-transfer/manuscript_kr.md",
+    "studies/2026-12-ai-deskilling-error-transfer/AUDIT_CHECKLIST.md",
+    "studies/2026-12-ai-deskilling-error-transfer/independent_verification_report.md",
+    "studies/2026-12-ai-deskilling-error-transfer/audit_response.md",
+    "studies/2026-12-ai-deskilling-error-transfer/requirements.txt",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/main.pdf",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/main.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/macros.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/refs.bib",
+    "studies/2026-12-ai-deskilling-error-transfer/src/theory.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/env_deskill.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/env_team.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/experiments.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/verify_theory.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/formula_claims.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/build_tables.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/check_numbers.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/verify_bib.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/make_figures.py",
+    "studies/2026-12-ai-deskilling-error-transfer/src/build_package.py",
+    "studies/2026-12-ai-deskilling-error-transfer/tests/test_deskilling.py",
+    "studies/2026-12-ai-deskilling-error-transfer/tests/test_skeleton.py",
+    "studies/2026-12-ai-deskilling-error-transfer/results/deskilling_results.json",
+    "studies/2026-12-ai-deskilling-error-transfer/results/theory_verification.json",
+    "studies/2026-12-ai-deskilling-error-transfer/results/bib_verification.json",
+    "studies/2026-12-ai-deskilling-error-transfer/results/macro_claims.json",
+    "studies/2026-12-ai-deskilling-error-transfer/ai_deskilling_package.zip",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_params.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p1_skill.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p2_transfer.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p3_blind.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p3_review.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p4_alloc.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p5_transient.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_p5_ceiling.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_verify.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/tables/tab_sim_summary.tex",
+    "studies/2026-12-ai-deskilling-error-transfer/figures/fig1_skill.png",
+    "studies/2026-12-ai-deskilling-error-transfer/figures/fig2_transfer.png",
+    "studies/2026-12-ai-deskilling-error-transfer/figures/fig3_protocol.png",
+    "studies/2026-12-ai-deskilling-error-transfer/figures/fig4_allocation.png",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/figures/fig1_skill.png",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/figures/fig2_transfer.png",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/figures/fig3_protocol.png",
+    "studies/2026-12-ai-deskilling-error-transfer/paper/figures/fig4_allocation.png"
+   ],
+   "updated": "2026-12-22"
   }
  ]
 }

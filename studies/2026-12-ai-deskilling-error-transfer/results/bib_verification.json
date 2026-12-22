@@ -1,0 +1,591 @@
+{
+ "checked": "2026-12-22",
+ "entries": {
+  "shen2026skill": {
+   "id": "2601.20245",
+   "arxiv_id_full": "2601.20245v3",
+   "title": "How AI Impacts Skill Formation",
+   "authors": [
+    "Judy Hanwen Shen",
+    "Alex Tamkin"
+   ],
+   "published": "2026-01-28",
+   "source": "arxiv",
+   "bib_key": "shen2026skill",
+   "match": true
+  },
+  "chalkidis2026brainrot": {
+   "id": "2605.03512",
+   "arxiv_id_full": "2605.03512v1",
+   "title": "Brainrot: Deskilling and Addiction are Overlooked AI Risks",
+   "authors": [
+    "Ilias Chalkidis",
+    "Anders Søgaard"
+   ],
+   "published": "2026-05-05",
+   "source": "arxiv",
+   "bib_key": "chalkidis2026brainrot",
+   "match": true
+  },
+  "maier2026designing": {
+   "id": "2609.20143",
+   "arxiv_id_full": "2609.20143v1",
+   "title": "Designing Against Deskilling: Metacognitive Feedback Reduces Cognitive Offloading to LLM Assistants",
+   "authors": [
+    "Sebastian Maier",
+    "Kai Schwabe",
+    "Manuel Schneider",
+    "Stefan Feuerriegel"
+   ],
+   "published": "2026-09-17",
+   "source": "arxiv",
+   "bib_key": "maier2026designing",
+   "match": true
+  },
+  "choudhury2024deskilling": {
+   "id": "2403.14691",
+   "arxiv_id_full": "2403.14691v2",
+   "title": "Large Language Models and User Trust: Consequence of Self-Referential Learning Loop and the Deskilling of Healthcare Professionals",
+   "authors": [
+    "Avishek Choudhury",
+    "Zaria Chaudhry"
+   ],
+   "published": "2024-03-15",
+   "source": "arxiv",
+   "bib_key": "choudhury2024deskilling",
+   "match": true
+  },
+  "rajpal2026validating": {
+   "id": "2608.26089",
+   "arxiv_id_full": "2608.26089v1",
+   "title": "From Producing to Validating: How AI Is Deskilling Freelancers",
+   "authors": [
+    "Nakul Rajpal"
+   ],
+   "published": "2026-08-26",
+   "source": "arxiv",
+   "bib_key": "rajpal2026validating",
+   "match": true
+  },
+  "liu2026persistence": {
+   "id": "2604.04721",
+   "arxiv_id_full": "2604.04721v6",
+   "title": "AI Assistance Reduces Persistence and Hurts Independent Performance",
+   "authors": [
+    "Grace Liu",
+    "Brian Christian",
+    "Tsvetomira Dumbalska",
+    "Michiel A. Bakker",
+    "Rachit Dubey"
+   ],
+   "published": "2026-04-06",
+   "source": "arxiv",
+   "bib_key": "liu2026persistence",
+   "match": true
+  },
+  "dejong2026open": {
+   "id": "2609.27726",
+   "arxiv_id_full": "2609.27726v1",
+   "title": "Open Questions Towards Skill-Sustaining Reliance in Reflective AI Engagement",
+   "authors": [
+    "Sander de Jong"
+   ],
+   "published": "2026-09-23",
+   "source": "arxiv",
+   "bib_key": "dejong2026open",
+   "match": true
+  },
+  "zhang2025comprehension": {
+   "id": "2512.08942",
+   "arxiv_id_full": "2512.08942v1",
+   "title": "Beyond Technical Debt: How AI-Assisted Development Creates Comprehension Debt in Resource-Constrained Indie Teams",
+   "authors": [
+    "Yujie Zhang"
+   ],
+   "published": "2025-10-30",
+   "source": "arxiv",
+   "bib_key": "zhang2025comprehension",
+   "match": true
+  },
+  "catalan2026reading": {
+   "id": "2603.14225",
+   "arxiv_id_full": "2603.14225v2",
+   "title": "\"I'm Not Reading All of That\": Understanding Software Engineers' Level of Cognitive Engagement with Agentic Coding Assistants",
+   "authors": [
+    "Carlos Rafael Catalan",
+    "Lheane Marie Dizon",
+    "Patricia Nicole Monderin",
+    "Emily Kuang"
+   ],
+   "published": "2026-03-15",
+   "source": "arxiv",
+   "bib_key": "catalan2026reading",
+   "match": true
+  },
+  "rosbach2024automation": {
+   "id": "2411.00998",
+   "arxiv_id_full": "2411.00998v1",
+   "title": "Automation Bias in AI-Assisted Medical Decision-Making under Time Pressure in Computational Pathology",
+   "authors": [
+    "Emely Rosbach",
+    "Jonathan Ganz",
+    "Jonas Ammeling",
+    "Andreas Riener",
+    "Marc Aubreville"
+   ],
+   "published": "2024-11-01",
+   "source": "arxiv",
+   "bib_key": "rosbach2024automation",
+   "match": true
+  },
+  "rosbach2026stuck": {
+   "id": "2603.11821",
+   "arxiv_id_full": "2603.11821v3",
+   "title": "Stuck on Suggestions: Automation Bias, the Anchoring Effect, and the Factors That Shape Them in Computational Pathology",
+   "authors": [
+    "Emely Rosbach",
+    "Jonas Ammeling",
+    "Jonathan Ganz",
+    "Christof Albert Bertram",
+    "Thomas Conrad",
+    "Andreas Riener",
+    "Marc Aubreville"
+   ],
+   "published": "2026-03-12",
+   "source": "arxiv",
+   "bib_key": "rosbach2026stuck",
+   "match": true
+  },
+  "horowitz2023bending": {
+   "id": "2306.16507",
+   "arxiv_id_full": "2306.16507v1",
+   "title": "Bending the Automation Bias Curve: A Study of Human and AI-based Decision Making in National Security Contexts",
+   "authors": [
+    "Michael C. Horowitz",
+    "Lauren Kahn"
+   ],
+   "published": "2023-06-28",
+   "source": "arxiv",
+   "bib_key": "horowitz2023bending",
+   "match": true
+  },
+  "schemmer2023learning": {
+   "id": "2310.02108",
+   "arxiv_id_full": "2310.02108v1",
+   "title": "Towards Effective Human-AI Decision-Making: The Role of Human Learning in Appropriate Reliance on AI Advice",
+   "authors": [
+    "Max Schemmer",
+    "Andrea Bartos",
+    "Philipp Spitzer",
+    "Patrick Hemmer",
+    "Niklas Kühl",
+    "Jonas Liebschner",
+    "Gerhard Satzger"
+   ],
+   "published": "2023-10-03",
+   "source": "arxiv",
+   "bib_key": "schemmer2023learning",
+   "match": true
+  },
+  "he2023knowing": {
+   "id": "2301.11333",
+   "arxiv_id_full": "2301.11333v1",
+   "title": "Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems",
+   "authors": [
+    "Gaole He",
+    "Lucie Kuiper",
+    "Ujwal Gadiraju"
+   ],
+   "published": "2023-01-25",
+   "source": "arxiv",
+   "bib_key": "he2023knowing",
+   "match": true
+  },
+  "he2024toerr": {
+   "id": "2409.14377",
+   "arxiv_id_full": "2409.14377v1",
+   "title": "To Err Is AI! Debugging as an Intervention to Facilitate Appropriate Reliance on AI Systems",
+   "authors": [
+    "Gaole He",
+    "Abri Bharos",
+    "Ujwal Gadiraju"
+   ],
+   "published": "2024-09-22",
+   "source": "arxiv",
+   "bib_key": "he2024toerr",
+   "match": true
+  },
+  "cao2024designing": {
+   "id": "2401.05612",
+   "arxiv_id_full": "2401.05612v2",
+   "title": "Designing for Appropriate Reliance: The Roles of AI Uncertainty Presentation, Initial User Decision, and User Demographics in AI-Assisted Decision-Making",
+   "authors": [
+    "Shiye Cao",
+    "Anqi Liu",
+    "Chien-Ming Huang"
+   ],
+   "published": "2024-01-11",
+   "source": "arxiv",
+   "bib_key": "cao2024designing",
+   "match": true
+  },
+  "raees2026trust": {
+   "id": "2604.23896",
+   "arxiv_id_full": "2604.23896v1",
+   "title": "From Trust to Appropriate Reliance: Measurement Constructs in Human-AI Decision-Making",
+   "authors": [
+    "Muhammad Raees",
+    "Konstantinos Papangelis"
+   ],
+   "published": "2026-04-26",
+   "source": "arxiv",
+   "bib_key": "raees2026trust",
+   "match": true
+  },
+  "jain2025complementarity": {
+   "id": "2510.26518",
+   "arxiv_id_full": "2510.26518v2",
+   "title": "Human-AI Complementarity: A Goal for Amplified Oversight",
+   "authors": [
+    "Rishub Jain",
+    "Sophie Bridgers",
+    "Lili Janzer",
+    "Rory Greig",
+    "Tian Huey Teh",
+    "Vladimir Mikulik"
+   ],
+   "published": "2025-10-30",
+   "source": "arxiv",
+   "bib_key": "jain2025complementarity",
+   "match": true
+  },
+  "guo2026teams": {
+   "id": "2605.08710",
+   "arxiv_id_full": "2605.08710v1",
+   "title": "When Can Human-AI Teams Outperform Individuals? Tight Bounds with Impossibility Guarantees",
+   "authors": [
+    "Dongxin Guo",
+    "Jikun Wu",
+    "Siu-Ming Yiu"
+   ],
+   "published": "2026-05-09",
+   "source": "arxiv",
+   "bib_key": "guo2026teams",
+   "match": true
+  },
+  "ditz2025secure": {
+   "id": "2509.12290",
+   "arxiv_id_full": "2509.12290v3",
+   "title": "Secure human oversight of AI: Threat modeling in a socio-technical context",
+   "authors": [
+    "Jonas C. Ditz",
+    "Veronika Lazar",
+    "Elmar Lichtmeß",
+    "Carola Plesch",
+    "Matthias Heck",
+    "Kevin Baum",
+    "Markus Langer"
+   ],
+   "published": "2025-09-15",
+   "source": "arxiv",
+   "bib_key": "ditz2025secure",
+   "match": true
+  },
+  "gaube2026keeping": {
+   "id": "2605.16278",
+   "arxiv_id_full": "2605.16278v1",
+   "title": "Keeping an Eye on AI: A Framework for Effective Human Oversight of AI Systems",
+   "authors": [
+    "Susanne Gaube",
+    "Markus Langer",
+    "Tim Miller",
+    "Kevin Baum",
+    "Raimund Dachselt",
+    "Anna Maria Feit",
+    "Ujwal Gadiraju",
+    "Harmanpreet Kaur",
+    "Mark T. Keane",
+    "Richard Landers",
+    "Johann Laux",
+    "Q. Vera Liao",
+    "Brian Lim",
+    "Linda Onnasch",
+    "Tim Schrills",
+    "Liz Sonenberg",
+    "Chenhao Tan",
+    "Nava Tintarev",
+    "Ziang Xiao",
+    "Hanwei Zhang"
+   ],
+   "published": "2026-04-09",
+   "source": "arxiv",
+   "bib_key": "gaube2026keeping",
+   "match": true
+  },
+  "ye2026coding": {
+   "id": "2606.05647",
+   "arxiv_id_full": "2606.05647v3",
+   "title": "Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?",
+   "authors": [
+    "Jingheng Ye",
+    "Huiqi Zou",
+    "Simon Yu",
+    "Weiyan Shi"
+   ],
+   "published": "2026-06-04",
+   "source": "arxiv",
+   "bib_key": "ye2026coding",
+   "match": true
+  },
+  "shi2026visibility": {
+   "id": "2602.11412",
+   "arxiv_id_full": "2602.11412v1",
+   "title": "When Visibility Outpaces Verification: Delayed Verification and Narrative Lock-in in Agentic AI Discourse",
+   "authors": [
+    "Hanjing Shi",
+    "Dominic DiFranzo"
+   ],
+   "published": "2026-02-11",
+   "source": "arxiv",
+   "bib_key": "shi2026visibility",
+   "match": true
+  },
+  "gitau2026right": {
+   "id": "2605.11963",
+   "arxiv_id_full": "2605.11963v1",
+   "title": "What Does It Mean for a Medical AI System to Be Right?",
+   "authors": [
+    "Antony Gitau"
+   ],
+   "published": "2026-05-12",
+   "source": "arxiv",
+   "bib_key": "gitau2026right",
+   "match": true
+  },
+  "aranguiz2026doctor": {
+   "id": "2602.18460",
+   "arxiv_id_full": "2602.18460v1",
+   "title": "The Doctor Will (Still) See You Now: On the Structural Limits of Agentic AI in Healthcare",
+   "authors": [
+    "Gabriela Aránguiz Dias",
+    "Kiana Jafari",
+    "Allie Griffith",
+    "Carolina Aránguiz Dias",
+    "Grace Ra Kim",
+    "Lana Saadeddin",
+    "Mykel J. Kochenderfer"
+   ],
+   "published": "2026-02-06",
+   "source": "arxiv",
+   "bib_key": "aranguiz2026doctor",
+   "match": true
+  },
+  "yang2024ensuring": {
+   "id": "2411.14487",
+   "arxiv_id_full": "2411.14487v1",
+   "title": "Ensuring Safety and Trust: Analyzing the Risks of Large Language Models in Medicine",
+   "authors": [
+    "Yifan Yang",
+    "Qiao Jin",
+    "Robert Leaman",
+    "Xiaoyu Liu",
+    "Guangzhi Xiong",
+    "Maame Sarfo-Gyamfi",
+    "Changlin Gong",
+    "Santiago Ferrière-Steinert",
+    "W. John Wilbur",
+    "Xiaojun Li",
+    "Jiaxin Yuan",
+    "Bang An",
+    "Kelvin S. Castro",
+    "Francisco Erramuspe Álvarez",
+    "Matías Stockle",
+    "Aidong Zhang",
+    "Furong Huang",
+    "Zhiyong Lu"
+   ],
+   "published": "2024-11-20",
+   "source": "arxiv",
+   "bib_key": "yang2024ensuring",
+   "match": true
+  },
+  "tsim2026teammate": {
+   "id": "2608.28373",
+   "arxiv_id_full": "2608.28373v1",
+   "title": "AI as Teammate: Rethinking Task Distribution in Medical Training",
+   "authors": [
+    "Fendi Tsim",
+    "Alina Gutoreva",
+    "Anthony Weiss",
+    "Nicole Dubosh"
+   ],
+   "published": "2026-08-28",
+   "source": "arxiv",
+   "bib_key": "tsim2026teammate",
+   "match": true
+  },
+  "bainbridge1983ironies": {
+   "doi": "10.1016/0005-1098(83)90046-8",
+   "title": "Ironies of automation",
+   "authors": [
+    "Lisanne Bainbridge"
+   ],
+   "year": 1983,
+   "source": "crossref",
+   "container": "Automatica",
+   "bib_key": "bainbridge1983ironies",
+   "match": true
+  },
+  "parasuraman1997humans": {
+   "doi": "10.1518/001872097778543886",
+   "title": "Humans and Automation: Use, Misuse, Disuse, Abuse",
+   "authors": [
+    "Raja Parasuraman",
+    "Victor Riley"
+   ],
+   "year": 1997,
+   "source": "crossref",
+   "container": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+   "bib_key": "parasuraman1997humans",
+   "match": true
+  },
+  "parasuraman2010complacency": {
+   "doi": "10.1177/0018720810376055",
+   "title": "Complacency and Bias in Human Use of Automation: An Attentional Integration",
+   "authors": [
+    "Raja Parasuraman",
+    "Dietrich H. Manzey"
+   ],
+   "year": 2010,
+   "source": "crossref",
+   "container": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+   "bib_key": "parasuraman2010complacency",
+   "match": true
+  },
+  "skitka1999does": {
+   "doi": "10.1006/ijhc.1999.0252",
+   "title": "Does automation bias decision-making?",
+   "authors": [
+    "LINDA J. SKITKA",
+    "KATHLEEN L. MOSIER",
+    "MARK BURDICK"
+   ],
+   "year": 1999,
+   "source": "crossref",
+   "container": "International Journal of Human-Computer Studies",
+   "bib_key": "skitka1999does",
+   "match": true
+  },
+  "endsley1995outoftheloop": {
+   "doi": "10.1518/001872095779064555",
+   "title": "The Out-of-the-Loop Performance Problem and Level of Control in Automation",
+   "authors": [
+    "Mica R. Endsley",
+    "Esin O. Kiris"
+   ],
+   "year": 1995,
+   "source": "crossref",
+   "container": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+   "bib_key": "endsley1995outoftheloop",
+   "match": true
+  },
+  "arthur1998factors": {
+   "doi": "10.1207/s15327043hup1101_3",
+   "title": "Factors That Influence Skill Decay and Retention: A Quantitative Review and Analysis",
+   "authors": [
+    "Winfred Arthur Jr.",
+    "Winston Bennett Jr.",
+    "Pamela L. Stanush",
+    "Theresa L. McNelly"
+   ],
+   "year": 1998,
+   "source": "crossref",
+   "container": "Human Performance",
+   "bib_key": "arthur1998factors",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 33,
+ "n_matched": 33,
+ "n_arxiv": 27,
+ "n_doi": 6,
+ "n_cited": 33,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "aranguiz2026doctor",
+  "arthur1998factors",
+  "bainbridge1983ironies",
+  "cao2024designing",
+  "catalan2026reading",
+  "chalkidis2026brainrot",
+  "choudhury2024deskilling",
+  "dejong2026open",
+  "ditz2025secure",
+  "endsley1995outoftheloop",
+  "gaube2026keeping",
+  "gitau2026right",
+  "guo2026teams",
+  "he2023knowing",
+  "he2024toerr",
+  "horowitz2023bending",
+  "jain2025complementarity",
+  "liu2026persistence",
+  "maier2026designing",
+  "parasuraman1997humans",
+  "parasuraman2010complacency",
+  "raees2026trust",
+  "rajpal2026validating",
+  "rosbach2024automation",
+  "rosbach2026stuck",
+  "schemmer2023learning",
+  "shen2026skill",
+  "shi2026visibility",
+  "skitka1999does",
+  "tsim2026teammate",
+  "yang2024ensuring",
+  "ye2026coding",
+  "zhang2025comprehension"
+ ],
+ "bib_keys": [
+  "aranguiz2026doctor",
+  "arthur1998factors",
+  "bainbridge1983ironies",
+  "cao2024designing",
+  "catalan2026reading",
+  "chalkidis2026brainrot",
+  "choudhury2024deskilling",
+  "dejong2026open",
+  "ditz2025secure",
+  "endsley1995outoftheloop",
+  "gaube2026keeping",
+  "gitau2026right",
+  "guo2026teams",
+  "he2023knowing",
+  "he2024toerr",
+  "horowitz2023bending",
+  "jain2025complementarity",
+  "liu2026persistence",
+  "maier2026designing",
+  "parasuraman1997humans",
+  "parasuraman2010complacency",
+  "raees2026trust",
+  "rajpal2026validating",
+  "rosbach2024automation",
+  "rosbach2026stuck",
+  "schemmer2023learning",
+  "shen2026skill",
+  "shi2026visibility",
+  "skitka1999does",
+  "tsim2026teammate",
+  "yang2024ensuring",
+  "ye2026coding",
+  "zhang2025comprehension"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "2c58122b460fb01c1ed025cb87afe655adf3dbe70b144f8031a550aa93f943b8",
+  "main_tex_sha256": "e4f4c08a2262805aefe8962259034866ce4aa31607ed59e1b17a30bb9e48a47f"
+ }
+}

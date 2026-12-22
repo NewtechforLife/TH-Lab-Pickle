@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P5b safe reliance ceiling (environment B, $\DeskNSeeds$ seeds $\times$ \DeskMdec{} decisions): blind fraction $r$, reviews $k$, ceiling $\tau$, reliance ceiling $a_{\max}(r,k)$, implied skill $s(a_{\max}(1-r))$, error at the ceiling (theory and simulation) and whether the cap $a_{\max}=1$ binds. Maximum deviation $\DeskPfiveBDev$.}\label{tab:p5ceiling}
+\begin{tabular}{lcccccccc}
+\toprule
+Condition & $r$ & $k$ & $\tau$ & $a_{\max}$ & $s$ & err th. & err sim. & capped \\
+\midrule
+p5b\_r0\_k1 & 0.00 & 1 & 0.010 & 0.1158 & 0.8095 & 0.0100 & 0.01005 & no \\
+p5b\_r20\_k1 & 0.20 & 1 & 0.010 & 0.1447 & 0.8095 & 0.0100 & 0.01007 & no \\
+p5b\_r50\_k1 & 0.50 & 1 & 0.010 & 0.2316 & 0.8095 & 0.0100 & 0.01005 & no \\
+p5b\_r0\_k2 & 0.00 & 2 & 0.010 & 0.4530 & 0.4609 & 0.0100 & 0.00996 & no \\
+p5b\_r20\_k2 & 0.20 & 2 & 0.010 & 0.5662 & 0.4609 & 0.0100 & 0.00995 & no \\
+p5b\_r40\_k2 & 0.40 & 2 & 0.010 & 0.7550 & 0.4609 & 0.0100 & 0.00999 & no \\
+p5b\_r60\_k2 & 0.60 & 2 & 0.010 & 1.0000 & 0.5417 & 0.0081 & 0.00821 & yes \\
+p5b\_r20\_k3 & 0.20 & 3 & 0.010 & 0.6712 & 0.2952 & 0.0100 & 0.00981 & no \\
+p5b\_r20\_k4 & 0.20 & 4 & 0.010 & 0.7180 & 0.2002 & 0.0100 & 0.00990 & no \\
+p5b\_t02\_k2 & 0.20 & 2 & 0.020 & 0.7523 & 0.1193 & 0.0200 & 0.01989 & no \\
+p5b\_e05\_k2 & 0.20 & 2 & 0.010 & 0.3917 & 0.6468 & 0.0100 & 0.00997 & no \\
+p5b\_v1hi\_k2 & 0.20 & 2 & 0.010 & 0.6068 & 0.4033 & 0.0100 & 0.01000 & no \\
+\bottomrule
+\end{tabular}
+\end{table}

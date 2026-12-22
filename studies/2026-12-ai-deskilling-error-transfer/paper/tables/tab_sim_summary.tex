@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Simulation summary: \DeskNCond{} conditions $\times$ \DeskNSeeds{} seeds across two CPU environments, maximum absolute deviation of the simulated mean from the closed form by group. P2 human-alone deviation $\DeskPtwoHumanDev$; P4 relative deviation $\DeskPfourRelDev$; P5a crossing-round deviations $\DeskPfiveAHalfDev$ and $\DeskPfiveAReachDev$.}\label{tab:simsummary}
+\begin{tabular}{llcc}
+\toprule
+Group & Conditions & Metric & Max deviation \\
+\midrule
+P1 (skill) & \DeskNcondPone & max absolute skill deviation & \DeskPoneDev \\
+P2 (reversal) & \DeskNcondPtwo & max team-error deviation & \DeskPtwoDev \\
+P3a (blind fraction) & \DeskNcondPthreeA & max skill deviation & \DeskPthreeADev \\
+P3b (review ceiling) & \DeskNcondPthreeB & max error deviation & \DeskPthreeBDev \\
+P4 (allocation) & \DeskNcondPfour & max absolute harm deviation & \DeskPfourDev \\
+P5a (transient) & \DeskNcondPfiveA & max skill deviation & \DeskPfiveADev \\
+P5b (ceiling) & \DeskNcondPfiveB & max error deviation & \DeskPfiveBDev \\
+Total & \DeskNCond & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

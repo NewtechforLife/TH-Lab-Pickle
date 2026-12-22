@@ -2130,3 +2130,148 @@ the proof so the reader need not re-derive them.
   script, keep the pre-regeneration findings and the changed-file reason both in the
   report; add an isolated tamper test for the ordering (tamper once, and a single run
   must name the specific gate, not only a generic regeneration mismatch).
+
+### L-135 · A "constraint attained" deviation metric must be restricted to conditions where the instrument is active (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** The blind-fraction sweep (Proposition 3a) contains one no-intervention
+  condition whose floor $s_{\min}=0.50$ lies below the baseline skill $s^{\star}(0.40)=0.5417$,
+  so $r_{\min}=0$ and the attained skill is $0.5417$, not the floor. Taking the maximum of
+  $|s^{\star}(q)-s_{\min}|$ over all P3a conditions reported $0.0419$ as the "floor gap",
+  although on every condition with $r_{\min}>0$ the gap was $<10^{-12}$.
+- **Root cause.** A pooling metric mixed conditions where the protocol constraint binds
+  ($r_{\min}>0$, so $s^{\star}(q)=s_{\min}$ by construction) with a condition where the
+  constraint is slack ($r_{\min}=0$), so the reported number measured the slack of the
+  no-intervention case, not an error of the closed form.
+- **Defence rule.** Whenever a validation metric checks that a constraint or target is
+  attained, filter to the conditions where the instrument is active (the control is
+  interior, $0<r<1$, a tier is active, the cap is not bound), state the filter next to
+  the metric, and report the slack of inactive conditions as a separate quantity (an
+  upper bound, not a deviation). Add a unit test that recomputes the bound gap only over
+  the active conditions.
+
+### L-136 · A positional argument list that shifts into an optional parameter yields a plausible finite number (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** In the derived macro helper the call `team_error(a, e, q0, v0, v1, lam, d, gam)`
+  passed one argument too many (the human-alone error $q_0$ is not a parameter of
+  `team_error`); Python mapped `q0` onto `v0`, shifted every following value by one
+  position and put `gam` onto the optional `k`, so it silently returned $0.0398$ instead
+  of $0.0208$ — a finite, in-range number. Nothing failed: the helper has no type error
+  for floats, the number audit only checks that the macro equals what the helper
+  returned, and the macro happened to be unused at the time.
+- **Root cause.** Long positional call lists of same-typed floats give no error when the
+  arity is off by one if the last parameter has a default; a wrong number then looks
+  exactly like a right one.
+- **Defence rule.** Call multi-parameter theory helpers with keyword arguments (or with
+  the dataclass parameters unpacked from one source), and add a unit test that checks at
+  least one hand-computed value of every derived narrative quantity that is not consumed
+  by the verified proposition groups. A default argument on a numeric theory function is
+  a silent sink for misplaced positional arguments; make `k` keyword-only or verify the
+  call sites with a grep/test.
+
+### L-137 · Direction words in prose ("more accurate") must be checked against the polarity of the parameter they name, not only the macro value (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** The manuscript's introduction, mechanism section and conclusion said "raising
+  the AI accuracy to $e=0.04$" and "the more accurate the assistant is, the lower the
+  reliance at which this happens", while $e$ is the AI error rate: raising $e$ to 0.04 or
+  0.05 is *less* accurate and lowers $a_{\rm rev}$ (0.3778, 0.2432) from 0.52; lowering
+  $e$ to 0.025 raises it to 0.5942. The abstract, Proposition 2(iv) and the study's own
+  finite-difference verifier all had the right sign ($\partial a_{\rm rev}/\partial e<0$),
+  and every numeric macro matched its claim, so the number audit passed while the paper
+  contradicted itself.
+- **Root cause.** One parameter was named two opposite ways ("accuracy" and "error rate
+  $e$"), and the direction word was written from the story instead of from the sign of the
+  derivative. A value audit checks that a macro equals its number; it cannot see whether
+  "more" or "higher" points the wrong way, and no step compared the narrative sections
+  against the proposition's comparative statics.
+- **Defence rule.** State each parameter once with its polarity ("$e$ is the error rate;
+  higher $e$ = less accurate") next to every comparative statement and use only that word.
+  Keep a direction-consistency checklist entry that pairs each "more/less X" or
+  "raising/lowering X" phrase with the sign of $\partial(\text{quantity})/\partial X$ from
+  the verified proposition, and cross-check abstract, introduction, mechanism section,
+  conclusion and plain-language summary against the proposition text. When a narrative
+  mechanism needs a behavioural assumption outside the model (e.g. reliance responds to
+  accuracy, $a'(e)<0$), label it as an assumption instead of writing it as a result.
+
+### L-138 · A feasibility bound over the whole state space is not an implementability bound over the reachable domain (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** Proposition 5(iii) stated the reliance ceiling $a_{\max}(r,k)$ exists for
+  $\tau\ge e(1-v_1)^k$, the condition that some skill $s\le1$ can meet the error ceiling.
+  But $q_{\rm safe}=q_{\max}(s_{\rm req}(k))$ is defined only when $s_{\rm req}(k)\le s_0=0.875$,
+  i.e. $\tau\ge e(1-v(s_0))^k=0.008625$ at the baseline; at $e=0.03$, $k=1$, $\tau=0.0073125$
+  the printed condition held ($0.006\le\tau$) yet $s_{\rm req}=0.9375>s_0$ and $a_{\max}$ was
+  undefined. The code and its both-sides test already used the $s_0$ boundary; only the
+  proposition statement copied the weaker bound.
+- **Root cause.** A domain restriction from the definition ($s_{\min}\le s_0$ in
+  Proposition 3(i)) was dropped when the quantity was reused in another proposition, and
+  the interval between the weaker and stronger bounds was never tested with a pinned
+  counterexample.
+- **Defence rule.** Write the domain condition in the definition sentence and repeat it in
+  every proposition that uses the quantity ("defined iff $\tau\ge e(1-v(s_0))^k$", which is
+  stronger than the feasibility bound). Whenever two thresholds exist for the same
+  object, add a regression point strictly between them that must return the undefined
+  branch, and cross-check that the proposition's printed condition equals the code's guard.
+
+### L-139 · Intermediate expressions printed in an appendix proof are not covered by a gate that checks only the final proposition formula (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** The appendix proof of Proposition 2 printed
+  $\partial K/\partial v_1=[q_0/e-1+v_0]/(v_1-v_0)^2>0$ "because $q_0/e>1-v_0$". The
+  derivative is actually $(1-v_0-q_0/e)/(v_1-v_0)^2$, which is positive in the threshold
+  regime for the opposite reason ($e>e_{\rm low}$ implies $q_0/e<1-v_0$); the printed
+  expression was its negative ($-0.476190$ against the finite difference $+0.476190$ at the
+  baseline). The verifier checked signs of the composed threshold $a_{\rm rev}$ only, so
+  3,799 checks passed with a false line in the proof.
+- **Root cause.** Appendix prose was treated as explanation rather than as claims: inline
+  derivatives and "because" inequalities were never enumerated for numerical checking.
+  This is the inequality-justification counterpart of L-120 (false intermediate identity).
+- **Defence rule.** Enumerate every inline derivative and sign claim in the appendix and
+  run the same central finite-difference check on the intermediate quantity $K$ itself,
+  including the direction of the stated justification (verify the inequality at the same
+  sample points). Add a witness-value regression so the printed expression cannot silently
+  flip sign again, and keep the proof's partial list identical to the verifier's parameter
+  list.
+
+### L-140 · A "byte-identical package" claim holds only if packaging is the last mutating step and a gate re-compares the archive entries to the folder afterwards (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** In the 140-entry package ZIP every entry matched the folder byte for byte
+  except `paper/main.pdf`, whose metadata timestamp differed by five minutes because the
+  PDF was recompiled after the ZIP was built (same 18 pages and text). README, the
+  Declarations paragraph and the audit checklist all claimed the ZIP was byte-identical
+  to the folder.
+- **Root cause.** The build script verified entries at its own run time, but nothing
+  re-verified the archive after the later recompile; the ordering of steps was manual and
+  the documentation claim was trust-based.
+- **Defence rule.** Make archive building the final write step of the release pipeline,
+  and have the read-only audit gate (not only the builder) reopen the ZIP and compare every
+  included entry to the on-disk file. If any packaged artefact is regenerated after
+  packaging, rebuild the archive and re-run the comparison; record the PDF and ZIP hashes
+  in the report instead of asserting equality in prose.
+
+### L-141 · Strict monotonicity, cap equality and domain hypotheses in a proposition must match the code's branch at the boundary (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** Several boundary claims were false only at a boundary: $r_{\rm req}(k)$ was
+  called "strictly decreasing in $k,\tau$" but is flat where it is clipped at 0 (e.g.
+  $s_{\rm req}(0.333)=0$); the cap was said to bind iff $r>1-q_{\rm safe}$ in the
+  proposition and $\ge$ in the appendix, and at equality $E_T(1-r)=\tau$ so "strictly
+  below $\tau$" failed; "no finite time reaches a floor below $s_{\rm start}$" contradicted
+  the zero-round answer; "for $a>a_c$ (or $\lambda\le d$) reaches zero in finite time"
+  failed at the single point $\lambda=d$, $a=0$; and the transient proposition omitted
+  $0<\rho_1=1-\lambda(1-a_1)<1$, without which the logarithm is undefined (e.g.
+  $\lambda=2$, $a_1=0.2$ gives $\rho_1=-0.6$).
+- **Root cause.** Statements were phrased on open interiors but quantified over closed
+  domains or clipped functions, and the comparison operator in the text was not kept
+  identical to the branch condition in the code.
+- **Defence rule.** State the quantifier and the domain of every sign claim explicitly
+  ("strict on the interior $0<r<1$; flat where clipped at 0 or 1"), write boundary
+  operators exactly as the code tests them ($\ge$ for the cap, with the equality value
+  stated), and list every real-valued/logarithm hypothesis ($0<\rho<1$, $a>0$ for
+  $\partial s^{\star}/\partial\gamma<0$) in the proposition itself. Add the boundary point
+  (not only $\pm\varepsilon$ around it) to the both-sides check.
+
+### L-142 · A second in-place insertion into the same HTML block must recompute the block's offsets after the first insertion (ai-deskilling-error-transfer, 2026-12-22)
+- **Symptom.** `platform/publish_study.py` inserted both the paper-page footer `<li>` and
+  the PDF footer `<li>` from one stale `(foot_start, foot_end)` snapshot of the footer.
+  The first insertion shifted every later offset by its own length, so the PDF link landed
+  inside an existing `<li>` line of the hub footer and split it (seen at the Study 20 and
+  Study 21 releases; the HTML validator's tag-name checks still passed because the tag
+  text happened to remain balanced after the break).
+- **Root cause.** A position computed from `text[a:b]` was added to an absolute index and
+  applied to a string that had already been modified earlier in the same function; the
+  second write reused the pre-insertion slice.
+- **Defence rule.** Whenever a function performs more than one in-place insertion into the
+  same region, recompute the region's span (and its slice) after every write, or collect
+  all insertions and apply them from the end backwards. Add a regression test that runs the
+  whole multi-insertion plan and asserts every existing `<li>` line of the block is still a
+  complete line, not just that the new links exist.
