@@ -4229,6 +4229,119 @@
     "studies/2026-12-agent-payment-escrow/independent_verification_report.md"
    ],
    "updated": "2026-12-23"
+  },
+  {
+   "id": "S26",
+   "study_group": "2026-12-clinical-triage-fairness",
+   "title": "False-alarm fatigue, equity gaps and human-review thresholds in AI clinical triage",
+   "title_ko": "AI 임상 진단·트리아지 보조의 오경보 피로·형평성 격차와 인간 재검토 임계",
+   "folder": "studies/2026-12-clinical-triage-fairness/",
+   "landing_page": "studies/2026-12-clinical-triage-fairness/README.md",
+   "pdf": "studies/2026-12-clinical-triage-fairness/paper/main.pdf",
+   "package": "studies/2026-12-clinical-triage-fairness/clinical_triage_package.zip",
+   "question": "When AI diagnostic and triage tools alert under clinician fatigue, how do false-alarm fatigue and group differences in prevalence and signal separation create missed-case and equity gaps, and what alert thresholds, group-specific cuts, triage ladders, review budgets and separation levels make human re-review effective?",
+   "method": "Closed-form theory (Propositions 1-5: alert threshold with power ROC, fatigue capacity kappa_s, t_cap and programme collapse phi<NB; two-group equity gap from measurement noise Delta with kappa_V, group-specific optima, pooled threshold, FNR-equalising offset t_M-Delta with floor, participation break-even t_be,V; four-instrument risk-stratified triage ladder auto-pass/nurse/physician/work-up with exact envelope conditions max(r01,0)<min(r12,r13,1) (nurse) and max(r12,r02,0)<min(r23,1) (physician), ICER order rho1<rho2<rho3 as a sufficient condition only together with the outer-instrument conditions, switch risks r01,r12,r23 and skip conditions; KKT water-filling of a physician review budget across five patient classes with equal/volume-proportional/volume-first benchmarks and two relative measures on named bases; noisy re-review with capped linear ROC, largest admissible evidence spread delta_max(k), endogenous review time q*, collapse boundary h_col and overconfidence band), two CPU environments (PCG64 score draws for P1/P3/P4, MT19937 evidence draws for P2/P5), 108 conditions x 30 seeds with SEED_STRIDE=1000, 11 verification groups (3740 checks: 3316 independent-route checks + 424 definitional identities counted separately), 23 statement-level formula claims, 419 macros, 9 generated tables, 4 figures, 42 live-verified references (arXiv 18, DOI 24); AST-normalized code_sha256.",
+   "status": "measured",
+   "status_note": "1차 독립검증 7.0/10(조건부 보류, M1–M4·m1–m11) → 결함 15건 수정 → 별도 독립검증 에이전트의 Round 2 재감사 9.0/10(공개 가능, 치명 0·중대 0, 경미 R2-N1~R2-N3) → R2-N1~R2-N3 마감·전 문서 동기화. 마감본 3차 재감사·인간 동료심사·실제 임상 데이터·LLM 실험 미수행 (Round 1 independent verification 7.0/10 conditional hold, M1–M4 and m1–m11 fixed; Round 2 independent re-audit 9.0/10 publishable, 0 critical, 0 major, minor R2-N1..R2-N3 closed in the closing revision; third-round re-audit of the closing revision, human peer review, real clinical data and LLM experiments not run; all local gates pass — theory verification 3740 checks (424 definitional identities counted separately, 3316 independent-route checks) 0 failures, 108 conditions x 30 seeds merged JSON byte-identical on two forced re-runs, number audit 0 mismatches (419 macros), LaTeX 0 warnings, 62 tests)",
+   "key_numbers": [
+    {
+     "label": "P1 alert fatigue (baseline L=100, p=0.05, beta=0.5, c=6, kappa=0.12, phi=0.9)",
+     "value": "z=0.4386; t*=1.6484; C(t*)=3.9035; saving Lp-C(t*)=1.0965 (unconstrained NB; constrained NB at t_o is 1.0570); C(0)=5.70; kappa_s=0.1827; t_cap=2.0690 binds; t_o=2.0690; C(t_o)=3.9430; NB=1.0570>phi=0.9 survives (phi=1.10 collapses); TPR/FNR/FPR at t_o = 0.3554/0.6446/0.1263; p=0.02,0.10,0.20 -> t*=3.5431 (NB 0.1701 collapse), 0.1539, 0 (corner z=2.0833, t_o=t_cap=1.8971); L=50,200,300 -> 3.0346 (collapse), 0.2621, t_o=2.0690 (z=1.3158); c=3,12 -> 0.2621, 3.0346 (NB 0.5482 collapse); beta=0.3,0.7,0.85 -> 1.9071, 1.6257 (NB 0.4549), 1.9570 (NB 0.1414); kappa=0.05,0.25,0.60 -> t_o=2.9444 (cost 4.1529, NB 0.8471), 1.6484 (slack, NB 1.0965), 1.6484; beta statics sign of t*-1/beta; 22 conditions; max sim deviation 0.02686",
+     "grade": "A"
+    },
+    {
+     "label": "P2 two-group equity (baseline pi_V=0.2, pM=pV=0.06, beta=0.5, L=100, c=6, Delta=1.5)",
+     "value": "kappa_V=0.4724; t_M*=1.2625; t_V*=2.7625; group costs C_M=4.4043, C_V=5.6439 (weighted 4.6522); pooled t_bar*=1.4856 (pbar=0.0600, P_eff=0.0537, z_bar=0.4758); FNR_M=0.5242, FNR_V=0.7753, gap=0.2510 (0.5276 at t=0); common cost 4.7233, cost difference 0.0711; t_be,V=1.3762; NB_V at t_bar=0.0717 (at own optimum 1.5957) participates; FNR-equalising offset t_M*-Delta=-0.2375<0, floor t_V=max{0,t_M*-Delta}=0 binds, residual gap 0.0595; Delta=0.5,1,2,2.5 -> t_bar=1.3530,1.4265,1.5329,1.5705; gap 0.1125,0.1928,0.2937,0.3254; at Delta=2 t_be,V=1.8762 NB=-0.1921 collapse; at Delta=2.5 t_be,V=2.3762 NB=-0.3889, cost diff 0.1300; pM=0.10 -> t_bar=0.4810 NB=-1.2581; pV=0.03 -> t_V*=4.2117 t_be=2.8254 NB=-0.5325; piV=0.5 -> t_bar=1.8751; piV=0.1 -> t_bar=1.3710 NB=-0.0038 near-boundary collapse; beta=0.7 -> t_V*=4.4827 t_bar=1.4469 NB=-0.5645; L=200 -> only majority corner binds (tM=0), tV=1.3762 and t_bar=0.0993 are interior (zM=1.0638>1, zV=0.5025<1, z_bar=0.9516<1); 20 conditions; max sim deviation 0.01518",
+     "grade": "A"
+    },
+    {
+     "label": "P3 triage ladder (baseline L=200, cn=16, sn=0.6, cp=40, sp=0.9, cd=56)",
+     "value": "rho1=26.67, rho2=80.00, rho3=160.00 (ordered); r01=0.1333, r12=0.4000, r23=0.8000; all four instruments active; band shares 0.1333/0.2667/0.4000/0.2000; C_pop=43.7333; exact envelope conditions: nurse max(r01,0)<min(r12,r13,1) (r13=(cd-cn)/[(1-sn)L]; equivalently cn/sn<cp/sp, cd>rho1, r01<1), physician max(r12,r02,0)<min(r23,1) (r02=cp/(sp L); equivalently rho2<rho3, cp/sp<cd, max(r12,r02)<1); ICER order alone is not sufficient (counterexamples: nurse skipped at cd=20<rho1=26.67 with active [0,3]; physician skipped at cp=50, sp=0.9, cd=52 with r02=0.2778>r23=0.1, active [0,3]); r12 falls in L, cn, sp and rises in cp, sn; boundaries cp=24 (nurse enters) and cp=46 (physician skipped); cp=48 -> r12=0.5333>r23=0.4000 physician skipped, C_pop=44.9333; cp=30 -> r23=1.3 work-up unreachable, C_pop=37.30; L=100 -> r23=1.6, C_pop=33.2667; L=50 -> only auto-pass and nurse, C_pop=21.7333; L=600 -> r01=0.0444, r12=0.1333, r23=0.2667, work-up share 0.7333, C_pop=51.9111; cn=8,24 -> C_pop=40.80, 45.0667; sn=0.5,0.7 -> C_pop=44.72, 41.4857; cd=40 -> r23=0 work-up dominates, C_pop=35.3333; cd=80 -> r23=2.0, C_pop=44.1333; 22 conditions; max sim deviation 0.02373",
+     "grade": "A"
+    },
+    {
+     "label": "P4 review budget water-filling (baseline L=100, n=(1500,600,250,80,30), p=(0.001,0.005,0.025,0.04,0.055), v=(1,1,1.2,1.5,3.0), gamma=0.01, B=120)",
+     "value": "H=(150,300,750,480,495) total 2175; x=(1.50,3.00,7.50,4.80,4.95); leader class 3 (index 2) not the largest-volume class; ratio_leader_last=1.5152; e_leader/e_last=2.5290; 3 active classes; mu=3.7721 (closed form same); e=(0,0,68.73,24.10,27.18); residual 1581.63; prevented 593.37 (share 0.2728); R_eq=1710.92, R_prop=1909.37, R_prio=2070.18; lower residual harm than equal split 0.0756 (base R_eq), than priority 0.2360 (base R_prio), than proportional 0.1716 (base R_prop); extra prevented share of H_tot 0.0594 (= (R_eq-R_wf)/H_tot, base H_tot; 7.56% = (R_eq-R_wf)/R_eq, base R_eq) and 0.2246 vs priority; B=20 -> 1 active mu=6.1405 residual 2039.05 share 0.0625; B=42 -> 2 active; B=48 -> 3 active mu=4.7953; B=190 -> 4 active; B=470 -> 5 active mu=1.4879 residual 743.97 share 0.6579 red_vs_equal 0.1243; class 5 entry boundary B=41.5515; gamma=0.02 -> mu=5.2779 4 active share 0.4457; v=1 -> mu=2.6242, e5=0.00 (vs 27.18 equity-weighted), ratio 3.788, prevented 457.74 share 0.2934, red_vs_equal 0.1018; L=50,200 -> residual 790.82, 3163.27 (homogeneity); dR/dB=-mu; 23 conditions; max sim deviation 8.75921",
+     "grade": "A"
+    },
+    {
+     "label": "P5 noisy re-review (baseline p=0.05, L=100, W=25, k=1, delta=0.12, kappa=1, h=1, rho=0.5)",
+     "value": "delta_max(k)=0.1684; delta=0.12 effective, benefit B=1.1500, cost 3.8500 vs no review 5.00; delta=0.05 -> cost 2.1875 benefit 2.8125; delta=0.16 -> cost 4.8000 benefit 0.2000; delta=0.20 -> not effective; q*=3.1676, G*=0.8324, delta(q*)=0.0421; h_col=1.2737 (y2=18.6470; finite q*=ln(y2)/kappa=2.9257 at the boundary, distinct from the baseline q*=3.1676; logarithmic divergence as h->0); h=0.5 -> q*=3.8607 G*=2.5696; h=1.2 -> q*=2.9853 G*=0.2177; h=1.3 -> q*=2.9052 G*=-0.0768 collapse; kappa=0.5 -> h_col=0.6368 collapse; kappa=2 -> h_col=2.5473 q*=1.9304; p=0.02 -> delta_max=0.0408<delta; p=0.10 -> delta_max=0.4000 h_col=3.4932; L=200 -> delta_max=0.3789; W=15,40 -> delta_max=0.2807, 0.1053; k=0.5,2 -> delta_max=0.1895, 0.1263; rho=0.5 -> delta_max^b=0.0615 band 0.1069 (under-review); rho=0.8 -> 0.1250 band 0.0434; overclaim delta_c=0.10 < delta_max <= delta_t=0.25 -> TPR 0.4, cost 6.375, benefit -1.375; 21 conditions; max sim deviation 0.01015",
+     "grade": "A"
+    },
+    {
+     "label": "Verification and audit gates (local complete)",
+     "value": "verify_theory.py 11 groups, 3740 checks (424 definitional identities counted separately, 3316 independent-route checks), 0 failures, worst residual 1.556e-07, sha256 0371f865ba0f773b5650dabc7ff8d167542b4f7d81aa8167bf53c0e7baeada49 (two identical runs); merged JSON sha256 82841fbe00e1ace9c943e4e9ea6e693f0afb505ca3031f7f3e0f2cc75e9ddd72 (prefix 82841fbe; two forced runs byte identical; --check 0 provenance problems); code_sha256 b7559e74c0341da21bdeb57afdab5d41b82496e207ccf8fe825cef90679d5a09; 108 conditions = 22+20+22+23+21; 30 seeds, SEED_STRIDE=1000, SEED_BASE=2026122601, B_BOOT=2000, M=200000 per seed per env; 42 bibliography entries (arXiv 18, DOI 24) 42/42 matched live and cited; 419 macros, 9 tables, 4 figures, 23 formula claims; pytest 62 tests passed; tectonic 0 warnings; PDF 18 pages; check_numbers PASS 0 mismatches (incl. math-literal inventory, macro binding pin and document-number pins), G1-G4 0 findings; audit_repo --skip-tests AUDIT PASS; ZIP 156 files 100% byte identity; Round 1 independent verification (rule 5): 7.0/10 conditional hold, M1-M4 + m1-m11 fixed in audit_response.md; Round 2 independent re-audit: 9.0/10 publishable (0 critical, 0 major; minor R2-N1..R2-N3 closed in the closing revision); third-round re-audit of the closing revision, human peer review, real clinical data and LLM experiments not run",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "The models are deliberate reductions: a power ROC for the alert score (P1); a two-group model with a single noise shift Delta and common beta, L, c (P2); four linear-cost triage instruments under a uniform case mix (P3); five patient classes with exponential residual harm and a single review budget (P4); a capped linear ROC from uniform evidence and a single review time (P5).",
+    "Alert fatigue is modelled as a cost per false alert plus a capacity on the false-alert rate; override dynamics, learning and automation bias are not modelled.",
+    "All parameters are illustrative settings, not estimates of any real clinical system; the two CPU environments check the implementation, not the assumptions, and their agreement is not independent evidence about the assumptions.",
+    "This is a closing revision that has passed a first round (7.0/10, conditional hold; M1–M4 and m1–m11 fixed) and a second-round independent re-audit (9.0/10, publishable; 0 critical, 0 major; minor R2-N1, R2-N2, R2-N3 closed); a third-round re-audit of the closing revision, human peer review, real clinical/patient data and LLM-agent experiments have not been performed.",
+    "The study page is published at docs/papers/clinical-triage-fairness.html (18-page PDF and 156-entry package under docs/assets/); all parameters remain illustrative model values."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions P1-P5) proved in Appendix A and re-derived by 11 verification groups: 3740 checks (3316 independent-route checks + 424 definitional identities counted separately), 0 failures, worst residual 1.556e-07 (bounded numerical minimisation, bisection roots, central finite differences for every printed comparative-statics parameter, dual bisection, quadrature, exhaustive active-set enumeration, 60-digit mpmath cross-check; both-sides checks at eps=1e-6/1e-4/1e-2 of z=1, kappa=kappa_s, t=0 corner, phi<NB, t_M=Delta floor, t_be,V, Delta=0, rho1=rho2, rho2=rho3, exact envelope conditions max(r01,0)<min(r12,r13,1) and max(r12,r02,0)<min(r23,1) with outer-instrument boundaries cd=rho1 and cd=cp/sp and two counterexamples plus a deterministic 2000-ladder random cross-check, r01=1, r23=1, x_k=mu for every class, delta=delta_max, h=h_col continuity/divergence, alpha=delta ROC cap, delta_max^b and the overconfident escalation witness); two identical runs, record sha256 0371f865ba0f773b5650dabc7ff8d167542b4f7d81aa8167bf53c0e7baeada49",
+     "two CPU environments: 108 conditions (22 P1, 20 P2, 22 P3, 23 P4, 21 P5) x 30 seeds (environment A PCG64 for P1/P3/P4, environment B MT19937 for P2/P5; 200000 patients per seed, 2000 bootstrap resamples), max abs deviation 0.01015 (P5) to 8.75921 (P4)",
+     "deterministic merge: --force twice after the final code change, merged JSON byte-identical, sha256 82841fbe00e1ace9c943e4e9ea6e693f0afb505ca3031f7f3e0f2cc75e9ddd72 (prefix 82841fbe); --check 0 provenance problems; AST-normalized code_sha256 b7559e74c0341da21bdeb57afdab5d41b82496e207ccf8fe825cef90679d5a09",
+     "number audit PASS: 0 mismatches, 419 macros, 9 tables, 4 figures, 23 formula claims, 18-page PDF; static pre-gates G1-G4 0 findings; semantic pins (math-literal inventory 54 literals / 281 occurrences, full macro-to-source binding pin 419 = 318 cond + 45 derived + 47 param + 5 bib + 4 verif, README/Korean document-number pins incl. required tokens 0.1684 and 1.2737) 0 findings; 62 pytest tests passed (unit identities, boundaries, registry/seed windows incl. the P2 auxiliary stream, provenance, macro-to-table wiring, formula claims, pinned prose/inequality/status-sentence literals with mutation negative controls, P1(d)/P2(e)/P3(d)/P5(d) direction sentences parsed against finite differences, derived-only macros recomputed independently from results records, envelope-condition counterexamples, status-block slice test); tectonic compile 0 warnings; figures visually inspected",
+     "bibliography: 42 entries (arXiv 18, DOI 24) generated from primary arXiv/Crossref records, 42/42 matched live, 42 cited, 0 uncited (verify_bib PASS; record carries input hashes only and no hard-coded checked date)",
+     "package: clinical_triage_package.zip 156 files, entry bytes equal folder files, testzip() None; audit_repo.py --skip-tests AUDIT PASS (privacy/absolute-path scan 0 hits)",
+     "Round 1 third-party independent adversarial verification (rule 5): separate verification agent in an isolated copy, 7.0/10, conditional hold, 4 major (M1-M4) and 11 minor (m1-m11) defects plus 7 undetected reconciled-tamper layers; independent_verification_report.md (read-only); all fixed and recorded in audit_response.md",
+     "Round 2 independent re-audit (rule 5, separate independent verification agent that took no part in the fixes, isolated copies, 2026-12-23): 9.0/10, publishable — 0 critical, 0 major; all 4 Round 1 major defects (M1-M4) and m1-m10 confirmed resolved; 6 of 7 previously undetected reconciled tampers now detected; independent re-derivation of all 108 condition theory blocks (2,737 fields) 0 mismatches (max relative difference 9.8e-14); all gates re-run PASS (58 tests at re-audit stage, 3740 checks, live bib 42/42, Tectonic 18 pages, ZIP 156 files byte-identical, audit_repo AUDIT PASS). Minor items closed in the closing revision (audit_response.md section 6): R2-N1 direction sentences P1(d)/P2(e)/P5(d) parsed against finite differences, P3(b) equivalence brackets + abstract ICER order + abstract/limitations status sentences pinned, macro-source counts and pin-scope wording corrected to 318/45/47/5/4; R2-N2 theory.py docstrings unified (AST-normalized code_sha256 unchanged b7559e74..., 108 conditions not re-run); R2-N3 derived-only macros recomputed independently, document required tokens 0.1684/1.2737 added and substitution negative controls, remaining limits documented; README/README.ko P1 row L=300 marked t_o (observation); 62 tests; independent_verification_report.md (read-only, Round 2 appended)"
+    ],
+    "not_run": [
+     "third-round independent re-audit of this closing revision (rule 5) — not performed",
+     "human peer review",
+     "real clinical/emergency-department data or patient-level validation",
+     "LLM-agent triage experiments"
+    ],
+    "estimate": [
+     "empirical calibration of p, beta, L, c, kappa, Delta, W, k, h — none; all parameters are illustrative",
+     "no external effect estimate is reported"
+    ]
+   },
+   "open_gaps": [
+    "Dynamic alert-fatigue accumulation and clinician override learning are not modelled.",
+    "Multi-level (more than two) group equity with intersectional noise and prevalence heterogeneity is open.",
+    "Empirical calibration of prevalence, ROC shape, miss loss and false-alert burden from real triage data has not been done.",
+    "A field evaluation of group-specific thresholds under real clinical governance (monitoring, retraining, audit) is left for a follow-up."
+   ],
+   "artefacts": [
+    "studies/2026-12-clinical-triage-fairness/README.md",
+    "studies/2026-12-clinical-triage-fairness/README.ko.md",
+    "studies/2026-12-clinical-triage-fairness/manuscript_kr.md",
+    "studies/2026-12-clinical-triage-fairness/AUDIT_CHECKLIST.md",
+    "studies/2026-12-clinical-triage-fairness/paper/main.tex",
+    "studies/2026-12-clinical-triage-fairness/paper/main.pdf",
+    "studies/2026-12-clinical-triage-fairness/paper/refs.bib",
+    "studies/2026-12-clinical-triage-fairness/src/theory.py",
+    "studies/2026-12-clinical-triage-fairness/src/env_triage.py",
+    "studies/2026-12-clinical-triage-fairness/src/env_clinic.py",
+    "studies/2026-12-clinical-triage-fairness/src/experiments.py",
+    "studies/2026-12-clinical-triage-fairness/src/verify_theory.py",
+    "studies/2026-12-clinical-triage-fairness/src/verify_bib.py",
+    "studies/2026-12-clinical-triage-fairness/src/formula_claims.py",
+    "studies/2026-12-clinical-triage-fairness/src/build_tables.py",
+    "studies/2026-12-clinical-triage-fairness/src/make_figures.py",
+    "studies/2026-12-clinical-triage-fairness/src/check_numbers.py",
+    "studies/2026-12-clinical-triage-fairness/src/build_package.py",
+    "studies/2026-12-clinical-triage-fairness/src/code_hash.py",
+    "studies/2026-12-clinical-triage-fairness/tests/test_clinical_triage.py",
+    "studies/2026-12-clinical-triage-fairness/results/triage_results.json",
+    "studies/2026-12-clinical-triage-fairness/results/theory_verification.json",
+    "studies/2026-12-clinical-triage-fairness/results/bib_verification.json",
+    "studies/2026-12-clinical-triage-fairness/results/macro_claims.json",
+    "studies/2026-12-clinical-triage-fairness/clinical_triage_package.zip",
+    "studies/2026-12-clinical-triage-fairness/audit_response.md",
+    "studies/2026-12-clinical-triage-fairness/independent_verification_report.md",
+    "studies/2026-12-clinical-triage-fairness/tests/pins/macro_bindings.json",
+    "studies/2026-12-clinical-triage-fairness/tests/pins/math_literals.json"
+   ],
+   "updated": "2026-12-23"
   }
  ]
 }

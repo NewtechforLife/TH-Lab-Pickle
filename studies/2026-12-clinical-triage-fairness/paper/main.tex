@@ -1,0 +1,929 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf False-alarm fatigue, equity gaps and human-review thresholds in AI clinical triage\\[2pt]
+\large Closed-form thresholds for alerts, group-specific cuts, triage ladders, review budgets and noisy re-review}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI diagnostic and triage tools now flag patients in emergency departments and clinics,
+and their warnings can bury clinicians under false alarms while missing the patients
+who most need review. This study reduces the design question to five closed-form
+propositions and two CPU simulation environments. First, when a patient has a
+high-risk condition with prevalence $p$, the score follows a power ROC
+($\mathrm{TPR}=e^{-\beta t}$, $\mathrm{FPR}=e^{-t}$), a missed case costs $L$ and a
+false alert costs fatigue $c$, the expected cost $C(t)=Lp(1-e^{-\beta t})+c(1-p)e^{-t}$
+is minimised at $t^{\star}=\ClTauStar$ at the baseline ($z=\ClZed$, $t_o=\ClTauOpt$
+under a fatigue capacity $\kappa=\ClKapOne$); the cap $\kappa$ binds below
+$\kappa_s=\ClKapStar$, pushes the threshold up to $t_{\rm cap}$, and the alert
+programme collapses when its net benefit $\mathrm{NB}=\ClNB$ no longer covers its fixed
+cost $\phi=\ClPhiOne$. Second, across a majority and a vulnerable group whose case
+signal is shifted down by measurement noise $\Delta=\ClDeltaTwo$
+($\kappa_V=\ClKappaV$), a common threshold leaves the vulnerable group with an FNR gap
+of $\ClGapBar$ at the pooled optimum $\bar t^{\star}=\ClTBar$ (group-specific optima
+$t_M^{\star}=\ClTM$, $t_V^{\star}=\ClTV$); the social cost of one common threshold is
+$\ClCostDiff$, the FNR-equalising offset is $t_M-\Delta$ and the vulnerable group
+drops out below its break-even threshold $t_{{\rm be},V}=\ClTBeV$. Third, a
+risk-stratified ladder of auto-pass, AI alert with nurse review, physician review and
+direct work-up has switch risks $r_{01}=\ClROne$, $r_{12}=\ClRTwo$, $r_{23}=\ClRThree$
+and population cost $\ClPopCost$ when the incremental cost-effectiveness ratios
+$\rho_1<\rho_2<\rho_3$ are ordered and the outer instruments do not undercut a middle
+one; otherwise that middle instrument is not on the lower envelope and is skipped.
+Fourth, a limited physician review budget is allocated across five patient classes by
+KKT water-filling with water level $\mu=\ClMu$, residual harm $\ClResidual$ and
+prevented share $\ClPrevShare$, which is $\ClRedEq$ lower residual harm than an equal
+split (base: the equal-split residual) and raises prevented harm by
+$\ClGainEqBase$ of total baseline harm (base: total baseline harm). Fifth, noisy
+re-review is effective only when the evidence spread satisfies
+$\delta<\delta_{\max}=\ClDMax$; with endogenous review time the collapse boundary is
+$h_{\rm col}=\ClHCol$ (continuous, with $q^{\star}=\ClQStarCol$ finite there), and
+overconfidence shrinks the effective boundary to $\delta_{\max}^b=\ClDMaxBel$. Every
+statement is re-derived by $\ClVerifGroups$ verification groups
+($\ClVerifChecks$ checks: $\ClVerifIndependent$ independent-route checks and
+$\ClVerifIdentities$ definitional identities counted separately; $\ClVerifFail$
+failures, largest residual $\ClVerifWorst$) and cross-checked by two CPU environments
+($\ClNCond$ conditions $\times$ $\ClNSeeds$ seeds). All parameters are illustrative;
+a first round of third-party independent verification ($7.0/10$, conditional hold)
+listed four major and eleven minor defects, all of which were fixed, and a second-round
+independent re-audit scored the revised package $9.0/10$ (publishable; no critical or
+major defects); the three minor items of the re-audit (R2-N1 to R2-N3) are closed in
+this closing revision. No third-round re-audit of the closing revision, human peer
+review, real clinical data, language-model experiment or human subject was used.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+AI systems are being deployed across clinical care with striking gains in reading
+images, predicting risk and supporting diagnosis
+\citep{topol2019high,rajpurkar2022ai,singhal2023large}, yet the evaluation of the
+medical AI devices that reach the clinic remains thin \citep{wu2021how}. The place
+where an AI score meets a patient is a threshold: a patient above it is flagged,
+referred or reviewed, and a patient below it is passed on. Two failures meet at that
+threshold. Too many flags cause \emph{alert fatigue}: clinicians override, ignore or
+can no longer absorb the warnings, and the value of the alert system erodes
+\citep{ancker2017effects,murad2022distinct,vandersijs2006overriding}. Too few flags,
+or flags calibrated on the majority, cause \emph{missed cases}, and the misses fall
+disproportionately on under-served groups whose scores are noisier or whose
+prevalence differs \citep{obermeyer2019dissecting,seyyed2021underdiagnosis}.
+
+The clinical literature has documented each failure separately: alert override rates
+rise with workload and repeated alerts \citep{ancker2017effects,murad2022distinct},
+automation bias makes clinicians defer to wrong machine advice
+\citep{goddard2012automation,alonbarkat2022human,dratsch2023automation}, and
+algorithms trained on biased data under-diagnose under-served patients
+\citep{obermeyer2019dissecting,seyyed2021underdiagnosis,vyas2020hidden,sjoding2020racial}.
+What is missing is a small set of closed-form thresholds that a hospital, a vendor or
+a regulator can recompute with its own numbers: how low can an alert threshold go
+before fatigue dominates; when does a group-specific threshold close the gap; in which
+order should triage instruments be added as risk rises; how should a fixed physician
+review budget be split across patient classes; and how good must a noisy re-review
+be before it is worth doing at all?
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Alert-fatigue threshold and collapse (Proposition~\ref{prop:p1}).} A
+power-ROC score gives the optimal alert threshold $t^{\star}$, the interior cost and
+saving, the fatigue capacity $\kappa_s$ below which the threshold is pushed up to
+$t_{\rm cap}$, and the net-benefit boundary $\phi=\mathrm{NB}$ at which the alert
+programme is abandoned.
+\item \textbf{Two-group equity gap (Proposition~\ref{prop:p2}).} With measurement noise
+$\Delta$ on the vulnerable group's case signal, the FNR gap under a common threshold is
+$e^{-\beta t}(1-e^{-\beta\Delta})$, the FNR-equalising offset is $t_M-\Delta$ (floored
+at zero), group-specific optima are closed form, and the vulnerable group drops out
+below $t_{{\rm be},V}$.
+\item \textbf{Risk-stratified triage ladder (Proposition~\ref{prop:p3}).} Four
+instruments (auto-pass, nurse review, physician review, direct work-up) give closed-form
+switch risks $r_{01},r_{12},r_{23}$, incremental cost-effectiveness order conditions
+$\rho_1<\rho_2<\rho_3$, skip conditions and a population cost.
+\item \textbf{Physician review budget (Proposition~\ref{prop:p4}).} A KKT water-filling
+allocation across five classes with explicit benchmarks (equal split, volume-proportional
+and volume-first priority) and two relative measures on named bases.
+\item \textbf{Noisy re-review and overconfidence (Proposition~\ref{prop:p5}).} A capped
+linear ROC gives the largest admissible evidence spread $\delta_{\max}(k)$ (effective
+review requires $\delta<\delta_{\max}$, since smaller $\delta$ is better separation), the endogenous review time
+$q^{\star}$, the collapse boundary $h_{\rm col}$ with its continuity and divergence
+properties, and the under-review band caused by overconfidence.
+\end{itemize}
+
+\paragraph{Real-world value and impact.}
+Every threshold is written so that a clinical team, a triage vendor or a regulator can
+plug in its own prevalence, signal separation, miss loss and false-alert burden. A
+hospital can see whether its alert threshold is being pushed up by fatigue capacity and
+whether the programme still beats switching off. An equity team can see how much of
+the missed-case gap comes from noise rather than prevalence, and what a group-specific
+threshold would cost and save. A triage committee can check whether its nurse and
+physician review steps sit on the efficient ladder or are skipped by a dominated
+instrument. A physician review pool can allocate a fixed number of review minutes by
+water-filling and compare the result with equal or volume-first allocation on a
+clearly stated base. A quality board can see how good a noisy re-review must be before
+it is worth its delay, and how much overconfidence shrinks that region.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{AI in clinical triage and decision support.}
+Reviews of AI in health and medicine describe rapid progress and uneven evaluation
+\citep{topol2019high,rajpurkar2022ai,singhal2023large}, and an analysis of approved
+medical AI devices found that most were evaluated retrospectively on small samples
+\citep{wu2021how}. Recent work applies language models and selective classifiers to
+clinical triage: confidence- and reliability-aware selective triage
+\citep{qiang2026crs}, physician-benchmarked LLM triage recommendations
+\citep{gourabathina2026sense}, domain-adapted small models for triage
+\citep{aljohani2026domain}, and risk-calibrated learning to reduce fatal errors
+\citep{mohammadi2026risk}. This paper takes the triage score as given and studies the
+decision thresholds and human-review layers built around it.
+
+\paragraph{Alert fatigue and automation bias.}
+Alert fatigue has been measured against workload and repeated alerts
+\citep{ancker2017effects}, decomposed into distinct components in physicians'
+responses \citep{murad2022distinct}, and linked to the long history of overriding drug
+safety alerts \citep{vandersijs2006overriding}. Automation bias, the tendency to defer
+to machine advice, is documented across decision settings \citep{goddard2012automation},
+including public-sector decision making \citep{alonbarkat2022human}, mammography
+reading \citep{dratsch2023automation}, computational pathology under time pressure
+\citep{rosbach2024automation}, and alerts about anomalous model inputs
+\citep{radensky2022exploring}. Our alert-fatigue model places a fatigue cost and a
+fatigue capacity on the false-alert rate and derives the thresholds at which the
+threshold rises and the programme collapses.
+
+\paragraph{Equity and fairness in clinical algorithms.}
+Racial bias in a widely used health-management algorithm arose because the algorithm
+predicted cost rather than health need \citep{obermeyer2019dissecting}; chest X-ray
+AI under-diagnosed under-served populations \citep{seyyed2021underdiagnosis}; race
+corrections in clinical algorithms have been reconsidered \citep{vyas2020hidden}; and
+pulse oximetry misread oxygen saturation more often for Black patients
+\citep{sjoding2020racial}. Algorithmic-fairness work studies the incompatibility of
+calibration and error-rate parity \citep{kleinberg2016inherent,pleiss2017fairness},
+equalised odds \citep{hardt2016equality}, disparate impact \citep{chouldechova2017fair}
+and the cost of fairness in decision making \citep{corbettdavies2017algorithmic}.
+Translational reviews and assessments tailor these ideas to healthcare
+\citep{chen2021algorithm,liu2023towards,raza2023fairness,yuan2021assessing}. Our
+two-group model studies a specific mechanism: measurement noise that shifts the
+vulnerable group's case signal, which turns a common threshold into an FNR gap and
+makes the vulnerable group's screening benefit negative below a break-even threshold.
+
+\paragraph{Thresholds, ROC analysis, value of testing and deferral.}
+The ROC framework \citep{metz1978basic} and decision curve analysis
+\citep{vickers2006decision} are the classical tools for choosing thresholds; the
+threshold approach to clinical decision making \citep{pauker1980threshold} and the
+reject option in recognition \citep{chow1970optimum} are its decision-theoretic
+ancestors. Selective classification abstains on uncertain inputs
+\citep{geifman2017selective}, its evaluation has known pitfalls
+\citep{traub2024overcoming}, and learning-to-defer models route cases to an expert
+\citep{joshi2021learning,madras2017predict,mozannar2020consistent}. Triage as a
+clinical concept is reviewed by \citet{iserson2007triage}. Our triage ladder is the
+value-of-information threshold applied to four concrete instruments, and our noisy
+re-review is the capped linear ROC of selective deferral with a delay cost.
+
+\paragraph{Resource allocation.}
+Allocating a scarce review budget by KKT water-filling rests on convex optimisation
+\citep{boyd2004convex}; the ethics of allocating scarce medical resources and a
+framework for rationing critical-care beds are discussed by
+\citet{emanuel2020fair} and \citet{white2020framework}. Our water-filling rule gives a
+closed-form benchmark against which simple allocation rules can be compared.
+
+\section{Model and propositions}\label{sec:model}
+
+All five models share one story: an AI triage score reaches a patient, and a threshold
+decides whether the patient is flagged, passed on, or sent for human review. Table~\ref{tab:params}
+lists the baseline parameters; they are illustrative settings, not estimates of any
+real clinical system. Throughout, a star marks an optimum and a subscript $o$ a
+constrained optimum. Table~\ref{tab:keythresholds} collects the resulting baseline
+thresholds of the five propositions.
+
+\input{tables/tab_params}
+\input{tables/tab_key_thresholds}
+
+\subsection{Alert fatigue and the optimal alert threshold}\label{sec:p1}
+
+A patient has a high-risk condition with prior probability $p\in(0,1)$. The AI triage
+score $X\ge 0$ has survival function $P(X\ge t\mid\text{case})=e^{-\beta t}$ and
+$P(X\ge t\mid\text{non-case})=e^{-t}$, a power ROC with
+$\mathrm{TPR}(t)=e^{-\beta t}$, $\mathrm{FNR}(t)=1-e^{-\beta t}$ and
+$\mathrm{FPR}(t)=e^{-t}$; smaller $\beta\in(0,1)$ is better signal separation. The
+clinic alerts when $X\ge t$. A missed case costs $L$ and a false alert costs fatigue
+$c$ per alert, so the expected cost per patient is
+\begin{equation}\label{eq:alertcost}
+C(t)=Lp\big(1-e^{-\beta t}\big)+c(1-p)e^{-t}.
+\end{equation}
+
+\begin{proposition}[Alert threshold and fatigue collapse]\label{prop:p1}
+Write $z:=Lp\beta/[c(1-p)]$.
+\emph{(a)} $C$ is strictly convex on the interval where its derivative vanishes, and
+its minimiser is
+\begin{equation}\label{eq:p1tstar}
+t^{\star}=0\ \ (z\ge 1),\qquad t^{\star}=-\frac{\ln z}{1-\beta}\ \ (z<1),\qquad z=\frac{Lp\beta}{c(1-p)}.
+\end{equation}
+\emph{(b)} When $z<1$,
+\begin{equation}\label{eq:p1coststar}
+C(t^{\star})=Lp\big[1-(1-\beta)z^{\beta/(1-\beta)}\big],\qquad Lp-C(t^{\star})=Lp(1-\beta)z^{\beta/(1-\beta)}.
+\end{equation}
+\emph{(c)} Clinicians tolerate at most $\kappa$ false alerts per patient, so the
+threshold must satisfy $t\ge t_{\rm cap}$, and the constrained optimum is $t_o$.
+The capacity binds if and only if $\kappa<\kappa_s$, with
+\begin{equation}\label{eq:p1capacity}
+t_{\rm cap}=\max\{0,\ln((1-p)/\kappa)\},\qquad t_o=\max\{t^{\star},t_{\rm cap}\},\qquad \kappa_s=(1-p)e^{-t^{\star}},
+\end{equation}
+and in the binding regime ($\kappa<\kappa_s$) the net benefit over silence
+($t\to\infty$, cost $Lp$) is
+\begin{equation}\label{eq:p1nb}
+\mathrm{NB}(\kappa)=Lp\Big(\frac{\kappa}{1-p}\Big)^{\beta}-c\kappa.
+\end{equation}
+In the slack regime $\mathrm{NB}$ equals its value at $\kappa_s$. An alert programme
+with fixed operating cost $\phi$ survives if and only if $\phi<\mathrm{NB}(\kappa)$.
+\emph{(d)} In the interior regime $t^{\star}$ decreases in $p$ and $L$, increases in
+$c$, and its derivative in $\beta$ has the sign of $t^{\star}-1/\beta$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $L=\ClLone$, $p=\ClPone$, $\beta=\ClBetaOne$, $c=\ClCone$, $\kappa=\ClKapOne$ and
+$\phi=\ClPhiOne$ we have $z=\ClZed<1$, an unconstrained threshold
+$t^{\star}=\ClTauStar$ with cost $C(t^{\star})=\ClCostStar$ and saving
+$Lp-C(t^{\star})=\ClNBUncon$ over silence (against $C(0)=\ClCostZero$ when everyone is
+flagged), a true-positive rate $\ClTPRStar$, a false-negative rate $\ClFNRStar$ and a
+false-alert rate $\ClFPRStar$; at the constrained threshold the rates are
+$\ClTPROpt$, $\ClFNROpt$ and $\ClFPROpt$. The fatigue cap $\kappa=\ClKapOne$ lies below
+$\kappa_s=\ClKapStar$, so it binds: $t_{\rm cap}=\ClTauCap$ raises the threshold to
+$t_o=\ClTauOpt$, the cost rises to $\ClCostOpt$, and the net benefit in the binding
+form \eqref{eq:p1nb}, $\ClNBBind$, equals the direct net benefit $\ClNB$. With
+$\phi=\ClPhiOne$ the programme survives ($\ClNB>\phi$); at $\phi=1.10$ it no longer
+does ($\ClNB<1.10$) and the alert is switched off (the constrained threshold itself
+stays $t_o=\ClTauPhiOneOneZero$).
+
+\paragraph{Examples.}
+The threshold falls as prevalence or harm rises: at $p=0.02$ it is $\ClTauPtwo$
+(and then the net benefit $\ClNBPtwo$ no longer covers $\phi=\ClPhiOne$, so the
+programme collapses); at $p=0.10$ it is $\ClTauPten$; at $p=0.20$ we have
+$z=\ClZedPtwenty>1$ and the corner $t^{\star}=0$ (alert all), so the capacity
+threshold $t_{\rm cap}$ fixes the constrained optimum,
+$t_o=t_{\rm cap}=\ClTauPtwenty$. At $L=50$ the threshold is
+$\ClTauLfifty$ (net benefit $\ClNBLfifty<\phi$: collapse); at $L=200$ it is
+$\ClTauLtwohundred$; at $L=300$ $z=\ClZedLthreehundred>1$ and $t^{\star}=0$, so the
+constrained optimum is $t_{\rm cap}=\ClTauLthreehundred$. At $c=3$ the threshold is
+$\ClTauCthree$, at $c=12$ it is $\ClTauCtwelve$ with net benefit $\ClNBCtwelve$ (below
+$\phi$: collapse). Changing the separation: at $\beta=0.3$ the threshold is
+$\ClTauBetaZeroThree$, at $\beta=0.7$ it is $\ClTauBetaZeroSeven$ (net benefit
+$\ClNBBetaZeroSeven<\phi$), at $\beta=0.8$ it is $\ClTauBfast$, and at $\beta=0.85$
+it is $\ClTauBetaZeroEightFive$ (net benefit $0.1414<\phi$: collapse). A tighter
+capacity $\kappa=0.05$ gives $t_o=\ClTauKapZeroFive$, cost $\ClCostOptKapZeroFive$
+and binding net benefit $\ClNBBindKapZeroFive$ (below $\phi$: collapse); a looser
+$\kappa=0.25$ leaves the cap slack, $t_o=\ClTauKapZeroTwoFive$ and
+$\mathrm{NB}=\ClNBSlack$; at $\kappa=0.60$ the cap is also slack with
+$t_o=\ClTauKapZeroSix$. The mixed conditions give $t_o=\ClTauMixA$, $\ClTauMixB$ and
+$\ClTauMixC$, with net benefits $\ClNBMixA$ and $\ClNBMixC$ for the first and third.
+Table~\ref{tab:p1alert} lists all $\ClNcondPone$ conditions and
+Figure~\ref{fig:fatigue} plots the cost curves and the simulated check.
+
+\input{tables/tab_p1_alert}
+
+\subsection{Two-group equity gap and group-specific thresholds}\label{sec:p2}
+
+A majority group $M$ and a vulnerable group $V$ have population shares $\pi_M=1-\pi_V$
+and prevalences $p_M,p_V$. Both share the ROC shape $\beta$, the miss loss $L$ and
+the fatigue cost $c$. The vulnerable group's case signal is shifted down by
+measurement noise $\Delta\ge 0$: its sensitivity at threshold $t$ is
+$\kappa_V e^{-\beta t}$ with $\kappa_V=e^{-\beta\Delta}$ (and $\kappa_M=1$), while
+its false-alert rate is still $e^{-t}$. Under a threshold $t$ the group costs are
+\begin{equation}\label{eq:p2groupcost}
+C_g(t)=Lp_g\big(1-\kappa_g e^{-\beta t}\big)+c(1-p_g)e^{-t},\qquad \kappa_M=1,\ \ \kappa_V=e^{-\beta\Delta}.
+\end{equation}
+
+\begin{proposition}[Two-group gap and thresholds]\label{prop:p2}
+\emph{(a)} Under a common threshold the FNR gap is
+\begin{equation}\label{eq:p2gap}
+G(t)=\mathrm{FNR}_V(t)-\mathrm{FNR}_M(t)=e^{-\beta t}\big(1-e^{-\beta\Delta}\big).
+\end{equation}
+It falls in $t$, equals $1-\kappa_V$ at the alert-all corner $t=0$, and vanishes
+when $\Delta=0$.
+\emph{(b)} With $z_g:=Lp_g\beta\kappa_g/[c(1-p_g)]$, the group-specific optimal
+thresholds and their interior costs are
+\begin{equation}\label{eq:p2tgroup}
+t_g^{\star}=\max\Big\{0,-\frac{\ln z_g}{1-\beta}\Big\},\qquad z_g=\frac{Lp_g\beta\kappa_g}{c(1-p_g)},
+\end{equation}
+\begin{equation}\label{eq:p2coststar}
+C_g(t_g^{\star})=Lp_g\big[1-(1-\beta)\kappa_g z_g^{\beta/(1-\beta)}\big].
+\end{equation}
+The pooled common-threshold optimum uses the effective prevalence $P_{\rm eff}$ and
+population prevalence $\bar p=\pi_Mp_M+\pi_Vp_V$:
+\begin{equation}\label{eq:p2pooled}
+z_{\rm bar}=\frac{L\beta P_{\rm eff}}{c(1-\bar p)},\qquad P_{\rm eff}=\pi_M p_M+\pi_V p_V\kappa_V,\qquad \bar t^{\star}=\max\{0,-\ln z_{\rm bar}/(1-\beta)\}.
+\end{equation}
+The social cost of one common threshold is
+$\Delta C:=C_{\rm common}(\bar t^{\star})-[\pi_M C_M(t_M^{\star})+\pi_V C_V(t_V^{\star})]\ge 0$.
+\emph{(c)} Equalising FNR requires $t_V=t_M-\Delta$, subject to the floor
+$t_V\ge 0$; when $t_M<\Delta$ the gap cannot be closed and the residual gap is
+$e^{-\beta t_M}-e^{-\beta\Delta}$.
+\emph{(d)} The vulnerable group's net benefit of screening at threshold $t$ is
+\begin{equation}\label{eq:p2tbe}
+t_{{\rm be},V}=\max\Big\{0,\frac{\ln[c(1-p_V)/(Lp_V\kappa_V)]}{1-\beta}\Big\},\qquad NB_V(t)=Lp_V\kappa_V e^{-\beta t}-c(1-p_V)e^{-t}.
+\end{equation}
+It is negative for $t<t_{{\rm be},V}$ (participation collapse); in particular the
+vulnerable group drops out when $\bar t^{\star}<t_{{\rm be},V}$.
+\emph{(e)} $t_g^{\star}$ falls in $L$ and $p_g$, rises in $c$, and its derivative in
+$\beta$ has the sign of $t_g^{\star}-1/\beta$ for the majority and of
+$t_V^{\star}+\Delta-1/\beta$ for the vulnerable group; $t_V^{\star}$ and
+$t_{{\rm be},V}$ rise in $\Delta$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $\pi_V=\ClPiV$, $p_M=\ClPM$, $p_V=\ClPV$, $\beta=\ClBetaTwo$, $L=\ClLTwo$,
+$c=\ClCTwo$ and $\Delta=\ClDeltaTwo$ we have $\kappa_V=\ClKappaV$, $z_M=\ClZM$,
+$z_V=\ClZV$. The group-specific optima are $t_M^{\star}=\ClTM$ and
+$t_V^{\star}=\ClTV$, with costs $C_M=\ClCM$ and $C_V=\ClCV$ (sum
+$\ClSepCost$) and FNRs $\ClFNRSepM$ and $\ClFNRSepV$. The pooled optimum is
+$\bar t^{\star}=\ClTBar$ (with
+$\bar p=\ClPBar$, $P_{\rm eff}=\ClPEff$, $z_{\rm bar}=\ClZBar$ and false-alert rate
+$\ClFPRBar$), giving FNRs $\ClFNRMBar$ (majority) and $\ClFNRVBar$ (vulnerable), a gap
+$G(\bar t^{\star})=\ClGapBar$ (against $\ClGapZero$ at $t=0$), and a social cost of
+$\ClCommonCost$: the cost of a single threshold is $\ClCostDiff$ per patient. The
+break-even threshold is $t_{{\rm be},V}=\ClTBeV$, and at $\bar t^{\star}$ the
+vulnerable group's net benefit is $\ClNBVBar>0$ (at its own optimum $\ClNBVStar$), so
+it still participates. The FNR-equalising vulnerable threshold would be
+$t_M^{\star}-\Delta=\ClTMDiffDelta$, which is negative, so the floor
+$t_V=\max\{0,t_M^{\star}-\Delta\}=\ClTEqV$ binds: the gap cannot be closed, and the
+residual gap is $\ClResidGap$.
+
+\paragraph{Noise and participation collapse.}
+Raising noise to $\Delta=1$ gives $\bar t^{\star}=\ClTBarNoiseOne$ and gap
+$\ClGapNoiseOne$; at $\Delta=0.5$, $\bar t^{\star}=\ClTBarNoiseHalf$ and gap
+$\ClGapNoiseHalf$; at $\Delta=0$ the gap is $\ClGapNoiseZero$, the pooled threshold is
+$\ClTBarNoiseZero$ and the cost difference is $\ClCostDiffNoiseZero$. At $\Delta=2$
+the pooled threshold is $\ClTBarNoiseTwo$, below the break-even
+$t_{{\rm be},V}=\ClTBeVNoiseTwo$, so the vulnerable group's net benefit is
+$\ClNBVNoiseTwo<0$: participation collapses (gap $\ClGapNoiseTwo$, group-specific
+optimum $t_V^{\star}=\ClTVNoiseTwo$). At $\Delta=2.5$ ($\kappa_V=\ClKappaVTwoFive$)
+the pooled threshold is $\ClTBarNoiseTwoFive$ against $t_{{\rm be},V}=\ClTBeVNoiseTwoFive$,
+net benefit $\ClNBVNoiseTwoFive$, gap $\ClGapNoiseTwoFive$, group-specific optimum
+$\ClTVNoiseTwoFive$ and cost difference $\ClCostDiffNoiseTwoFive$. At $\beta=0.7$
+the noise bites harder: $t_V^{\star}=\ClTVBetaZeroSeven$,
+$t_{{\rm be},V}=\ClTBeVBetaZeroSeven$, $\bar t^{\star}=\ClTBarBetaZeroSeven$,
+$\ClNBVBetaZeroSeven<0$ and $\Delta C=\ClCostDiffBetaZeroSeven$. At $\beta=0.3$ the
+pooled threshold is $\ClTBarBetaZeroThree$.
+
+\paragraph{Prevalence, shares and mixes.}
+When the majority prevalence rises to $p_M=0.10$, $t_M^{\star}=\ClTMPrevMTen$,
+$\bar t^{\star}=\ClTBarPrevMTen$, the vulnerable net benefit is $\ClNBVPrevMTen<0$
+(collapse) and $\Delta C=\ClCostDiffPrevMTen$. When the vulnerable prevalence falls
+to $p_V=0.03$, $t_V^{\star}=\ClTVPrevVZeroThree$ against
+$t_{{\rm be},V}=\ClTBeVPrevVZeroThree$, $\bar t^{\star}$ stays below
+$t_{{\rm be},V}$ with net benefit $\ClNBVPrevVZeroThree<0$ and
+$\Delta C=\ClCostDiffPrevVZeroThree$. With $\pi_V=0.5$ the pooled threshold rises to
+$\ClTBarPiZeroFive$ ($\Delta C=\ClCostDiffPiZeroFive$); with $\pi_V=0.1$ it falls to
+$\ClTBarPiZeroOne$, just below $t_{{\rm be},V}=\ClTBeV$, so net benefit is
+$\ClNBVPiZeroOne<0$ — a near-boundary collapse. At $L=50$ the pooled threshold is
+$\ClTBarLfifty$ and $t_V^{\star}=\ClTVLfifty$; at $L=200$ only the majority corner
+binds ($t_M^{\star}=\ClTMLtwohundred$), while the vulnerable group and the pooled
+optimum are interior ($t_V^{\star}=\ClTVLtwohundred$ and
+$\bar t^{\star}=\ClTBarLtwohundred$). The mixed conditions give $\bar t^{\star}=\ClTBarMixA$,
+$t_M^{\star}=\ClTMMixA$, $t_V^{\star}=\ClTVMixA$, $\Delta C=\ClCostDiffMixA$, and for
+the second mix $\bar t^{\star}=\ClTBarMixB$, gap $\ClGapMixB$, net benefit
+$\ClNBVMixB<0$ and $\Delta C=\ClCostDiffMixB$. Table~\ref{tab:p2equity} lists all
+$\ClNcondPtwo$ conditions and Figure~\ref{fig:equity} plots the FNR curves and the
+simulated check.
+
+\input{tables/tab_p2_equity}
+
+\subsection{Risk-stratified triage ladder}\label{sec:p3}
+
+A patient's risk $r\in[0,1]$ (probability of the condition) is known. Four
+instruments are available: auto-pass ($0$), AI alert with nurse review ($1$),
+physician review ($2$) and direct diagnostic work-up ($3$), with costs
+\begin{equation}\label{eq:p3costs}
+C_i(r)=a_i+b_ir,\qquad (a_0,a_1,a_2,a_3)=(0,c_n,c_p,c_d),\qquad (s_0,s_1,s_2,s_3)=(0,s_n,s_p,1),\qquad b_i=(1-s_i)L.
+\end{equation}
+The cost-minimising instrument is the lower envelope of the four lines.
+
+\begin{proposition}[Triage ladder]\label{prop:p3}
+\emph{(a)} Define the incremental cost-effectiveness ratios and the adjacent switch
+risks
+\begin{equation}\label{eq:p3thr}
+\rho_1=\frac{c_n}{s_n},\quad \rho_2=\frac{c_p-c_n}{s_p-s_n},\quad \rho_3=\frac{c_d-c_p}{1-s_p},\quad r_{01}=\frac{c_n}{s_nL},\quad r_{12}=\frac{c_p-c_n}{(s_p-s_n)L},\quad r_{23}=\frac{c_d-c_p}{(1-s_p)L}.
+\end{equation}
+If $\rho_1<\rho_2<\rho_3$ the ladder is ordered: auto-pass for $r<r_{01}$,
+nurse review for $r_{01}<r<r_{12}$, physician review for $r_{12}<r<r_{23}$ and
+direct work-up for $r>r_{23}$.
+\emph{(b)} Because the slopes $Ls_i$ increase with $i$, the nurse instrument is on
+the lower envelope if and only if $\max\{r_{01},0\}<\min\{r_{12},r_{13},1\}$, where
+$r_{13}=(c_d-c_n)/[(1-s_n)L]$ (equivalently $c_n/s_n<c_p/s_p$, $c_d>\rho_1$ and
+$r_{01}<1$); the physician instrument if and only if
+$\max\{r_{12},r_{02},0\}<\min\{r_{23},1\}$, where $r_{02}=c_p/(s_pL)$ (equivalently
+$\rho_2<\rho_3$, $c_p/s_p<c_d$ and $\max\{r_{12},r_{02}\}<1$). Otherwise the instrument
+is not on the lower envelope and is skipped: the ICER order $\rho_1<\rho_2<\rho_3$
+alone is not sufficient, because an outer instrument can undercut a middle one. A
+threshold $r_{i,i+1}\ge 1$ means the next instrument is never reached on $[0,1]$.
+\emph{(c)} With a uniform case mix the band shares are the clipped threshold gaps and
+the population expected cost is
+\begin{equation}\label{eq:p3pop}
+C_{\rm pop}=\sum_k\Big[a_k(h_{k+1}-h_k)+\frac{b_k}{2}\big(h_{k+1}^2-h_k^2\big)\Big].
+\end{equation}
+\emph{(d)} $r_{01}$ falls in $L$ and $s_n$ and rises in $c_n$; $r_{12}$ falls in
+$L$, $c_n$ and $s_p$ and rises in $c_p$ and $s_n$; $r_{23}$ falls in $L$ and $c_p$ and
+rises in $s_p$ and $c_d$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $L=\ClLThree$, $c_n=\ClCN$, $s_n=\ClSN$, $c_p=\ClCP$, $s_p=\ClSP$ and
+$c_d=\ClCD$ the ratios are $\rho_1=\ClRhoOne$, $\rho_2=\ClRhoTwo$,
+$\rho_3=\ClRhoThree$ (ordered) and the switch risks are $r_{01}=\ClROne$,
+$r_{12}=\ClRTwo$, $r_{23}=\ClRThree$: all four instruments are active, with band
+shares $\ClShareZero$, $\ClShareOne$, $\ClShareTwo$ and $\ClShareThree$ and
+population cost $\ClPopCost$. The nurse instrument enters the envelope exactly when
+$c_p$ crosses $c_ns_p/s_n=\ClCpNurseBound$ and the physician instrument is skipped
+when $c_p$ crosses $\ClCpPhysBound$.
+
+\paragraph{Examples.}
+With $L=100$ the thresholds are $r_{01}=\ClROneLOneHundred$,
+$r_{12}=\ClRTwoLOneHundred$, $r_{23}=\ClRThreeLOneHundred>1$: the work-up is never
+reached and $C_{\rm pop}=\ClPopCostLOneHundred$. With $L=50$ only auto-pass and
+nurse review remain ($r_{01}=\ClROneLFifty$, $r_{12}=\ClRTwoLFifty$,
+$C_{\rm pop}=\ClPopCostLFifty$); with $L=600$ the whole ladder moves down
+($r_{01}=\ClROneLSixhundred$, $r_{12}=\ClRTwoLSixhundred$,
+$r_{23}=\ClRThreeLSixhundred$) and the work-up takes share
+$\ClShareThreeLSixhundred$ ($C_{\rm pop}=\ClPopCostLSixhundred$); at $L=400$,
+$C_{\rm pop}=\ClPopCostLFourhundred$. At $c_n=8$ the nurse step is cheap
+($r_{01}=\ClROneCnEight$, $r_{12}=\ClRTwoCnEight$,
+$C_{\rm pop}=\ClPopCostCnEight$); at $c_n=20$ with $s_n=0.65$,
+$r_{01}=\ClROneCnTwenty$, $r_{12}=\ClRTwoCnTwenty$,
+$C_{\rm pop}=\ClPopCostCnTwenty$; at $c_n=24$, $r_{01}=\ClROneCnTwentyfour$,
+$r_{12}=\ClRTwoCnTwentyfour$ and $C_{\rm pop}=\ClPopCostCnTwentyfour$. At
+$s_n=0.5$, $r_{01}=\ClROneSnFive$, $r_{12}=\ClRTwoSnFive$,
+$C_{\rm pop}=\ClPopCostSnFive$; at $s_n=0.7$, $r_{01}=\ClROneSnSeven$,
+$r_{12}=\ClRTwoSnSeven$, $C_{\rm pop}=\ClPopCostSnSeven$. At $c_p=30$,
+$r_{12}=\ClRTwoCpThirty$, $r_{23}=\ClRThreeCpThirty>1$ (work-up unreachable,
+$C_{\rm pop}=\ClPopCostCpThirty$); at $c_p=48$ the order flips: $r_{12}=\ClRTwoCpFortyeight$
+exceeds $r_{23}=\ClRThreeCpFortyeight$, the physician instrument is skipped, the
+band shares become $\ClShareOneCpFortyeight$ and $\ClShareTwoCpFortyeight$ for nurse
+and work-up, and $C_{\rm pop}=\ClPopCostCpFortyeight$. At $s_p=0.95$,
+$r_{12}=\ClRTwoSpNineFive$, $r_{23}=\ClRThreeSpNineFive>1$,
+$C_{\rm pop}=\ClPopCostSpNineFive$; at $s_p=0.80$, $r_{12}=\ClRTwoSpEight$ exceeds
+$r_{23}=\ClRThreeSpEight$ and the physician is skipped. At $c_d=40$ we have
+$r_{23}=\ClRThreeCdForty$ and $r_{12}=\ClRTwoCdForty$: the work-up dominates the physician
+($C_{\rm pop}=\ClPopCostCdForty$); at $c_d=80$, $r_{23}=\ClRThreeCdEighty>1$
+($C_{\rm pop}=\ClPopCostCdEighty$). The mixed conditions give
+$r_{23}=\ClRThreeMixA$ ($C_{\rm pop}=\ClPopCostMixA$); a full ladder with
+$r_{01}=\ClROneMixB$, $r_{12}=\ClRTwoMixB$, $r_{23}=\ClRThreeMixB$
+($C_{\rm pop}=\ClPopCostMixB$); and $r_{12}=\ClRTwoMixC$, $r_{23}=\ClRThreeMixC$
+($C_{\rm pop}=\ClPopCostMixC$). At $c_p=35$ with $s_p=0.85$,
+$r_{12}=\ClRTwoCpThirtyfive$, $r_{23}=\ClRThreeCpThirtyfive$,
+$C_{\rm pop}=\ClPopCostCpThirtyfive$. Table~\ref{tab:p3ladder} lists all
+$\ClNcondPthree$ conditions and Figure~\ref{fig:ladder} plots the ladder and the
+simulated check.
+
+\input{tables/tab_p3_ladder}
+
+\subsection{Limited physician review budget: KKT water-filling}\label{sec:p4}
+
+Five patient classes $i=1,\dots,5$ hold encounter volumes $n_i$, baseline miss
+probabilities $p_i$ and vulnerability weights $v_i$ (harm $Lv_i$ per missed case).
+Without review the expected harm is
+\begin{equation}\label{eq:p4harm}
+H_i=n_ip_iLv_i,\qquad x_i=\gamma H_i.
+\end{equation}
+Physician review effort $e_i\ge 0$ (minutes per encounter) lowers the residual harm
+to $H_ie^{-\gamma e_i}$, with budget $\sum_i e_i\le B$.
+
+\begin{proposition}[Water-filling review budget]\label{prop:p4}
+\emph{(a)} The KKT solution is
+\begin{equation}\label{eq:p4kkt}
+e_i^{\star}=\max\Big\{0,\frac{1}{\gamma}\ln\frac{x_i}{\mu}\Big\},\qquad \mathcal A=\{i:x_i>\mu\},\qquad \mu=\Big(\prod_{i\in\mathcal A}x_i\Big)^{1/|\mathcal A|}e^{-\gamma B/|\mathcal A|},
+\end{equation}
+with $\mu$ chosen so that $\sum_i e_i^{\star}=B$, and residual harm
+\begin{equation}\label{eq:p4res}
+R_{\rm wf}=\sum_{i\in\mathcal A}\frac{\mu}{\gamma}+\sum_{i\notin\mathcal A}H_i.
+\end{equation}
+\emph{(b)} Benchmarks: equal split $R_{\rm eq}=\sum_i H_ie^{-\gamma B/5}$;
+volume-proportional $R_{\rm prop}=\sum_i H_ie^{-\gamma Bn_i/\sum_j n_j}$;
+volume-first priority $R_{\rm prio}=H_{\rm top}e^{-\gamma B}+\sum_{i\ne\rm top}H_i$
+where top is the largest-volume class. Two relative measures are reported with
+different bases: the residual harm lower than the equal split,
+$(R_{\rm eq}-R_{\rm wf})/R_{\rm eq}$, and the extra prevented harm as a share of
+total baseline harm, $(R_{\rm eq}-R_{\rm wf})/H_{\rm tot}$; the water-filling rule
+attains the smallest residual harm among all allocations.
+\emph{(c)} The leader is the class with the largest $x_i$, and
+\texttt{ratio\_leader\_last}$=x_{\rm leader}/x_{\rm last}$ is computed from that
+identified index.
+\emph{(d)} $R_{\rm wf}$ is homogeneous of degree one in $L$, $\partial R_{\rm wf}/\partial B=-\mu$
+and $\partial(\text{prevented})/\partial B=\mu$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $L=\ClLFour$, $\gamma=\ClGamFour$ and $B=\ClBFour$ with
+\[
+n=(\ClNOne,\ClNTwo,\ClNThree,\ClNFour,\ClNFive),\qquad
+p=(\ClPFourOne,\ClPFourTwo,\ClPFourThree,\ClPFourFour,\ClPFourFive),\qquad
+v=(\ClVOne,\ClVTwo,\ClVThree,\ClVFour,\ClVFive),
+\]
+the class harms and water-filling indices are
+\[
+H=(\ClHarmOne,\ClHarmTwo,\ClHarmThree,\ClHarmFour,\ClHarmFive)\ \ (\text{total }\ClHTot),\qquad
+x=(\ClXOne,\ClXTwo,\ClXThree,\ClXFour,\ClXFive).
+\]
+The leader is class $\ClLeader$ (the third class, not the largest-volume class),
+with $x_{\rm leader}/x_{\rm last}=\ClRatioLeadLast$ and
+$e_{\rm leader}/e_{\rm last}=\ClELeadLast$ ($e_{\rm leader}=\ClELead$,
+$e_{\rm last}=\ClELast$). With $\ClNActive$ active classes the water level is
+$\mu=\ClMu$ (closed form $\ClMuClosed$), efforts are
+$e=(\ClEOne,\ClETwo,\ClEThree,\ClEFour,\ClEFive)$ with $\sum e_i=\ClBudgetUsed=B$,
+residual harm is $\ClResidual$, prevented harm $\ClPrevented$ (share
+$\ClPrevShare$ of $H_{\rm tot}$). The equal split leaves $R_{\rm eq}=\ClREq$, the
+volume-proportional rule $\ClRProp$ and volume-first priority $\ClRPrio$; the
+water-filling residual is $\ClRedEq$ lower than the equal split (base: the
+equal-split residual), $\ClRedPrio$ lower than volume-first priority (base: the
+priority residual) and $\ClRedProp$ lower than the proportional rule (base: the
+proportional residual); the extra prevented harm is $\ClGainEqBase$ of total
+baseline harm against the equal split (base: $H_{\rm tot}$) and $\ClGainPrioBase$
+against priority.
+
+\paragraph{Examples.}
+The active set grows with the budget: at $B=20$ a single class is active
+($\mu=\ClMuBTwenty$, $\ClNActBTwenty$ active class, residual $\ClResidualBTwenty$,
+prevented share $\ClPrevShareBTwenty$); at $B=42$ there are $\ClNActBFortytwo$ active classes; at $B=48$
+there are $\ClNActBFortyeight$ ($\mu=\ClMuBFortyeight$); at $B=190$ there are $\ClNActBOnehundredninety$
+($\mu=\ClMuBOnehundredninety$); at $B=470$ all $\ClNActBFourhundredseventy$ classes are active
+($\mu=\ClMuBFourhundredseventy$, residual $\ClResidualBFourhundredseventy$, prevented share $\ClPrevShareBFourhundredseventy$,
+$\ClRedEqBFourhundredseventy$ lower than the equal split). At $\gamma=0.005$, $\mu=\ClMuGamZeroZeroFive$;
+at $\gamma=0.02$, $\mu=\ClMuGamZeroTwo$ with $\ClNActGamZeroTwo$ active classes,
+prevented share $\ClPrevShareGamZeroTwo$ and $\ClRedEqGamZeroTwo$ lower residual
+harm than the equal split. Dropping the vulnerability weights ($v_i=1$) changes the
+allocation: $\mu=\ClMuVone$, $\ClNActVone$ active classes, class $5$ gets
+$\ClEVoneFive$ minutes (against $\ClEFive$ under equity weights), class $3$ gets
+$\ClEVoneThree$, the leader-to-last ratio becomes $\ClRatioLeadLastVone$, prevented
+harm is $\ClPreventedVone$ (share $\ClPrevShareVone$) and the gain over the equal
+split is $\ClRedEqVone$. Scaling harm by $L=50$ leaves efforts unchanged and gives
+residual $\ClResidualLfifty$ ($\mu=\ClMuLfifty$); at $L=200$ the residual is
+$\ClResidualLtwohundred$. With equal volumes $n=(500,\dots,500)$ the leader becomes
+class $\ClLeaderFlatn$ ($\mu=\ClMuFlatn$, $\ClNActFlatn$ active classes, prevented
+share $\ClPrevShareFlatn$, $\ClRedEqFlatn$ lower than the equal split). Higher risks
+reduce the gain over the equal split ($\ClRedEqHighrisk$, residual
+$\ClResidualHighrisk$), lower risks give $\ClRedEqLowrisk$; larger vulnerability
+weights give $\ClRedEqBigv$ and class $5$ receives $\ClEBigvFive$ minutes. The mixed
+conditions give residual $\ClResidualMixA$, prevented share $\ClPrevShareMixA$,
+$\ClRedEqMixA$ lower than the equal split. For the second mix $\ClNActMixB$ classes
+are active, the leader is class
+$\ClLeaderMixB$, the leader-to-last ratio is $\ClRatioLeadLastMixB$ and the residual
+gain over the equal split is $\ClRedEqMixB$. Table~\ref{tab:p4review} lists all
+$\ClNcondPfour$ conditions and Figure~\ref{fig:review} plots the water-filling
+allocation and the simulated check.
+
+\input{tables/tab_p4_review}
+
+\subsection{Noisy re-review, delay cost and overconfident risk concealment}\label{sec:p5}
+
+A patient has the condition with prior $p$. A missed case costs $L$, an unnecessary
+escalation (work-up) costs $W$, and a re-review costs $k$ per reviewed patient. The
+reviewer's evidence is $e\sim U[1-\delta,1]$ for a case and $e\sim U[0,1]$ for a
+non-case, where $\delta\in(0,1]$ is the evidence spread (smaller $\delta$ is better
+separation). Escalating when $e\ge t$ gives $\mathrm{FPR}=\alpha=1-t$ and
+$\mathrm{TPR}=\theta(\alpha)=\min\{1,\alpha/\delta\}$, so the ROC is a line capped at
+one. Expected cost of escalation rate $\alpha$:
+\begin{equation}\label{eq:p5roc}
+\theta(\alpha)=\min\{1,\alpha/\delta\},\qquad J(\alpha)=p\big(1-\theta(\alpha)\big)L+(1-p)\alpha W+k.
+\end{equation}
+
+\begin{proposition}[Noisy re-review and overconfidence]\label{prop:p5}
+\emph{(a)} For fixed $\delta$ the objective is linear on $[0,\delta]$ and rises on
+$[\delta,1]$, so the optimum is bang-bang: escalate at full sensitivity
+($\alpha=\delta$, $\theta=1$) if and only if $\delta<\delta_{\max}(k)$ with
+\begin{equation}\label{eq:p5dmax}
+\delta_{\max}(k)=\frac{pL-k}{(1-p)W},\qquad B=pL-(1-p)W\delta-k.
+\end{equation}
+and $k<pL$; otherwise escalate nobody and do no review, at cost $pL$.
+\emph{(b)} With review time $q$, $\delta(q)=e^{-\kappa q}$ and delay cost $hq$,
+effective review exists iff $G(q)>0$, where
+\begin{equation}\label{eq:p5G}
+G(q)=pL-hq-(1-p)We^{-\kappa q},\qquad q^{\star}=\frac{1}{\kappa}\ln\frac{\kappa(1-p)W}{h},\qquad \delta(q)=e^{-\kappa q}.
+\end{equation}
+$G$ is strictly concave with maximiser $q^{\star}$ (for $\kappa(1-p)W>h$), and the
+review is effective if and only if $h<h_{\rm col}$, where $h_{\rm col}$ is the
+unique root (with $y=\kappa(1-p)W/h>1$ and $\delta_0:=pL/[(1-p)W]<1$) of
+\begin{equation}\label{eq:p5hcol}
+\frac{1+\ln y}{y}=\delta_0:=\frac{pL}{(1-p)W},\qquad h_{\rm col}=\frac{\kappa(1-p)W}{y_2}.
+\end{equation}
+At the boundary $q^{\star}=\ln(y_2)/\kappa$ is finite (no jump), while as $h\to 0$
+$q^{\star}\sim(1/\kappa)\ln(1/h)$ diverges logarithmically.
+\emph{(c)} If the clinic believes the miss probability to be $\rho p$ ($\rho\le 1$)
+its believed boundary is
+\begin{equation}\label{eq:p5bel}
+\delta_{\max}^b(\rho)=\frac{\rho pL-k}{(1-\rho p)W}.
+\end{equation}
+For $\delta\in(\delta_{\max}^b,\delta_{\max})$ the clinic declines a review that
+would have helped. Conversely, if a claimed separation $\delta_c$ satisfies
+$\delta_c<\delta_{\max}$ while the true separation is $\delta_t\ge\delta_{\max}$,
+the clinic escalates overconfidently with cost
+\begin{equation}\label{eq:p5over}
+J_{\rm over}=p\Big(1-\min\Big\{1,\frac{\delta_c}{\delta_t}\Big\}\Big)L+(1-p)\delta_c W+k.
+\end{equation}
+\emph{(d)} $\delta_{\max}$ rises in $p$ and $L$ and falls in $W$ and $k$; $q^{\star}$
+falls in $p$ and $h$ and rises in $W$; its derivative in $\kappa$ has the sign of
+$1-\ln y$; $h_{\rm col}$ rises in $p$, $L$ and $\kappa$ and falls in $W$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $p=\ClPFive$, $L=\ClLFive$, $W=\ClWFive$, $k=\ClKFive$, $\delta=\ClDeltaFive$,
+$\kappa=\ClKapFive$ and $h=\ClHFive$ the separation boundary is
+$\delta_{\max}=\ClDMax$: $\delta=\ClDeltaFive<\delta_{\max}$, so effective review
+exists with net benefit $B=\ClBenefit$ and cost $(1-p)W\delta+k=\ClCostPolicy$
+(against $\ClCostNo$ for no review). With $\delta=0.05$ the cost is
+$\ClCostDeltaZeroFive$ and the benefit $\ClBenefitDeltaZeroFive$; at $\delta=0.16$
+the cost is $\ClCostDeltaZeroOneSix$ and the benefit $\ClBenefitDeltaZeroOneSix$
+(below $\delta_{\max}$); at $\delta=0.20$ escalation is not effective. With
+endogenous review time, $q^{\star}=\ClQStar$, $G(q^{\star})=\ClGStar$ and
+$\delta(q^{\star})=\ClDeltaQ$, and the collapse boundary is $h_{\rm col}=\ClHCol$
+($y_2=\ClYtwo$). At $h=0.5$, $q^{\star}=\ClQStarHZeroFive$,
+$G^{\star}=\ClGStarHZeroFive$, $\delta(q^{\star})=\ClDeltaQHZeroFive$ and cost
+$\ClCostHZeroFive$; at $h=1.2$, $q^{\star}=\ClQStarHTwelve$,
+$G^{\star}=\ClGStarHTwelve$, $\delta=\ClDeltaQHTwelve$ and cost $\ClCostHTwelve$;
+at $h=1.3$ (above $h_{\rm col}$) $q^{\star}=\ClQStarHThirteen$ and
+$G^{\star}=\ClGStarHThirteen<0$, so review collapses. At $\kappa=0.5$, $h_{\rm col}=\ClHColGamHalf<1$ so review collapses
+($q^{\star}=\ClQStarGamHalf$); at $\kappa=2$, $h_{\rm col}=\ClHColGamTwo$,
+$q^{\star}=\ClQStarGamTwo$, $G^{\star}=\ClGStarGamTwo$ and cost $\ClCostGamTwo$.
+
+\paragraph{Parameters and overconfidence.}
+At $p=0.02$, $\delta_{\max}=\ClDMaxPTwo<\delta$ so no review; at $p=0.10$,
+$\delta_{\max}=\ClDMaxPTen$, $G^{\star}=\ClGStarPTen$ and
+$h_{\rm col}=\ClHColPTen$. At $L=50$, $\delta_{\max}=\ClDMaxLFifty$; at $L=200$,
+$\delta_{\max}=\ClDMaxLTwohundred$ and $h_{\rm col}=\ClHColLTwohundred$. At
+$W=15$, $\delta_{\max}=\ClDMaxWFifteen$, $G^{\star}=\ClGStarWFifteen$ and
+$h_{\rm col}=\ClHColWFifteen$; at $W=40$, $\delta_{\max}=\ClDMaxWForty$ (below
+$\delta=\ClDeltaFive$: no review), $G^{\star}=\ClGStarWForty$ and
+$h_{\rm col}=\ClHColWForty$. At $k=0.5$, $\delta_{\max}=\ClDMaxKHalf$; at $k=2$,
+$\delta_{\max}=\ClDMaxKTwo$ (still above $\delta$). With overconfidence
+$\rho=\ClRhoFive$ the believed boundary is $\delta_{\max}^b=\ClDMaxBel$, leaving an
+under-review band of width $\ClBiasWidth$; at $\rho=0.5$ the boundary is
+$\delta_{\max}^b=\ClDMaxBelHalf$ (band width $\ClBiasWidthHalf$) and the clinic
+declines the effective review; at $\rho=0.8$ the boundary is
+$\delta_{\max}^b=\ClDMaxBelEight$ (band width $\ClBiasWidthEight$) and the review
+still occurs. Finally, an overconfident clinic that escalates on a claimed
+separation $\delta_c=\ClDClaimFive$ when the true separation is
+$\delta_t=\ClDTrueFive$ has $\theta=\ClOverconfTPR$, $\alpha=\ClOverconfFPR$, cost
+$\ClOverconfCost$ and net benefit $\ClOverconfBenefit<0$ — a loss of
+$\ClOverconfLoss$ against no review. Table~\ref{tab:p5rereview} lists all
+$\ClNcondPfive$ conditions and Figure~\ref{fig:review} plots the net-benefit curve
+and the overconfidence band.
+
+\input{tables/tab_p5_rereview}
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+Each proposition is cross-checked by simulating a patient population and comparing
+the simulated mean with the closed form. Two independent CPU environments are used.
+Environment~A (\texttt{env\_triage.py}, numpy PCG64) simulates continuous score draws:
+for P1, $m=\ClMAlert$ patients per seed with a case probability $p$, score
+$X\sim\mathrm{Exp}(\beta)$ for a case and $\mathrm{Exp}(1)$ for a non-case, alerting
+when $X\ge t_o$; for P3, $m=\ClMLadder$ patients with uniform risk $r$ and the
+instrument chosen by the exact lower envelope; for P4, $m=\ClMReview$ simulated
+encounters per class with miss probability $p_ie^{-\gamma e_i^{\star}}$.
+Environment~B (\texttt{env\_clinic.py}, numpy MT19937) simulates discrete evidence
+draws: for P2, $m=\ClMPat$ patients per group under the common threshold and under
+group-specific thresholds; for P5, $m=\ClMEvid$ patients with evidence uniform on
+$[1-\delta,1]$ for cases and on $[0,1]$ for non-cases, escalated at the policy
+threshold.
+
+Every condition carries one explicit seed, $\mathrm{SEED\_BASE}+1000\,i$ with
+SEED\_STRIDE $=\ClSeedStride$ (so the $\ClNSeeds$-replicate windows of adjacent
+conditions never overlap), a resumable part file, and AST-normalised code, condition
+and payload hashes. The $\ClNCond$ conditions ($\ClNcondPone$ for P1,
+$\ClNcondPtwo$ for P2, $\ClNcondPthree$ for P3, $\ClNcondPfour$ for P4 and
+$\ClNcondPfive$ for P5) were each run with $\ClNSeeds$ seeds and $\ClBboot$
+bootstrap resamples. Two forced re-runs produced the byte-identical merged JSON with
+SHA-256 digest {\small\texttt{\ClResShaFull}} (first eight hex digits
+\texttt{\ClResSha}), a $\ClShabits$-bit hash; the provenance check reports no
+problem. The largest absolute deviation between the simulated mean and the closed
+form is $\ClPoneDev$ (P1), $\ClPtwoDev$ (P2), $\ClPthreeDev$ (P3), $\ClPfourDev$
+(P4) and $\ClPfiveDev$ (P5); Table~\ref{tab:simsummary} summarises the conditions
+and deviations, and Figures~\ref{fig:fatigue}--\ref{fig:review} show the
+simulated-against-closed-form scatters.
+
+\input{tables/tab_sim_summary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_fatigue.png}
+\caption{Alert fatigue (P1). (a) Expected cost $C(t)$ for prevalence $p=0.02,0.05,0.10,0.20$
+with the unconstrained optima (circles) and the fatigue capacity $t_{\rm cap}$ (dotted line).
+(b) Simulated mean cost against the closed-form selected cost for the P1 conditions.}
+\label{fig:fatigue}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_equity.png}
+\caption{Two-group equity gap (P2). (a) False-negative rates of the majority and the
+vulnerable group under a common threshold, with $t_M^{\star}$, $\bar t^{\star}$ and
+$t_V^{\star}$. (b) Simulated mean cost against the closed form for common and
+group-specific thresholds.}
+\label{fig:equity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ladder.png}
+\caption{Risk-stratified triage ladder (P3). (a) Costs of the four instruments and the
+switch risks $r_{01},r_{12},r_{23}$ at the baseline. (b) Simulated mean population cost
+against the closed form.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_review.png}
+\caption{Human review (P4 and P5). (a) KKT water-filling of the review budget: effort
+$e^{\star}(x)$ against the index $x_i=\gamma H_i$ with the five classes and the water
+level $\mu$. (b) Net benefit of noisy re-review against the evidence spread $\delta$,
+the boundary $\delta_{\max}$ and the under-review band caused by overconfidence.}
+\label{fig:review}
+\end{figure}
+
+\section{Independent-route numerical verification}\label{sec:verify}
+
+Every closed form is re-derived by an independent route in
+\texttt{src/verify\_theory.py}: bounded numerical minimisation over the admissible
+threshold, bisection roots, central finite-difference derivatives for every parameter
+of every printed comparative-statics claim, an independent dual bisection for the
+water-filling level, scipy quadrature for the triage population cost, an exhaustive
+active-set enumeration, and a sixty-digit mpmath cross-check. All boundaries are sampled
+on both sides at $\varepsilon=10^{-6},10^{-4},10^{-2}$: the switch $z=1$, the
+capacity boundary $\kappa=\kappa_s$, the alert-all corner $t=0$ and the survival
+boundary $\phi=\mathrm{NB}$ (P1); the FNR-equalising floor $t_M=\Delta$, the
+participation boundary $t_{{\rm be},V}$ and the no-noise corner $\Delta=0$ (P2); the
+ICER boundaries $\rho_1=\rho_2$ and $\rho_2=\rho_3$, the outer-instrument boundaries
+$c_d=\rho_1$ and $c_d=c_p/s_p$ of the exact envelope conditions, the threshold corners
+$r_{01}=1$ and $r_{23}=1$, and the two counterexamples to the ICER-only claim (P3); the active-set boundaries $x_k=\mu$ for every class, the
+single-active and all-active corners and the envelope theorem
+$\partial R_{\rm wf}/\partial B=-\mu$ (P4); and the separation boundary
+$\delta=\delta_{\max}$, the collapse boundary $h=h_{\rm col}$ (with continuity at
+$h_{\rm col}$ and logarithmic divergence as $h\to 0$), the ROC cap at
+$\alpha=\delta$, the believed boundary $\delta_{\max}^b$ and the overconfident
+escalation witness (P5). Two runs of the verifier produce an identical record
+(Theorem-level record SHA-256 prefix \texttt{\ClTSha}, file digest
+{\small\texttt{\ClTShaFull}}): $\ClVerifGroups$ groups, $\ClVerifChecks$ checks,
+$\ClVerifFail$ failures and largest residual $\ClVerifWorst$ (Table~\ref{tab:verify}).
+Of these checks, $\ClVerifIdentities$ compare a helper with its own definition
+(definitional identities, counted separately and not claimed as independent evidence)
+and $\ClVerifIndependent$ are independent-route checks.
+
+\input{tables/tab_verify}
+
+All numbers printed in this manuscript are LaTeX macros emitted from the results files
+and re-checked by \texttt{src/check\_numbers.py} (zero mismatches: regeneration of
+every table, figure and macro, a claim-resolution pass and a text match against the
+compiled PDF). The bibliography has $\ClNBib$ entries ($\ClNBibArxiv$ arXiv and
+$\ClNBibDoi$ DOI), each matched live to its primary record ($\ClNBibMatched$ matched)
+and cited ($\ClNBibCited$ cited). The package contains $\ClNTables$ generated tables,
+$\ClNFigs$ figures and $\ClNTests$ unit tests.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+The five propositions give a connected picture of the threshold problem in AI clinical
+triage. Alert thresholds are not free: fatigue capacity pushes them up, and the
+programme should be switched off when the fixed cost of running it exceeds the net
+benefit that the constrained threshold can deliver. Equity is a threshold problem
+too: when the vulnerable group's case signal is noisier, a common threshold leaves a
+gap $e^{-\beta t}(1-e^{-\beta\Delta})$, the FNR-equalising offset $t_M-\Delta$
+can hit the floor, and the vulnerable group's own net benefit turns negative when the
+common threshold is below its break-even — a participation collapse that deeper noise
+or a lower vulnerable prevalence makes more likely. The triage ladder shows which
+review steps a clinic should keep: a step whose incremental cost per unit sensitivity
+falls below the previous step, or which another instrument undercuts, is skipped,
+whatever its clinical appeal. A limited
+physician review budget is allocated by water-filling, and the gains over equal or
+volume-first allocation are stated on named bases so that the comparison can be read
+correctly. Finally, noisy re-review pays only when the evidence spread is below
+$\delta_{\max}$, overconfidence shrinks the region in which it is used, and the
+collapsing boundary in delay cost is continuous with a finite optimal effort.
+
+\paragraph{Limitations.}
+The models are deliberate reductions: a power ROC for the alert score; a two-group
+model with a single noise shift; four linear-cost triage instruments with a uniform
+case mix; five patient classes with exponential residual harm; and a capped linear ROC
+for re-review. The two CPU environments check the implementation, not the assumptions,
+and their agreement is not independent evidence about the assumptions. All parameters
+are illustrative and not estimates of any real system. No clinical data, no language
+model and no human subject was used. This draft has passed a first round of
+third-party independent adversarial verification ($7.0/10$, conditional hold), with
+all listed defects fixed, and a second-round independent re-audit ($9.0/10$,
+publishable); the three minor items of the re-audit are closed in this closing
+revision. A third-round re-audit of the closing revision, human peer review and real
+clinical validation have not been performed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+AI triage tools live or die at the threshold. This study writes the threshold
+down for five linked decisions — when to alert under fatigue, how a common threshold
+misses a vulnerable group with noisier evidence, in which order to add nurse review,
+physician review and direct work-up, how to split a limited review budget across
+patient classes, and how good a noisy re-review has to be — as closed-form thresholds
+that a hospital or a regulator can recompute with its own numbers. The exact numbers
+are illustrative, but the boundaries are not: they show where an alert programme
+collapses, where a common threshold leaves a group behind, which step of a triage
+ladder is dominated, how a review budget should be filled, and when overconfidence
+turns a helpful review into a harmful one.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.}
+$C'(t)=Lp\beta e^{-\beta t}-c(1-p)e^{-t}=e^{-t}[Lp\beta e^{(1-\beta)t}-c(1-p)]$.
+Since $(1-\beta)>0$, the bracket is strictly increasing, so either it is
+non-negative at $t=0$ ($z\ge1$, $C$ increasing, $t^{\star}=0$) or it crosses zero
+once at $e^{(1-\beta)t}=1/z$, giving $t^{\star}=-\ln z/(1-\beta)$. Substituting
+$t^{\star}$ gives $C(t^{\star})=Lp-(1-\beta)Lp z^{\beta/(1-\beta)}$ after using
+$c(1-p)=Lp\beta/z$. With the constraint $t\ge t_{\rm cap}$ the minimum is at
+$t_o=\max\{t^{\star},t_{\rm cap}\}$; the capacity binds iff $(1-p)e^{-t^{\star}}\ge\kappa$.
+In the binding regime $e^{-t_{\rm cap}}=\kappa/(1-p)$, so $Lp-C(t_{\rm cap})=Lp(\kappa/(1-p))^{\beta}-c\kappa$.
+The comparative-statics signs follow from $\partial t^{\star}/\partial L=-1/[L(1-\beta)]$,
+$\partial t^{\star}/\partial p=-[1/(1-p)+1/p]/(1-\beta)$, $\partial t^{\star}/\partial c=1/[c(1-\beta)]$
+and $\partial t^{\star}/\partial\beta=(t^{\star}-1/\beta)/(1-\beta)$.
+
+\paragraph{Proposition~\ref{prop:p2}.}
+$G(t)=[1-\kappa_Ve^{-\beta t}]-[1-e^{-\beta t}]=e^{-\beta t}(1-\kappa_V)$.
+Group-wise, $C_g'(t)=Lp_g\beta\kappa_g e^{-\beta t}-c(1-p_g)e^{-t}$, which gives
+\eqref{eq:p2tgroup}; substituting gives \eqref{eq:p2coststar}. Pooling the two
+groups gives $C_{\rm common}(t)=L\bar p-LP_{\rm eff}e^{-\beta t}+c(1-\bar p)e^{-t}$,
+whose first-order condition gives \eqref{eq:p2pooled}. Setting
+$t_V=t_M-\Delta$ equalises the two sensitivities, and the floor $t_V\ge0$ binds when
+$t_M<\Delta$, leaving gap $e^{-\beta t_M}-e^{-\beta\Delta}$. $NB_V(t)>0$ iff
+$e^{(1-\beta)t}>c(1-p_V)/(Lp_V\kappa_V)$, which gives \eqref{eq:p2tbe}. The
+comparative statics follow by differentiating \eqref{eq:p2tgroup} and \eqref{eq:p2tbe}.
+
+\paragraph{Proposition~\ref{prop:p3}.}
+Minimising $C_i(r)=a_i+(1-s_i)Lr$ is equivalent to maximising
+$Ls_ir-a_i$; the upper envelope of those lines is the lower envelope of the costs.
+Because $0<s_n<s_p<1$, the slopes $Ls_i$ increase with $i$, so for any $j<i$ the line
+$i$ beats $j$ exactly for $r>r_{ji}:=(a_i-a_j)/[L(s_i-s_j)]$, and for any $j>i$
+exactly for $r<r_{ij}:=(a_j-a_i)/[L(s_j-s_i)]$. Hence instrument $i$ lies on the
+lower envelope over $[0,1]$ if and only if the open interval
+$(\max_{j<i}r_{ji},\min_{j>i}r_{ij})$ meets $(0,1)$, i.e.
+$\max\{\max_{j<i}r_{ji},0\}<\min\{\min_{j>i}r_{ij},1\}$. For the nurse ($i=1$) this
+is $\max\{r_{01},0\}<\min\{r_{12},r_{13},1\}$ with
+$r_{13}=(a_3-a_1)/[L(s_3-s_1)]=(c_d-c_n)/[(1-s_n)L]$; the inequalities reduce to
+$c_n/s_n<c_p/s_p$ ($r_{01}<r_{12}$), $c_d>\rho_1$ ($r_{01}<r_{13}$) and $r_{01}<1$.
+For the physician ($i=2$) it is $\max\{r_{12},r_{02},0\}<\min\{r_{23},1\}$ with
+$r_{02}=(a_2-a_0)/(Ls_2)=c_p/(s_pL)$, which reduces to $\rho_2<\rho_3$,
+$c_p/s_p<c_d$ and $\max\{r_{12},r_{02}\}<1$. The ICER order $\rho_1<\rho_2<\rho_3$
+is therefore sufficient only together with these outer-instrument conditions: when
+$c_d\le\rho_1$ the work-up undercuts the nurse, and when $c_p/s_p\ge c_d$ it
+undercuts the physician, even though the ICERs are ordered. The adjacent switch
+risks \eqref{eq:p3thr} follow from the same crossings, and integrating the
+piecewise-linear envelope over $[0,1]$ gives \eqref{eq:p3pop}. The comparative
+statics follow by differentiating \eqref{eq:p3thr}: $r_{12}=(c_p-c_n)/[(s_p-s_n)L]$
+falls in $L$, $c_n$ and $s_p$ and rises in $c_p$ and $s_n$.
+
+\paragraph{Proposition~\ref{prop:p4}.}
+The Lagrangian is $\sum_i H_ie^{-\gamma e_i}+\lambda(\sum_i e_i-B)+\sum_i\nu_ie_i$
+with $\nu_i\ge0$, $\nu_ie_i=0$. For an active class ($e_i>0$) the first-order
+condition is $\gamma H_ie^{-\gamma e_i}=\lambda$, i.e.
+$e_i=(1/\gamma)\ln(\gamma H_i/\lambda)$, which gives \eqref{eq:p4kkt} with
+$\mu=\lambda$ and $\mathcal A=\{i:x_i>\mu\}$. Summing over the active set gives
+$\sum_{i\in\mathcal A}\ln(x_i/\mu)=\gamma B$, solved by the product form of $\mu$;
+the inactive classes have $x_i\le\mu$. Substituting the active efforts into the harm
+gives \eqref{eq:p4res}. The envelope theorem gives $\partial R_{\rm wf}/\partial B=-\mu$
+and homogeneity in $L$ follows because $x_i$ scales with $L$.
+
+\paragraph{Proposition~\ref{prop:p5}.}
+On $[0,\delta]$ the cost is $pL[1-\alpha/\delta]+(1-p)\alpha W+k$, linear in
+$\alpha$ with slope $(1-p)W-pL/\delta$; on $[\delta,1]$ the TPR is capped at one
+and the cost rises at rate $(1-p)W$. Hence escalation at $\alpha=\delta$ is optimal
+iff $pL/\delta>(1-p)W$, i.e. $\delta<\delta_{\max}(k)$, and it beats no review iff
+$(1-p)W\delta+k<pL$, the same inequality. With endogenous review time the cost
+difference to no review is $pL-hq-(1-p)We^{-\kappa q}=G(q)$; $G''=-\kappa^2(1-p)We^{-\kappa q}<0$
+and $G'(q)=0$ at $q^{\star}=(1/\kappa)\ln(\kappa(1-p)W/h)$, so $G$ is positive
+somewhere iff $G(q^{\star})>0$. Writing $y=\kappa(1-p)W/h$ gives
+$G(q^{\star})=pL-(1-p)W(1+\ln y)/y$, which is zero at $y_2>1$ and hence
+$h_{\rm col}=\kappa(1-p)W/y_2$; $(1+\ln y)/y$ is continuous and strictly decreasing
+for $y>1$, so $q^{\star}=\ln(y_2)/\kappa$ is finite at the boundary, and
+$q^{\star}\sim\ln(1/h)$ as $h\to0$. The believed boundary follows from replacing
+$p$ by $\rho p$ in \eqref{eq:p5dmax}, and the overconfident cost from evaluating
+\eqref{eq:p5roc} at $\alpha=\delta_c$ with the true $\delta_t$.
+
+\bibliography{refs}
+
+\end{document}

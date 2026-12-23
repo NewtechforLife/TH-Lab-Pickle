@@ -1,0 +1,109 @@
+{
+ "groups": {
+  "g1_alert_routes": {
+   "name": "g1_alert_routes",
+   "checks": 317,
+   "identities": 83,
+   "independent": 234,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.0817950779618002e-07
+  },
+  "g1_statics": {
+   "name": "g1_statics",
+   "checks": 37,
+   "identities": 4,
+   "independent": 33,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g2_equity_routes": {
+   "name": "g2_equity_routes",
+   "checks": 936,
+   "identities": 141,
+   "independent": 795,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.5555718624327142e-07
+  },
+  "g2_statics": {
+   "name": "g2_statics",
+   "checks": 43,
+   "identities": 0,
+   "independent": 43,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g3_ladder_routes": {
+   "name": "g3_ladder_routes",
+   "checks": 990,
+   "identities": 176,
+   "independent": 814,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.4210854715202004e-14
+  },
+  "g3_statics": {
+   "name": "g3_statics",
+   "checks": 41,
+   "identities": 0,
+   "independent": 41,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4_review_routes": {
+   "name": "g4_review_routes",
+   "checks": 517,
+   "identities": 0,
+   "independent": 517,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.0658141036401503e-14
+  },
+  "g4_statics": {
+   "name": "g4_statics",
+   "checks": 11,
+   "identities": 0,
+   "independent": 11,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g5_review_routes": {
+   "name": "g5_review_routes",
+   "checks": 804,
+   "identities": 20,
+   "independent": 784,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 4.6440760570476414e-08
+  },
+  "g5_statics": {
+   "name": "g5_statics",
+   "checks": 32,
+   "identities": 0,
+   "independent": 32,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g_high_precision": {
+   "name": "g_high_precision",
+   "checks": 12,
+   "identities": 0,
+   "independent": 12,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  }
+ },
+ "n_checks": 3740,
+ "n_identities": 424,
+ "n_independent": 3316,
+ "n_fail": 0,
+ "worst_residual": 1.5555718624327142e-07,
+ "verdict": "PASS"
+}

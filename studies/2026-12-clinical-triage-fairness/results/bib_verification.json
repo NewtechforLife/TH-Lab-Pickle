@@ -1,0 +1,770 @@
+{
+ "entries": {
+  "obermeyer2019dissecting": {
+   "doi": "10.1126/science.aax2342",
+   "title": "Dissecting racial bias in an algorithm used to manage the health of populations",
+   "authors": [
+    "Ziad Obermeyer",
+    "Brian Powers",
+    "Christine Vogeli",
+    "Sendhil Mullainathan"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "Science",
+   "bib_key": "obermeyer2019dissecting",
+   "match": true
+  },
+  "seyyed2021underdiagnosis": {
+   "doi": "10.1038/s41591-021-01595-0",
+   "title": "Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations",
+   "authors": [
+    "Laleh Seyyed-Kalantari",
+    "Haoran Zhang",
+    "Matthew B. A. McDermott",
+    "Irene Y. Chen",
+    "Marzyeh Ghassemi"
+   ],
+   "year": 2021,
+   "source": "crossref",
+   "container": "Nature Medicine",
+   "bib_key": "seyyed2021underdiagnosis",
+   "match": true
+  },
+  "vyas2020hidden": {
+   "doi": "10.1056/NEJMms2004740",
+   "title": "Hidden in Plain Sight — Reconsidering the Use of Race Correction in Clinical Algorithms",
+   "authors": [
+    "Darshali A. Vyas",
+    "Leo G. Eisenstein",
+    "David S. Jones"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "New England Journal of Medicine",
+   "bib_key": "vyas2020hidden",
+   "match": true
+  },
+  "sjoding2020racial": {
+   "doi": "10.1056/NEJMc2029240",
+   "title": "Racial Bias in Pulse Oximetry Measurement",
+   "authors": [
+    "Michael W. Sjoding",
+    "Robert P. Dickson",
+    "Theodore J. Iwashyna",
+    "Steven E. Gay",
+    "Thomas S. Valley"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "New England Journal of Medicine",
+   "bib_key": "sjoding2020racial",
+   "match": true
+  },
+  "singhal2023large": {
+   "doi": "10.1038/s41586-023-06291-2",
+   "title": "Large language models encode clinical knowledge",
+   "authors": [
+    "Karan Singhal",
+    "Shekoofeh Azizi",
+    "Tao Tu",
+    "S. Sara Mahdavi",
+    "Jason Wei",
+    "Hyung Won Chung",
+    "Nathan Scales",
+    "Ajay Tanwani",
+    "Heather Cole-Lewis",
+    "Stephen Pfohl",
+    "Perry Payne",
+    "Martin Seneviratne",
+    "Paul Gamble",
+    "Chris Kelly",
+    "Abubakr Babiker",
+    "Nathanael Schärli",
+    "Aakanksha Chowdhery",
+    "Philip Mansfield",
+    "Dina Demner-Fushman",
+    "Blaise Agüera y Arcas",
+    "Dale Webster",
+    "Greg S. Corrado",
+    "Yossi Matias",
+    "Katherine Chou",
+    "Juraj Gottweis",
+    "Nenad Tomasev",
+    "Yun Liu",
+    "Alvin Rajkomar",
+    "Joelle Barral",
+    "Christopher Semturs",
+    "Alan Karthikesalingam",
+    "Vivek Natarajan"
+   ],
+   "year": 2023,
+   "source": "crossref",
+   "container": "Nature",
+   "bib_key": "singhal2023large",
+   "match": true
+  },
+  "vickers2006decision": {
+   "doi": "10.1177/0272989X06295361",
+   "title": "Decision Curve Analysis: A Novel Method for Evaluating Prediction Models",
+   "authors": [
+    "Andrew J. Vickers",
+    "Elena B. Elkin"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Medical Decision Making",
+   "bib_key": "vickers2006decision",
+   "match": true
+  },
+  "metz1978basic": {
+   "doi": "10.1016/S0001-2998(78)80014-2",
+   "title": "Basic principles of ROC analysis",
+   "authors": [
+    "Charles E. Metz"
+   ],
+   "year": 1978,
+   "source": "crossref",
+   "container": "Seminars in Nuclear Medicine",
+   "bib_key": "metz1978basic",
+   "match": true
+  },
+  "ancker2017effects": {
+   "doi": "10.1186/s12911-017-0430-8",
+   "title": "Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system",
+   "authors": [
+    "Jessica S. Ancker",
+    "Alison Edwards",
+    "Sarah Nosal",
+    "Diane Hauser",
+    "Elizabeth Mauer",
+    "Rainu Kaushal"
+   ],
+   "year": 2017,
+   "source": "crossref",
+   "container": "BMC Medical Informatics and Decision Making",
+   "bib_key": "ancker2017effects",
+   "match": true
+  },
+  "murad2022distinct": {
+   "doi": "10.1093/jamia/ocac191",
+   "title": "Distinct components of alert fatigue in physicians’ responses to a noninterruptive clinical decision support alert",
+   "authors": [
+    "Douglas A Murad",
+    "Yusuke Tsugawa",
+    "David A Elashoff",
+    "Kevin M Baldwin",
+    "Douglas S Bell"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "Journal of the American Medical Informatics Association",
+   "bib_key": "murad2022distinct",
+   "match": true
+  },
+  "vandersijs2006overriding": {
+   "doi": "10.1197/jamia.M1809",
+   "title": "Overriding of Drug Safety Alerts in Computerized Physician Order Entry",
+   "authors": [
+    "H. van der Sijs",
+    "J. Aarts",
+    "A. Vulto",
+    "M. Berg"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Journal of the American Medical Informatics Association",
+   "bib_key": "vandersijs2006overriding",
+   "match": true
+  },
+  "goddard2012automation": {
+   "doi": "10.1136/amiajnl-2011-000089",
+   "title": "Automation bias: a systematic review of frequency, effect mediators, and mitigators",
+   "authors": [
+    "Kate Goddard",
+    "Abdul Roudsari",
+    "Jeremy C Wyatt"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Journal of the American Medical Informatics Association",
+   "bib_key": "goddard2012automation",
+   "match": true
+  },
+  "alonbarkat2022human": {
+   "doi": "10.1093/jopart/muac007",
+   "title": "Human–AI Interactions in Public Sector Decision Making: “Automation Bias” and “Selective Adherence” to Algorithmic Advice",
+   "authors": [
+    "Saar Alon-Barkat",
+    "Madalina Busuioc"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "Journal of Public Administration Research and Theory",
+   "bib_key": "alonbarkat2022human",
+   "match": true
+  },
+  "dratsch2023automation": {
+   "doi": "10.1148/radiol.222176",
+   "title": "Automation Bias in Mammography: The Impact of Artificial Intelligence                     BI-RADS Suggestions on Reader Performance",
+   "authors": [
+    "Thomas Dratsch",
+    "Xue Chen",
+    "Mohammad Rezazade Mehrizi",
+    "Roman Kloeckner",
+    "Aline Mähringer-Kunz",
+    "Michael Püsken",
+    "Bettina Baeßler",
+    "Stephanie Sauer",
+    "David Maintz",
+    "Daniel Pinto dos Santos"
+   ],
+   "year": 2023,
+   "source": "crossref",
+   "container": "Radiology",
+   "bib_key": "dratsch2023automation",
+   "match": true
+  },
+  "corbettdavies2017algorithmic": {
+   "doi": "10.1145/3097983.3098095",
+   "title": "Algorithmic Decision Making and the Cost of Fairness",
+   "authors": [
+    "Sam Corbett-Davies",
+    "Emma Pierson",
+    "Avi Feller",
+    "Sharad Goel",
+    "Aziz Huq"
+   ],
+   "year": 2017,
+   "source": "crossref",
+   "container": "Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+   "bib_key": "corbettdavies2017algorithmic",
+   "match": true
+  },
+  "chouldechova2017fair": {
+   "doi": "10.1089/big.2016.0047",
+   "title": "Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments",
+   "authors": [
+    "Alexandra Chouldechova"
+   ],
+   "year": 2017,
+   "source": "crossref",
+   "container": "Big Data",
+   "bib_key": "chouldechova2017fair",
+   "match": true
+  },
+  "chow1970optimum": {
+   "doi": "10.1109/TIT.1970.1054406",
+   "title": "On optimum recognition error and reject tradeoff",
+   "authors": [
+    "C. Chow"
+   ],
+   "year": 1970,
+   "source": "crossref",
+   "container": "IEEE Transactions on Information Theory",
+   "bib_key": "chow1970optimum",
+   "match": true
+  },
+  "wu2021how": {
+   "doi": "10.1038/s41591-021-01312-x",
+   "title": "How medical AI devices are evaluated: limitations and recommendations from an analysis of FDA approvals",
+   "authors": [
+    "Eric Wu",
+    "Kevin Wu",
+    "Roxana Daneshjou",
+    "David Ouyang",
+    "Daniel E. Ho",
+    "James Zou"
+   ],
+   "year": 2021,
+   "source": "crossref",
+   "container": "Nature Medicine",
+   "bib_key": "wu2021how",
+   "match": true
+  },
+  "topol2019high": {
+   "doi": "10.1038/s41591-018-0300-7",
+   "title": "High-performance medicine: the convergence of human and artificial intelligence",
+   "authors": [
+    "Eric J. Topol"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "Nature Medicine",
+   "bib_key": "topol2019high",
+   "match": true
+  },
+  "rajpurkar2022ai": {
+   "doi": "10.1038/s41591-021-01614-0",
+   "title": "AI in health and medicine",
+   "authors": [
+    "Pranav Rajpurkar",
+    "Emma Chen",
+    "Oishi Banerjee",
+    "Eric J. Topol"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "Nature Medicine",
+   "bib_key": "rajpurkar2022ai",
+   "match": true
+  },
+  "emanuel2020fair": {
+   "doi": "10.1056/NEJMsb2005114",
+   "title": "Fair Allocation of Scarce Medical Resources in the Time of Covid-19",
+   "authors": [
+    "Ezekiel J. Emanuel",
+    "Govind Persad",
+    "Ross Upshur",
+    "Beatriz Thome",
+    "Michael Parker",
+    "Aaron Glickman",
+    "Cathy Zhang",
+    "Connor Boyle",
+    "Maxwell Smith",
+    "James P. Phillips"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "New England Journal of Medicine",
+   "bib_key": "emanuel2020fair",
+   "match": true
+  },
+  "white2020framework": {
+   "doi": "10.1001/jama.2020.5046",
+   "title": "A Framework for Rationing Ventilators and Critical Care Beds During the COVID-19 Pandemic",
+   "authors": [
+    "Douglas B. White",
+    "Bernard Lo"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "JAMA",
+   "bib_key": "white2020framework",
+   "match": true
+  },
+  "iserson2007triage": {
+   "doi": "10.1016/j.annemergmed.2006.05.019",
+   "title": "Triage in Medicine, Part I: Concept, History, and Types",
+   "authors": [
+    "Kenneth V. Iserson",
+    "John C. Moskop"
+   ],
+   "year": 2007,
+   "source": "crossref",
+   "container": "Annals of Emergency Medicine",
+   "bib_key": "iserson2007triage",
+   "match": true
+  },
+  "pauker1980threshold": {
+   "doi": "10.1056/NEJM198005153022003",
+   "title": "The Threshold Approach to Clinical Decision Making",
+   "authors": [
+    "Stephen G. Pauker",
+    "Jerome P. Kassirer"
+   ],
+   "year": 1980,
+   "source": "crossref",
+   "container": "New England Journal of Medicine",
+   "bib_key": "pauker1980threshold",
+   "match": true
+  },
+  "boyd2004convex": {
+   "doi": "10.1017/CBO9780511804441",
+   "title": "Convex Optimization",
+   "authors": [
+    "Stephen Boyd",
+    "Lieven Vandenberghe"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "boyd2004convex",
+   "match": true
+  },
+  "liu2023towards": {
+   "id": "2304.13493",
+   "arxiv_id_full": "2304.13493v1",
+   "title": "Towards clinical AI fairness: A translational perspective",
+   "authors": [
+    "Mingxuan Liu",
+    "Yilin Ning",
+    "Salinelat Teixayavong",
+    "Mayli Mertens",
+    "Jie Xu",
+    "Daniel Shu Wei Ting",
+    "Lionel Tim-Ee Cheng",
+    "Jasmine Chiat Ling Ong",
+    "Zhen Ling Teo",
+    "Ting Fang Tan",
+    "Ravi Chandran Narrendar",
+    "Fei Wang",
+    "Leo Anthony Celi",
+    "Marcus Eng Hock Ong",
+    "Nan Liu"
+   ],
+   "published": "2023-04-26",
+   "source": "arxiv",
+   "bib_key": "liu2023towards",
+   "match": true
+  },
+  "chen2021algorithm": {
+   "id": "2110.00603",
+   "arxiv_id_full": "2110.00603v2",
+   "title": "Algorithm Fairness in AI for Medicine and Healthcare",
+   "authors": [
+    "Richard J. Chen",
+    "Tiffany Y. Chen",
+    "Jana Lipkova",
+    "Judy J. Wang",
+    "Drew F. K. Williamson",
+    "Ming Y. Lu",
+    "Sharifa Sahai",
+    "Faisal Mahmood"
+   ],
+   "published": "2021-10-01",
+   "source": "arxiv",
+   "bib_key": "chen2021algorithm",
+   "match": true
+  },
+  "yuan2021assessing": {
+   "id": "2102.03717",
+   "arxiv_id_full": "2102.03717v1",
+   "title": "Assessing Fairness in Classification Parity of Machine Learning Models in Healthcare",
+   "authors": [
+    "Ming Yuan",
+    "Vikas Kumar",
+    "Muhammad Aurangzeb Ahmad",
+    "Ankur Teredesai"
+   ],
+   "published": "2021-02-07",
+   "source": "arxiv",
+   "bib_key": "yuan2021assessing",
+   "match": true
+  },
+  "joshi2021learning": {
+   "id": "2109.06312",
+   "arxiv_id_full": "2109.06312v2",
+   "title": "Learning-to-defer for sequential medical decision-making under uncertainty",
+   "authors": [
+    "Shalmali Joshi",
+    "Sonali Parbhoo",
+    "Finale Doshi-Velez"
+   ],
+   "published": "2021-09-13",
+   "source": "arxiv",
+   "bib_key": "joshi2021learning",
+   "match": true
+  },
+  "traub2024overcoming": {
+   "id": "2407.01032",
+   "arxiv_id_full": "2407.01032v2",
+   "title": "Overcoming Common Flaws in the Evaluation of Selective Classification Systems",
+   "authors": [
+    "Jeremias Traub",
+    "Till J. Bungert",
+    "Carsten T. Lüth",
+    "Michael Baumgartner",
+    "Klaus H. Maier-Hein",
+    "Lena Maier-Hein",
+    "Paul F Jaeger"
+   ],
+   "published": "2024-07-01",
+   "source": "arxiv",
+   "bib_key": "traub2024overcoming",
+   "match": true
+  },
+  "rosbach2024automation": {
+   "id": "2411.00998",
+   "arxiv_id_full": "2411.00998v1",
+   "title": "Automation Bias in AI-Assisted Medical Decision-Making under Time Pressure in Computational Pathology",
+   "authors": [
+    "Emely Rosbach",
+    "Jonathan Ganz",
+    "Jonas Ammeling",
+    "Andreas Riener",
+    "Marc Aubreville"
+   ],
+   "published": "2024-11-01",
+   "source": "arxiv",
+   "bib_key": "rosbach2024automation",
+   "match": true
+  },
+  "radensky2022exploring": {
+   "id": "2204.13194",
+   "arxiv_id_full": "2204.13194v1",
+   "title": "Exploring How Anomalous Model Input and Output Alerts Affect Decision-Making in Healthcare",
+   "authors": [
+    "Marissa Radensky",
+    "Dustin Burson",
+    "Rajya Bhaiya",
+    "Daniel S. Weld"
+   ],
+   "published": "2022-04-27",
+   "source": "arxiv",
+   "bib_key": "radensky2022exploring",
+   "match": true
+  },
+  "qiang2026crs": {
+   "id": "2608.03862",
+   "arxiv_id_full": "2608.03862v2",
+   "title": "CRS-Triage: Confidence- and Reliability-Aware Selective Triage under Incomplete Clinical Evidence",
+   "authors": [
+    "Guan Qiang",
+    "Yushen Chen",
+    "Tianlong Liu",
+    "David Rotenberg",
+    "Ethan H. Kim",
+    "Fang Fang"
+   ],
+   "published": "2026-08-04",
+   "source": "arxiv",
+   "bib_key": "qiang2026crs",
+   "match": true
+  },
+  "gourabathina2026sense": {
+   "id": "2609.38600",
+   "arxiv_id_full": "2609.38600v1",
+   "title": "Sense and Sensitivity: Benchmarking LLM Clinical Triage Recommendations with Physician Experts",
+   "authors": [
+    "Abinitha Gourabathina",
+    "Haoran Zhang",
+    "Yuexing Hao",
+    "Walter Gerych",
+    "Marzyeh Ghassemi"
+   ],
+   "published": "2026-09-29",
+   "source": "arxiv",
+   "bib_key": "gourabathina2026sense",
+   "match": true
+  },
+  "aljohani2026domain": {
+   "id": "2604.26766",
+   "arxiv_id_full": "2604.26766v2",
+   "title": "Domain-Adapted Small Language Models for Reliable Clinical Triage",
+   "authors": [
+    "Manar Aljohani",
+    "Brandon Ho",
+    "Kenneth McKinley",
+    "Dennis Ren",
+    "Xuan Wang"
+   ],
+   "published": "2026-04-29",
+   "source": "arxiv",
+   "bib_key": "aljohani2026domain",
+   "match": true
+  },
+  "raza2023fairness": {
+   "id": "2305.07041",
+   "arxiv_id_full": "2305.07041v2",
+   "title": "Fairness in Machine Learning meets with Equity in Healthcare",
+   "authors": [
+    "Shaina Raza",
+    "Parisa Osivand Pour",
+    "Syed Raza Bashir"
+   ],
+   "published": "2023-05-11",
+   "source": "arxiv",
+   "bib_key": "raza2023fairness",
+   "match": true
+  },
+  "madras2017predict": {
+   "id": "1711.06664",
+   "arxiv_id_full": "1711.06664v3",
+   "title": "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer",
+   "authors": [
+    "David Madras",
+    "Toniann Pitassi",
+    "Richard Zemel"
+   ],
+   "published": "2017-11-17",
+   "source": "arxiv",
+   "bib_key": "madras2017predict",
+   "match": true
+  },
+  "hardt2016equality": {
+   "id": "1610.02413",
+   "arxiv_id_full": "1610.02413v1",
+   "title": "Equality of Opportunity in Supervised Learning",
+   "authors": [
+    "Moritz Hardt",
+    "Eric Price",
+    "Nathan Srebro"
+   ],
+   "published": "2016-10-07",
+   "source": "arxiv",
+   "bib_key": "hardt2016equality",
+   "match": true
+  },
+  "kleinberg2016inherent": {
+   "id": "1609.05807",
+   "arxiv_id_full": "1609.05807v2",
+   "title": "Inherent Trade-Offs in the Fair Determination of Risk Scores",
+   "authors": [
+    "Jon Kleinberg",
+    "Sendhil Mullainathan",
+    "Manish Raghavan"
+   ],
+   "published": "2016-09-19",
+   "source": "arxiv",
+   "bib_key": "kleinberg2016inherent",
+   "match": true
+  },
+  "pleiss2017fairness": {
+   "id": "1709.02012",
+   "arxiv_id_full": "1709.02012v2",
+   "title": "On Fairness and Calibration",
+   "authors": [
+    "Geoff Pleiss",
+    "Manish Raghavan",
+    "Felix Wu",
+    "Jon Kleinberg",
+    "Kilian Q. Weinberger"
+   ],
+   "published": "2017-09-06",
+   "source": "arxiv",
+   "bib_key": "pleiss2017fairness",
+   "match": true
+  },
+  "geifman2017selective": {
+   "id": "1705.08500",
+   "arxiv_id_full": "1705.08500v2",
+   "title": "Selective Classification for Deep Neural Networks",
+   "authors": [
+    "Yonatan Geifman",
+    "Ran El-Yaniv"
+   ],
+   "published": "2017-05-23",
+   "source": "arxiv",
+   "bib_key": "geifman2017selective",
+   "match": true
+  },
+  "mozannar2020consistent": {
+   "id": "2006.01862",
+   "arxiv_id_full": "2006.01862v3",
+   "title": "Consistent Estimators for Learning to Defer to an Expert",
+   "authors": [
+    "Hussein Mozannar",
+    "David Sontag"
+   ],
+   "published": "2020-06-02",
+   "source": "arxiv",
+   "bib_key": "mozannar2020consistent",
+   "match": true
+  },
+  "mohammadi2026risk": {
+   "id": "2604.12693",
+   "arxiv_id_full": "2604.12693v1",
+   "title": "Risk-Calibrated Learning: Minimizing Fatal Errors in Medical AI",
+   "authors": [
+    "Abolfazl Mohammadi-Seif",
+    "Ricardo Baeza-Yates"
+   ],
+   "published": "2026-04-14",
+   "source": "arxiv",
+   "bib_key": "mohammadi2026risk",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 42,
+ "n_matched": 42,
+ "n_arxiv": 18,
+ "n_doi": 24,
+ "n_cited": 42,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "aljohani2026domain",
+  "alonbarkat2022human",
+  "ancker2017effects",
+  "boyd2004convex",
+  "chen2021algorithm",
+  "chouldechova2017fair",
+  "chow1970optimum",
+  "corbettdavies2017algorithmic",
+  "dratsch2023automation",
+  "emanuel2020fair",
+  "geifman2017selective",
+  "goddard2012automation",
+  "gourabathina2026sense",
+  "hardt2016equality",
+  "iserson2007triage",
+  "joshi2021learning",
+  "kleinberg2016inherent",
+  "liu2023towards",
+  "madras2017predict",
+  "metz1978basic",
+  "mohammadi2026risk",
+  "mozannar2020consistent",
+  "murad2022distinct",
+  "obermeyer2019dissecting",
+  "pauker1980threshold",
+  "pleiss2017fairness",
+  "qiang2026crs",
+  "radensky2022exploring",
+  "rajpurkar2022ai",
+  "raza2023fairness",
+  "rosbach2024automation",
+  "seyyed2021underdiagnosis",
+  "singhal2023large",
+  "sjoding2020racial",
+  "topol2019high",
+  "traub2024overcoming",
+  "vandersijs2006overriding",
+  "vickers2006decision",
+  "vyas2020hidden",
+  "white2020framework",
+  "wu2021how",
+  "yuan2021assessing"
+ ],
+ "bib_keys": [
+  "aljohani2026domain",
+  "alonbarkat2022human",
+  "ancker2017effects",
+  "boyd2004convex",
+  "chen2021algorithm",
+  "chouldechova2017fair",
+  "chow1970optimum",
+  "corbettdavies2017algorithmic",
+  "dratsch2023automation",
+  "emanuel2020fair",
+  "geifman2017selective",
+  "goddard2012automation",
+  "gourabathina2026sense",
+  "hardt2016equality",
+  "iserson2007triage",
+  "joshi2021learning",
+  "kleinberg2016inherent",
+  "liu2023towards",
+  "madras2017predict",
+  "metz1978basic",
+  "mohammadi2026risk",
+  "mozannar2020consistent",
+  "murad2022distinct",
+  "obermeyer2019dissecting",
+  "pauker1980threshold",
+  "pleiss2017fairness",
+  "qiang2026crs",
+  "radensky2022exploring",
+  "rajpurkar2022ai",
+  "raza2023fairness",
+  "rosbach2024automation",
+  "seyyed2021underdiagnosis",
+  "singhal2023large",
+  "sjoding2020racial",
+  "topol2019high",
+  "traub2024overcoming",
+  "vandersijs2006overriding",
+  "vickers2006decision",
+  "vyas2020hidden",
+  "white2020framework",
+  "wu2021how",
+  "yuan2021assessing"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "50670e28128011f3eccc3a470dceca613c59bf16138b4a6268e4fbcb18888c51",
+  "main_tex_sha256": "52922f6c03b1427d77ee5cdf49f3a974a73c31eaa272de49c11112cf1f8de691"
+ }
+}
