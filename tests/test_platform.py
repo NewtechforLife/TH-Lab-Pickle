@@ -167,7 +167,7 @@ def test_deployed_site_html_hygiene_is_clean() -> None:
 
 def test_site_header_nav_is_compact_on_all_pages() -> None:
     """Compact header (2026-12-23): study links sit in one Studies dropdown, and every
-    dropdown on every page carries the full study list (24 papers)."""
+    dropdown on every page carries the full study list (25 papers)."""
     docs = ROOT / "docs"
     pages = sorted(docs.rglob("*.html"))
     checked = 0
@@ -178,7 +178,7 @@ def test_site_header_nav_is_compact_on_all_pages() -> None:
         text = page.read_text(encoding="utf-8")
         assert validate_site.nav_compact_findings(rel, text) == [], rel
         menu = re.search(r'<ul class="nav-menu-list">(.*?)</ul>', text, re.S).group(1)
-        assert len(re.findall(r"<li>\s*<a\b", menu)) == 24, rel
+        assert len(re.findall(r"<li>\s*<a\b", menu)) == 25, rel
         checked += 1
     assert checked >= 26, checked
     # the gate catches the old packed-row nav
@@ -685,7 +685,7 @@ def test_hub_number_words_and_particles() -> None:
 
 
 def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
-    """Copy the live hub pages/index (read-only source) and register a synthetic Study 24."""
+    """Copy the live hub pages/index (read-only source) and register a synthetic Study 25."""
     docs = tmp_path / "docs"
     (docs / "papers").mkdir(parents=True)
     shutil.copy(ROOT / "docs" / "index.html", docs / "index.html")
@@ -697,11 +697,11 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
     (tmp_path / "knowledge").mkdir()
     data = json.loads((ROOT / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
     entry = {
-        "id": "S24", "study_group": "2026-12-demo-watermark",
+        "id": "S25", "study_group": "2026-12-demo-watermark",
         "title": "Demo watermark provenance: closed-form demo",
         "title_ko": "데모 워터마크 출처 추적",
         "folder": "studies/2026-12-demo-watermark/",
-        "landing_page": "docs/papers/deepfake-watermark.html",
+        "landing_page": "docs/papers/demo-watermark.html",
         "pdf": "studies/2026-12-demo-watermark/paper/main.pdf",
         "package": "studies/2026-12-demo-watermark/demo_package.zip",
         "question": "Does the demo watermark survive?",
@@ -729,7 +729,7 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
         '</head><body><nav class="site-nav">\n<a href="../index.html">Home</a>\n</nav>'
         '<a href="../assets/demo_package.zip">zip</a><p>AI use disclosed</p></body></html>'
     )
-    (docs / "papers" / "deepfake-watermark.html").write_text(page, encoding="utf-8")
+    (docs / "papers" / "demo-watermark.html").write_text(page, encoding="utf-8")
     return tmp_path, entry
 
 
@@ -744,7 +744,7 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     for expected in ("hub_title", "hub_meta_description", "hub_h1", "hub_lede",
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
-    assert any("hub prose for Study 24" in d for d in plan["drafts"]), plan["drafts"]
+    assert any("hub prose for Study 25" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
 
@@ -753,20 +753,20 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     og_title = re.search(r'<meta property="og:title" content="(.*?)">', hub, re.S).group(1)
     assert og_title.endswith(", and deepfake watermark provenance")
     desc = re.search(r'<meta name="description" content="(.*?)">', hub, re.S).group(1)
-    assert "a twenty-fourth study on deepfake watermark provenance" in desc
-    assert "(Study 24)." in desc
+    assert "a twenty-fifth study on deepfake watermark provenance" in desc
+    assert "(Study 25)." in desc
     og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
-    assert "(Study 24)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
+    assert "(Study 25)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
     h1 = re.search(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", hub, re.S)
     assert h1.group(1).endswith(", 그리고 딥페이크 워터마크 출처 추적까지")
     assert h1.group(2).endswith(", and deepfake watermark provenance")
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
-    assert "스물네 번째 연구(Study 24)는 딥페이크 워터마크 출처 추적을 다룹니다" in lede.group(1)
-    assert "A twenty-fourth study (Study 24) adds deepfake watermark provenance" in lede.group(2)
-    assert "스물네 연구, 스물다섯 갈래 한눈에 보기" in hub
-    assert "Twenty-four studies, twenty-five strands at a glance" in hub
-    assert "Study 23·Study 24는 실측이 끝났고" in hub
-    assert "R1, R3, Study 2 to Study 24 are complete" in hub
+    assert "스물다섯 번째 연구(Study 25)는 딥페이크 워터마크 출처 추적을 다룹니다" in lede.group(1)
+    assert "A twenty-fifth study (Study 25) adds deepfake watermark provenance" in lede.group(2)
+    assert "스물다섯 연구, 스물여섯 갈래 한눈에 보기" in hub
+    assert "Twenty-five studies, twenty-six strands at a glance" in hub
+    assert "Study 24·Study 25는 실측이 끝났고" in hub
+    assert "R1, R3, Study 2 to Study 25 are complete" in hub
     assert "최신 갱신 2026-12-24" in hub and "last updated 24 Dec 2026" in hub
     assert hub.count("t-ko") == hub.count("t-en")
     # idempotent: a second publish plans nothing
@@ -778,29 +778,29 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
-    """Dropping the S24 entry again leaves counts/list/date at the live 23/24/2026-12-23 values."""
+    """Dropping the S25 entry again leaves counts/list/date at the live 24/25/2026-12-23 values."""
     root, entry = _live_hub_copy(tmp_path)
     plan = publish_study.plan_publish(root, entry, hub_topic_en="deepfake watermark provenance")
     publish_study.apply_plan(root, plan)
     data = json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
-    data["studies"] = [st for st in data["studies"] if st["id"] != "S24"]
+    data["studies"] = [st for st in data["studies"] if st["id"] != "S25"]
     (root / "knowledge" / "RESEARCH_INDEX.json").write_text(
         json.dumps(data, ensure_ascii=False), encoding="utf-8")
     hub_path = root / "docs" / "index.html"
     text = hub_path.read_text(encoding="utf-8")
-    # Simulate the index dropping S24 while the hub still carries its count/list/date:
+    # Simulate the index dropping S25 while the hub still carries its count/list/date:
     # the derived count, list sentence and byline date must roll back to the index values.
-    assert "스물네 연구, 스물다섯 갈래" in text
+    assert "스물다섯 연구, 스물여섯 갈래" in text
     new_text, changes, _ = publish_study.plan_hub_sync(text, root, data)
     kinds = {c["kind"] for c in changes}
     assert "hub_counts" in kinds and "hub_study_list" in kinds and "hub_byline_date" in kinds, kinds
-    assert "스물세 연구, 스물네 갈래 한눈에 보기" in new_text
-    assert "Twenty-three studies, twenty-four strands at a glance" in new_text
-    assert "Study 22·Study 23는 실측이 끝났고" in new_text
-    assert "R1, R3, Study 2 to Study 23 are complete" in new_text
+    assert "스물네 연구, 스물다섯 갈래 한눈에 보기" in new_text
+    assert "Twenty-four studies, twenty-five strands at a glance" in new_text
+    assert "Study 23·Study 24는 실측이 끝났고" in new_text
+    assert "R1, R3, Study 2 to Study 24 are complete" in new_text
     assert "최신 갱신 2026-12-23" in new_text
-    # a covered study (Study 23 already named) gets no prose appended
-    assert "스물네 번째 연구" in new_text  # the Study 24 sentence written earlier stays
+    # a covered study (Study 25 already named) gets no prose appended
+    assert "스물다섯 번째 연구" in new_text  # the Study 25 sentence written earlier stays
     new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
     assert new_text2 == new_text and len(changes2) == len(changes)
 

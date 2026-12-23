@@ -1,0 +1,99 @@
+{
+ "groups": {
+  "g1_race_routes": {
+   "name": "g1_race_routes",
+   "checks": 102,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.2692076001297181e-08
+  },
+  "g1_statics": {
+   "name": "g1_statics",
+   "checks": 15,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g2_repeat_routes": {
+   "name": "g2_repeat_routes",
+   "checks": 175,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.1102230246251565e-16
+  },
+  "g2_statics": {
+   "name": "g2_statics",
+   "checks": 25,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g3_instrument_routes": {
+   "name": "g3_instrument_routes",
+   "checks": 99,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.8829382497642655e-13
+  },
+  "g3_statics": {
+   "name": "g3_statics",
+   "checks": 35,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4a_asym_routes": {
+   "name": "g4a_asym_routes",
+   "checks": 200,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4a_statics": {
+   "name": "g4a_statics",
+   "checks": 11,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4b_kkt_routes": {
+   "name": "g4b_kkt_routes",
+   "checks": 246,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 8.881784197001252e-16
+  },
+  "g4b_statics": {
+   "name": "g4b_statics",
+   "checks": 18,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g5_wash_routes": {
+   "name": "g5_wash_routes",
+   "checks": 148,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 3.552713678800501e-09
+  },
+  "g5_statics": {
+   "name": "g5_statics",
+   "checks": 20,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g_high_precision": {
+   "name": "g_high_precision",
+   "checks": 9,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  }
+ },
+ "n_checks": 1103,
+ "n_fail": 0,
+ "worst_residual": 1.2692076001297181e-08,
+ "verdict": "PASS"
+}

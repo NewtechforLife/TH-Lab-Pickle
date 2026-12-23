@@ -1,0 +1,646 @@
+{
+ "checked": "2026-12-23",
+ "entries": {
+  "anders2023frontier": {
+   "id": "2307.03718",
+   "arxiv_id_full": "2307.03718v4",
+   "title": "Frontier AI Regulation: Managing Emerging Risks to Public Safety",
+   "authors": [
+    "Markus Anderljung",
+    "Joslyn Barnhart",
+    "Anton Korinek",
+    "Jade Leung",
+    "Cullen O'Keefe",
+    "Jess Whittlestone",
+    "Shahar Avin",
+    "Miles Brundage",
+    "Justin Bullock",
+    "Duncan Cass-Beggs",
+    "Ben Chang",
+    "Tantum Collins",
+    "Tim Fist",
+    "Gillian Hadfield",
+    "Alan Hayes",
+    "Lewis Ho",
+    "Sara Hooker",
+    "Eric Horvitz",
+    "Noam Kolt",
+    "Jonas Schuett",
+    "Yonadav Shavit",
+    "Divya Siddarth",
+    "Robert Trager",
+    "Kevin Wolf"
+   ],
+   "published": "2023-07-06",
+   "source": "arxiv",
+   "bib_key": "anders2023frontier",
+   "match": true
+  },
+  "bengio2024managing": {
+   "id": "2310.17688",
+   "arxiv_id_full": "2310.17688v3",
+   "title": "Managing extreme AI risks amid rapid progress",
+   "authors": [
+    "Yoshua Bengio",
+    "Geoffrey Hinton",
+    "Andrew Yao",
+    "Dawn Song",
+    "Pieter Abbeel",
+    "Trevor Darrell",
+    "Yuval Noah Harari",
+    "Ya-Qin Zhang",
+    "Lan Xue",
+    "Shai Shalev-Shwartz",
+    "Gillian Hadfield",
+    "Jeff Clune",
+    "Tegan Maharaj",
+    "Frank Hutter",
+    "Atılım Güneş Baydin",
+    "Sheila McIlraith",
+    "Qiqi Gao",
+    "Ashwin Acharya",
+    "David Krueger",
+    "Anca Dragan",
+    "Philip Torr",
+    "Stuart Russell",
+    "Daniel Kahneman",
+    "Jan Brauner",
+    "Sören Mindermann"
+   ],
+   "published": "2023-10-26",
+   "source": "arxiv",
+   "bib_key": "bengio2024managing",
+   "match": true
+  },
+  "brundage2020trustworthy": {
+   "id": "2004.07213",
+   "arxiv_id_full": "2004.07213v2",
+   "title": "Toward Trustworthy AI Development: Mechanisms for Supporting Verifiable Claims",
+   "authors": [
+    "Miles Brundage",
+    "Shahar Avin",
+    "Jasmine Wang",
+    "Haydn Belfield",
+    "Gretchen Krueger",
+    "Gillian Hadfield",
+    "Heidy Khlaaf",
+    "Jingying Yang",
+    "Helen Toner",
+    "Ruth Fong",
+    "Tegan Maharaj",
+    "Pang Wei Koh",
+    "Sara Hooker",
+    "Jade Leung",
+    "Andrew Trask",
+    "Emma Bluemke",
+    "Jonathan Lebensold",
+    "Cullen O'Keefe",
+    "Mark Koren",
+    "Théo Ryffel",
+    "JB Rubinovitz",
+    "Tamay Besiroglu",
+    "Federica Carugati",
+    "Jack Clark",
+    "Peter Eckersley",
+    "Sarah de Haas",
+    "Maritza Johnson",
+    "Ben Laurie",
+    "Alex Ingerman",
+    "Igor Krawczuk",
+    "Amanda Askell",
+    "Rosario Cammarota",
+    "Andrew Lohn",
+    "David Krueger",
+    "Charlotte Stix",
+    "Peter Henderson",
+    "Logan Graham",
+    "Carina Prunkl",
+    "Bianca Martin",
+    "Elizabeth Seger",
+    "Noa Zilberman",
+    "Seán Ó hÉigeartaigh",
+    "Frens Kroeger",
+    "Girish Sastry",
+    "Rebecca Kagan",
+    "Adrian Weller",
+    "Brian Tse",
+    "Elizabeth Barnes",
+    "Allan Dafoe",
+    "Paul Scharre",
+    "Ariel Herbert-Voss",
+    "Martijn Rasser",
+    "Shagun Sodhani",
+    "Carrick Flynn",
+    "Thomas Krendl Gilbert",
+    "Lisa Dyer",
+    "Saif Khan",
+    "Yoshua Bengio",
+    "Markus Anderljung"
+   ],
+   "published": "2020-04-15",
+   "source": "arxiv",
+   "bib_key": "brundage2020trustworthy",
+   "match": true
+  },
+  "raji2020closing": {
+   "id": "2001.00973",
+   "arxiv_id_full": "2001.00973v1",
+   "title": "Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing",
+   "authors": [
+    "Inioluwa Deborah Raji",
+    "Andrew Smart",
+    "Rebecca N. White",
+    "Margaret Mitchell",
+    "Timnit Gebru",
+    "Ben Hutchinson",
+    "Jamila Smith-Loud",
+    "Daniel Theron",
+    "Parker Barnes"
+   ],
+   "published": "2020-01-03",
+   "source": "arxiv",
+   "bib_key": "raji2020closing",
+   "match": true
+  },
+  "clymer2024safetycases": {
+   "id": "2403.10462",
+   "arxiv_id_full": "2403.10462v2",
+   "title": "Safety Cases: How to Justify the Safety of Advanced AI Systems",
+   "authors": [
+    "Joshua Clymer",
+    "Nick Gabrieli",
+    "David Krueger",
+    "Thomas Larsen"
+   ],
+   "published": "2024-03-15",
+   "source": "arxiv",
+   "bib_key": "clymer2024safetycases",
+   "match": true
+  },
+  "sastry2024computing": {
+   "id": "2402.08797",
+   "arxiv_id_full": "2402.08797v1",
+   "title": "Computing Power and the Governance of Artificial Intelligence",
+   "authors": [
+    "Girish Sastry",
+    "Lennart Heim",
+    "Haydn Belfield",
+    "Markus Anderljung",
+    "Miles Brundage",
+    "Julian Hazell",
+    "Cullen O'Keefe",
+    "Gillian K. Hadfield",
+    "Richard Ngo",
+    "Konstantin Pilz",
+    "George Gor",
+    "Emma Bluemke",
+    "Sarah Shoker",
+    "Janet Egan",
+    "Robert F. Trager",
+    "Shahar Avin",
+    "Adrian Weller",
+    "Yoshua Bengio",
+    "Diane Coyle"
+   ],
+   "published": "2024-02-13",
+   "source": "arxiv",
+   "bib_key": "sastry2024computing",
+   "match": true
+  },
+  "mokander2023auditing": {
+   "id": "2302.08500",
+   "arxiv_id_full": "2302.08500v2",
+   "title": "Auditing large language models: a three-layered approach",
+   "authors": [
+    "Jakob Mökander",
+    "Jonas Schuett",
+    "Hannah Rose Kirk",
+    "Luciano Floridi"
+   ],
+   "published": "2023-02-16",
+   "source": "arxiv",
+   "bib_key": "mokander2023auditing",
+   "match": true
+  },
+  "mokander2024blueprint": {
+   "id": "2407.05338",
+   "arxiv_id_full": "2407.05338v1",
+   "title": "A Blueprint for Auditing Generative AI",
+   "authors": [
+    "Jakob Mokander",
+    "Justin Curl",
+    "Mihir Kshirsagar"
+   ],
+   "published": "2024-07-07",
+   "source": "arxiv",
+   "bib_key": "mokander2024blueprint",
+   "match": true
+  },
+  "homewood2025thirdparty": {
+   "id": "2505.01643",
+   "arxiv_id_full": "2505.01643v2",
+   "title": "Third-party compliance reviews for frontier AI safety frameworks",
+   "authors": [
+    "Aidan Homewood",
+    "Sophie Williams",
+    "Noemi Dreksler",
+    "John Lidiard",
+    "Malcolm Murray",
+    "Lennart Heim",
+    "Marta Ziosi",
+    "Seán Ó hÉigeartaigh",
+    "Michael Chen",
+    "Kevin Wei",
+    "Christoph Winter",
+    "Miles Brundage",
+    "Ben Garfinkel",
+    "Jonas Schuett"
+   ],
+   "published": "2025-05-03",
+   "source": "arxiv",
+   "bib_key": "homewood2025thirdparty",
+   "match": true
+  },
+  "buhl2024safetycases": {
+   "id": "2410.21572",
+   "arxiv_id_full": "2410.21572v1",
+   "title": "Safety cases for frontier AI",
+   "authors": [
+    "Marie Davidsen Buhl",
+    "Gaurav Sett",
+    "Leonie Koessler",
+    "Jonas Schuett",
+    "Markus Anderljung"
+   ],
+   "published": "2024-10-28",
+   "source": "arxiv",
+   "bib_key": "buhl2024safetycases",
+   "match": true
+  },
+  "falco2021governing": {
+   "doi": "10.1038/s42256-021-00370-7",
+   "title": "Governing AI safety through independent audits",
+   "authors": [
+    "Gregory Falco",
+    "Ben Shneiderman",
+    "Julia Badger",
+    "Ryan Carrier",
+    "Anton Dahbura",
+    "David Danks",
+    "Martin Eling",
+    "Alwyn Goodloe",
+    "Jerry Gupta",
+    "Christopher Hart",
+    "Marina Jirotka",
+    "Henric Johnson",
+    "Cara LaPointe",
+    "Ashley J. Llorens",
+    "Alan K. Mackworth",
+    "Carsten Maple",
+    "Sigurður Emil Pálsson",
+    "Frank Pasquale",
+    "Alan Winfield",
+    "Zee Kin Yeong"
+   ],
+   "year": 2021,
+   "source": "crossref",
+   "container": "Nature Machine Intelligence",
+   "bib_key": "falco2021governing",
+   "match": true
+  },
+  "cave2018airace": {
+   "doi": "10.1145/3278721.3278780",
+   "title": "An AI Race for Strategic Advantage",
+   "authors": [
+    "Stephen Cave",
+    "Seán S. ÓhÉigeartaigh"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics, and Society",
+   "bib_key": "cave2018airace",
+   "match": true
+  },
+  "armstrong2015racing": {
+   "doi": "10.1007/s00146-015-0590-y",
+   "title": "Racing to the precipice: a model of artificial intelligence development",
+   "authors": [
+    "Stuart Armstrong",
+    "Nick Bostrom",
+    "Carl Shulman"
+   ],
+   "year": 2015,
+   "source": "crossref",
+   "container": "AI &amp; SOCIETY",
+   "bib_key": "armstrong2015racing",
+   "match": true
+  },
+  "skaperdas1996contest": {
+   "doi": "10.1007/bf01213906",
+   "title": "Contest success functions",
+   "authors": [
+    "Stergios Skaperdas"
+   ],
+   "year": 1996,
+   "source": "crossref",
+   "container": "Economic Theory",
+   "bib_key": "skaperdas1996contest",
+   "match": true
+  },
+  "gradstein1998optimal": {
+   "doi": "10.1016/s0176-2680(98)00026-3",
+   "title": "Optimal contest design: volume and timing of rent seeking in contests",
+   "authors": [
+    "Mark Gradstein"
+   ],
+   "year": 1998,
+   "source": "crossref",
+   "container": "European Journal of Political Economy",
+   "bib_key": "gradstein1998optimal",
+   "match": true
+  },
+  "friedman1971noncooperative": {
+   "doi": "10.2307/2296617",
+   "title": "A Non-cooperative Equilibrium for Supergames",
+   "authors": [
+    "James W. Friedman"
+   ],
+   "year": 1971,
+   "source": "crossref",
+   "container": "The Review of Economic Studies",
+   "bib_key": "friedman1971noncooperative",
+   "match": true
+  },
+  "fudenberg1986folk": {
+   "doi": "10.2307/1911307",
+   "title": "The Folk Theorem in Repeated Games with Discounting or with Incomplete Information",
+   "authors": [
+    "Drew Fudenberg",
+    "Eric Maskin"
+   ],
+   "year": 1986,
+   "source": "crossref",
+   "container": "Econometrica",
+   "bib_key": "fudenberg1986folk",
+   "match": true
+  },
+  "barrett1994self": {
+   "doi": "10.1093/oep/46.supplement_1.878",
+   "title": "Self-Enforcing International Environmental Agreements",
+   "authors": [
+    "Scott Barrett"
+   ],
+   "year": 1994,
+   "source": "crossref",
+   "container": "Oxford Economic Papers",
+   "bib_key": "barrett1994self",
+   "match": true
+  },
+  "tirole1996collective": {
+   "doi": "10.2307/2298112",
+   "title": "A Theory of Collective Reputations (with Applications to the Persistence of Corruption and to Firm Quality)",
+   "authors": [
+    "Jean Tirole"
+   ],
+   "year": 1996,
+   "source": "crossref",
+   "container": "The Review of Economic Studies",
+   "bib_key": "tirole1996collective",
+   "match": true
+  },
+  "abreu1990toward": {
+   "doi": "10.2307/2938299",
+   "title": "Toward a Theory of Discounted Repeated Games with Imperfect Monitoring",
+   "authors": [
+    "Dilip Abreu",
+    "David Pearce",
+    "Ennio Stacchetti"
+   ],
+   "year": 1990,
+   "source": "crossref",
+   "container": "Econometrica",
+   "bib_key": "abreu1990toward",
+   "match": true
+  },
+  "shavell1983liability": {
+   "doi": "10.3386/w1218",
+   "title": "Liability for Harm Versus Regulation of Safety",
+   "authors": [
+    "Steven Shavell"
+   ],
+   "year": 1983,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "shavell1983liability",
+   "match": true
+  },
+  "kolstad2018expost": {
+   "doi": "10.4324/9781315197296-16",
+   "title": "Ex Post Liability for Harm vs. Ex Ante Safety Regulation: Substitutes or Complements?",
+   "authors": [
+    "Charles D. Kolstad",
+    "Thomas S. Ulen",
+    "Gary V. Johnson"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "The Theory and Practice of Command and Control in Environmental Policy",
+   "bib_key": "kolstad2018expost",
+   "match": true
+  },
+  "segerson1988nonpoint": {
+   "doi": "10.1016/0095-0696(88)90030-7",
+   "title": "Uncertainty and incentives for nonpoint pollution control",
+   "authors": [
+    "Kathleen Segerson"
+   ],
+   "year": 1988,
+   "source": "crossref",
+   "container": "Journal of Environmental Economics and Management",
+   "bib_key": "segerson1988nonpoint",
+   "match": true
+  },
+  "polinsky2000punitive": {
+   "doi": "10.1257/jel.38.1.45",
+   "title": "The Economic Theory of Public Enforcement of Law",
+   "authors": [
+    "A. Mitchell Polinsky",
+    "Steven Shavell"
+   ],
+   "year": 2000,
+   "source": "crossref",
+   "container": "Journal of Economic Literature",
+   "bib_key": "polinsky2000punitive",
+   "match": true
+  },
+  "polinsky1992enforcement": {
+   "doi": "10.1086/467247",
+   "title": "Enforcement Costs and the Optimal Magnitude and Probability of Fines",
+   "authors": [
+    "A. Mitchell Polinsky",
+    "Steven Shavell"
+   ],
+   "year": 1992,
+   "source": "crossref",
+   "container": "The Journal of Law and Economics",
+   "bib_key": "polinsky1992enforcement",
+   "match": true
+  },
+  "becker1968crime": {
+   "doi": "10.1086/259394",
+   "title": "Crime and Punishment: An Economic Approach",
+   "authors": [
+    "Gary S. Becker"
+   ],
+   "year": 1968,
+   "source": "crossref",
+   "container": "Journal of Political Economy",
+   "bib_key": "becker1968crime",
+   "match": true
+  },
+  "kaplow1994accuracy": {
+   "doi": "10.1086/467304",
+   "title": "Accuracy in the Determination of Liability",
+   "authors": [
+    "Louis Kaplow",
+    "Steven Shavell"
+   ],
+   "year": 1994,
+   "source": "crossref",
+   "container": "The Journal of Law and Economics",
+   "bib_key": "kaplow1994accuracy",
+   "match": true
+  },
+  "avenhaus2002inspection": {
+   "doi": "10.1016/s1574-0005(02)03014-x",
+   "title": "Chapter 51 Inspection games",
+   "authors": [
+    "Rudolf Avenhaus",
+    "Bernhard Von Stengel",
+    "Shmuel Zamir"
+   ],
+   "year": 2002,
+   "source": "crossref",
+   "container": "Handbook of Game Theory with Economic Applications",
+   "bib_key": "avenhaus2002inspection",
+   "match": true
+  },
+  "konrad2009strategy": {
+   "doi": "10.1093/oso/9780199549597.001.0001",
+   "title": "Strategy and Dynamics in Contests",
+   "authors": [
+    "Kai A Konrad"
+   ],
+   "year": 2009,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "konrad2009strategy",
+   "match": true
+  },
+  "euailiability2023": {
+   "doi": "10.1016/j.clsr.2023.105894",
+   "title": "The European Commission's approach to extra-contractual liability and AI – An evaluation of the AI liability directive and the revised product liability directive",
+   "authors": [
+    "Jan De Bruyne",
+    "Orian Dheu",
+    "Charlotte Ducuing"
+   ],
+   "year": 2023,
+   "source": "crossref",
+   "container": "Computer Law &amp; Security Review",
+   "bib_key": "euailiability2023",
+   "match": true
+  },
+  "insurance2023": {
+   "doi": "10.5771/9783748942030-245",
+   "title": "Liability for Artificial Intelligence (AI): Solutions Provided by Insurance Law",
+   "authors": [
+    "Helmut Heiss"
+   ],
+   "year": 2023,
+   "source": "crossref",
+   "container": "Liability for AI",
+   "bib_key": "insurance2023",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 31,
+ "n_matched": 31,
+ "n_arxiv": 10,
+ "n_doi": 21,
+ "n_cited": 31,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "abreu1990toward",
+  "anders2023frontier",
+  "armstrong2015racing",
+  "avenhaus2002inspection",
+  "barrett1994self",
+  "becker1968crime",
+  "bengio2024managing",
+  "brundage2020trustworthy",
+  "buhl2024safetycases",
+  "cave2018airace",
+  "clymer2024safetycases",
+  "euailiability2023",
+  "falco2021governing",
+  "friedman1971noncooperative",
+  "fudenberg1986folk",
+  "gradstein1998optimal",
+  "homewood2025thirdparty",
+  "insurance2023",
+  "kaplow1994accuracy",
+  "kolstad2018expost",
+  "konrad2009strategy",
+  "mokander2023auditing",
+  "mokander2024blueprint",
+  "polinsky1992enforcement",
+  "polinsky2000punitive",
+  "raji2020closing",
+  "sastry2024computing",
+  "segerson1988nonpoint",
+  "shavell1983liability",
+  "skaperdas1996contest",
+  "tirole1996collective"
+ ],
+ "bib_keys": [
+  "abreu1990toward",
+  "anders2023frontier",
+  "armstrong2015racing",
+  "avenhaus2002inspection",
+  "barrett1994self",
+  "becker1968crime",
+  "bengio2024managing",
+  "brundage2020trustworthy",
+  "buhl2024safetycases",
+  "cave2018airace",
+  "clymer2024safetycases",
+  "euailiability2023",
+  "falco2021governing",
+  "friedman1971noncooperative",
+  "fudenberg1986folk",
+  "gradstein1998optimal",
+  "homewood2025thirdparty",
+  "insurance2023",
+  "kaplow1994accuracy",
+  "kolstad2018expost",
+  "konrad2009strategy",
+  "mokander2023auditing",
+  "mokander2024blueprint",
+  "polinsky1992enforcement",
+  "polinsky2000punitive",
+  "raji2020closing",
+  "sastry2024computing",
+  "segerson1988nonpoint",
+  "shavell1983liability",
+  "skaperdas1996contest",
+  "tirole1996collective"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "c9886b415b93602e4afd8d9c8e82606d760ba5deabc0f9b96dbc4df90f4d224c",
+  "main_tex_sha256": "2d6a6ef64143c1693f0039108e9f00a8d3849cba9628dd79574fe276af395420"
+ }
+}

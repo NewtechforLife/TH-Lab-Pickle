@@ -3995,6 +3995,141 @@
     "studies/2026-12-deepfake-watermark-provenance/audit_response.md"
    ],
    "updated": "2026-12-23"
+  },
+  {
+   "id": "S24",
+   "study_group": "2026-12-ai-race-safety-standards",
+   "title": "Race to the bottom or shared standard: early deployment competition, audit collapse and the thresholds for shared AI safety standards",
+   "title_ko": "바닥으로의 경쟁인가 공동 기준인가: AI 조기 배포 경쟁, 감사 붕괴와 공동 안전 기준의 임계",
+   "folder": "studies/2026-12-ai-race-safety-standards/",
+   "landing_page": "studies/2026-12-ai-race-safety-standards/README.md",
+   "pdf": "studies/2026-12-ai-race-safety-standards/paper/main.pdf",
+   "package": "studies/2026-12-ai-race-safety-standards/race_safety_package.zip",
+   "question": "In a deployment-speed race between frontier AI firms, when does safety auditing collapse to zero, when can a shared safety standard be sustained by repetition, which regulatory instrument achieves the social optimum at least cost, how should a limited audit budget be allocated across asymmetric firms, and when does a noisy audit separate real compliance from safety-washing?",
+   "method": "Closed-form theory (Propositions 1-5: two-firm Tullock deployment race with liability spillover and audit-collapse threshold; repeated-game grim-trigger shared-standard threshold; four-instrument regulatory switch ladder; N-firm asymmetric audit gap and KKT water-filling of the audit budget; noisy-audit separating threshold and mixed equilibrium with safety-washing), two CPU environments (PCG64 contest/asymmetry/inspection, MT19937 repeated paths/instrument costs/noisy audit), 104 conditions x 30 seeds with SEED_STRIDE=1000, 13 independent-route verification groups, 18 statement-level formula claims, 10 generated tables, 4 figures; AST-normalized code_sha256.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "P1 deployment race (baseline k=50, beta=0.5, D=3000, q0=0.01, R=10)",
+     "value": "H = D q0 = 30; B = beta H = 15; a* = [(k+B)-sqrt((k-B)^2+kR)]/(2k) = 0.2347; a^o = H/k = 0.60; gap = 0.3653; welfare loss k(a^o-a*)^2 = 6.67; collapse boundary R_col = 4 beta H = 60 (harm boundary H_col = R/(4 beta) = 5), independent of k; a* at R=5,20,40,58 is 0.2659, 0.1783, 0.0821, 0.0077 and 0 at R=60; at beta=0.2,0.1,0.9: a*=0.0664, 0.0095, 0.4492; 20 conditions; max sim deviation 0.15527",
+     "grade": "A"
+    },
+    {
+     "label": "P2 shared-standard threshold (baseline V=100, c=6, p=0.25, L=10, F=20, delta=0.8)",
+     "value": "stage payoffs u_AA=V-c, u_CA=V-pL, u_AC=V-c-pF, u_CC=V-p(L+F); prisoner's dilemma when pL < c < p(L+F); grim-trigger threshold delta* = (c-pL)/(pF) = 0.70; discounted surplus at delta=0.8 is 2.5 (negative at delta=0.6: -1.25; at delta=0.9: 10.0); p_min = c/(L+delta F) = 0.2308, F_min = 17.5, L_min = 8.0, c_max = 6.5; autonomous at c=2, no discount sustains at c=7.5; at L=15 delta*=0.45, at F=30 delta*=0.4667; 18 conditions; max sim deviation 0.02236",
+     "grade": "A"
+    },
+    {
+     "label": "P3 regulatory instrument ladder (baseline H=60, k=100, beta=0.4, mbar=0.8, A_M=2.0, c_s=8, A_S=0.2, lam=0.15, A_I=0.5, c_T=10, A_T=0.4)",
+     "value": "J^o = H(1-a^o)+k a^o^2/2 = 42.00; J_N=48.48, J_S=46.12, J_T=45.78, J_M=44.00, J_I=45.70 (mandate optimal); distortions D_N=(1-beta)^2 H^2/(2k)=6.48, D_S=3.92, D_T=3.38, D_M=0 (H <= k mbar), D_I=3.20; switch harms H_NS=(2kA_S+c_s^2)/(2(1-beta)c_s)=10.83, H_ST=31.67, H_TM=(c_T+sqrt(2k(A_M-A_T)))/(1-beta)=46.48 (root on the D_M=0 branch, valid when H_TM <= k mbar=80), H_MI=81.52; ladder none -> sanction (H=20) -> public audit (H=35) -> mandate (H=50,60) -> insurance (H=82,86); 24 conditions; max sim deviation 0.37567",
+     "grade": "A"
+    },
+    {
+     "label": "P4(a) asymmetric firms (baseline shares (0.40,0.25,0.15,0.12,0.08), k=(80,100,100,100,100), beta=0.4, D=5000, q0=0.01)",
+     "value": "H_i = D q0 s_i; a_i^N = min{1, beta H_i/k_i}, a_i^o = min{1, H_i/k_i}, gap = (1-beta)H_i/k_i in the interior regime H_i/k_i <= 1 (all baseline conditions); for 1 < H_i/k_i <= 1/beta the social audit is capped at 1 and the gap is 1 - beta H_i/k_i, and for H_i/k_i >= 1/beta both audits are capped at 1 and the gap is 0 (in general 1 - min{1, beta H_i/k_i}); leader a_1^N=0.1000 vs a_1^o=0.2500 (gap 0.1500), last firm a_5^N=0.0160 vs a_5^o=0.0400 (gap 0.0240); leader-to-last ratio 6.25; share-weighted total gap 0.0917; total expected harm 46.94 (Nash) vs 42.35 (optimum); 12 conditions; max sim deviation 0.26333",
+     "grade": "A"
+    },
+    {
+     "label": "P4(b) KKT water-filling of the audit budget (baseline S=30, gamma=1, B=3)",
+     "value": "x_i = gamma S H_i/k_i = (7.5, 3.75, 2.25, 1.8, 1.2); water level mu = 1.5432 (closed form (prod_A x)^{1/|A|} exp(-gamma B/|A|)) = 1.5432; psi = mu/(gamma S) = 0.0514; 4 active firms (x_i > mu); e* = (1.5811, 0.8879, 0.3771, 0.1539, 0), p* = (0.7942, 0.5885, 0.3141, 0.1427, 0); prevented harm 9.1273; at B=1 two firms active (mu=3.2166), at B=5 all five active (mu=0.9837); 12 conditions; max sim deviation 0.00054",
+     "grade": "A"
+    },
+    {
+     "label": "P5 noisy audit and safety-washing (baseline c=32, cw=2, beta=0.5, D=1000, qH=0.01, qL=0.06, theta=0.7, alpha=0.1, S=40, F=20, A=10, CF=30)",
+     "value": "G = Delta c - beta D (qL-qH) = 5.0; T = theta(S+G) - alpha F = 29.50; Delta D = D(qL-qH) = 50; separating threshold q* = G/T = 0.1695; x* = (theta Delta D - A)/(theta Delta D + alpha C_F) = 0.6579; threshold cost of compliance and washing 37.34 each; regulator cost J(q*,x*) = 27.11; commitment enforcement margin 47.80 > 0; at theta=0.5: q*=0.2439, x*=0.5357; at theta=0.9: q*=0.1299, x*=0.7292; at alpha=0.2 q*=0.1818 and x*=0.6098 (condition p5_alpha02); at alpha=0.2 and T<0 with G<=0 compliance is not dominant, so the G<=0 statement requires T=theta(S+G)-alpha F >= 0; at c=40 q*=0.3704; at qL=0.04 q*=0.4110, x*=0.4583; at A=20 x*=0.3947; 18 conditions; max sim deviation 0.14985",
+     "grade": "A"
+    },
+    {
+     "label": "verification, simulation and reproducibility (Round 1 8.0/10 with defects fixed; Round 2 re-audit 9.2/10 publishable; N-1, N-2, N-3, N-4 closed)",
+     "value": "13 independent-route verification groups, 1103 checks, 0 failures, worst residual 1.3e-08 (bounded numerical optimisation, bisection roots, finite-difference bounds, SLSQP water-filling, mpmath 60-digit route, both-sides boundary checks incl. the enforcement boundary solved in A, saturation corners P4a H_i/k_i>1, P4b |A|=1 and P5 overlap G<=0 with T<0, FD comparative statics for every parameter of every printed claim); 104 conditions x 30 seeds (20 P1, 18 P2, 24 P3, 12 P4a, 12 P4b, 18 P5), 2000 bootstrap resamples, SEED_STRIDE=1000 (non-overlapping replicate windows), AST-normalized code_sha256; 54 pytest tests passed (32 unit/integrity + 4 code-hash + 14 Round 1 audit regression + 4 Round 2 regression tests); 18 formula claims; 227 macros; 10 generated tables; 4 figures; 17-page PDF; bibliography 31 entries (10 arXiv, 21 DOI) all matched live and cited; merged JSON SHA-256 782c004df6b3dabfb6b86ce41ed0874f03a9473dfac13e02399def0c02d6a5e6, byte-identical on 2 forced re-runs; static pre-gates G1-G4 with 0 findings; ZIP byte-identity gate 0 issues; Round 1 third-party independent verification completed 2026-12-23 (8.0/10, conditional hold: 0 fatal, 1 major M-1, 12 minor m-1..m-12); all 13 defects fixed and locally re-verified (audit_response.md; lessons L-157..L-160); Round 2 independent re-audit completed 2026-12-23 (9.2/10, publishable: 0 fatal, 0 major, 0 unresolved; all 13 Round 1 defects confirmed resolved; 4 new minor items N-1, N-2, N-3, N-4 closed in this closing revision; lessons L-161..L-162); third-round re-audit of the closing revision, human peer review, real firm data and field experiment NOT RUN",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All five models are stylised: two symmetric firms in P1 and P2, quadratic audit costs, linear accident probabilities, a single scalar harm and liability share; P1 is a probabilistic Tullock contest, not a timing game; P2 uses a grim trigger.",
+    "P3 compares four stylised instruments with constant administrative costs and interior audit levels; real institutions combine instruments and have non-constant costs.",
+    "P4 assumes decoupled firm choices and detection p_i = 1 - exp(-gamma e_i); P5 is a one-shot simultaneous game, so the mixed equilibrium is the only equilibrium when enforcement is worthwhile.",
+    "All parameters are illustrative and not estimates of any real system; the two CPU environments check the implementation, not the assumptions; no real firm data, language model or human subject was used.",
+    "First-round third-party independent adversarial verification (rule 5) was completed 2026-12-23 (8.0/10, conditional hold; 1 major M-1, 12 minor m-1..m-12) and all 13 defects were fixed (audit_response.md). A second-round independent re-audit of the revised package was completed 2026-12-23 by a separate independent verification agent in an isolated copy: 9.2/10, publishable (0 fatal, 0 major, 0 unresolved; 4 new minor items N-1, N-2, N-3, N-4 closed in this closing revision). A third-round re-audit of the closing revision, human peer review, real firm data or a field experiment have not been performed."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-5) proved in Appendix A and re-derived by 13 independent-route verification groups: 1103 checks, 0 failures, worst residual 1.3e-08 (bounded numerical optimisation, bisection roots, SLSQP water-filling, mpmath 60-digit cross-check, both-sides checks of R=4 beta H, delta*, c=pL, c=p(L+F), H_NS, H_ST, H_TM, H_MI, H=k mbar, x_i=mu, G=0, T=0, q*=1, theta DeltaD=A and the enforcement boundary q*(A+alpha C_F)=DeltaD solved in A; saturation corners P4a H_i/k_i>1, P4b |A|=1, P5 overlap G<=0 with T<0)",
+     "comparative statics: central finite-difference sign checks for every parameter appearing in a printed comparative-statics claim (P1 a*: k, beta, D, q0, R; a^o: k, D, q0; gap: beta, D, q0, R; P2 delta*: c, p, L, F; p_min, F_min, L_min, c_max; P3 H_TM, H_NS, H_ST, H_MI, D_S; P4a a_N, a^o; P4b p and e; P5 q*: all 10 arguments, x*: all 7 arguments); printed proposition statements, boundary operators and domains (P4a interior H_i/k_i<=1, P4b |A|>=2, P5 G<=0 requires T>=0, P3 H_TM<=k mbar, abstract operator 'at least') asserted by regression tests",
+     "environment A (PCG64: 20 P1, 12 P4a, 12 P4b conditions) and environment B (MT19937: 18 P2, 24 P3, 18 P5 conditions), 104 conditions x 30 seeds with SEED_STRIDE=1000 (non-overlapping replicate streams), 2000 bootstrap resamples; max abs deviations P1 0.15527, P2 0.02236, P3 0.37567, P4a 0.26333, P4b 0.00054, P5 0.14985",
+     "part provenance: all 104 parts carry AST-normalized code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; tamper tests included; merged JSON SHA-256 782c004df6b3dabfb6b86ce41ed0874f03a9473dfac13e02399def0c02d6a5e6, byte-identical on 2 forced re-runs",
+     "number audit PASS with 0 mismatches (227 macros, 10 generated tables, 4 figures, 18 statement-level formula claims, 17-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings, ZIP byte-identity gate 0 issues)",
+     "bibliography: 31 entries (10 arXiv eprints, 21 DOI), 31 matched live to arXiv/Crossref, 31 cited",
+     "unit tests: 54 passed (32 unit/integrity/printed-statement tests + 4 code-hash tests + 14 Round 1 audit regression tests + 4 Round 2 regression tests)",
+     "Tectonic build: paper/main.pdf, 17 pages, zero warnings, no overfull boxes",
+     "Round 1 third-party independent adversarial verification completed 2026-12-23: 8.0/10, conditional hold (0 fatal, 1 major M-1, 12 minor m-1..m-12); all 13 fixed and locally re-verified with 14 new regression tests (audit_response.md) and lessons L-157..L-160. Round 2 independent re-audit completed 2026-12-23 (separate independent verification agent, isolated copy): 9.2/10, publishable (0 fatal, 0 major, 0 unresolved Round 1 defects; all 13 Round 1 defects confirmed resolved; all gates PASS; 22 tampering trials with 20 detected; 4 new minor items N-1, N-2, N-3, N-4 closed in this closing revision with 4 Round 2 regression tests; audit_response.md section 6; lessons L-161..L-162). NOT RUN: third-round re-audit of the closing revision, human peer review, real firm data or field experiment; published to the TH-Lab site (docs/papers/ai-race-safety-standards.html)."
+    ],
+    "not_run": [
+     "third-round independent re-audit of the closing revision (rule 5) — Round 1 8.0/10 and Round 2 9.2/10 were completed 2026-12-23",
+     "human peer review",
+     "real firm data, AI-company measurement or field experiment (illustrative parameters only)"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure first-mover prize R, audit cost k, accident harm H, liability share beta, discount factor delta, detection probability p, reputation loss F, sanction cap and audit error rates (alpha, theta) on real frontier-AI firms or regulators and test the thresholds against them",
+    "endogenise timing (a pre-emption/timing game instead of a Tullock contest), heterogeneous firms with spillovers, and mixed instruments (combine mandate, sanction, insurance and public audit in one model)",
+    "dynamic auditing with learning (false-positive and detection rates that improve with audit effort), repeated noisy audits and reputation dynamics beyond the two-action grim trigger",
+    "third-round independent re-audit (rule 5) of the closing revision, human peer review, and a realistic policy scenario test with measured frontier-AI parameters"
+   ],
+   "artefacts": [
+    "studies/2026-12-ai-race-safety-standards/README.md",
+    "studies/2026-12-ai-race-safety-standards/README.ko.md",
+    "studies/2026-12-ai-race-safety-standards/manuscript_kr.md",
+    "studies/2026-12-ai-race-safety-standards/AUDIT_CHECKLIST.md",
+    "studies/2026-12-ai-race-safety-standards/independent_verification_report.md",
+    "studies/2026-12-ai-race-safety-standards/audit_response.md",
+    "studies/2026-12-ai-race-safety-standards/requirements.txt",
+    "studies/2026-12-ai-race-safety-standards/paper/main.pdf",
+    "studies/2026-12-ai-race-safety-standards/paper/main.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/macros.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/refs.bib",
+    "studies/2026-12-ai-race-safety-standards/src/theory.py",
+    "studies/2026-12-ai-race-safety-standards/src/env_continuous.py",
+    "studies/2026-12-ai-race-safety-standards/src/env_market.py",
+    "studies/2026-12-ai-race-safety-standards/src/experiments.py",
+    "studies/2026-12-ai-race-safety-standards/src/code_hash.py",
+    "studies/2026-12-ai-race-safety-standards/src/verify_theory.py",
+    "studies/2026-12-ai-race-safety-standards/src/formula_claims.py",
+    "studies/2026-12-ai-race-safety-standards/src/build_tables.py",
+    "studies/2026-12-ai-race-safety-standards/src/check_numbers.py",
+    "studies/2026-12-ai-race-safety-standards/src/verify_bib.py",
+    "studies/2026-12-ai-race-safety-standards/src/make_figures.py",
+    "studies/2026-12-ai-race-safety-standards/src/build_package.py",
+    "studies/2026-12-ai-race-safety-standards/tests/test_race_safety.py",
+    "studies/2026-12-ai-race-safety-standards/tests/test_code_hash.py",
+    "studies/2026-12-ai-race-safety-standards/results/race_results.json",
+    "studies/2026-12-ai-race-safety-standards/results/theory_verification.json",
+    "studies/2026-12-ai-race-safety-standards/results/bib_verification.json",
+    "studies/2026-12-ai-race-safety-standards/results/macro_claims.json",
+    "studies/2026-12-ai-race-safety-standards/race_safety_package.zip",
+    "studies/2026-12-ai-race-safety-standards/figures/fig1_race.png",
+    "studies/2026-12-ai-race-safety-standards/figures/fig2_repeat.png",
+    "studies/2026-12-ai-race-safety-standards/figures/fig3_instruments.png",
+    "studies/2026-12-ai-race-safety-standards/figures/fig4_kkt_wash.png",
+    "studies/2026-12-ai-race-safety-standards/paper/figures/fig1_race.png",
+    "studies/2026-12-ai-race-safety-standards/paper/figures/fig2_repeat.png",
+    "studies/2026-12-ai-race-safety-standards/paper/figures/fig3_instruments.png",
+    "studies/2026-12-ai-race-safety-standards/paper/figures/fig4_kkt_wash.png",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_params.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_key_thresholds.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p1_race.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p2_repeat.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p3_instruments.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p4_asym.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p4_kkt.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_p5_wash.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_sim_summary.tex",
+    "studies/2026-12-ai-race-safety-standards/paper/tables/tab_verify.tex"
+   ],
+   "updated": "2026-12-23"
   }
  ]
 }

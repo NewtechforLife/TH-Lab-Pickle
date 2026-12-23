@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Simulation summary: conditions per proposition, environment, and the largest absolute deviation between the simulated mean and the closed form ($\RsNSeeds$ seeds per condition).}\label{tab:simsummary}
+\begin{tabular}{llrr}
+\toprule
+Block & Environment & Conditions & Max abs. deviation \\
+\midrule
+P1 deployment race & A (PCG64) & 20 & 0.15527 \\
+P2 repeated competition & B (MT19937) & 18 & 0.02236 \\
+P3 instruments & B (MT19937) & 24 & 0.376 \\
+P4(a) asymmetry & A (PCG64) & 12 & 0.263 \\
+P4(b) water-filling & A (PCG64) & 12 & 0.00054 \\
+P5 noisy audit & B (MT19937) & 18 & 0.150 \\
+\textbf{total} & both & \textbf{104} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

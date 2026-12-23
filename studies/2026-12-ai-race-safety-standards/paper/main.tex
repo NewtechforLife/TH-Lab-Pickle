@@ -1,0 +1,803 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf Race to the bottom or shared standard:\\[2pt]
+\large Early deployment competition, audit collapse and the thresholds for shared AI safety standards}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Frontier AI firms compete on release speed while safety audits, evaluations and third-party
+checks take time. This study asks, with five closed-form propositions, when that race
+collapses safety auditing altogether and what makes a shared safety standard hold. Two
+symmetric firms choose an audit level $a$ against a first-mover prize $R$, an audit cost
+$(k/2)a^2$, a private liability share $\beta$ and expected harm $H=Dq_0$ per firm; the
+symmetric equilibrium audit is $a^{\star}=\RsAstar$ at the baseline
+($k=\RsK$, $\beta=\RsBeta$, $D=\RsD$, $q_0=\RsQz$, $R=\RsR$), against a social optimum
+$a^{o}=\RsAopt$ (gap $\RsGap$, welfare loss $\RsWloss$), and auditing collapses to zero
+once $R\ge 4\beta H=\RsRcol$ (the collapse harm is $H_{\rm col}=\RsHcol$). In a repeated
+game, a shared standard is sustained by a grim trigger if and only if the discount factor
+is at least $\delta^{\star}=\RsDeltastar$ at the baseline ($c=\RsC$, $p=\RsP$, $L=\RsL$,
+$F=\RsF$, $\delta=\RsDelta$), equivalently if $p\ge p_{\min}=\RsPmin$. Comparing four
+regulatory instruments by social cost gives a closed-form switch ladder: sanction from
+$H_{NS}=\RsHNS$, third-party public audit from $H_{ST}=\RsHST$, mandatory delay from
+$H_{TM}=\RsHTM$ and liability insurance from $H_{MI}=\RsHMI$. With $N$ asymmetric firms
+the absolute audit gap in the interior regime $H_i/k_i\le 1$ is $(1-\beta)H_i/k_i$ (leader gap $\RsGapLead$, leader-to-last
+audit ratio $\RsRatioLead$), and a regulator with audit budget $B$ allocates inspection
+effort as a KKT water-filling rule with water level $\mu=\RsMu$ and
+$p_i^{\star}=\max\{0,1-\mu/x_i\}$. Finally, under a noisy audit that falsely flags a
+compliant firm with probability $\alpha$ and detects a washer with probability $\theta$,
+compliance is a best response above
+$q^{\star}=G/[\theta(S+G)-\alpha F]=\RsQstar$, the mixed equilibrium has audit intensity
+$q^{\star}=\RsQstar$ and compliance share $x^{\star}=\RsXstar$, and with commitment the
+regulator enforces exactly when $q^{\star}(A+\alpha C_F)<\Delta D$. Every statement is
+re-derived by $\RsVerifGroups$ independent-route verification groups ($\RsVerifChecks$
+checks, $\RsVerifFail$ failures, largest residual $\RsVerifWorst$) and cross-checked by
+two CPU environments ($\RsNCond$ conditions $\times$ $\RsNSeeds$ seeds). All parameters
+are illustrative; no real firm data, language model or human subject was used. A
+first-round third-party independent adversarial audit (score $8.0/10$, conditional
+hold) found one major and twelve minor defects; all were fixed and recorded in
+\texttt{audit\_response.md}, and a second-round independent re-audit of the revised
+manuscript (score $9.2/10$, publishable) confirmed every defect resolved and raised four
+new minor items (N-1--N-4), all closed in this version. A third-round re-audit of this
+closing revision, human peer review and a real firm-data or field experiment have not
+been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The competitive pressure to release frontier AI systems early is the central worry of
+current AI governance: several groups warn that a deployment race pushes firms to cut
+safety evaluation, and that the incentive to move first can make everyone worse off
+\citep{armstrong2015racing,cave2018airace,bengio2024managing,anders2023frontier}.
+Governments and standards bodies respond with a menu of instruments: mandatory
+pre-deployment evaluation periods (mandatory delay), ex-post sanctions and liability,
+liability insurance, and independent third-party audits \citep{falco2021governing,
+brundage2020trustworthy,raji2020closing,clymer2024safetycases}. Each instrument has a
+different cost profile, a different way of changing the firm's private trade-off between
+speed and safety, and a different failure mode.
+
+This paper reduces that debate to five small closed-form games. Each answers a question a
+regulator, a board or a standards body actually faces: \emph{when does safety auditing
+collapse in a two-firm release race, and how large is the gap between the Nash audit
+level and the social optimum?} (Proposition~\ref{prop:p1}); \emph{when can a shared safety
+standard be sustained by repetition, and what reputation loss and detection probability
+make it hold?} (Proposition~\ref{prop:p2}); \emph{which of four regulatory instruments
+achieves a given safety level at the lowest social cost, and at what harm level does the
+preferred instrument switch?} (Proposition~\ref{prop:p3}); \emph{when $N$ firms differ in
+size and cost, how does the audit gap differ between the leader and the followers, and
+how should a limited regulatory audit budget be divided?} (Proposition~\ref{prop:p4});
+and \emph{when does a noisy audit separate real compliance from safety-washing, and what
+is the mixed equilibrium when it does not?} (Proposition~\ref{prop:p5}).
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Deployment race and audit collapse (Proposition~\ref{prop:p1}).} A
+two-firm contest for a first-mover prize gives the equilibrium audit
+$a^{\star}=\RsAstar$ and the exact collapse condition $R\ge 4\beta H$ (independent of
+the audit-cost curvature $k$); the Nash--optimum gap is $\RsGap$ and the welfare loss
+$k(a^{o}-a^{\star})^2$.
+\item \textbf{Shared-standard threshold (Proposition~\ref{prop:p2}).} A grim-trigger
+folk theorem gives $\delta^{\star}=(c-pL)/(pF)=\RsDeltastar$ and the equivalent policy
+thresholds $p_{\min}$, $F_{\min}$, $L_{\min}$ and $c_{\max}$.
+\item \textbf{Instrument ladder (Proposition~\ref{prop:p3}).} The social cost of each
+instrument is the optimum plus a closed-form distortion plus an administrative cost; the
+pairwise switch harms $H_{NS}$, $H_{ST}$, $H_{TM}$ and $H_{MI}$ order into a ladder from
+sanction to public audit to mandatory delay to liability insurance.
+\item \textbf{Asymmetry and water-filling (Proposition~\ref{prop:p4}).} The audit gap is
+proportional to $H_i/k_i$, and the regulatory audit budget is allocated by a KKT
+water-filling rule with a closed-form water level.
+\item \textbf{Noisy audit and safety-washing (Proposition~\ref{prop:p5}).} The
+separating compliance threshold $q^{\star}$, the mixed equilibrium $(q^{\star},x^{\star})$
+and the commitment enforcement boundary are stated in closed form.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.}
+The models turn measurable quantities (first-mover prize, audit cost, accident harm,
+liability share, discount factor, accident detection probability, reputation loss,
+sanction cap, audit budget, audit error rates) into explicit decision thresholds. A
+regulator can compare the harm level of a deployment context with the switch harms
+$H_{ST}$ and $H_{TM}$ and choose between an ex-post sanction, a public audit and a
+mandatory delay; a safety-audit office can check whether an announced audit budget is
+spent according to the water-filling rule or wasted on low-harm firms; a standards body
+can judge whether a shared standard is enforceable by seeing whether the detection
+probability and reputation loss clear $p_{\min}$ and $F_{\min}$; and a firm can tell
+whether its release race has crossed the collapse boundary $R=4\beta H$. All numbers
+below are illustrative settings, not estimates of any real firm.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{Racing to the bottom: incentives to cut AI safety.} The concern that
+competitive pressure erodes safety investment is voiced in policy and in formal models
+of AI development races \citep{armstrong2015racing,cave2018airace,anders2023frontier,
+bengio2024managing}. Economics has long studied the same logic as a prisoner's dilemma
+or an all-pay contest \citep{konrad2009strategy}; our
+Proposition~\ref{prop:p1} is a Tullock contest in which the prize is a first-mover market
+advantage and the loser's payment is the accident harm shared across the industry.
+\citet{skaperdas1996contest} and \citet{gradstein1998optimal} are the standard
+references for contest success functions and for contests with externalities.
+
+\paragraph{Repeated games and self-enforcing standards.} The folk theorem for discounted
+repeated games \citep{friedman1971noncooperative,fudenberg1986folk} is the classical
+support for a shared standard sustained by a grim trigger; our Proposition~\ref{prop:p2}
+specialises it to a two-action safety game with an imperfectly detected accident and a
+reputation spillover. \citet{barrett1994self} studies international environmental
+agreements as self-enforcing repeated games, and \citet{tirole1996collective} studies collective
+reputation and \citet{abreu1990toward} study repeated games with imperfect public
+monitoring; the reputation
+externality $F$ in our stage game is the mechanism these papers call group punishment.
+
+\paragraph{Regulatory instruments: liability, insurance, audits and delay.} The
+comparison of ex-post liability, insurance, screening and ex-ante approval is the
+classical theory of instrument choice \citep{shavell1983liability,kolstad2018expost,
+segerson1988nonpoint,polinsky2000punitive}. For AI, ex-post liability and insurance are
+proposed by \citet{insurance2023} and the European Commission's approach to
+extra-contractual liability for AI \citep{euailiability2023}; independent third-party
+audit is proposed by \citet{falco2021governing},
+\citet{raji2020closing}, \citet{brundage2020trustworthy}, \citet{mokander2024blueprint}
+and \citet{homewood2025thirdparty}, and safety cases by \citet{clymer2024safetycases}
+and \citet{buhl2024safetycases}; frontier regulation and compute governance are surveyed
+by \citet{anders2023frontier} and \citet{sastry2024computing}. Our
+Proposition~\ref{prop:p3} puts the four instruments on one quadratic-audit model and
+derives the harm levels at which the preferred instrument changes.
+
+\paragraph{Principals, scarce audit capacity and standard-setting.} A regulatory
+authority with limited inspection resources faces the same allocation problem as a firm
+choosing which product lines to test \citep{becker1968crime,polinsky1992enforcement}; the
+KKT water-filling solution of Proposition~\ref{prop:p4} is the continuous-budget version
+of that problem. Asymmetry between a dominant leader and smaller followers is central to AI
+compute concentration \citep{sastry2024computing} and to third-party review of frontier
+safety frameworks \citep{homewood2025thirdparty}.
+
+\paragraph{Noisy monitoring and safety-washing.} Inspection games with imperfect
+observation are surveyed by
+\citet{avenhaus2002inspection}; the effect of false positives on deterrence is studied
+by \citet{polinsky2000punitive} and \citet{kaplow1994accuracy}. ``Safety-washing'' or
+cosmetic compliance in AI is discussed by \citet{falco2021governing} and
+\citet{mokander2023auditing}; our Proposition~\ref{prop:p5} gives the separating and
+mixed-equilibrium thresholds under both false positives and misses.
+
+\section{Model and propositions}\label{sec:model}
+
+All five models are small and have closed forms. Table~\ref{tab:params} lists the
+baseline parameters; throughout $a$ is an audit level (safety evaluation, red-teaming
+and pre-deployment check intensity), $H$ is the expected accident harm at zero audit,
+and $\beta$ is the share of the harm a firm privately bears.
+
+\input{tables/tab_params}
+
+\subsection{Deployment-speed race and the audit-collapse threshold}\label{sec:p1}
+
+Two symmetric firms $i=1,2$ choose an audit level $a_i\in[0,1)$. Speed is $w_i=1-a_i$
+and the firms share a market prize $R$ through the contest $p_i=w_i/(w_i+w_j)$. Audit
+costs $(k/2)a_i^2$, the accident probability is $q_0(1-a_i)$, harm per accident is $D$,
+and firm $i$ bears a share $\beta$ of the industry-wide expected harm
+$\beta D q_0[(1-a_i)+(1-a_j)]$. With $H=Dq_0$ and $B=\beta H$, firm $i$'s expected
+payoff is
+
+\begin{equation}\label{eq:p1payoff}
+\pi_i(a_i;a_j)=R\frac{1-a_i}{2-a_i-a_j}-\frac{k}{2}a_i^2-\beta D q_0\big[(1-a_i)+(1-a_j)\big],
+\end{equation}
+
+which is strictly concave in $a_i$ ($\partial^2\pi_i/\partial a_i^2=-2R(1-a_j)/(2-a_i-a_j)^3-k<0$).
+
+\begin{proposition}[Deployment race and audit collapse]\label{prop:p1}
+The symmetric equilibrium of \eqref{eq:p1payoff} is
+\begin{equation}\label{eq:astar}
+a^{\star}=\frac{(k+B)-\sqrt{(k-B)^2+kR}}{2k},\qquad B=\beta Dq_0
+\end{equation}
+when $B>R/4$, and $a^{\star}=0$ when $B\le R/4$. Audit collapses to zero exactly when the
+first-mover prize covers the private expected harm at zero audit, $R\ge 4B=4\beta H$
+(equivalently $\beta H\le R/4$); the collapse boundary does not depend on $k$.
+Maximising total welfare $W=R-\frac{k}{2}(a_1^2+a_2^2)-H(2-a_1-a_2)$ gives the social
+optimum $a^{o}=\min\{1,H/k\}$. For $H\le k$ and $\beta H>R/4$ the gap is
+\begin{equation}\label{eq:gap}
+a^{o}-a^{\star}=\frac{(2-\beta)H-k+\sqrt{(k-\beta H)^2+kR}}{2k},
+\end{equation}
+with welfare loss $\Delta W=W(a^{o})-W(a^{\star})=k(a^{o}-a^{\star})^2$. The equilibrium
+audit $a^{\star}$ decreases in $R$ and $k$ and increases in $\beta$, $D$ and $q_0$; the
+optimum $a^{o}$ increases in $D$ and $q_0$ and decreases in $k$; the gap increases in
+$R$, $D$ and $q_0$ and decreases in $\beta$. At $R=0$ the gap is $(1-\beta)H/k$: it has
+a liability part ($\beta<1$) and a race part ($R>0$).
+\end{proposition}
+
+At the baseline ($k=\RsK$, $\beta=\RsBeta$, $D=\RsD$, $q_0=\RsQz$, $R=\RsR$) we have
+$H=\RsHone$ and $B=\RsBone$: the symmetric equilibrium audit is $a^{\star}=\RsAstar$
+against $a^{o}=\RsAopt$, the gap is $\RsGap$ and the welfare loss $\RsWloss$. The
+collapse boundary is $R_{\rm col}=4\beta H=\RsRcol$ and, in harm terms,
+$H_{\rm col}=R/(4\beta)=\RsHcol$. At the baseline every unilateral deviation
+lowers the payoff: the deviation gain from raising $a$ by $0.1$ is $\RsDevgain<0$ and
+the gain from lowering it by $0.1$ is $\RsDevgainDown<0$.
+Raising the prize lowers the audit: $a^{\star}=\RsAstarRfive$ at $R=5$,
+$\RsAstarRtwenty$ at $R=20$, $\RsAstarRforty$ at $R=40$ and $\RsAstarRfiftyeight$ at
+$R=58$, until $a^{\star}=\RsAstarRsixty$ at the boundary $R=60$; a higher audit cost
+$a^{\star}=\RsAstarKthirtytwo$ at $k=32$ and $\RsAstarKhundred$ at $k=100$; a lower
+liability share gives $a^{\star}=\RsAstarBetatwenty$ at $\beta=0.2$ and
+$\RsAstarBetaten$ at $\beta=0.1$, while a higher share gives $\RsAstarBetaninety$ at
+$\beta=0.9$; a higher harm
+gives $a^{\star}=\RsAstarDtf$ ($D=2400$), $\RsAstarDthirtysix$ ($D=3600$) and
+$\RsAstarDfortyfive$ ($D=4500$, where $a^{o}=\RsOptDfortyfive$ and the gap is
+$\RsGapDfortyfive$); and the mixed calibrations give $\RsAstarMixa$, $\RsAstarMixb$ and
+$\RsAstarMixc$. Table~\ref{tab:p1race} reports all conditions and
+Figure~\ref{fig:race} plots the equilibrium and the collapse boundary.
+
+\subsection{Repeated competition and the shared-standard threshold}\label{sec:p2}
+
+Two symmetric firms play an infinite repeated game with discount factor $\delta$. In each
+period each firm chooses Audit (A) or Cut corners (C). Both audit and each earn
+$V-c$. A firm that cuts while its rival audits earns $V-pL$: with probability $p$ an
+accident is detected, costing the cutter $L$, and the rival bears a reputation spillover
+$F$ with the same probability. When both cut, each earns $V-p(L+F)$. The stage payoffs are
+
+\begin{equation}\label{eq:p2payoffs}
+u_{AA}=V-c,\qquad u_{CA}=V-pL,\qquad u_{AC}=V-c-pF,\qquad u_{CC}=V-p(L+F).
+\end{equation}
+
+\begin{proposition}[Shared-standard threshold]\label{prop:p2}
+If $pL<c<p(L+F)$ the stage game is a prisoner's dilemma: both cut is the unique stage
+equilibrium (because $pL<c$ makes cutting dominate auditing), while $(A,A)$ is Pareto
+better (because $p(L+F)>c$). With a grim trigger, the deviation gain is
+$c-pL$, the cooperation advantage is $p(L+F)-c$, and $(A,A)$ is a subgame-perfect
+equilibrium if and only if
+\begin{equation}\label{eq:deltastar}
+\delta\ge\delta^{\star}=\frac{c-pL}{pF}.
+\end{equation}
+Equivalently the standard is sustained if and only if
+$p\ge p_{\min}=c/(L+\delta F)$, or $F\ge F_{\min}=(c-pL)/(p\delta)$, or
+$L\ge L_{\min}=c/p-\delta F$, or $c\le c_{\max}=p(L+\delta F)$. The threshold
+$\delta^{\star}$ increases in $c$ and decreases in $p$, $L$ and $F$. If $c\le pL$ audit
+is dominant ($\delta^{\star}\le 0$); if $c\ge p(L+F)$ then $\delta^{\star}\ge 1$ and no
+discount factor sustains the standard.
+\end{proposition}
+
+At the baseline ($V=\RsV$, $c=\RsC$, $p=\RsP$, $L=\RsL$, $F=\RsF$, $\delta=\RsDelta$)
+the deviation gain is $\RsDevgaingtwo$ and the cooperation advantage is $\RsCoopgain$, so
+$\delta^{\star}=\RsDeltastar$ and the standard is sustained at $\delta=\RsDelta$ with
+discounted surplus $\RsSurbase$. At $\delta=0.6$ the surplus is $\RsSurDeltaSix$
+(negative) and at $\delta=0.9$ it is $\RsSurDeltaNine$. Raising the audit cost to $c=4$
+gives $\delta^{\star}=\RsDeltastarCfour$ and to $c=7$ gives $\RsDeltastarCseven$
+(above $\delta=\RsDelta$); $c=7.5$ is the no-discount boundary
+($\delta^{\star}=\RsDeltastarCsevenfive$). At $c=2$ audit is dominant and
+$\delta^{\star}=\RsDeltastarAuto<0$. The policy thresholds at the baseline are
+$p_{\min}=\RsPmin$, $F_{\min}=\RsFmin$, $L_{\min}=\RsLmin$ and $c_{\max}=\RsCmax$; for
+example at $p=0.15$ (with $c=3$) $\delta^{\star}=\RsDeltastarPzeroonefive$ and at
+$p=0.35$ (with $c=6$) $\delta^{\star}=\RsDeltastarPzerothreefive$ (where
+$p_{\min}=\RsPminPzerothreefive$). At $L=5$ we get $\delta^{\star}=\RsDeltastarLfive$
+and at $L=15$, $\RsDeltastarLfifteen$; at $F=15$, $\RsDeltastarFfifteen$ and at $F=30$,
+$\RsDeltastarFthirty$. At $c=9$ the standard cannot be sustained for any discount factor
+($\delta^{\star}=\RsDeltastarNodisc>1$). Table~\ref{tab:p2repeat} reports all conditions
+and Figure~\ref{fig:repeat} plots $\delta^{\star}$ against $c$ and against $p$.
+
+\subsection{Regulatory instruments: mandatory delay, sanction, insurance and public
+audit}\label{sec:p3}
+
+A firm chooses an audit level $a\in[0,1]$ at cost $(k/2)a^2$; expected harm is $H(1-a)$
+and the firm privately bears the share $\beta$ of the harm. The social optimum is
+$a^{o}=\min\{1,H/k\}$ with cost $J^{o}=H(1-a^{o})+\frac{k}{2}(a^{o})^2$. With no
+instrument the firm chooses $a_N=\min\{1,\beta H/k\}$. Each of four instruments changes
+the firm's private marginal benefit of audit and adds an administrative cost $A_z$; the
+social cost takes the form
+\begin{equation}\label{eq:Jcosts}
+J_z=J^{o}+D_z+A_z,\qquad z\in\{N,M,S,I,T\},
+\end{equation}
+where the distortion $D_z$ is the squared shortfall of the relevant incentive from the
+social marginal benefit $H$, discounted by the audit-cost curvature $k$.
+Table~\ref{tab:p3instruments} lists the instruments' parameters.
+
+\begin{proposition}[Instrument switch ladder]\label{prop:p3}
+With no instrument $a_N=\min\{1,\beta H/k\}$ and, for $H\le k$,
+$D_N=(1-\beta)^2H^2/(2k)$. The four instruments give
+\begin{equation}\label{eq:dist}
+D_M=\begin{cases}0,&H\le k\bar m,\\[2pt]\dfrac{(H-k\bar m)^2}{2k},&H>k\bar m,\end{cases}
+\qquad
+D_S=\frac{((1-\beta)H-c_s)^2}{2k},
+\end{equation}
+\begin{equation}\label{eq:distII}
+D_I=\lambda H-\frac{(2\lambda+\lambda^2)H^2}{2k},\qquad
+D_T=\frac{((1-\beta)H-c_T)^2}{2k},
+\end{equation}
+in the interior regimes $a_S<1$, $a_I<1$ and $a_T<1$, where
+$a_M=\min\{a^{o},\bar m\}$ (for $\bar m>a_N$), $a_S=(\beta H+c_s)/k$,
+$a_I=(1+\lambda)H/k$ and $a_T=(\beta H+c_T)/k$. The cost-minimising instrument switches
+at the harms
+\begin{equation}\label{eq:switchNS}
+H_{NS}=\frac{2kA_S+c_s^2}{2(1-\beta)c_s},\qquad
+H_{ST}=\frac{c_s+c_T+\dfrac{2k(A_T-A_S)}{c_T-c_s}}{2(1-\beta)},
+\end{equation}
+\begin{equation}\label{eq:switchTM}
+H_{TM}=\frac{c_T+\sqrt{2k(A_M-A_T)}}{1-\beta},
+\end{equation}
+\begin{equation}\label{eq:switchMI}
+H_{MI}=\frac{k(\bar m+\lambda)+\sqrt{k^2(\bar m+\lambda)^2-(1+\lambda)^2\big(k^2\bar m^2+2k(A_M-A_I)\big)}}{(1+\lambda)^2},
+\end{equation}
+where $H_{TM}$ is the root on the mandate branch $D_M=0$ and is valid when
+$H_{TM}\le k\bar m$; so that, in the baseline ordering, none is optimal below $H_{NS}$, the ex-post sanction
+on $(H_{NS},H_{ST})$, third-party public audit on $(H_{ST},H_{TM})$, mandatory delay on
+$(H_{TM},H_{MI})$ and liability insurance above $H_{MI}$. At the baseline calibration
+$H_{TM}$ increases in $k$, $\beta$, $c_T$ and $A_M$ and decreases in $A_T$; $H_{NS}$
+increases in $k$, $\beta$, $c_s$ and $A_S$; $H_{ST}$ increases in $k$, $\beta$, $c_s$
+and $A_T$ and decreases in $c_T$ and $A_S$; $H_{MI}$ increases in $k$, $\bar m$,
+$\lambda$ and $A_I$ and decreases in $A_M$; and $D_S$ increases in $H$ and decreases in
+$\beta$, $c_s$ and $k$ on the shortfall side $(1-\beta)H>c_s$.
+\end{proposition}
+
+At the baseline ($H=\RsHthree$, $k=\RsKthree$, $\beta=\RsBetathree$, $\bar m=\RsMbar$,
+$A_M=\RsAM$, $c_s=\RsCs$, $A_S=\RsAS$, $\lambda=\RsLam$, $A_I=\RsAI$, $c_T=\RsCT$,
+$A_T=\RsAT$) the optimum is $a^{o}=\RsAuditOpt$ with $J^{o}=\RsJopt$; the firm's own
+choice is $a_N=\RsAuditN$, and the instrument levels are $a_M=\RsAuditM$,
+$a_S=\RsAuditS$, $a_I=\RsAuditI$ and $a_T=\RsAuditT$. The social costs are
+$J_N=\RsJN$, $J_S=\RsJS$, $J_T=\RsJT$, $J_M=\RsJM$ and $J_I=\RsJI$, so the mandate is
+optimal at the baseline; the distortions are $D_N=\RsDN$, $D_M=\RsDM$, $D_S=\RsDS$,
+$D_I=\RsDI$ and $D_T=\RsDT$. The switch harms are $H_{NS}=\RsHNS$, $H_{ST}=\RsHST$,
+$H_{TM}=\RsHTM$ and $H_{MI}=\RsHMI$. For example at $H=8$ no instrument is best
+($J_N=\RsJNHEight$ against $J_S=\RsJSHEight$); at $H=12$ the sanction takes over
+($J_S=\RsJSHtwelve$ against $J_N=\RsJNHtwelve$); at $H=35$ public audit is best
+($J_T=\RsJTHirtyfive$ against $J_S=\RsJSHirtyfive$); at $H=50$ the mandate
+($J_M=\RsJMHfifty$); at $H=82$ insurance ($J_I=\RsJIHightyTwo$ against
+$J_M=\RsJMHightyTwo$); and at $H=86$ $J_M=\RsJMHEightySix$. Table~\ref{tab:p3instruments}
+lists all conditions and Figure~\ref{fig:instruments} draws the cost curves and the
+switch ladder.
+
+\subsection{Many asymmetric firms and the KKT water-filling of the audit budget}\label{sec:p4}
+
+Now $N$ firms hold exposure shares $s_i>0$ with $\sum_i s_i=1$. Firm $i$'s expected
+harm is $H_i=Dq_0 s_i$, its audit cost is $(k_i/2)a_i^2$, and it privately bears the
+share $\beta$.
+
+\begin{proposition}[Asymmetric firms and the KKT water-filling allocation]\label{prop:p4}
+(a) Firm choices decouple and
+\begin{equation}\label{eq:asym}
+a_i^N=\min\{1,\beta H_i/k_i\},\qquad a_i^{o}=\min\{1,H_i/k_i\},\qquad
+a_i^{o}-a_i^N=\frac{(1-\beta)H_i}{k_i}.
+\end{equation}
+
+The last expression is the interior-regime form and requires $H_i/k_i\le 1$ (which
+holds for all baseline conditions); for $1<H_i/k_i\le1/\beta$ the social audit is capped
+at $1$ and the gap is $1-\beta H_i/k_i<(1-\beta)H_i/k_i$, while for $H_i/k_i\ge1/\beta$
+both audits are capped at $1$ and the gap is $0$ (in general
+$a_i^{o}-a_i^{N}=1-\min\{1,\beta H_i/k_i\}$). In the interior regime the leader
+(largest $H_i/k_i$) audits most and carries the largest absolute gap, and the ratio of
+two firms' audit levels is $(H_i/k_i)/(H_j/k_j)$. The firm's audit
+$a_i^N$ increases in $\beta$, $D$, $q_0$ and $s_i$ and decreases in $k_i$; the optimum
+$a_i^{o}$ increases in $D$, $q_0$ and $s_i$ and decreases in $k_i$.
+
+(b) A regulator with audit
+budget $B$ allocates inspection effort $e_i\ge 0$ with $\sum_i e_i\le B$. Detection is
+$p_i=1-e^{-\gamma e_i}$ and the firm responds with
+$a_i=\min\{1,(\beta H_i+Sp_i)/k_i\}$, where $S$ is the sanction behind an inspection.
+Maximising prevented harm $\sum_i H_iSp_i/k_i$ over $\sum_i e_i\le B$ gives the KKT
+solution with $x_i=\gamma SH_i/k_i$:
+
+\begin{equation}\label{eq:kkt}
+e_i^{\star}=\max\Big\{0,\frac{1}{\gamma}\ln\frac{x_i}{\mu}\Big\},\qquad
+p_i^{\star}=\max\Big\{0,1-\frac{\mu}{x_i}\Big\},
+\end{equation}
+where the water level $\mu$ satisfies $\sum_i e_i^{\star}=B$ and, on the active set
+$\mathcal A=\{i:x_i>\mu\}$, has the closed form
+\begin{equation}\label{eq:mu}
+\mu=\Big(\prod_{i\in\mathcal A}x_i\Big)^{1/|\mathcal A|}e^{-\gamma B/|\mathcal A|}.
+\end{equation}
+Firm $i$ is inspected if and only if $H_i/k_i>\mu/(\gamma S)=\psi$. On a fixed active
+set with $|\mathcal A|\ge2$, $p_i^{\star}$ increases in $B$, $\gamma$ and its own $H_i$
+and decreases in $k_i$; an equiproportional change in $S$ leaves $p_i^{\star}$ and
+$e_i^{\star}$ unchanged; a larger $H_j$ of another firm raises the water level and
+lowers $p_i^{\star}$; and, on the same active set, $e_i^{\star}$ increases in $B$ and its
+own $H_i$ and decreases in $k_i$ and, for a firm above the geometric mean of $x$, in
+$\gamma$ (when $|\mathcal A|=1$ the single active firm has
+$p_i^{\star}=1-e^{-\gamma B}$ and $e_i^{\star}=B$, independent of $H_i$ and $k_i$).
+\end{proposition}
+
+At the baseline five shares $s=(\RsShone,\RsShtwo,\RsShthree,\RsShfour,\RsShfive)$,
+costs $k=(\RsKfone,\RsKftwo,100,100,100)$, $\beta=\RsBetafour$, $D=\RsDfour$,
+$q_0=\RsQzf$ we have $H_1=\RsHoneFour$, and the leader's audit levels are $a_1^N=\RsAudNLead$
+against $a_1^{o}=\RsAudOLd$ (gap $\RsGapLead$), while the last firm has
+$a_5^N=\RsAudNLast$ against $a_5^{o}=\RsAudOLast$ (gap $\RsGapLast$). The leader-to-last
+ratio is $\RsRatioLead$, the share-weighted total gap is $\RsTotalGap$ and total expected
+harm is $\RsHarmN$ under the Nash choices against $\RsHarmOpt$ at the optimum. With
+equal shares the leader gap falls to $\RsGapEqual$; with a dominant leader it rises to
+ratio $\RsRatioLeader$; the heavy-tail shares give total gap $\RsTotalGapHeavy$.
+Table~\ref{tab:p4asym} reports all asymmetry conditions.
+
+For the water-filling problem ($S=\RsSfour$, $\gamma=\RsGamma$, $B=\RsBfour$; the
+leading firm has $H_1=\RsHoneFour$) the benefit-to-cost ratios run from
+$x_1=\RsXOne$ down to $x_5=\RsXFive$; the water level is $\mu=\RsMu$ (closed form $\RsMuClosed$),
+$\psi=\RsPsi$, $\RsNactive$ firms are active, and the inspection probabilities are
+$\RsPOne$, $\RsPTwo$, $\RsPThree$, $\RsPFour$ and $\RsPFive$. The efforts are
+$\RsEOne$, $\RsETwo$, $\RsEThree$, $\RsEFour$ and $\RsEFive$ and prevented harm is
+$\RsPrevented$. With $B=1$ only $\RsNactiveBone$ firms are inspected and $\mu=\RsMuBone$;
+with $B=5$ all $\RsNactiveBfive$ are active with $\mu=\RsMuBfive$.
+Table~\ref{tab:p4kkt} reports all conditions and Figure~\ref{fig:kktwash}(a) draws the
+water-filling allocation.
+
+\subsection{Noisy audits and safety-washing: separating and mixed equilibria}\label{sec:p5}
+
+A firm chooses real compliance (C: cost $c$, accident probability $q_H$) or
+safety-washing (W: cosmetic cost $c_w<c$, accident probability $q_L>q_H$); harm per
+accident is $D$ and the firm bears the share $\beta$. A regulator audits with probability
+$q$; the audit falsely flags a compliant firm with probability $\alpha$ (the firm then
+bears loss $F$) and detects a washer with probability $\theta$ (the washer pays $S$ and
+is forced to comply at extra cost $c-c_w$). Let $\Delta c=c-c_w$,
+$B=\beta D(q_L-q_H)$, $G=\Delta c-B$ and $\Delta D=D(q_L-q_H)$. Washing minus compliance
+costs
+
+\begin{equation}\label{eq:gapfive}
+W-C=-G+q\big[\theta(S+G)-\alpha F\big].
+\end{equation}
+
+\begin{proposition}[Noisy audit and safety-washing]\label{prop:p5}
+Compliance is a best response (separating compliance) if and only if
+\begin{equation}\label{eq:qstar}
+q\ge q^{\star}=\frac{G}{\theta(S+G)-\alpha F},
+\end{equation}
+when $G>0$ and $\theta(S+G)>\alpha F$; a separating equilibrium at $q\ge 1$ needs
+$G<\theta(S+G)-\alpha F$. If $G\le 0$ and $\theta(S+G)\ge\alpha F$ compliance is weakly
+dominant (autonomous compliance); if $G>0$ and $\theta(S+G)\le\alpha F$ auditing cannot
+deter; in the remaining case $G\le 0$ and $\theta(S+G)<\alpha F$ washing is cheaper
+above $q=G/[\theta(S+G)-\alpha F]$. With social cost of a false accusation
+$C_F$ and cost per audit $A$, the regulator's social cost at compliance probability $x$
+is
+\begin{equation}\label{eq:Jfive}
+J(q,x)=qA+Dq_L-x\Delta D-q(1-x)\theta\Delta D+xq\alpha C_F,
+\end{equation}
+so the regulator is indifferent over $q$ at
+\begin{equation}\label{eq:xstar}
+x^{\star}=\frac{\theta\Delta D-A}{\theta\Delta D+\alpha C_F}
+\end{equation}
+when $\theta\Delta D>A$. The mixed-strategy equilibrium is $(q^{\star},x^{\star})$; with
+commitment the regulator enforces (sets $q=q^{\star}$) if and only if
+$q^{\star}(A+\alpha C_F)<\Delta D$. The threshold $q^{\star}$ decreases in $\theta$ and
+$S$ and increases in $\alpha$ and $F$; $x^{\star}$ increases in $\theta$ and $\Delta D$
+and decreases in $A$, $\alpha$ and $C_F$.
+\end{proposition}
+
+At the baseline ($c=\RsCfive$, $c_w=\RsCw$, $\beta=\RsBetafive$, $D=\RsDfive$,
+$q_H=\RsQH$, $q_L=\RsQL$, $\theta=\RsTheta$, $\alpha=\RsAlpha$, $S=\RsSfive$,
+$F=\RsFfive$, $A=\RsAfive$, $C_F=\RsCF$) we have $G=\RsGfive$, $T=\RsTfive$ and
+$\Delta D=\RsDeltaDFive$; hence $q^{\star}=\RsQstar$ and $x^{\star}=\RsXstar$. At the
+threshold the expected cost of compliance and of washing coincide ($\RsCostC$ and
+$\RsCostW$), the
+regulator's cost is $\RsJmix$, and the commitment margin is $\RsEnfmargin>0$, so
+enforcement pays. A weaker audit ($\theta=0.5$) gives $q^{\star}=\RsQstarTheta$ and
+$x^{\star}=\RsXstarTheta$, a stronger one ($\theta=0.9$) gives $\RsQstarThetaNine$ and
+$\RsXstarThetaNine$; raising $\alpha$ to $0.2$ gives $q^{\star}=\RsQstarAlphaZeroTwo$
+and lowers $x^{\star}$ to $\RsXstarAlphaZeroTwo$; a higher audit
+cost $A=20$ gives $x^{\star}=\RsXstarAtwenty$ and $A=5$ gives $\RsXstarAfive$; raising
+the harm difference ($q_L=0.04$) gives $q^{\star}=\RsQstarQLfour$ and
+$x^{\star}=\RsXstarQLfour$; a lower liability share ($\beta=0.2$) gives
+$q^{\star}=\RsQstarBetaTw$; $F=40$ gives $\RsQstarFforty$ and $S=60$ gives
+$\RsQstarSsixty$; the mixed calibrations give $q^{\star}=\RsQstarMixb$ and
+$x^{\star}=\RsXstarMixb$ (and $\RsQstarCtwentyeight$ at $c=28$). Table~\ref{tab:p5wash}
+lists all conditions and Figure~\ref{fig:kktwash}(b) plots $q^{\star}$ and $x^{\star}$.
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+Environment~A (PCG64, \texttt{src/env\_continuous.py}) covers P1, P4(a) and P4(b): for
+P1 it simulates $m=\RsMcontest$ two-firm contests at $(a^{\star},a^{\star})$ (contest
+lottery, accident indicators, payoff and a deviation draw); for P4(a) it draws
+$m=\RsMfirmA$ deployments per firm with accident probability $q_0s_i(1-a_i^N)$; for
+P4(b) it draws $m=\RsMinspect$ inspections per firm with probability $p_i^{\star}$.
+Environment~B (MT19937, \texttt{src/env\_market.py}) covers P2, P3 and P5: for P2 it
+simulates $m=\RsMpath$ paths of the infinite repeated game through exact geometric
+inter-arrival times; for P3 it draws $m=\RsMfirmB$ simulated firms under each
+instrument's audit level; for P5 it draws $m=\RsMitem$ firms in the mixed equilibrium
+$(q^{\star},x^{\star})$ with false-flag and detection signals. Every condition has one
+explicit seed (\texttt{SEED\_BASE} plus a thousand times its index, so replicate streams
+never overlap between conditions) and one resumable JSON part; a condition carries
+$\RsNSeeds$ seeds and $\RsBboot$ bootstrap resamples. The registry holds $\RsNCond$
+conditions: $\RsNcondPone$ for P1, $\RsNcondPtwo$ for P2, $\RsNcondPthree$ for P3,
+$\RsNcondPfourA$ for P4(a), $\RsNcondPfourB$ for P4(b) and $\RsNcondPfive$ for P5. The
+two environments use independent generators and code paths but implement the same
+mathematical model, so their agreement is an implementation check rather than
+independent evidence for the model assumptions.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:keythresholds} collects the baseline thresholds. Figures
+\ref{fig:race}--\ref{fig:kktwash} plot the closed forms against the simulated
+conditions, and Table~\ref{tab:simsummary} reports the largest deviation between the
+simulated mean and the closed form for each block: $\RsPoneDev$ (P1),
+$\RsPtwoDev$ (P2), $\RsPthreeDev$ (P3), $\RsPfourADev$ (P4a), $\RsPfourBDev$ (P4b) and
+$\RsPfiveDev$ (P5), all of the order expected from Monte Carlo noise with these sample
+sizes.
+
+\input{tables/tab_key_thresholds}
+\input{tables/tab_p1_race}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_race.png}
+\caption{P1. (a) Equilibrium audit $a^{\star}$ against the first-mover prize $R$ for
+three liability shares, with the collapse boundary $R_{\rm col}=4\beta H$ (triangles). (b)
+Simulated mean payoff against the closed-form expected payoff at the equilibrium
+(45-degree line).}
+\label{fig:race}
+\end{figure}
+
+\input{tables/tab_p2_repeat}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_repeat.png}
+\caption{P2. (a) Discount threshold $\delta^{\star}$ against the audit cost $c$ for three
+reputation losses $F$ (PD region between $c=pL$ and $c=p(L+F)$). (b) Simulated mean
+discounted surplus against the closed form over the P2 conditions (45-degree line).}
+\label{fig:repeat}
+\end{figure}
+
+\input{tables/tab_p3_instruments}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_instruments.png}
+\caption{P3. (a) Social cost of the five options against the harm $H$, with the switch
+harms $H_{NS}$, $H_{ST}$, $H_{TM}$ and $H_{MI}$. (b) Distortions $D_z$ against $H$ in
+the interior regimes $a_z<1$, drawn up to the insurance boundary $a_I=1$,
+$H=k/(1+\lambda)$; $D_N$, $D_S$, $D_T$ and $D_I$ are the interior formulas and $D_M$ is
+zero up to the mandate ceiling $k\bar m$ and positive above it.}
+\label{fig:instruments}
+\end{figure}
+
+\input{tables/tab_p4_asym}
+\input{tables/tab_p4_kkt}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_kkt_wash.png}
+\caption{P4(b) and P5. (a) KKT water-filling: inspection probability $p_i^{\star}$ and
+effort $e_i^{\star}$ against the benefit-to-cost ratio $x_i$ with water level $\mu$.
+(b) Separating threshold $q^{\star}$ and mixed-equilibrium compliance share $x^{\star}$
+against the detection probability $\theta$.}
+\label{fig:kktwash}
+\end{figure}
+
+\input{tables/tab_p5_wash}
+\input{tables/tab_sim_summary}
+
+\section{Verification and audit}\label{sec:verify}
+
+Every closed form is re-derived by independent-route numerics in
+\texttt{src/verify\_theory.py}: bounded numerical optimisation of the firm payoffs and of
+the welfare function, bisection roots, finite-difference derivatives, SLSQP constrained
+optimisation of the water-filling problem, and a sixty-digit mpmath cross-check.
+Comparative statics are checked by central finite differences for every parameter
+appearing in a printed comparative-statics claim, and every boundary is sampled on both
+sides (Table~\ref{tab:verify}: $\RsVerifGroups$ groups, $\RsVerifChecks$ checks,
+$\RsVerifFail$ failures, largest residual $\RsVerifWorst$). In addition,
+$\RsNFormClaims$ display formulas are matched against literal transcriptions at three
+parameter points, the merged results JSON is reproduced byte for byte on two forced
+re-runs (SHA-256 \texttt{\RsResShaFull}, prefix \texttt{\RsResSha}, $\RsShabits$-bit),
+the bibliography of $\RsNBib$ entries ($\RsNBibArxiv$ arXiv, $\RsNBibDoi$ DOI) is checked
+live against arXiv and Crossref ($\RsNBibMatched$ matched, $\RsNBibCited$ cited), and the
+number audit confirms every macro, $\RsNTables$ generated tables and $\RsNFigs$ figures;
+the unit suite holds $\RsNTests$ tests. A first-round third-party independent
+adversarial audit (score $8.0/10$, conditional hold) found one major and twelve minor
+defects, all fixed and recorded in \texttt{audit\_response.md}. A second-round
+independent re-audit of the revised manuscript (score $9.2/10$, publishable) confirmed
+every Round~1 defect resolved; its four new minor items (N-1--N-4) are closed in this
+revision. A third-round independent re-audit of this closing revision has not yet been
+performed.
+
+\input{tables/tab_verify}
+
+\section{Discussion: instruments as parameter shifts}\label{sec:discussion}
+
+The five propositions are not independent messages; the four instruments of
+Proposition~\ref{prop:p3} can be read as ways of moving the primitives of the race
+(Proposition~\ref{prop:p1}) and of the repeated game (Proposition~\ref{prop:p2}) so that
+the compliance threshold moves in the right direction.
+
+\paragraph{Raising the private harm share.} Liability insurance prices the full expected
+accident loss and, with zero loading ($\lambda=0$), makes the firm act as if
+$\beta=1$. In Proposition~\ref{prop:p1} this replaces $B=\beta H$ by $H$: the equilibrium
+audit rises from $a^{\star}=\RsAstar$ to $a^{\star}=\RsAstarFull$ and the Nash--optimum
+gap shrinks from $\RsGap$ to $\RsGapFull$. The remaining gap is pure race: with full
+liability and a positive first-mover prize, $a^{\star}<a^{o}$ still holds because the
+contest payoff $R(1-a_i)/(2-a_i-a_j)$ rewards speed. A loading $\lambda>0$ overshoots the
+private marginal benefit and produces the distortion $D_I$ of Proposition~\ref{prop:p3},
+which is why insurance stops being the cheapest instrument below $H_{MI}$.
+
+\paragraph{Raising the sanction or the reputation loss.} An ex-post sanction and a public
+audit both add an expected private cost per accident ($c_s$ and $c_T$ in
+Proposition~\ref{prop:p3}) and both increase the loss a detected accident imposes in the
+repeated game. The baseline calibration makes the difference explicit: raising $L$ from
+$\RsL$ to $15$ lowers the discount threshold from $\delta^{\star}=\RsDeltastar$ to
+$\RsDeltastarLfifteen$, and raising $F$ from $\RsF$ to $30$ lowers it to
+$\RsDeltastarFthirty$. In the same way, a higher accident detection probability $p$
+lowers $\delta^{\star}$ through $p_{\min}=\RsPmin$: the mean detection probability required
+to sustain the standard at $\delta=\RsDelta$ is exactly the value at which the repeated
+game tips. An under-resourced detection technology is therefore the same failure in two
+models: in Proposition~\ref{prop:p2} it pushes the standard below its sustainability
+threshold and in Proposition~\ref{prop:p3} it caps the expected sanction $c_s=p_s\bar S$
+of a capped fine.
+
+\paragraph{Committing before deployment or after.} A mandatory delay is different in
+kind: it acts on the audit level itself rather than on the firm's incentives, and it
+is therefore the only instrument whose distortion is zero up to the ceiling $k\bar m$.
+That is why the hold-the-line rule of Proposition~\ref{prop:p3} is not a claim that a
+mandate is always best. A mandate is cheapest only in the middle range
+$(H_{TM},H_{MI})$; low-harm contexts are handled more cheaply by a sanction, higher harm
+outgrows the statutory ceiling $\bar m$ and moves the cost-minimising choice to
+insurance, and a context in which a regulator can audit every firm's signal cheaply
+shifts the boundary in the opposite direction. The switch thresholds say how the ranking
+depends on the administrative costs and the instrument parameters, so a regulator can
+plug in its own values rather than learn a slogan.
+
+\paragraph{Reading safety-washing as a false allegation.} Proposition~\ref{prop:p5}
+separates two errors that are often conflated: a missed washer (signal quality $\theta$)
+and a falsely flagged complier ($\alpha$). Both harm deterrence, but for opposite
+reasons. A lower $\theta$ raises $q^{\star}$ from $\RsQstar$ to $\RsQstarTheta$ at
+$\theta=0.5$ and lowers $x^{\star}$ from $\RsXstar$ to $\RsXstarTheta$; a higher
+$\alpha$ raises $q^{\star}$ too (to $\RsQstarAlphaZeroTwo$ at $\alpha=0.2$) and lowers
+$x^{\star}$ (to $\RsXstarAlphaZeroTwo$). The mixed equilibrium is the policy-relevant regime: when the regulator
+cannot commit to an audit probability above $q^{\star}$, some firms still comply and some
+wash, and the compliance share $x^{\star}$ is fixed by the regulator's indifference, not
+by the firm's preferences. Comparing the commitment margin $\RsEnfmargin$ with zero is
+the test of whether an enforcement budget buys anything at all.
+
+\section{Limitations}\label{sec:limits}
+
+The models are deliberate reductions: two symmetric firms in P1 and P2, quadratic audit
+costs, linear accident probabilities, a single scalar harm and a single liability share.
+The contest in P1 is a probabilistic Tullock contest, not a timing game; the repeated
+game in P2 uses a grim trigger, and other punishment paths can sustain cooperation at
+different thresholds. P3 compares four stylised instruments with constant administrative
+costs; real institutions combine them and have non-constant costs. P4 assumes that firm
+choices decouple and that inspection effort maps to detection through an exponential
+function; P5 is a one-shot simultaneous game, so the mixed equilibrium is the only
+equilibrium when enforcement is worthwhile. All parameters are illustrative and not
+estimates of any real system; the models say what to measure (first-mover prize, audit
+cost, harm, liability share, discount factor, detection probability, reputation loss,
+sanction cap, audit budget, false-positive and detection rates) and how the thresholds
+move with them. The two CPU environments check the implementation, not the assumptions.
+A first-round third-party independent adversarial audit was performed (score $8.0/10$,
+conditional hold), all thirteen defects it found were fixed, and a second-round
+independent re-audit of the revised manuscript scored $9.2/10$ (publishable) with every
+defect resolved and four new minor items closed in this revision; a third-round
+re-audit of this closing revision, human peer review and a real firm-data or field
+experiment have not been performed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The arithmetic of the AI deployment race is a short list of thresholds. Two firms racing
+for a first-mover prize stop auditing altogether once the prize covers the private
+expected harm they would bear at zero audit; short of that boundary they still audit
+less than society would want, and the gap has a liability part and a race part. A shared
+safety standard can hold by repetition only at or above a discount threshold set by the
+one-shot gain from cutting corners relative to the reputation loss a detected accident
+brings. Of four regulatory instruments, an ex-post sanction is cheapest when harm is
+low, a public audit extends coverage further, a mandatory delay is worth its cost in the
+middle range, and liability insurance takes over once the harm outgrows the mandate's
+reach. With unequal firms the leader audits the most and still falls furthest short of
+its own social optimum, and a limited audit budget is divided by a water-filling rule
+that inspects every firm whose harm-to-cost ratio clears a common water level. Finally,
+a noisy audit separates real compliance from safety-washing only above an audit
+probability that rises with the temptation to wash and with false accusations, and when
+it does not, the game settles into a mixed equilibrium in which some firms wash and some
+real compliance coexists with it. These are small formulas, and that is the point: they
+can be recomputed as soon as a regulator or a firm knows its own numbers.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.} Write $w_i=1-a_i$ and $w_j=1-a_j$. Since
+$p_i=w_i/(w_i+w_j)$ and $\partial w_i/\partial a_i=-1$,
+$\partial p_i/\partial a_i=-w_j/(w_i+w_j)^2$. At a symmetric profile $a_i=a_j=a$ this
+is $-1/[4(1-a)]$ and
+$\partial\pi_i/\partial a_i=-R/[4(1-a)]-ka+B$, where $B=\beta Dq_0$. The second
+derivative is $-2R(1-a_j)/(2-a_i-a_j)^3-k<0$, so $\pi_i$ is strictly concave in $a_i$
+and the symmetric stationary point is the unique interior equilibrium. Setting the
+derivative to zero and multiplying by $4(1-a)$ gives
+$4ka(1-a)+R-4B(1-a)=0$, i.e.\ $4ka^2-4(k+B)a+4B-R=0$, whose smaller root is
+\eqref{eq:astar}; the derivative at $a=0$ is $B-R/4\le 0$ when $B\le R/4$, giving the
+corner $a^{\star}=0$ and the collapse boundary $R=4B=4\beta H$. The gap formula follows
+by subtracting \eqref{eq:astar} from $H/k$ and rationalising. At the optimum
+$a^{o}=H/k$ we have $W(a)=R-k a^2-2H(1-a)$ and
+$W(a^{o})-W(a)=k(a^{o}-a)^2$. $\square$
+
+\paragraph{Proposition~\ref{prop:p2}.} The stage game: $(A,A)$ is a Nash equilibrium
+when $u_{CA}\le u_{AA}$ i.e.\ $pL\ge c$, and $(C,C)$ is a Nash equilibrium when
+$u_{AC}\le u_{CC}$ i.e.\ $c\ge pL$; in the interval $pL<c<p(L+F)$ both-cut is the unique
+stage equilibrium while $u_{AA}>u_{CC}$. Under a grim trigger a deviator gains
+$u_{CA}-u_{AA}=c-pL$ in the deviation period and then forgoes $u_{AA}-u_{CC}=p(L+F)-c$
+in every subsequent period, so no deviation pays iff
+$c-pL\le\frac{\delta}{1-\delta}[p(L+F)-c]$; multiplying out gives
+$\delta\ge(c-pL)/(pF)$. Rearranging $\delta\ge(c-pL)/(pF)$ gives the equivalent forms
+for $p_{\min}$, $F_{\min}$, $L_{\min}$ and $c_{\max}$. $\square$
+
+\paragraph{Proposition~\ref{prop:p3}.} The firm's private objective under instrument
+$z$ is $( \beta H + c_z)(1-a)+\frac{k}{2}a^2$ (sanction and public audit), or
+$(1+\lambda)H(1-a)+\frac{k}{2}a^2$ (insurance), or $\beta H(1-a)+\frac{k}{2}a^2$ (no
+instrument); its minimiser is the stated $a_z$, and the mandate caps at $\bar m$. The
+social cost is $H(1-a)+\frac{k}{2}a^2$ plus, for insurance, the loading
+$\lambda H(1-a)$, plus the administrative cost $A_z$. Substituting $a_z$ gives the
+stated distortions: e.g.\ for the sanction, writing $g=(1-\beta)H-c_s$,
+$J_S-J^{o}=\frac{g^2}{2k}$; for the mandate with $H>k\bar m$, $D_M=(H-k\bar m)^2/(2k)$;
+for insurance, $J_I-J^{o}=\lambda H-(2\lambda+\lambda^2)H^2/(2k)$. Equating pairs gives
+the switch harms: $J_N=J_S$ gives \eqref{eq:switchNS}; $J_S=J_T$ gives $H_{ST}$;
+$J_T=J_M$ gives $H_{TM}$; $J_M=J_I$ gives the quadratic
+$(1+\lambda)^2H^2-2k(\bar m+\lambda)H+k^2\bar m^2+2k(A_M-A_I)=0$, whose larger root is
+\eqref{eq:switchMI}. On the range where every instrument is in its own interior regime
+$a_z<1$ — $H\le k$ for $N$, $S$, $T$ and the social optimum, and $H<k/(1+\lambda)$
+($=86.96$ at the baseline) for insurance $I$ — each $J_z$ is a concave quadratic in $H$
+(the coefficient of $H^2$ is $[(1-\beta)^2-1]/(2k)<0$ for $N$, $S$ and $T$ and
+$-(2\lambda+\lambda^2)/(2k)-1/(2k)<0$ for $I$), while $J_M$ carries the curvature of
+$J^{o}$ up to $k\bar m$ and is linear above it; the pairwise differences among $N$, $S$
+and $T$ are therefore linear in $H$ and cross at most once.
+Equating $J_T=J_M$ on the mandate branch $D_M=0$ gives the quadratic whose positive root is
+\eqref{eq:switchTM}, used when $H_{TM}\le k\bar m$; on the ceiling branch $H>k\bar m$ the
+difference $J_T-J_M$ changes sign once more above $k$ (at the baseline calibration around
+$H=170.7$), but that crossing lies outside the interior regimes ($a_I=1$ binds already at
+$H=k/(1+\lambda)=86.96<k$), where insurance is the cheapest option, so it does not enter the ladder. Equating $J_M=J_I$
+gives the larger root \eqref{eq:switchMI}. The ordering of the four consecutive crossings
+then follows from the signs of the differences at the extremes. $\square$
+
+\paragraph{Proposition~\ref{prop:p4}.} (a) Firm $i$ minimises
+$\beta H_i(1-a_i)+\frac{k_i}{2}a_i^2$, giving $a_i^N=\min\{1,\beta H_i/k_i\}$; the
+social planner minimises $H_i(1-a_i)+\frac{k_i}{2}a_i^2$, giving $a_i^{o}=\min\{1,H_i/k_i\}$,
+and the difference is $(1-\beta)H_i/k_i$ in the interior. (b) The regulator maximises
+$\sum_i H_iS(1-e^{-\gamma e_i})/k_i$ subject to $\sum_i e_i\le B$, $e_i\ge0$. The
+Lagrangian first-order condition for an active firm is
+$\gamma H_iS e^{-\gamma e_i}/k_i=\mu$, i.e.\ $e_i^{\star}=\frac{1}{\gamma}\ln(x_i/\mu)$
+with $x_i=\gamma SH_i/k_i$; for inactive firms $x_i\le\mu$ and $e_i^{\star}=0$.
+Substituting into the budget gives $\sum_{i\in\mathcal A}\ln(x_i/\mu)=\gamma B$, hence
+\eqref{eq:mu}. The objective is concave in $e$ (its Hessian is diagonal with entries
+$-\gamma^2H_iSe^{-\gamma e_i}/k_i<0$) and the constraint is linear, so the KKT point is
+the unique global optimum. $\square$
+
+\paragraph{Proposition~\ref{prop:p5}.} The firm's expected compliance cost is
+$c+\beta Dq_H+q\alpha F$; the washing cost is
+$c_w+q\theta(S+\Delta c)+\beta D[q\theta q_H+(1-q\theta)q_L]$. Subtracting gives
+\eqref{eq:gapfive}. Washing is at least as costly as compliance iff the bracket is
+positive and $q\ge q^{\star}$, giving \eqref{eq:qstar}, with the boundary cases
+$G\le0$ and $\theta(S+G)\ge\alpha F$ (compliance dominant), $G>0$ and
+$\theta(S+G)\le\alpha F$ (no deterrence), and $G\le0$ with $\theta(S+G)<\alpha F$
+(washing cheaper for $q>G/[\theta(S+G)-\alpha F]$). In
+\eqref{eq:Jfive}, the regulator's derivative in $q$ is
+$A+x\alpha C_F-(1-x)\theta\Delta D$, which is zero at \eqref{eq:xstar}; the firm is
+indifferent at $q=q^{\star}$ and the regulator at $x=x^{\star}$, so the two mixed
+strategies form a Nash equilibrium. With commitment the regulator compares
+$J(q^{\star},1)=q^{\star}A+Dq_H+q^{\star}\alpha C_F$ with $J(0,0)=Dq_L$, which differs
+by $q^{\star}(A+\alpha C_F)-\Delta D$. $\square$
+
+\section{Simulation details}\label{app:sim}
+
+Environment~A draws contest lotteries, accident indicators and inspection indicators
+with numpy's PCG64 generator; Environment~B draws accident paths (geometric inter-arrival
+times), instrument accident indicators and audit/noisy-signal events with numpy's legacy
+MT19937 generator. For each condition and seed the simulation returns scalars (shares,
+rates, costs, payoffs); the reported numbers are the mean over $\RsNSeeds$ seeds with
+percentile bootstrap intervals ($\RsBboot$ resamples). The merged file
+\texttt{results/race\_results.json} carries the AST-normalized code hash, the condition
+hashes of all $\RsNCond$ parts and the parameter set, and is byte-identical on a forced
+re-run.
+
+\bibliography{refs}
+
+\end{document}
