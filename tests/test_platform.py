@@ -735,15 +735,18 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
 
 def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -> None:
     root, entry = _live_hub_copy(tmp_path)
+    h1_rx = re.compile(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", re.S)
+    h1_before = h1_rx.search((root / "docs" / "index.html").read_text(encoding="utf-8")).groups()
     plan = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
                                       footer_label="Watermark",
                                       hub_topic_ko="딥페이크 워터마크 출처 추적",
                                       hub_topic_en="deepfake watermark provenance")
     assert plan["ok"], plan["errors"]
     kinds = {c["kind"] for c in plan["changes"]}
-    for expected in ("hub_title", "hub_meta_description", "hub_h1", "hub_lede",
+    for expected in ("hub_title", "hub_meta_description", "hub_lede",
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
+    assert "hub_h1" not in kinds, sorted(kinds)
     assert any("hub prose for Study 27" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
@@ -757,9 +760,11 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     assert "(Study 27)." in desc
     og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
     assert "(Study 27)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
-    h1 = re.search(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", hub, re.S)
-    assert h1.group(1).endswith(", 그리고 딥페이크 워터마크 출처 추적까지")
-    assert h1.group(2).endswith(", and deepfake watermark provenance")
+    # the hero <h1> is a short fixed lab title: a new study is never appended to it
+    h1_after = h1_rx.search(hub).groups()
+    assert h1_after == h1_before
+    assert "딥페이크" not in h1_after[0] and "watermark" not in h1_after[1]
+    assert len(h1_after[1]) < 120, h1_after[1]
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
     assert "스물일곱 번째 연구(Study 27)는 딥페이크 워터마크 출처 추적을 다룹니다" in lede.group(1)
     assert "A twenty-seventh study (Study 27) adds deepfake watermark provenance" in lede.group(2)
@@ -775,6 +780,51 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
                                        hub_topic_ko="딥페이크 워터마크 출처 추적",
                                        hub_topic_en="deepfake watermark provenance")
     assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
+
+
+def test_hub_sync_never_touches_hero_h1_even_with_several_new_studies(tmp_path: Path) -> None:
+    """Regression (2026-12-24): the hero h1 must not accumulate topic clauses.
+
+    Several uncovered studies at once still leave the h1 byte-for-byte unchanged;
+    only the title/meta/lede prose absorbs them."""
+    root, entry = _live_hub_copy(tmp_path)
+    idx_path = root / "knowledge" / "RESEARCH_INDEX.json"
+    data = json.loads(idx_path.read_text(encoding="utf-8"))
+    entry2 = dict(entry)
+    entry2.update({
+        "id": "S28", "study_group": "2026-12-demo-escrow",
+        "title": "Demo escrow settlement: closed-form demo",
+        "title_ko": "데모 에스크로 정산",
+        "folder": "studies/2026-12-demo-escrow/",
+        "landing_page": "docs/papers/demo-escrow.html",
+        "question": "Does the demo escrow settle?",
+    })
+    data["studies"].append(entry2)
+    idx_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    study2 = root / "studies" / "2026-12-demo-escrow"
+    (study2 / "paper").mkdir(parents=True)
+    (study2 / "tests").mkdir()
+    (study2 / "src").mkdir()
+    (study2 / "README.md").write_text("# Demo 2\n", encoding="utf-8")
+    (study2 / "paper" / "main.pdf").write_bytes(b"%PDF-1.4 demo2")
+    (study2 / "demo_package.zip").write_bytes(b"PK\x03\x04 demo2")
+    (root / "docs" / "papers" / "demo-escrow.html").write_text(
+        '<!doctype html><html><head><meta name="citation_pdf_url" '
+        'content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/demo-escrow.pdf">'
+        '</head><body><a href="../assets/demo_package.zip">zip</a></body></html>',
+        encoding="utf-8")
+    hub_path = root / "docs" / "index.html"
+    before = hub_path.read_text(encoding="utf-8")
+    h1_rx = re.compile(r"<h1>.*?</h1>", re.S)
+    h1_before = h1_rx.search(before).group(0)
+    text, changes, _ = publish_study.plan_hub_sync(
+        before, root, data, topic_ko="데모 주제", topic_en="demo topic")
+    assert "hub_h1" not in {c["kind"] for c in changes}, changes
+    assert h1_rx.search(text).group(0) == h1_before
+    # both new studies reached the lede instead
+    lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', text, re.S)
+    assert "Study 27" in lede.group(1) and "Study 28" in lede.group(1)
+    assert "Study 27" in lede.group(2) and "Study 28" in lede.group(2)
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
