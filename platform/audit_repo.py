@@ -12,6 +12,9 @@ Checks (in order):
      5c. figures/*.png agree with make_figures.py output names and latex/figures copies;
      5d. no owner name, personal data or absolute local path (leading-slash workspace,
          Users or home directory) in study documents and reports (text, PDF text, ZIP entries);
+     5e. audit-status wording sync (2026-12-23): a study whose RESEARCH_INDEX entry shows
+         a passed Round 2 / second-round audit must not keep stale "audit not yet received"
+         wording in manuscript_kr.md, README.ko.md, README.md or AUDIT_CHECKLIST.md;
   6. personal-data and internal-path scan (text files, PDF text, ZIP entries) = 0 hits.
 
 Usage:
@@ -252,6 +255,119 @@ def _number_token_in(num: str, flat: str) -> bool:
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# audit-status wording sync (2026-12-23)
+# ---------------------------------------------------------------------------
+# Studies that passed a Round 2 / second-round independent re-audit kept stale
+# "audit has not been received yet" sentences in manuscript_kr.md / README.ko.md
+# (Study 20 N1, Study 21 N2, Study 22 N-2), which each cost a late rebuild. This gate
+# cross-checks the wording against RESEARCH_INDEX.json: an entry whose validation
+# records a second-round audit may not assert that no independent audit exists.
+# Statements about a further (third-round) re-audit, quoted historical sentences and
+# the archival records (audit_response.md, independent_verification_report.md) are
+# allowed.
+
+_ROUND2_RE = re.compile(r"(round[\s-]?2|second[\s-]?round|two rounds|two third-party)", re.I)
+_AUDIT_WORD_RE = re.compile(r"audit|re-?audit|verification|검증|감사", re.I)
+_ARCHIVAL_DOCS = {"audit_response.md", "independent_verification_report.md"}
+_STALE_QUALIFIERS = ("3차", "추가", "후속", "차기", "마감본", "third", "further", "closing")
+_STALE_AUDIT_PATTERNS = (
+    re.compile(r"(?<!재)감사(?:를|가|는|도|와|과|의)?\s*(?:아직\s*)?"
+               r"(?:받지\s*않았|받은\s*적이\s*없|미수행|미실시|하지\s*않았|없다|없습니다)"),
+    re.compile(r"독립\s*(?:적대적\s*)?(?:검증|감사)[^.\n]{0,30}?"
+               r"(?:아직\s*)?(?:받지\s*않았|미수행|미실시|하지\s*않았|없다|없습니다|없음)"),
+    re.compile(r"(?:적대적|제3자|제삼자|외부)[^.\n]{0,12}(?:검증|감사)[^.\n]{0,24}?"
+               r"(?:아직\s*)?(?:받지\s*않았|미수행|미실시|하지\s*않았|없다|없습니다|없음)"),
+    re.compile(r"(?:수정본|개정본)\s*재감사[^.\n]{0,12}?"
+               r"(?:아직\s*)?(?:받지\s*않았|미수행|미실시|하지\s*않았|없다|없습니다|없음|미시행)"),
+    re.compile(r"(?:independent|third-party|adversarial|external)\s+(?:adversarial\s+)?"
+               r"(?:verification|audit|review)[^.\n]{0,40}?"
+               r"(?:has\s+not|have\s+not|not\s+yet|remains?\s+absent|is\s+absent|not\s+been)", re.I),
+    re.compile(r"(?:no|not\s+yet)\s+(?:an?\s+)?(?:independent|third-party|adversarial)\s+"
+               r"(?:audit|verification|review)", re.I),
+    re.compile(r"re-audit[^.\n]{0,30}?"
+               r"(?:not\s+(?:yet\s+)?(?:performed|run|done)|has\s+not\s+been(?!\s*re-?audited)"
+               r"|remains?\s+absent|absent)", re.I),
+)
+
+
+def entry_has_round2_audit(entry: dict) -> bool:
+    """True when RESEARCH_INDEX validation.measured records a passed second-round audit."""
+    val = entry.get("validation")
+    if not isinstance(val, dict):
+        return False
+    measured = val.get("measured") or []
+    if not isinstance(measured, list):
+        return False
+    for item in measured:
+        if isinstance(item, str) and _ROUND2_RE.search(item) and _AUDIT_WORD_RE.search(item):
+            return True
+    return False
+
+
+def _inside_quotes(line: str, col: int) -> bool:
+    """True when the position sits inside a quotation of old text on the same line."""
+    before = line[:col]
+    for open_q, close_q in (("“", "”"), ("「", "」"), ('"', '"')):
+        if before.count(open_q) > before.count(close_q) and line.find(close_q, col) >= 0:
+            return True
+    return False
+
+
+def find_stale_audit_status(text: str, rel: str = "<doc>") -> list[str]:
+    """Stale 'independent audit not received yet' phrases in a document."""
+    hits: list[str] = []
+    seen: set[tuple[int, int]] = set()
+    for line_no, line in enumerate(text.splitlines(), 1):
+        for rx in _STALE_AUDIT_PATTERNS:
+            for m in rx.finditer(line):
+                if (line_no, m.start()) in seen:
+                    continue
+                window = line[max(0, m.start() - 36):m.end()].lower()
+                if any(q in window for q in _STALE_QUALIFIERS):
+                    continue  # a further (third-round) re-audit statement is legitimate
+                if _inside_quotes(line, m.start()):
+                    continue  # a quoted historical sentence (defect record)
+                seen.add((line_no, m.start()))
+                snippet = re.sub(r"\s+", " ", m.group(0)).strip()[:70]
+                hits.append(f"{rel}:{line_no}: stale audit-status phrase \"{snippet}\"")
+    return hits
+
+
+def check_audit_status_sync(root: Path) -> dict:
+    """Gate 5e: Round-2-verified studies must not keep stale 'audit not received' wording."""
+    errors: list[str] = []
+    studies = 0
+    files = 0
+    index_path = root / "knowledge" / "RESEARCH_INDEX.json"
+    if not index_path.is_file():
+        return {"studies": 0, "files": 0, "errors": ["missing knowledge/RESEARCH_INDEX.json"]}
+    try:
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return {"studies": 0, "files": 0, "errors": [f"RESEARCH_INDEX.json invalid JSON: {exc}"]}
+    for st in data.get("studies", []):
+        if not isinstance(st, dict) or not entry_has_round2_audit(st):
+            continue
+        folder_rel = str(st.get("folder", "")).rstrip("/")
+        folder = root / folder_rel if folder_rel else None
+        if folder is None or not folder.is_dir():
+            continue
+        studies += 1
+        for path in sorted(folder.glob("*.md")):
+            if path.name in _ARCHIVAL_DOCS:
+                continue
+            files += 1
+            rel = path.relative_to(root).as_posix()
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError as exc:
+                errors.append(f"{rel}: unreadable ({exc})")
+                continue
+            errors.extend(find_stale_audit_status(text, rel))
+    return {"studies": studies, "files": files, "errors": errors}
 
 
 def check_figures(root: Path) -> dict:
@@ -596,6 +712,10 @@ def run_audit(root: Path, skip_tests: bool = False) -> dict:
     report["steps"]["figures"] = figs
     report["errors"].extend(figs["errors"])
 
+    astat = check_audit_status_sync(root)
+    report["steps"]["audit_status_sync"] = astat
+    report["errors"].extend(astat["errors"])
+
     site = run_site_validator(root)
     report["steps"]["site_validator"] = {"errors": site["errors"]}
     report["errors"].extend(site["errors"])
@@ -632,6 +752,9 @@ def _print_human(report: dict) -> None:
     fg = report["steps"].get("figures", {"checked": 0, "errors": []})
     print(f"  [5c] figures vs make_figures.py / latex/figures ({fg.get('checked', 0)} studies): "
           f"{len(fg['errors'])} mismatches")
+    ast = report["steps"].get("audit_status_sync", {"studies": 0, "files": 0, "errors": []})
+    print(f"  [5e] audit-status wording vs RESEARCH_INDEX ({ast.get('studies', 0)} Round-2 studies, "
+          f"{ast.get('files', 0)} docs): {len(ast['errors'])} stale phrases")
     sv = report["steps"]["site_validator"]["errors"]
     print(f"  [4] docs/validate_site.py --strict: {'OK' if not sv else 'FAIL'}")
     pv = report["steps"]["privacy_scan"]

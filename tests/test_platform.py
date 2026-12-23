@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +26,7 @@ def _load(name: str, filename: str):
 audit_repo = _load("thlab_audit_repo", "audit_repo.py")
 new_study = _load("thlab_new_study", "new_study.py")
 publish_study = _load("thlab_publish_study", "publish_study.py")
+normalized_hash = _load("thlab_normalized_hash", "normalized_hash.py")
 
 
 def _load_file(name: str, path: Path):
@@ -171,7 +174,8 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                                   "Does the demo study work?", month="2027-01")
     assert dest == (tmp_path / "studies" / "2027-01-demo-study")
     for rel in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md",
-                "src/check_numbers.py", "src/verify_theory.py", "tests/test_skeleton.py"):
+                "src/check_numbers.py", "src/verify_theory.py", "src/code_hash.py",
+                "tests/test_skeleton.py", "tests/test_code_hash.py"):
         assert (dest / rel).is_file(), rel
     en = (dest / "README.md").read_text(encoding="utf-8")
     ko = (dest / "README.ko.md").read_text(encoding="utf-8")
@@ -194,6 +198,13 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
     vt_run = subprocess.run([sys.executable, "src/verify_theory.py"],
                             cwd=str(dest), capture_output=True, text=True, timeout=60)
     assert vt_run.returncode != 0 and "NOT IMPLEMENTED" in vt_run.stdout
+    # the AST-normalized code-hash helper ships with the skeleton and runs from the CLI
+    ch = (dest / "src" / "code_hash.py").read_text(encoding="utf-8")
+    assert "def normalized_code_sha256" in ch and "def bundle_sha256" in ch
+    ch_run = subprocess.run([sys.executable, "src/code_hash.py", "src/verify_theory.py"],
+                            cwd=str(dest), capture_output=True, text=True, timeout=60)
+    assert ch_run.returncode == 0
+    assert len(json.loads(ch_run.stdout)["code_sha256"]) == 64
 
 
 def test_create_study_rejects_bad_input_and_overwrite(tmp_path: Path) -> None:
@@ -560,3 +571,261 @@ def test_publish_study_footer_insertions_keep_every_li_line_intact(tmp_path: Pat
     assert '<li><a href="assets/old-study.pdf">Old study PDF</a></li>' in footer
     assert '<li><a href="papers/demo-study.html">Demo</a></li>' in footer
     assert '<li><a href="assets/demo-study.pdf">Demo PDF</a></li>' in footer
+
+
+# --------------------------------------------------------------------------
+# hub prose sync (2026-12-23)
+# --------------------------------------------------------------------------
+
+def test_hub_sync_is_up_to_date_on_live_site() -> None:
+    """The published hub (through Study 22) must plan no hub-prose edits."""
+    data = publish_study.load_index(ROOT)
+    checked = 0
+    for st in data["studies"]:
+        if publish_study._is_kit_entry(st) or not publish_study._published_paper_rel(ROOT, st):
+            continue
+        plan = publish_study.plan_publish(ROOT, st)
+        assert plan["ok"], (st["id"], plan["errors"])
+        hub_changes = [c for c in plan["changes"] if c["kind"].startswith("hub_")]
+        assert hub_changes == [], (st["id"], hub_changes)
+        checked += 1
+    assert checked >= 22, checked
+    assert publish_study.main(["--root", str(ROOT), "--id", "S22", "--check", "--json"]) == 0
+
+
+def test_hub_number_words_and_particles() -> None:
+    assert publish_study.ko_native_number(22) == "스물두"
+    assert publish_study.ko_native_number(23) == "스물세"
+    assert publish_study.ko_native_number(31) == "서른한"
+    assert publish_study.en_number_word(22) == "twenty-two"
+    assert publish_study.en_ordinal_word(22) == "twenty-second"
+    assert publish_study.en_ordinal_word(23) == "twenty-third"
+    assert publish_study.en_ordinal_word(20) == "twentieth"
+    assert publish_study._ko_particle("출처 추적", "을", "를") == "을"
+    assert publish_study._ko_particle("단어", "을", "를") == "를"
+
+
+def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
+    """Copy the live hub pages/index (read-only source) and register a synthetic Study 24."""
+    docs = tmp_path / "docs"
+    (docs / "papers").mkdir(parents=True)
+    shutil.copy(ROOT / "docs" / "index.html", docs / "index.html")
+    shutil.copy(ROOT / "docs" / "sitemap.xml", docs / "sitemap.xml")
+    for src in sorted((ROOT / "docs" / "papers").glob("*.html")):
+        shutil.copy(src, docs / "papers" / src.name)
+    (docs / "kit").mkdir()
+    shutil.copy(ROOT / "docs" / "kit" / "repro-kit.html", docs / "kit" / "repro-kit.html")
+    (tmp_path / "knowledge").mkdir()
+    data = json.loads((ROOT / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
+    entry = {
+        "id": "S24", "study_group": "2026-12-demo-watermark",
+        "title": "Demo watermark provenance: closed-form demo",
+        "title_ko": "데모 워터마크 출처 추적",
+        "folder": "studies/2026-12-demo-watermark/",
+        "landing_page": "docs/papers/deepfake-watermark.html",
+        "pdf": "studies/2026-12-demo-watermark/paper/main.pdf",
+        "package": "studies/2026-12-demo-watermark/demo_package.zip",
+        "question": "Does the demo watermark survive?",
+        "status": "measured",
+        "key_numbers": [{"label": "threshold", "value": "t* = 0.4321; more", "grade": "A"}],
+        "limitations": ["demo"],
+        "validation": {"measured": ["7 passed"], "not_run": [], "estimate": []},
+        "open_gaps": ["demo"], "artefacts": ["studies/2026-12-demo-watermark/"],
+        "updated": "2026-12-24",
+    }
+    data["studies"].append(entry)
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(
+        json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    study = tmp_path / "studies" / "2026-12-demo-watermark"
+    (study / "paper").mkdir(parents=True)
+    (study / "tests").mkdir()
+    (study / "src").mkdir()
+    (study / "README.md").write_text("# Demo\n", encoding="utf-8")
+    (study / "paper" / "main.pdf").write_bytes(b"%PDF-1.4 demo")
+    (study / "demo_package.zip").write_bytes(b"PK\x03\x04 demo")
+    page = (
+        '<!doctype html><html lang="en"><head>'
+        '<meta name="citation_pdf_url" '
+        'content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/deepfake-watermark.pdf">'
+        '</head><body><nav class="site-nav">\n<a href="../index.html">Home</a>\n</nav>'
+        '<a href="../assets/demo_package.zip">zip</a><p>AI use disclosed</p></body></html>'
+    )
+    (docs / "papers" / "deepfake-watermark.html").write_text(page, encoding="utf-8")
+    return tmp_path, entry
+
+
+def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -> None:
+    root, entry = _live_hub_copy(tmp_path)
+    plan = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
+                                      footer_label="Watermark",
+                                      hub_topic_ko="딥페이크 워터마크 출처 추적",
+                                      hub_topic_en="deepfake watermark provenance")
+    assert plan["ok"], plan["errors"]
+    kinds = {c["kind"] for c in plan["changes"]}
+    for expected in ("hub_title", "hub_meta_description", "hub_h1", "hub_lede",
+                     "hub_counts", "hub_study_list", "hub_byline_date"):
+        assert expected in kinds, sorted(kinds)
+    assert any("hub prose for Study 24" in d for d in plan["drafts"]), plan["drafts"]
+    publish_study.apply_plan(root, plan)
+    hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
+
+    title = re.search(r"<title>(.*?)</title>", hub, re.S).group(1)
+    assert title.endswith(", and deepfake watermark provenance"), title[-80:]
+    og_title = re.search(r'<meta property="og:title" content="(.*?)">', hub, re.S).group(1)
+    assert og_title.endswith(", and deepfake watermark provenance")
+    desc = re.search(r'<meta name="description" content="(.*?)">', hub, re.S).group(1)
+    assert "a twenty-fourth study on deepfake watermark provenance" in desc
+    assert "(Study 24)." in desc
+    og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
+    assert "(Study 24)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
+    h1 = re.search(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", hub, re.S)
+    assert h1.group(1).endswith(", 그리고 딥페이크 워터마크 출처 추적까지")
+    assert h1.group(2).endswith(", and deepfake watermark provenance")
+    lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
+    assert "스물네 번째 연구(Study 24)는 딥페이크 워터마크 출처 추적을 다룹니다" in lede.group(1)
+    assert "A twenty-fourth study (Study 24) adds deepfake watermark provenance" in lede.group(2)
+    assert "스물네 연구, 스물다섯 갈래 한눈에 보기" in hub
+    assert "Twenty-four studies, twenty-five strands at a glance" in hub
+    assert "Study 23·Study 24는 실측이 끝났고" in hub
+    assert "R1, R3, Study 2 to Study 24 are complete" in hub
+    assert "최신 갱신 2026-12-24" in hub and "last updated 24 Dec 2026" in hub
+    assert hub.count("t-ko") == hub.count("t-en")
+    # idempotent: a second publish plans nothing
+    plan2 = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
+                                       footer_label="Watermark",
+                                       hub_topic_ko="딥페이크 워터마크 출처 추적",
+                                       hub_topic_en="deepfake watermark provenance")
+    assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
+
+
+def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
+    """Dropping the S24 entry again leaves counts/list/date at the live 23/24/2026-12-23 values."""
+    root, entry = _live_hub_copy(tmp_path)
+    plan = publish_study.plan_publish(root, entry, hub_topic_en="deepfake watermark provenance")
+    publish_study.apply_plan(root, plan)
+    data = json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
+    data["studies"] = [st for st in data["studies"] if st["id"] != "S24"]
+    (root / "knowledge" / "RESEARCH_INDEX.json").write_text(
+        json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    hub_path = root / "docs" / "index.html"
+    text = hub_path.read_text(encoding="utf-8")
+    # Simulate the index dropping S24 while the hub still carries its count/list/date:
+    # the derived count, list sentence and byline date must roll back to the index values.
+    assert "스물네 연구, 스물다섯 갈래" in text
+    new_text, changes, _ = publish_study.plan_hub_sync(text, root, data)
+    kinds = {c["kind"] for c in changes}
+    assert "hub_counts" in kinds and "hub_study_list" in kinds and "hub_byline_date" in kinds, kinds
+    assert "스물세 연구, 스물네 갈래 한눈에 보기" in new_text
+    assert "Twenty-three studies, twenty-four strands at a glance" in new_text
+    assert "Study 22·Study 23는 실측이 끝났고" in new_text
+    assert "R1, R3, Study 2 to Study 23 are complete" in new_text
+    assert "최신 갱신 2026-12-23" in new_text
+    # a covered study (Study 23 already named) gets no prose appended
+    assert "스물네 번째 연구" in new_text  # the Study 24 sentence written earlier stays
+    new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
+    assert new_text2 == new_text and len(changes2) == len(changes)
+
+
+# --------------------------------------------------------------------------
+# AST-normalized code hash (2026-12-23)
+# --------------------------------------------------------------------------
+
+def test_normalized_code_hash_ignores_docstrings_and_comments() -> None:
+    base = (
+        '"""module doc"""\nX = 1  # comment\n\n'
+        'def f(a):\n    """fn doc"""\n    return a + X\n\n'
+        'class C:\n    """cls doc"""\n\n    def g(self):\n        """only a doc"""\n'
+    )
+    edited = (base.replace("module doc", "other module doc")
+                  .replace("# comment", "# another comment")
+                  .replace("fn doc", "changed fn doc")
+                  .replace("cls doc", "changed cls doc"))
+    assert edited != base
+    assert normalized_hash.normalized_code_sha256(edited) == normalized_hash.normalized_code_sha256(base)
+    # formatting / wrapping / quote style do not matter either
+    reformatted = 'X = 1\n\ndef f(a):\n    return a + X\n\nclass C:\n    def g(self):\n        pass\n'
+    assert normalized_hash.normalized_code_sha256(reformatted) == normalized_hash.normalized_code_sha256(base)
+
+
+def test_normalized_code_hash_changes_on_semantic_edits() -> None:
+    base = "X = 1\n\ndef f(a):\n    return a + X\n"
+    for edited in (
+        base.replace("X = 1", "X = 2"),
+        base.replace("a + X", "a - X"),
+        base.replace("def f(a)", "def f(a=1)"),
+        base + "\nY = 3\n",
+    ):
+        assert normalized_hash.normalized_code_sha256(edited) != normalized_hash.normalized_code_sha256(base)
+    # a non-docstring string literal is code, not documentation
+    assert (normalized_hash.normalized_code_sha256('S = "a"\n')
+            != normalized_hash.normalized_code_sha256('S = "b"\n'))
+    try:
+        normalized_hash.normalized_code_sha256("def broken(:\n")
+    except SyntaxError:
+        pass
+    else:
+        raise AssertionError("a syntax error must not be hashed silently")
+
+
+def test_normalized_file_hash_bundle_and_cli(tmp_path: Path) -> None:
+    (tmp_path / "theory.py").write_text('"""doc"""\nVALUE = 3\n', encoding="utf-8")
+    (tmp_path / "macro.tex").write_text("\\newcommand{\\A}{1}\n", encoding="utf-8")
+    hs = normalized_hash.code_hashes_normalized(tmp_path, ["theory.py", "macro.tex"])
+    assert hs["theory.py"] == normalized_hash.normalized_code_sha256('"""doc"""\nVALUE = 3\n')
+    assert hs["macro.tex"] == hashlib.sha256((tmp_path / "macro.tex").read_bytes()).hexdigest()
+    blob = json.dumps(hs, sort_keys=True).encode("utf-8")
+    assert normalized_hash.bundle_sha256(hs) == hashlib.sha256(blob).hexdigest()
+    proc = subprocess.run([sys.executable, str(PLATFORM / "normalized_hash.py"),
+                           str(tmp_path / "theory.py")], capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0
+    out = json.loads(proc.stdout)
+    assert out["code_files"]["theory.py"] == hs["theory.py"] and len(out["code_sha256"]) == 64
+
+
+# --------------------------------------------------------------------------
+# audit-status wording sync gate (2026-12-23)
+# --------------------------------------------------------------------------
+
+def test_audit_status_sync_gate_detects_stale_wording(tmp_path: Path) -> None:
+    idx = {"studies": [
+        {"id": "S90", "folder": "studies/2026-12-verified",
+         "validation": {"measured": ["second-round independent re-audit (Round 2, 2026-12-22): "
+                                       "9.2/10, public release possible"]}},
+        {"id": "S91", "folder": "studies/2026-12-oneaudit",
+         "validation": {"measured": ["one third-party adversarial audit: 7.5/10"],
+                        "not_run": ["re-audit of the revised version"]}},
+    ]}
+    (tmp_path / "knowledge").mkdir()
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(idx), encoding="utf-8")
+    verified = tmp_path / "studies" / "2026-12-verified"
+    one = tmp_path / "studies" / "2026-12-oneaudit"
+    verified.mkdir(parents=True)
+    one.mkdir(parents=True)
+    stale = "제3자 독립검증은 아직 받지 않았습니다.\n"
+    (verified / "manuscript_kr.md").write_text(stale, encoding="utf-8")
+    res = audit_repo.check_audit_status_sync(tmp_path)
+    assert res["studies"] == 1
+    assert any("manuscript_kr.md" in e for e in res["errors"]), res["errors"]
+    # a study with only one audit is exempt (its 're-audit not run' statement is true)
+    (one / "manuscript_kr.md").write_text(stale, encoding="utf-8")
+    errs = audit_repo.check_audit_status_sync(tmp_path)["errors"]
+    assert not any("oneaudit" in e for e in errs), errs
+    # legitimate follow-up statements, quotations and archival records pass
+    (verified / "manuscript_kr.md").write_text(
+        "1차·2차 독립검증은 받았고, 3차 재감사와 인간 동료심사는 아직 받지 않았습니다.\n", encoding="utf-8")
+    (verified / "README.ko.md").write_text(
+        "낡은 문장 “제3자 독립검증은 아직 받지 않았습니다”를 정정했다.\n", encoding="utf-8")
+    (verified / "README.md").write_text(
+        "A third-round re-audit of the closing revision has not been run.\n", encoding="utf-8")
+    (verified / "audit_response.md").write_text(stale, encoding="utf-8")
+    assert audit_repo.check_audit_status_sync(tmp_path)["errors"] == []
+    # English stale wording is caught too
+    (verified / "README.md").write_text("The independent audit has not been performed yet.\n",
+                                       encoding="utf-8")
+    assert any("README.md" in e for e in audit_repo.check_audit_status_sync(tmp_path)["errors"])
+
+
+def test_audit_status_sync_gate_is_clean_on_repository() -> None:
+    res = audit_repo.check_audit_status_sync(ROOT)
+    assert res["errors"] == [], res["errors"][:5]
+    assert res["studies"] >= 6 and res["files"] >= 20, res

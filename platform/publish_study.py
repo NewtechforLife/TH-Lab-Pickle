@@ -9,15 +9,23 @@ What it does for one study entry of knowledge/RESEARCH_INDEX.json:
        - hub card (only if the paper page is not yet linked as a card),
        - headline-stat draft (only if no key number is present in ul.stats),
        - nav link in every docs/**/*.html that has .site-nav,
-       - cite-section button and footer links (paper page + PDF);
+       - cite-section button and footer links (paper page + PDF),
+       - hub prose sync (2026-12-23): <title> / og:title, meta description /
+         og:description, hero <h1> and lede (ko + en) for a study not yet named in the
+         hub, plus the derived counts (studies / strands), the study-list status
+         sentence and the last-updated date in the byline;
   4. validates the site (docs/validate_site.py --strict) after writing.
 docs/validate_site.py registers new studies automatically from RESEARCH_INDEX.json
 (PAPERS, PDF list, ZIP list and the sitemap page count are derived), so no manual
 validator edit is needed.
 
+Hub prose for a newly published study is generated from its RESEARCH_INDEX entry
+(and an optional --hub-topic-ko / --hub-topic-en short phrase) as a draft and listed
+for review; an entry whose label already appears in the hub description/lede is left
+alone, so re-running on an unchanged site reports up_to_date with no changes.
 Card, stat and nav labels that need human prose are inserted as clearly marked drafts
-and listed in the report; the hero lede, title/meta description, 20-sentence summary
-and verification table are listed as manual fields.
+and listed in the report; the headline-findings summary, verification-status table
+and README study list stay manual fields.
 
 Usage:
     python3 platform/publish_study.py --id S18            # publish / sync Study 18
@@ -253,6 +261,314 @@ def build_card_draft(st: dict, label: str, paper_name: str, key_numbers: list[di
     )
 
 
+# ---------------------------------------------------------------------------
+# Hub prose sync (2026-12-23) — title, meta description, hero h1 and lede,
+# summary counts and the study-list status sentence of docs/index.html.
+# ---------------------------------------------------------------------------
+
+_KO_ONES = ("", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉")
+_KO_TENS = ("", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔")
+_EN_ONES = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen",
+)
+_EN_TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+_EN_ORD_SMALL = {
+    "one": "first", "two": "second", "three": "third", "four": "fourth", "five": "fifth",
+    "six": "sixth", "seven": "seventh", "eight": "eighth", "nine": "ninth", "ten": "tenth",
+    "eleven": "eleventh", "twelve": "twelfth", "thirteen": "thirteenth",
+    "fourteen": "fourteenth", "fifteen": "fifteenth", "sixteen": "sixteenth",
+    "seventeen": "seventeenth", "eighteen": "eighteenth", "nineteen": "nineteenth",
+}
+_MONTHS_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+_HUB_TITLE_RE = re.compile(r"(<title>)(.*?)(</title>)", re.S)
+_HUB_DESC_RE = re.compile(r'(<meta name="description" content=")(.*?)(">)', re.S)
+_HUB_OG_TITLE_RE = re.compile(r'(<meta property="og:title" content=")(.*?)(">)', re.S)
+_HUB_OG_DESC_RE = re.compile(r'(<meta property="og:description" content=")(.*?)(">)', re.S)
+_HUB_H1_RE = re.compile(
+    r'(<h1>\s*<span class="t-ko">)(.*?)(</span>\s*<span class="t-en">)(.*?)(</span>\s*</h1>)', re.S)
+_HUB_LEDE_RE = re.compile(
+    r'(<p class="lede">\s*<span class="t-ko">)(.*?)(</span>\s*<span class="t-en">)(.*?)(</span>\s*</p>)', re.S)
+_HUB_COUNTS_RE = re.compile(
+    r'(<h2><span class="t-ko">)([^<]*?)( 연구, )([^<]*?)( 갈래 한눈에 보기</span><span class="t-en">)'
+    r'([A-Za-z-]+)( studies, )([a-z-]+)( strands at a glance</span></h2>)')
+_HUB_LIST_KO_RE = re.compile(r"((?:R\d+|Study \d+)(?:·(?:R\d+|Study \d+))*)는 실측이 끝났고, 키트는 아직 실행 전입니다\.")
+_HUB_LIST_EN_RE = re.compile(
+    r"R\d+(?:, R\d+)*, Study 2(?: to Study \d+)? are complete; the kit has not been run yet\.")
+_HUB_BYLINE_KO_RE = re.compile(r"(최신 갱신 )(\d{4}-\d{2}-\d{2})")
+_HUB_BYLINE_EN_RE = re.compile(r"(last updated )(\d{1,2} [A-Z][a-z]{2} \d{4})")
+
+
+def ko_native_number(n: int) -> str:
+    """Native Korean cardinal for 1..99 (22 -> 스물두, 23 -> 스물세)."""
+    if n <= 0 or n >= 100:
+        return str(n)
+    return _KO_TENS[n // 10] + _KO_ONES[n % 10]
+
+
+def en_number_word(n: int) -> str:
+    """English cardinal for 0..99 (22 -> twenty-two)."""
+    if n < 0 or n >= 100:
+        return str(n)
+    if n < 20:
+        return _EN_ONES[n]
+    tens, ones = divmod(n, 10)
+    return _EN_TENS[tens] + (("-" + _EN_ONES[ones]) if ones else "")
+
+
+def en_ordinal_word(n: int) -> str:
+    """English ordinal for 1..99 (22 -> twenty-second, 23 -> twenty-third)."""
+    word = en_number_word(n)
+    if word in _EN_ORD_SMALL:
+        return _EN_ORD_SMALL[word]
+    if "-" in word:
+        tens, ones = word.split("-", 1)
+        return f"{tens}-{_EN_ORD_SMALL[ones]}"
+    if word.endswith("y"):
+        return word[:-1] + "ieth"
+    return word + "th"
+
+
+def _ko_particle(word: str, with_final: str, without_final: str) -> str:
+    """을/를 (or 은/는) by the final consonant of the last Hangul syllable."""
+    w = word.strip().rstrip(".,;:!?)")
+    if w and "가" <= w[-1] <= "힣":
+        return with_final if (ord(w[-1]) - 0xAC00) % 28 else without_final
+    return without_final
+
+
+def _lower_first(text: str) -> str:
+    return text[:1].lower() + text[1:] if text else text
+
+
+def _trim_phrase(text: str, limit: int = 150) -> str:
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    return s if len(s) <= limit else s[: limit - 1].rstrip() + "…"
+
+
+def _study_number(entry: dict) -> int | None:
+    m = re.fullmatch(r"S(\d+)", str(entry.get("id", "")).strip())
+    return int(m.group(1)) if m else None
+
+
+def _is_kit_entry(entry: dict) -> bool:
+    return (str(entry.get("id", "")).strip().upper() == "KIT"
+            or str(entry.get("landing_page") or "").startswith("docs/kit/"))
+
+
+def _published_paper_rel(root: Path, entry: dict) -> str:
+    """docs/-relative paper page of an entry, or '' when no paper page exists yet."""
+    landing = str(entry.get("landing_page") or "")
+    if landing.startswith("docs/papers/"):
+        rel = landing[len("docs/"):]
+        if (root / "docs" / rel).is_file():
+            return rel
+    folder = str(entry.get("folder") or "").rstrip("/")
+    if folder:
+        slug = _paper_slug_from_folder(Path(folder).name)
+        rel = f"papers/{slug}.html"
+        if (root / "docs" / rel).is_file():
+            return rel
+    return ""
+
+
+def _en_study_list(labels: list[str]) -> str:
+    rs = [lab for lab in labels if re.fullmatch(r"R\d+", lab)]
+    ns = [int(lab.split()[1]) for lab in labels if re.fullmatch(r"Study \d+", lab)]
+    bits = list(rs)
+    if len(ns) == 1:
+        bits.append(f"Study {ns[0]}")
+    elif len(ns) > 1:
+        bits.append(f"Study {min(ns)} to Study {max(ns)}")
+    return ", ".join(bits)
+
+
+def _hub_key_bits(entry: dict, limit: int = 2) -> str:
+    bits = []
+    for k in (entry.get("key_numbers") or [])[:limit]:
+        lab = re.sub(r"\s+", " ", str(k.get("label", ""))).strip()
+        val = _trim_phrase(k.get("value", ""), 110)
+        bits.append(f"{lab}: {val}" if lab else val)
+    return "; ".join(bits)
+
+
+def _iso_date_en(iso: str) -> str:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {_MONTHS_EN[m - 1]} {y}"
+
+
+def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
+                  topic_en: str = "") -> tuple[str, list[dict], list[str]]:
+    """Sync the hub prose of docs/index.html with RESEARCH_INDEX.json.
+
+    Pure text transform: returns (new_text, changes, drafts). An entry whose display
+    label already appears in the meta description or the hero lede is treated as
+    covered and left alone; only an entry with a published paper page that is not yet
+    named in the hub gets draft sentences appended to <title>/og:title, the meta and
+    og description, the hero <h1> and the lede. Derived fields (study/strand counts in
+    the axes heading, the study-list status sentence and the byline last-updated date)
+    are always recomputed from the index, so they stay in step with it.
+    """
+    changes: list[dict] = []
+    drafts: list[str] = []
+    entries = data.get("studies", [])
+    published = [st for st in entries if not _is_kit_entry(st) and _published_paper_rel(root, st)]
+
+    m_desc = _HUB_DESC_RE.search(text)
+    m_lede = _HUB_LEDE_RE.search(text)
+    hub_text_raw = ""
+    if m_desc:
+        hub_text_raw += html.unescape(m_desc.group(2)) + " "
+    if m_lede:
+        hub_text_raw += html.unescape(m_lede.group(2)) + " " + html.unescape(m_lede.group(4))
+
+    def _covered(label: str) -> bool:
+        return re.search(re.escape(label) + r"(?!\d)", hub_text_raw) is not None
+
+    uncovered = [st for st in published if not _covered(display_label(st))]
+    single = uncovered[0] if len(uncovered) == 1 else None
+
+    title_add: list[str] = []
+    desc_add: list[str] = []
+    h1_ko_add: list[str] = []
+    h1_en_add: list[str] = []
+    lede_ko_add: list[str] = []
+    lede_en_add: list[str] = []
+    for st in uncovered:
+        label = display_label(st)
+        n = _study_number(st)
+        t_en = str(topic_en if single is not None and topic_en else (st.get("title") or st.get("question") or "")).strip().rstrip(".")
+        t_ko = str(topic_ko if single is not None and topic_ko else (st.get("title_ko") or st.get("title") or "")).strip().rstrip(".")
+        if not t_en:
+            continue
+        en_ord = en_ordinal_word(n) if n else label
+        ko_ord = f"{ko_native_number(n)} 번째 " if n else ""
+        bits = _hub_key_bits(st)
+        esc_en = html.escape(_lower_first(t_en), quote=False)
+        esc_ko = html.escape(t_ko, quote=False)
+        title_add.append(f", and {esc_en}")
+        sentence = f" and a {en_ord} study on {html.escape(t_en, quote=True)}"
+        if bits:
+            sentence += f": {html.escape(bits, quote=True)}"
+        sentence += f" ({html.escape(label, quote=True)})."
+        desc_add.append(sentence)
+        h1_ko_add.append(f", 그리고 {esc_ko}까지")
+        h1_en_add.append(f", and {esc_en}")
+        lede_en = f" A {en_ord} study ({label}) adds {html.escape(t_en, quote=False)}"
+        lede_ko = f" {ko_ord}연구({label})는 {esc_ko}{_ko_particle(t_ko, '을', '를')} 다룹니다"
+        if bits:
+            lede_en += f": {html.escape(bits, quote=False)}"
+            lede_ko += f": {html.escape(bits, quote=False)}"
+        lede_en_add.append(lede_en + ".")
+        lede_ko_add.append(lede_ko + ".")
+
+        if single is not None:
+            drafts.append(
+                f"hub prose for {label} was generated from RESEARCH_INDEX — review <title>/og:title, "
+                f"meta/og description, hero <h1> and lede wording (use --hub-topic-ko / --hub-topic-en "
+                f"for a short topic phrase)")
+        else:
+            drafts.append(f"hub prose for {label} was generated from RESEARCH_INDEX — review wording")
+
+    if title_add:
+        touched = []
+        for rx, tag in ((_HUB_TITLE_RE, "<title>"), (_HUB_OG_TITLE_RE, "og:title")):
+            m = rx.search(text)
+            if m:
+                text = text[:m.start(2)] + m.group(2) + "".join(title_add) + text[m.end(2):]
+                touched.append(tag)
+        if touched:
+            changes.append({"kind": "hub_title",
+                            "detail": f"append topic for {display_label(uncovered[-1])} to {' + '.join(touched)}"})
+
+    if desc_add:
+        m = _HUB_DESC_RE.search(text)
+        if m:
+            text = text[:m.start(2)] + m.group(2) + "".join(desc_add) + text[m.end(2):]
+            changes.append({"kind": "hub_meta_description",
+                            "detail": f"append study sentence for {display_label(uncovered[-1])} to meta description"})
+        m = _HUB_OG_DESC_RE.search(text)
+        if m:
+            content = m.group(2)
+            tail = " Zero-cost, AI use disclosed."
+            if content.endswith(tail):
+                content = content[:-len(tail)] + "".join(desc_add) + tail
+            else:
+                content = content + "".join(desc_add)
+            text = text[:m.start(2)] + content + text[m.end(2):]
+            changes.append({"kind": "hub_meta_description",
+                            "detail": f"append study sentence for {display_label(uncovered[-1])} to og:description"})
+
+    if h1_ko_add:
+        m = _HUB_H1_RE.search(text)
+        if m:
+            text = (text[:m.start(2)] + m.group(2) + "".join(h1_ko_add) + text[m.end(2):m.start(4)]
+                    + m.group(4) + "".join(h1_en_add) + text[m.end(4):])
+            changes.append({"kind": "hub_h1",
+                            "detail": f"append topic clause for {display_label(uncovered[-1])} to hero <h1> (ko/en)"})
+
+    if lede_ko_add:
+        m = _HUB_LEDE_RE.search(text)
+        if m:
+            text = (text[:m.start(2)] + m.group(2) + "".join(lede_ko_add) + text[m.end(2):m.start(4)]
+                    + m.group(4) + "".join(lede_en_add) + text[m.end(4):])
+            changes.append({"kind": "hub_lede",
+                            "detail": f"append study sentence for {display_label(uncovered[-1])} to hero lede (ko/en)"})
+
+    # ---- derived counts in the axes heading (studies = study groups, strands = papers)
+    if published:
+        strands = len(published)
+        studies = len({str(st.get("study_group") or st.get("id")) for st in published})
+        m = _HUB_COUNTS_RE.search(text)
+        if m:
+            want_ko = (ko_native_number(studies), ko_native_number(strands))
+            want_en = (en_number_word(studies).capitalize(), en_number_word(strands))
+            if (m.group(2), m.group(4)) != want_ko or (m.group(6), m.group(8)) != want_en:
+                new = (m.group(1) + want_ko[0] + m.group(3) + want_ko[1] + m.group(5)
+                       + want_en[0] + m.group(7) + want_en[1] + m.group(9))
+                text = text[:m.start()] + new + text[m.end():]
+                changes.append({"kind": "hub_counts",
+                                "detail": f"update hub counts to {studies} studies / {strands} strands"})
+
+    # ---- study-list status sentence (measured entries, new ones appended)
+    measured = [display_label(st) for st in entries
+                if st.get("status") == "measured" and not _is_kit_entry(st)]
+    if measured:
+        m = _HUB_LIST_KO_RE.search(text)
+        if m:
+            want = "·".join(measured) + "는 실측이 끝났고, 키트는 아직 실행 전입니다."
+            if m.group(0) != want:
+                text = text[:m.start()] + want + text[m.end():]
+                changes.append({"kind": "hub_study_list",
+                                "detail": "update the study-list status sentence from RESEARCH_INDEX"})
+        m = _HUB_LIST_EN_RE.search(text)
+        if m:
+            want = f"{_en_study_list(measured)} are complete; the kit has not been run yet."
+            if m.group(0) != want:
+                text = text[:m.start()] + want + text[m.end():]
+                changes.append({"kind": "hub_study_list",
+                                "detail": "update the English study-list status sentence from RESEARCH_INDEX"})
+
+    # ---- byline last-updated date (max updated in the index)
+    dates = [str(st.get("updated") or "") for st in entries]
+    max_date = max((d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)), default="")
+    if max_date:
+        m = _HUB_BYLINE_KO_RE.search(text)
+        if m and m.group(2) != max_date:
+            text = text[:m.start(2)] + max_date + text[m.end(2):]
+            changes.append({"kind": "hub_byline_date", "detail": f"set last-updated date to {max_date}"})
+        m = _HUB_BYLINE_EN_RE.search(text)
+        if m:
+            want = _iso_date_en(max_date)
+            if m.group(2) != want:
+                text = text[:m.start(2)] + want + text[m.end(2):]
+                changes.append({"kind": "hub_byline_date", "detail": f"set last-updated date to {want}"})
+
+    return text, changes, drafts
+
+
 def build_stat_draft(st: dict, label: str, key_numbers: list[dict]) -> str:
     first = key_numbers[0] if key_numbers else {"label": "key result", "value": "-"}
     value = html.escape(_short_value(str(first.get("value", "-"))))
@@ -272,7 +588,7 @@ def build_stat_draft(st: dict, label: str, key_numbers: list[dict]) -> str:
 # ---------------------------------------------------------------------------
 
 def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
-                 footer_label: str = "") -> dict:
+                 footer_label: str = "", hub_topic_ko: str = "", hub_topic_en: str = "") -> dict:
     res = resolve_study(root, entry)
     if res["errors"]:
         return {"ok": False, "errors": res["errors"], "changes": [], "drafts": []}
@@ -304,7 +620,8 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
     text_writes: dict[Path, str] = {}
 
     # ---- 2. sitemap
-    site = str(load_index(root).get("site") or "").rstrip("/") + "/"
+    index_data = load_index(root)
+    site = str(index_data.get("site") or "").rstrip("/") + "/"
     sitemap_path = root / "docs" / "sitemap.xml"
     sm_text = text_writes.get(sitemap_path, sitemap_path.read_text(encoding="utf-8"))
     loc_url = site + paper_rel
@@ -407,6 +724,12 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
                 idx_text = idx_text[:pos] + li + idx_text[pos:]
                 changes.append({"kind": "index_footer_pdf", "detail": f"add footer PDF link assets/{pdf_name}"})
                 drafts.append(f"footer PDF label '{pdf_li_short} PDF' — review short name")
+    # ---- 3b. hub prose sync: title/meta, hero h1/lede, counts, study list, date
+    if not is_kit:
+        idx_text, hub_changes, hub_drafts = plan_hub_sync(
+            idx_text, root, index_data, hub_topic_ko, hub_topic_en)
+        changes.extend(hub_changes)
+        drafts.extend(hub_drafts)
     if idx_text != index_path.read_text(encoding="utf-8"):
         text_writes[index_path] = idx_text
 
@@ -448,8 +771,8 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
                       "to the short label used by the other studies")
         drafts.append("bilingual parity: the inserted nav link adds one t-ko and one t-en span (counts stay equal)")
 
-    drafts.append("manual prose fields not auto-edited: hub <title>/meta description, hero lede, "
-                  "20-sentence summary, verification-status table, README.md / README.ko.md study list")
+    drafts.append("manual prose fields not auto-edited: headline-findings summary, "
+                  "verification-status table, README.md / README.ko.md study list")
 
     return {
         "ok": True,
@@ -491,6 +814,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--nav-ko", default="", help="short Korean nav label (draft default: study label)")
     ap.add_argument("--nav-en", default="", help="short English nav label (draft default: study label)")
     ap.add_argument("--footer-label", default="", help="short English footer label")
+    ap.add_argument("--hub-topic-ko", default="",
+                    help="short Korean topic phrase for the hub h1/lede draft (default: index title_ko)")
+    ap.add_argument("--hub-topic-en", default="",
+                    help="short English topic phrase for the hub title/description draft (default: index title)")
     ap.add_argument("--skip-validate", action="store_true", help="do not run validate_site.py after writing")
     ap.add_argument("--list", action="store_true", help="list study ids and exit")
     args = ap.parse_args(argv)
@@ -509,7 +836,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: study id '{args.id}' not found in knowledge/RESEARCH_INDEX.json", file=sys.stderr)
         return 1
 
-    plan = plan_publish(root, entry, args.nav_ko, args.nav_en, args.footer_label)
+    plan = plan_publish(root, entry, args.nav_ko, args.nav_en, args.footer_label,
+                        args.hub_topic_ko, args.hub_topic_en)
     dry = args.dry_run or args.check
     report = {
         "id": entry.get("id"),

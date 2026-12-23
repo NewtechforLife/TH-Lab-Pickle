@@ -31,6 +31,8 @@ TH-Lab/
 │   └── METHODS_AND_TOOLS.md               # reusable simulation, stats, LaTeX/Tectonic, pytest recipes
 ├── platform/
 │   ├── new_study.py                       # CLI: create studies/YYYY-MM-slug/ skeleton
+│   ├── normalized_hash.py                 # AST-normalized code hash (docstrings/comments ignored)
+│   ├── publish_study.py                   # publish a study to docs/ (hub prose + summaries synced)
 │   └── audit_repo.py                      # pre-commit/push quality gate
 ├── tests/test_platform.py                 # tests of the platform and knowledge index
 ├── docs/                                  # GitHub Pages site root (main branch /docs)
@@ -118,9 +120,10 @@ protocol, and every finished study writes back into the shared knowledge base:
 | `knowledge/RESEARCH_INDEX.json` | machine-readable index of R1, R3, Kit, S2 and S3: question, key numbers, limitations, validation status, open gaps |
 | `knowledge/LESSONS_LEARNED.md` | 20 real defects found in R1/R3/S2/S3 and the defence rule for each (one-step Euler integrator illusion, median/EPV trap, macro + digit gluing, arXiv co-author omission, control-game welfare-index direction, non-zero Δ_rand, asymptotic vs any-pressure threshold, macro context, figure-caption zero crossings, constraint-violation reporting, ...) |
 | `knowledge/METHODS_AND_TOOLS.md` | reusable simulation, statistics, JSON→LaTeX→PDF number-audit, Tectonic, pytest, independent-verification and site-publishing recipes |
-| `platform/new_study.py` | CLI: creates `studies/YYYY-MM-slug/` with README.md, README.ko.md, tests/, src/check_numbers.py (number-audit stub + static pre-audit gates G1–G4), AUDIT_CHECKLIST.md |
-| `platform/publish_study.py` | CLI: publishes a study to `docs/` (assets, sitemap, hub card/stats/nav/footer drafts, `--dry-run`/`--check`, idempotent) and runs `validate_site.py --strict` |
-| `platform/audit_repo.py` | quality gate before commit/push: all study tests, RESEARCH_INDEX schema, four static pre-audit gates (vacuous test assertions, manuscript status vs index, figure consistency, owner-name/privacy/path scan), `docs/validate_site.py --strict`, privacy/path scan of text + PDF + ZIP |
+| `platform/new_study.py` | CLI: creates `studies/YYYY-MM-slug/` with README.md, README.ko.md, tests/, src/check_numbers.py (number-audit stub + static pre-audit gates G1–G4), src/code_hash.py, AUDIT_CHECKLIST.md |
+| `platform/publish_study.py` | CLI: publishes a study to `docs/` (assets, sitemap, hub card/stats/nav/footer drafts, hub prose sync for title/meta/lede/counts/study-list/date, `--dry-run`/`--check`, idempotent) and runs `validate_site.py --strict` |
+| `platform/normalized_hash.py` | AST-normalized Python code hash (`ast.unparse` after removing docstrings; comments never reach the AST) so docstring/comment edits do not change a study's `code_sha256` |
+| `platform/audit_repo.py` | quality gate before commit/push: all study tests, RESEARCH_INDEX schema, five static pre-audit gates (vacuous test assertions, manuscript status vs index, figure consistency, owner-name/privacy/path scan, audit-status wording vs index), `docs/validate_site.py --strict`, privacy/path scan of text + PDF + ZIP |
 | `tests/test_platform.py` | tests of the platform tools and the knowledge index |
 
 ```bash

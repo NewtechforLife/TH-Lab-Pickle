@@ -7,7 +7,8 @@ Usage:
 
 The folder is studies/<YYYY-MM>-<slug>/ and contains the standard skeleton:
     README.md, README.ko.md, AUDIT_CHECKLIST.md, src/check_numbers.py,
-    src/verify_theory.py (comparative-statics / boundary helpers), tests/
+    src/verify_theory.py (comparative-statics / boundary helpers),
+    src/code_hash.py (AST-normalized code hash for code_sha256), tests/
 """
 
 from __future__ import annotations
@@ -39,6 +40,7 @@ def _readme_en(month: str, slug: str, title: str, question: str, today: str) -> 
 | Path | Role |
 |---|---|
 | `src/check_numbers.py` | number audit (stub — implement JSON → LaTeX → PDF checks before release) |
+| `src/code_hash.py` | AST-normalized code hash (docstrings/comments ignored) for `code_sha256` provenance |
 | `tests/` | pytest tests (start with `tests/test_skeleton.py`) |
 | `results/` | regenerable results (merged JSON + one part file per condition) |
 | `latex/` (or `paper/`) | manuscript source, generated macros/tables, compiled PDF |
@@ -96,6 +98,7 @@ def _readme_ko(month: str, slug: str, title: str, question: str, today: str) -> 
 | 경로 | 역할 |
 |---|---|
 | `src/check_numbers.py` | 수치 감사(스텁 — 배포 전에 JSON → LaTeX → PDF 검사를 구현) |
+| `src/code_hash.py` | AST 정규화 코드 해시(주석·docstring 제외) — `code_sha256` 출처 기록용 |
 | `tests/` | pytest 테스트(`tests/test_skeleton.py`에서 시작) |
 | `results/` | 재생성 가능한 결과(병합 JSON + 조건별 part 파일) |
 | `latex/`(또는 `paper/`) | 원고 원본, 생성 매크로·표, 컴파일된 PDF |
@@ -475,7 +478,8 @@ STUDY = Path(__file__).resolve().parent.parent
 
 
 def test_skeleton_files_exist() -> None:
-    for name in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md", "src/check_numbers.py"):
+    for name in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md", "src/check_numbers.py",
+                 "src/code_hash.py"):
         assert (STUDY / name).is_file(), name
 
 
@@ -484,6 +488,164 @@ def test_validation_status_and_limitations_sections() -> None:
     ko = (STUDY / "README.ko.md").read_text(encoding="utf-8")
     assert "Validation status" in en and "Known limitations" in en
     assert "검증 상태" in ko and "알려진 한계" in ko
+'''
+
+CODE_HASH_HELPER = r'''#!/usr/bin/env python3
+"""AST-normalized Python code hash for provenance (code_sha256).
+
+Study-local copy of platform/normalized_hash.py (a study folder stays self-contained
+and never imports platform/). Use it for `code_sha256` in src/experiments.py so that
+a docstring or comment edit does not change the code hash and force a --force re-run
+of every condition:
+
+    from code_hash import code_hashes_normalized, bundle_sha256
+
+    CODE_FILES = ("theory.py", "env.py", "experiments.py")
+
+    def code_hashes():
+        return code_hashes_normalized(HERE, CODE_FILES)
+
+    def code_sha256():
+        return bundle_sha256(code_hashes())
+
+ast.parse drops comments; module / class / function docstrings are removed; the
+remaining tree is rendered by ast.unparse. Any semantic (AST) change still changes
+the hash. Non-Python files are hashed as raw bytes.
+"""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Iterable, Mapping
+
+_DOC_OWNERS = (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+
+
+def _is_docstring_node(node: ast.AST) -> bool:
+    return (
+        isinstance(node, ast.Expr)
+        and isinstance(node.value, ast.Constant)
+        and isinstance(node.value.value, str)
+    )
+
+
+def strip_docstrings(tree: ast.AST) -> ast.AST:
+    """Remove every module / class / function docstring statement from an AST in place."""
+    for node in ast.walk(tree):
+        if isinstance(node, _DOC_OWNERS) and node.body:
+            first = node.body[0]
+            if _is_docstring_node(first):
+                rest = node.body[1:]
+                node.body = rest if rest else [ast.Pass()]
+    return tree
+
+
+def normalized_source(source: str, filename: str = "<string>") -> str:
+    """Canonical text of `source` without docstrings or comments (via ast.unparse)."""
+    tree = ast.parse(source, filename=filename)
+    return ast.unparse(strip_docstrings(tree))
+
+
+def normalized_code_sha256(source: str, filename: str = "<string>") -> str:
+    """SHA-256 of the docstring-free, comment-free AST rendering of Python source."""
+    return hashlib.sha256(normalized_source(source, filename).encode("utf-8")).hexdigest()
+
+
+def normalized_file_sha256(path: str | Path) -> str:
+    """Normalized hash for a .py file; raw-bytes SHA-256 for any other file type."""
+    p = Path(path)
+    if p.suffix.lower() == ".py":
+        return normalized_code_sha256(p.read_text(encoding="utf-8"), str(p))
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def code_hashes_normalized(base_dir: str | Path, files: Iterable[str]) -> dict[str, str]:
+    """{file name: normalized hash} for the listed code files under `base_dir`."""
+    base = Path(base_dir)
+    return {name: normalized_file_sha256(base / name) for name in files}
+
+
+def bundle_sha256(hashes: Mapping[str, str]) -> str:
+    """Combined code hash, the same combination rule as a study's code_sha256()."""
+    blob = json.dumps(dict(hashes), sort_keys=True).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def main(argv: list[str] | None = None) -> int:
+    files = sys.argv[1:] if argv is None else argv
+    if not files:
+        print("usage: code_hash.py FILE [FILE ...]", file=sys.stderr)
+        return 2
+    hashes = {Path(f).name: normalized_file_sha256(f) for f in files}
+    print(json.dumps({"code_files": hashes, "code_sha256": bundle_sha256(hashes)},
+                     ensure_ascii=False, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'''
+
+CODE_HASH_TEST = r'''"""Tests for the AST-normalized code hash (src/code_hash.py)."""
+
+import sys
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent.parent / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+import code_hash  # noqa: E402
+
+BASE = (
+    '"""module docstring"""\n'
+    'X = 1  # comment\n'
+    '\n'
+    'def f(a):\n'
+    '    """function docstring"""\n'
+    '    return a + X\n'
+    '\n'
+    'class C:\n'
+    '    """class docstring"""\n'
+    '\n'
+    '    def g(self):\n'
+    '        """only a docstring"""\n'
+)
+
+
+def test_docstring_and_comment_edits_keep_the_hash() -> None:
+    edited = (BASE.replace("module docstring", "other module docstring")
+                  .replace("# comment", "# another comment")
+                  .replace("function docstring", "changed docstring")
+                  .replace("class docstring", "other class docstring"))
+    assert edited != BASE
+    assert code_hash.normalized_code_sha256(edited) == code_hash.normalized_code_sha256(BASE)
+
+
+def test_semantic_edit_changes_the_hash() -> None:
+    for edited in (BASE.replace("a + X", "a + 2 * X"),
+                   BASE.replace("X = 1", "X = 2"),
+                   BASE.replace("def f(a)", "def f(a=2)"),
+                   BASE + "\nEXTRA = 1\n"):
+        assert code_hash.normalized_code_sha256(edited) != code_hash.normalized_code_sha256(BASE)
+
+
+def test_bundle_hash_is_order_independent() -> None:
+    a = {"theory.py": "11" * 32, "experiments.py": "22" * 32}
+    b = dict(reversed(list(a.items())))
+    assert code_hash.bundle_sha256(a) == code_hash.bundle_sha256(b)
+
+
+def test_file_hash_ignores_docstring_and_comment_noise(tmp_path: Path) -> None:
+    p = tmp_path / "m.py"
+    p.write_text('"""doc"""\nVALUE = 3  # note\n', encoding="utf-8")
+    h1 = code_hash.normalized_file_sha256(p)
+    p.write_text('"""other doc"""\n\nVALUE = 3  # other\n', encoding="utf-8")
+    assert code_hash.normalized_file_sha256(p) == h1
 '''
 
 AUDIT_CHECKLIST = """# AUDIT_CHECKLIST.md — release checklist for this study
@@ -500,6 +662,7 @@ Tick every item or write the reason for the waiver. The same rules are in `AGENT
 - [ ] Bibliography checked against publisher pages / arXiv API (all authors, title, year, DOI/arXiv)
 - [ ] Back up every `@misc` arXiv entry with the arXiv API record; no `@misc` with a partial author list
 - [ ] Deterministic seeds; one resumable JSON per condition; `--merge` reproducible byte for byte
+- [ ] `code_sha256` uses the AST-normalized hash in `src/code_hash.py` (docstring/comment edits must not change it; semantic edits must) so only a real code change forces `--force`
 - [ ] Unit tests for every theoretical identity, update rule, index definition and boundary case (`python3 -m pytest -q tests`)
 - [ ] Benchmark values evaluated at both ends to catch index-direction mistakes
 - [ ] Prose definitions match the implementation (metrics, exception cell lists, counts)
@@ -562,7 +725,10 @@ def create_study(root: Path, slug: str, title: str, question: str = "",
     (dest / "src" / "check_numbers.py").chmod(0o755)
     (dest / "src" / "verify_theory.py").write_text(VERIFY_THEORY_STUB, encoding="utf-8")
     (dest / "src" / "verify_theory.py").chmod(0o755)
+    (dest / "src" / "code_hash.py").write_text(CODE_HASH_HELPER, encoding="utf-8")
+    (dest / "src" / "code_hash.py").chmod(0o755)
     (dest / "tests" / "test_skeleton.py").write_text(TEST_SKELETON, encoding="utf-8")
+    (dest / "tests" / "test_code_hash.py").write_text(CODE_HASH_TEST, encoding="utf-8")
     (dest / "figures" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "results" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "latex" / ".gitkeep").write_text("", encoding="utf-8")

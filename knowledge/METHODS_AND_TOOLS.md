@@ -15,7 +15,8 @@ studies/<YYYY-MM>-<slug>/
 ├── README.ko.md           # Korean mirror of README.md
 ├── AUDIT_CHECKLIST.md     # tick every item before release
 ├── src/                   # code (regenerable pipeline)
-│   └── check_numbers.py   # number audit, exit 0 only on zero mismatches
+│   ├── check_numbers.py   # number audit, exit 0 only on zero mismatches
+│   └── code_hash.py       # AST-normalized code hash (docstrings/comments ignored)
 ├── tests/                 # pytest tests for every theoretical identity and update rule
 ├── results/               # merged JSON + parts/<condition>.json (resumable)
 ├── figures/               # PNG previews
@@ -32,6 +33,12 @@ Create one with `python3 platform/new_study.py --slug <slug> --title "<title>"`.
 
 1. **One condition = one part JSON.** Name it after the condition (`algo_logit_N2_q.json`,
    `cs_0.25.json`, ...). Write immediately when finished so a run is resumable.
+   Record `code_sha256` per part with the **AST-normalized hash** (`src/code_hash.py`
+   written by `platform/new_study.py`; same code as `platform/normalized_hash.py`):
+   comments and module/class/function docstrings are removed before `ast.unparse`, so
+   editing a docstring or comment does not change the hash and does not force a
+   `--force` re-run, while any semantic change still changes it. Studies finished
+   before 2026-12-23 keep their raw-byte hash; do not rewrite their experiments.py.
 2. **Common random stream.** One seed (e.g. `20261216`) per condition; advance all S seeds
    (S = 30 in the studies) simultaneously in a vectorised numpy loop. This reduces
    Monte-Carlo noise across conditions — say so, and note that bootstrap intervals then
