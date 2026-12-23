@@ -2366,3 +2366,100 @@ the proof so the reader need not re-derive them.
   prints, and add a table note wherever an entry or stay-out threshold makes the two
   differ. When a wording fix touches a hashed source file only in a docstring, treat the
   code hash as changed and re-run the forced replay and SHA-token sync in the same pass.
+
+### L-148 · RESEARCH_INDEX.json running ahead of docs/ breaks the platform hub-sync tests, so an index-plus-local-complete handoff cannot print AUDIT PASS until publication (deepfake-watermark-provenance, 2026-12-23)
+- **Symptom.** A handoff that forbids `docs/` edits and `git commit` but requires adding
+  the new study (`S23`) to `knowledge/RESEARCH_INDEX.json` and passing
+  `platform/audit_repo.py` failed the root suite: four `tests/test_platform.py` tests
+  (`test_publish_study_s18_dry_run_is_idempotent`,
+  `test_publish_study_all_entries_up_to_date`, `test_hub_sync_is_up_to_date_on_live_site`,
+  `test_hub_sync_appends_new_study_and_updates_derived_fields`) failed while every study
+  test, the index schema, gates G1–G5, `docs/validate_site.py --strict` and the privacy
+  scan passed (`audit_repo.py --skip-tests` = AUDIT PASS). The hub-sync plan asked to
+  "update the study-list status sentence from RESEARCH_INDEX", and the synthetic-S23
+  fixture appended a second `S23` to a copy of the real index.
+- **Root cause.** `publish_study.plan_hub_sync` derives the hub's measured-study sentence,
+  counts and byline date from `RESEARCH_INDEX.json`, and the root tests assert that the
+  live `docs/index.html` equals the index-derived state; their fixture appends a synthetic
+  `S23` assuming the real index never runs ahead of publication. Previously every study was
+  added to the index in the same commit that published it, so the two never diverged.
+- **Defence rule.** Treat the index entry and the `docs/` publication as one atomic
+  release state. If a local-complete handoff must update the index without touching
+  `docs/`, run `audit_repo.py`, report the four hub-sync failures explicitly as the
+  expected "index ahead of docs" state (everything else PASS, 0 privacy hits), and make
+  `python3 platform/publish_study.py --id S<N>` the next approved step, which restores
+  AUDIT PASS; never edit or weaken the platform tests to hide the mismatch, and never
+  change the entry's `status` from its truthful value just to keep a derived sentence
+  unchanged.
+
+### L-149 · Replicate seeds allocated as SEED_BASE + condition index share all but one stream between adjacent conditions; space condition seeds by more than the replicate count (deepfake-watermark-provenance, 2026-12-23)
+- **Symptom.** In the 108-condition registry each condition had seed `SEED_BASE + i` and
+  ran replicates `seed + s` for `s = 0..29`, so condition `i` used `[B+i, B+i+29]` and
+  condition `i+1` used `[B+i+1, B+i+30]`: 29 of the 30 streams were shared and the
+  Monte Carlo errors of adjacent conditions were correlated (means unbiased, max seed-SE
+  |z| 2.83, so nothing looked wrong). The registry test asserted the very formula that
+  caused it.
+- **Root cause.** Seeds were assigned one index step per condition while each condition
+  consumes a contiguous block of `N_SEEDS` seeds; the seed test checked uniqueness of the
+  base seeds, not disjointness of the replicate windows.
+- **Defence rule.** Allocate non-overlapping blocks with a stride larger than the
+  replicate count (`SEED_BASE + SEED_STRIDE * i`, e.g. `SEED_STRIDE = 1000` for 30 seeds),
+  record the stride in the run constants, and make the registry test assert that the
+  sorted `[seed, seed + N_SEEDS - 1]` intervals are pairwise disjoint. Any change of the
+  stride changes every part hash and the merged JSON SHA, so re-run `--force` twice,
+  re-merge, and re-sync the SHA and deviation tokens in every status document.
+
+### L-150 · A printed proposition's comparative-statics list, boundary operator and domain hypothesis are claims that the numeric sign table never checks; assert them from the same derivative signs (deepfake-watermark-provenance, 2026-12-23)
+- **Symptom.** Proposition 5 printed that `a_min` decreases in `qbar` and `a_switch`
+  decreases in `C_E`, while the paper's own example (`qbar=0.8` raises `a_min` to 0.9875)
+  and `verify_theory`'s sign table had the opposite; Proposition 2 omitted the
+  `pi < 1/(1+d)` condition for `sigma_c` in `alpha`; Proposition 1 printed protection as
+  `x_min >= x_b` although at equality the attack succeeds by the paper's own definition;
+  `s_b = sqrt(2 ln odds)` was printed without its `odds > 1` domain; and the slack-regime
+  sign of `t_i^0` in `b` was missing. Every numeric macro, formula claim and
+  finite-difference sign test passed because they check code functions, not sentences.
+- **Root cause.** Comparative-statics sentences, boundary operators and domain
+  hypotheses were copied by hand from the derivation and had no regression test that
+  reads the printed text; verification checked the code's signs only (the proposition-text
+  counterpart of L-137).
+- **Defence rule.** Keep the sign table and the printed proposition sentence in one
+  source of truth: for every proposition add a test that asserts the printed phrase
+  (English proposition, Korean summary, module docstring) exists and matches the
+  central-difference sign, including a witness on each side of a conditional boundary
+  (`qbar`, `C_E`, `pi < 1/(1+d)`, `L(1-phi) > c_v`, `t_i^0` vs `s/2`). Print the exact
+  operator the definition implies and state the equality convention
+  (`x_min > x_b`, at equality the attack succeeds), and write the domain next to the
+  formula (`odds > 1; otherwise no boundary`).
+
+### L-151 · A macro wired to a neighbouring field of the same results JSON prints a plausible number that contradicts the generated table; bind each macro to the field its name denotes and test it against the table row (deepfake-watermark-provenance, 2026-12-23)
+- **Symptom.** The prose said that at `c_q=400` the quality ceiling binds and
+  `beta_opt=1.2247` has survival `0.3650`, but `0.3650` is the survival at the
+  unconstrained stationary point `beta*=1.2599`; the survival at `beta_opt` is `0.3468`,
+  which the same paper's generated table printed. `build_tables.py` had bound the macro
+  named `WmSurvstarCqFourHundred` to `theory["survival_star"]` instead of
+  `survival_opt`. The number audit passed because the macro equalled its claim spec, and
+  the claim spec itself named the wrong field.
+- **Root cause.** The macro name, the claim spec and the sentence all agreed with the
+  mis-wired field; no check compared a macro against the table cell for the same
+  condition, and the suffix `star` vs `opt` was easy to confuse.
+- **Defence rule.** Name each macro for the exact quantity and condition it prints
+  (`Survopt` not generic `Surv`), bind it to the same field the generated table row uses,
+  and add a regression test that reads the condition's theory block, recomputes the
+  identity (`S(beta_opt) = 1 - beta_min/beta_opt`), and asserts the macro equals the
+  table cell. When two related quantities exist at one condition (`survival_opt` and
+  `survival_star`), either print both with distinct names or neither.
+
+### L-152 · A vacuously true identity check inside the numerical verifier inflates the check count and can never fail; the vacuous-assertion gate must cover verifier scripts too (deepfake-watermark-provenance, 2026-12-23)
+- **Symptom.** `src/verify_theory.py` contained
+  `abs(p1_fpr(t) + p1_power(t,s)*0.0 + p1_miss(t,s)*0.0 - p1_fpr(t)) < 1e-15` labelled
+  "fpr triv" in every one of the 10 P1 sets: identically zero, 10 of 4598 reported checks
+  were vacuous. The G1 gate (AST scan of `tests/*.py`) reported 0 findings because it does
+  not scan verifier scripts.
+- **Root cause.** The vacuous-assertion gate was scoped to pytest files, and a check that
+  re-derives a function from itself with cancelling terms still looks like a numerical
+  identity in the log.
+- **Defence rule.** Replace any self-cancelling expression with a real cross-identity
+  (e.g. `fpr(-t) + fpr(t) = 1` and `miss(t,s) = fpr(s-t)`), and extend the AST vacuous
+  check to every verification/check script, not only `tests/*.py` (flag terms multiplied
+  by a zero literal and `X - X`). If a check count is quoted in the manuscript, keep the
+  number of substantive checks exact after the replacement and state what replaced what.

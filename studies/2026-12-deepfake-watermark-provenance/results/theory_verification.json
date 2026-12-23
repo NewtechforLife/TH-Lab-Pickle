@@ -1,0 +1,106 @@
+{
+ "groups": {
+  "g1_threshold_routes": {
+   "name": "g1_threshold_routes",
+   "checks": 111,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 2.559674028290715e-08
+  },
+  "g1_attack_boundaries": {
+   "name": "g1_attack_boundaries",
+   "checks": 76,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.4210854715202004e-14
+  },
+  "g1_comparative_statics": {
+   "name": "g1_comparative_statics",
+   "checks": 41,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 3.681621674189728e-11
+  },
+  "g2_posterior_routes": {
+   "name": "g2_posterior_routes",
+   "checks": 93,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.7763568394002505e-15
+  },
+  "g2_comparative_statics": {
+   "name": "g2_comparative_statics",
+   "checks": 29,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g3_survival_routes": {
+   "name": "g3_survival_routes",
+   "checks": 91,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 7.714838877163023e-08
+  },
+  "g3_boundaries_and_statics": {
+   "name": "g3_boundaries_and_statics",
+   "checks": 67,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 6.938893903907228e-18
+  },
+  "g4_menu_routes": {
+   "name": "g4_menu_routes",
+   "checks": 3636,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4_menu_statics": {
+   "name": "g4_menu_statics",
+   "checks": 31,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g4_tier_routes": {
+   "name": "g4_tier_routes",
+   "checks": 243,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 1.5156079946621048e-07
+  },
+  "g4_tier_statics": {
+   "name": "g4_tier_statics",
+   "checks": 35,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g5_ecosystem_routes": {
+   "name": "g5_ecosystem_routes",
+   "checks": 98,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 5.551115123125783e-16
+  },
+  "g5_statics": {
+   "name": "g5_statics",
+   "checks": 32,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  },
+  "g_high_precision": {
+   "name": "g_high_precision",
+   "checks": 15,
+   "fails": [],
+   "n_fail": 0,
+   "max_residual": 0.0
+  }
+ },
+ "n_checks": 4598,
+ "n_fail": 0,
+ "worst_residual": 1.5156079946621048e-07,
+ "verdict": "PASS"
+}

@@ -1,0 +1,818 @@
+{
+ "checked": "2026-12-23",
+ "entries": {
+  "kirchenbauer2023watermark": {
+   "id": "2301.10226",
+   "arxiv_id_full": "2301.10226v4",
+   "title": "A Watermark for Large Language Models",
+   "authors": [
+    "John Kirchenbauer",
+    "Jonas Geiping",
+    "Yuxin Wen",
+    "Jonathan Katz",
+    "Ian Miers",
+    "Tom Goldstein"
+   ],
+   "published": "2023-01-24",
+   "source": "arxiv",
+   "bib_key": "kirchenbauer2023watermark",
+   "match": true
+  },
+  "kirchenbauer2023reliability": {
+   "id": "2306.04634",
+   "arxiv_id_full": "2306.04634v4",
+   "title": "On the Reliability of Watermarks for Large Language Models",
+   "authors": [
+    "John Kirchenbauer",
+    "Jonas Geiping",
+    "Yuxin Wen",
+    "Manli Shu",
+    "Khalid Saifullah",
+    "Kezhi Kong",
+    "Kasun Fernando",
+    "Aniruddha Saha",
+    "Micah Goldblum",
+    "Tom Goldstein"
+   ],
+   "published": "2023-06-07",
+   "source": "arxiv",
+   "bib_key": "kirchenbauer2023reliability",
+   "match": true
+  },
+  "kuditipudi2023robust": {
+   "id": "2307.15593",
+   "arxiv_id_full": "2307.15593v3",
+   "title": "Robust Distortion-free Watermarks for Language Models",
+   "authors": [
+    "Rohith Kuditipudi",
+    "John Thickstun",
+    "Tatsunori Hashimoto",
+    "Percy Liang"
+   ],
+   "published": "2023-07-28",
+   "source": "arxiv",
+   "bib_key": "kuditipudi2023robust",
+   "match": true
+  },
+  "christ2023undetectable": {
+   "id": "2306.09194",
+   "arxiv_id_full": "2306.09194v1",
+   "title": "Undetectable Watermarks for Language Models",
+   "authors": [
+    "Miranda Christ",
+    "Sam Gunn",
+    "Or Zamir"
+   ],
+   "published": "2023-05-25",
+   "source": "arxiv",
+   "bib_key": "christ2023undetectable",
+   "match": true
+  },
+  "zhang2023watersand": {
+   "id": "2311.04378",
+   "arxiv_id_full": "2311.04378v5",
+   "title": "Watermarks in the Sand: Impossibility of Strong Watermarking for Generative Models",
+   "authors": [
+    "Hanlin Zhang",
+    "Benjamin L. Edelman",
+    "Danilo Francati",
+    "Daniele Venturi",
+    "Giuseppe Ateniese",
+    "Boaz Barak"
+   ],
+   "published": "2023-11-07",
+   "source": "arxiv",
+   "bib_key": "zhang2023watersand",
+   "match": true
+  },
+  "fernandez2023stable": {
+   "id": "2303.15435",
+   "arxiv_id_full": "2303.15435v2",
+   "title": "The Stable Signature: Rooting Watermarks in Latent Diffusion Models",
+   "authors": [
+    "Pierre Fernandez",
+    "Guillaume Couairon",
+    "Hervé Jégou",
+    "Matthijs Douze",
+    "Teddy Furon"
+   ],
+   "published": "2023-03-27",
+   "source": "arxiv",
+   "bib_key": "fernandez2023stable",
+   "match": true
+  },
+  "wen2023treering": {
+   "id": "2305.20030",
+   "arxiv_id_full": "2305.20030v3",
+   "title": "Tree-Ring Watermarks: Fingerprints for Diffusion Images that are Invisible and Robust",
+   "authors": [
+    "Yuxin Wen",
+    "John Kirchenbauer",
+    "Jonas Geiping",
+    "Tom Goldstein"
+   ],
+   "published": "2023-05-31",
+   "source": "arxiv",
+   "bib_key": "wen2023treering",
+   "match": true
+  },
+  "sanroman2024proactive": {
+   "id": "2401.17264",
+   "arxiv_id_full": "2401.17264v2",
+   "title": "Proactive Detection of Voice Cloning with Localized Watermarking",
+   "authors": [
+    "Robin San Roman",
+    "Pierre Fernandez",
+    "Alexandre Défossez",
+    "Teddy Furon",
+    "Tuan Tran",
+    "Hady Elsahar"
+   ],
+   "published": "2024-01-30",
+   "source": "arxiv",
+   "bib_key": "sanroman2024proactive",
+   "match": true
+  },
+  "hu2023unbiased": {
+   "id": "2310.10669",
+   "arxiv_id_full": "2310.10669v2",
+   "title": "Unbiased Watermark for Large Language Models",
+   "authors": [
+    "Zhengmian Hu",
+    "Lichang Chen",
+    "Xidong Wu",
+    "Yihan Wu",
+    "Hongyang Zhang",
+    "Heng Huang"
+   ],
+   "published": "2023-09-22",
+   "source": "arxiv",
+   "bib_key": "hu2023unbiased",
+   "match": true
+  },
+  "zhao2023invisible": {
+   "id": "2306.01953",
+   "arxiv_id_full": "2306.01953v3",
+   "title": "Invisible Image Watermarks Are Provably Removable Using Generative AI",
+   "authors": [
+    "Xuandong Zhao",
+    "Kexun Zhang",
+    "Zihao Su",
+    "Saastha Vasan",
+    "Ilya Grishchenko",
+    "Christopher Kruegel",
+    "Giovanni Vigna",
+    "Yu-Xiang Wang",
+    "Lei Li"
+   ],
+   "published": "2023-06-02",
+   "source": "arxiv",
+   "bib_key": "zhao2023invisible",
+   "match": true
+  },
+  "an2024waves": {
+   "id": "2401.08573",
+   "arxiv_id_full": "2401.08573v3",
+   "title": "WAVES: Benchmarking the Robustness of Image Watermarks",
+   "authors": [
+    "Bang An",
+    "Mucong Ding",
+    "Tahseen Rabbani",
+    "Aakriti Agrawal",
+    "Yuancheng Xu",
+    "Chenghao Deng",
+    "Sicheng Zhu",
+    "Abdirisak Mohamed",
+    "Yuxin Wen",
+    "Tom Goldstein",
+    "Furong Huang"
+   ],
+   "published": "2024-01-16",
+   "source": "arxiv",
+   "bib_key": "an2024waves",
+   "match": true
+  },
+  "hu2024stableunstable": {
+   "id": "2405.07145",
+   "arxiv_id_full": "2405.07145v1",
+   "title": "Stable Signature is Unstable: Removing Image Watermark from Diffusion Models",
+   "authors": [
+    "Yuepeng Hu",
+    "Zhengyuan Jiang",
+    "Moyang Guo",
+    "Neil Gong"
+   ],
+   "published": "2024-05-12",
+   "source": "arxiv",
+   "bib_key": "hu2024stableunstable",
+   "match": true
+  },
+  "jovanovic2024stealing": {
+   "id": "2402.19361",
+   "arxiv_id_full": "2402.19361v2",
+   "title": "Watermark Stealing in Large Language Models",
+   "authors": [
+    "Nikola Jovanović",
+    "Robin Staab",
+    "Martin Vechev"
+   ],
+   "published": "2024-02-29",
+   "source": "arxiv",
+   "bib_key": "jovanovic2024stealing",
+   "match": true
+  },
+  "gloaguen2024discovering": {
+   "id": "2410.02693",
+   "arxiv_id_full": "2410.02693v2",
+   "title": "Discovering Spoofing Attempts on Language Model Watermarks",
+   "authors": [
+    "Thibaud Gloaguen",
+    "Nikola Jovanović",
+    "Robin Staab",
+    "Martin Vechev"
+   ],
+   "published": "2024-10-03",
+   "source": "arxiv",
+   "bib_key": "gloaguen2024discovering",
+   "match": true
+  },
+  "sadasivan2023can": {
+   "id": "2303.11156",
+   "arxiv_id_full": "2303.11156v4",
+   "title": "Can AI-Generated Text be Reliably Detected?",
+   "authors": [
+    "Vinu Sankar Sadasivan",
+    "Aounon Kumar",
+    "Sriram Balasubramanian",
+    "Wenxiao Wang",
+    "Soheil Feizi"
+   ],
+   "published": "2023-03-17",
+   "source": "arxiv",
+   "bib_key": "sadasivan2023can",
+   "match": true
+  },
+  "jiang2024certifiably": {
+   "id": "2407.04086",
+   "arxiv_id_full": "2407.04086v1",
+   "title": "Certifiably Robust Image Watermark",
+   "authors": [
+    "Zhengyuan Jiang",
+    "Moyang Guo",
+    "Yuepeng Hu",
+    "Jinyuan Jia",
+    "Neil Zhenqiang Gong"
+   ],
+   "published": "2024-07-04",
+   "source": "arxiv",
+   "bib_key": "jiang2024certifiably",
+   "match": true
+  },
+  "yao2026whatbreaks": {
+   "id": "2609.16832",
+   "arxiv_id_full": "2609.16832v1",
+   "title": "What Breaks Local Watermarks? A Robustness Benchmark for Local Invisible Image Watermarking",
+   "authors": [
+    "Kai Yao",
+    "Bence Szilágyi",
+    "Sebestyén Kamp",
+    "Máté Poór",
+    "Máté Szilveszter",
+    "Matyas K. Zsoldos",
+    "Marc Juarez"
+   ],
+   "published": "2026-09-15",
+   "source": "arxiv",
+   "bib_key": "yao2026whatbreaks",
+   "match": true
+  },
+  "lin2025crack": {
+   "id": "2506.10502",
+   "arxiv_id_full": "2506.10502v1",
+   "title": "A Crack in the Bark: Leveraging Public Knowledge to Remove Tree-Ring Watermarks",
+   "authors": [
+    "Junhua Lin",
+    "Marc Juarez"
+   ],
+   "published": "2025-06-12",
+   "source": "arxiv",
+   "bib_key": "lin2025crack",
+   "match": true
+  },
+  "goonatilake2026removing": {
+   "id": "2605.09203",
+   "arxiv_id_full": "2605.09203v3",
+   "title": "Removing the Watermark Is Not Enough: Forensic Stealth in Generative-AI Watermark Removal",
+   "authors": [
+    "Yevin Nikhel Goonatilake",
+    "Giuseppe Ateniese"
+   ],
+   "published": "2026-05-09",
+   "source": "arxiv",
+   "bib_key": "goonatilake2026removing",
+   "match": true
+  },
+  "shen2025enhancing": {
+   "id": "2507.06274",
+   "arxiv_id_full": "2507.06274v2",
+   "title": "Enhancing LLM Watermark Resilience Against Both Scrubbing and Spoofing Attacks",
+   "authors": [
+    "Huanming Shen",
+    "Baizhou Huang",
+    "Xiaojun Wan"
+   ],
+   "published": "2025-07-08",
+   "source": "arxiv",
+   "bib_key": "shen2025enhancing",
+   "match": true
+  },
+  "zhang2026provably": {
+   "id": "2610.39189",
+   "arxiv_id_full": "2610.39189v2",
+   "title": "Provably Secure Diffusion Watermarking Against Removal Adversaries with Batched Detector Access",
+   "authors": [
+    "De Zhang Lee",
+    "Ee-Chien Chang"
+   ],
+   "published": "2026-10-29",
+   "source": "arxiv",
+   "bib_key": "zhang2026provably",
+   "match": true
+  },
+  "dao2026are": {
+   "id": "2611.41706",
+   "arxiv_id_full": "2611.41706v1",
+   "title": "Are AI Watermarks Valid?",
+   "authors": [
+    "Nghi Dao",
+    "Xiaoyu Wu",
+    "Zhiwei Steven Wu",
+    "Adam Block"
+   ],
+   "published": "2026-11-30",
+   "source": "arxiv",
+   "bib_key": "dao2026are",
+   "match": true
+  },
+  "england2020amp": {
+   "id": "2001.07886",
+   "arxiv_id_full": "2001.07886v3",
+   "title": "AMP: Authentication of Media via Provenance",
+   "authors": [
+    "Paul England",
+    "Henrique S. Malvar",
+    "Eric Horvitz",
+    "Jack W. Stokes",
+    "Cédric Fournet",
+    "Rebecca Burke-Aguero",
+    "Amaury Chamayou",
+    "Sylvan Clebsch",
+    "Manuel Costa",
+    "John Deutscher",
+    "Shabnam Erfani",
+    "Matt Gaylor",
+    "Andrew Jenks",
+    "Kevin Kane",
+    "Elissa Redmiles",
+    "Alex Shamis",
+    "Isha Sharma",
+    "Sam Wenker",
+    "Anika Zaman"
+   ],
+   "published": "2020-01-22",
+   "source": "arxiv",
+   "bib_key": "england2020amp",
+   "match": true
+  },
+  "simmons2024interoperable": {
+   "id": "2405.12336",
+   "arxiv_id_full": "2405.12336v1",
+   "title": "Interoperable Provenance Authentication of Broadcast Media using Open Standards-based Metadata, Watermarking and Cryptography",
+   "authors": [
+    "John C. Simmons",
+    "Joseph M. Winograd"
+   ],
+   "published": "2024-05-20",
+   "source": "arxiv",
+   "bib_key": "simmons2024interoperable",
+   "match": true
+  },
+  "golaszewski2026verifying": {
+   "id": "2604.24890",
+   "arxiv_id_full": "2604.24890v1",
+   "title": "Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short",
+   "authors": [
+    "Enis Golaszewski",
+    "Neal Krawetz",
+    "Alan T. Sherman",
+    "Edward Zieglar",
+    "Sai K. Matukumalli",
+    "Roberto Yus",
+    "Carson L. Kegley",
+    "Michael Barthel",
+    "William Bowman",
+    "Bharg Barot",
+    "Kaur Kullman"
+   ],
+   "published": "2026-04-27",
+   "source": "arxiv",
+   "bib_key": "golaszewski2026verifying",
+   "match": true
+  },
+  "nemecek2026authenticated": {
+   "id": "2603.02378",
+   "arxiv_id_full": "2603.02378v3",
+   "title": "Authenticated Contradictions from Desynchronized Provenance and Watermarking",
+   "authors": [
+    "Alexander Nemecek",
+    "Hengzhi He",
+    "Guang Cheng",
+    "Erman Ayday"
+   ],
+   "published": "2026-03-02",
+   "source": "arxiv",
+   "bib_key": "nemecek2026authenticated",
+   "match": true
+  },
+  "balan2023ekila": {
+   "id": "2304.04639",
+   "arxiv_id_full": "2304.04639v1",
+   "title": "EKILA: Synthetic Media Provenance and Attribution for Generative Art",
+   "authors": [
+    "Kar Balan",
+    "Shruti Agarwal",
+    "Simon Jenni",
+    "Andy Parsons",
+    "Andrew Gilbert",
+    "John Collomosse"
+   ],
+   "published": "2023-04-10",
+   "source": "arxiv",
+   "bib_key": "balan2023ekila",
+   "match": true
+  },
+  "korus2018content": {
+   "id": "1812.01516",
+   "arxiv_id_full": "1812.01516v2",
+   "title": "Content Authentication for Neural Imaging Pipelines: End-to-end Optimization of Photo Provenance in Complex Distribution Channels",
+   "authors": [
+    "Pawel Korus",
+    "Nasir Memon"
+   ],
+   "published": "2018-12-04",
+   "source": "arxiv",
+   "bib_key": "korus2018content",
+   "match": true
+  },
+  "hashmi2026certification": {
+   "id": "2610.05870",
+   "arxiv_id_full": "2610.05870v2",
+   "title": "Certification of Real Images through Calibrated Content Authentication",
+   "authors": [
+    "Sarim Hashmi",
+    "Abdelrahman Elsayed",
+    "Mohammed Talha Alam",
+    "Samuele Poppi",
+    "Nils Lukas"
+   ],
+   "published": "2026-10-05",
+   "source": "arxiv",
+   "bib_key": "hashmi2026certification",
+   "match": true
+  },
+  "yan2023deepfakebench": {
+   "id": "2307.01426",
+   "arxiv_id_full": "2307.01426v2",
+   "title": "DeepfakeBench: A Comprehensive Benchmark of Deepfake Detection",
+   "authors": [
+    "Zhiyuan Yan",
+    "Yong Zhang",
+    "Xinhang Yuan",
+    "Siwei Lyu",
+    "Baoyuan Wu"
+   ],
+   "published": "2023-07-04",
+   "source": "arxiv",
+   "bib_key": "yan2023deepfakebench",
+   "match": true
+  },
+  "mirsky2020creation": {
+   "id": "2004.11138",
+   "arxiv_id_full": "2004.11138v3",
+   "title": "The Creation and Detection of Deepfakes: A Survey",
+   "authors": [
+    "Yisroel Mirsky",
+    "Wenke Lee"
+   ],
+   "published": "2020-04-23",
+   "source": "arxiv",
+   "bib_key": "mirsky2020creation",
+   "match": true
+  },
+  "sippy2024behind": {
+   "id": "2407.05529",
+   "arxiv_id_full": "2407.05529v1",
+   "title": "Behind the Deepfake: 8% Create; 90% Concerned. Surveying public exposure to and perceptions of deepfakes in the UK",
+   "authors": [
+    "Tvesha Sippy",
+    "Florence Enock",
+    "Jonathan Bright",
+    "Helen Z. Margetts"
+   ],
+   "published": "2024-07-08",
+   "source": "arxiv",
+   "bib_key": "sippy2024behind",
+   "match": true
+  },
+  "epstein2023online": {
+   "id": "2310.15150",
+   "arxiv_id_full": "2310.15150v1",
+   "title": "Online Detection of AI-Generated Images",
+   "authors": [
+    "David C. Epstein",
+    "Ishan Jain",
+    "Oliver Wang",
+    "Richard Zhang"
+   ],
+   "published": "2023-10-23",
+   "source": "arxiv",
+   "bib_key": "epstein2023online",
+   "match": true
+  },
+  "cozzolino2024zeroshot": {
+   "id": "2409.15875",
+   "arxiv_id_full": "2409.15875v1",
+   "title": "Zero-Shot Detection of AI-Generated Images",
+   "authors": [
+    "Davide Cozzolino",
+    "Giovanni Poggi",
+    "Matthias Nießner",
+    "Luisa Verdoliva"
+   ],
+   "published": "2024-09-24",
+   "source": "arxiv",
+   "bib_key": "cozzolino2024zeroshot",
+   "match": true
+  },
+  "larubbio2025intergenerational": {
+   "id": "2508.11579",
+   "arxiv_id_full": "2508.11579v1",
+   "title": "Intergenerational Support for Deepfake Scams Targeting Older Adults",
+   "authors": [
+    "Karina LaRubbio",
+    "Alyssa Lanter",
+    "Seihyun Lee",
+    "Mahima Ramesh",
+    "Diana Freed"
+   ],
+   "published": "2025-08-15",
+   "source": "arxiv",
+   "bib_key": "larubbio2025intergenerational",
+   "match": true
+  },
+  "frankovits2023discussion": {
+   "id": "2306.02487",
+   "arxiv_id_full": "2306.02487v1",
+   "title": "Discussion Paper: The Threat of Real Time Deepfakes",
+   "authors": [
+    "Guy Frankovits",
+    "Yisroel Mirsky"
+   ],
+   "published": "2023-06-04",
+   "source": "arxiv",
+   "bib_key": "frankovits2023discussion",
+   "match": true
+  },
+  "nguyen2026when": {
+   "id": "2606.19184",
+   "arxiv_id_full": "2606.19184v1",
+   "title": "When AUC Misleads: Polarization-Aware Evaluation of Deepfake Detectors under Domain Shift",
+   "authors": [
+    "Dat Nguyen",
+    "Cosmin Radoi",
+    "Romain Hermary",
+    "Marcella Astrid",
+    "Nesryne Mejri",
+    "Enjie Ghorbel",
+    "Djamila Aouada"
+   ],
+   "published": "2026-06-17",
+   "source": "arxiv",
+   "bib_key": "nguyen2026when",
+   "match": true
+  },
+  "wu2025waveverify": {
+   "id": "2507.21150",
+   "arxiv_id_full": "2507.21150v1",
+   "title": "WaveVerify: A Novel Audio Watermarking Framework for Media Authentication and Combatting Deepfakes",
+   "authors": [
+    "Aditya Pujari",
+    "Ajita Rattani"
+   ],
+   "published": "2025-07-23",
+   "source": "arxiv",
+   "bib_key": "wu2025waveverify",
+   "match": true
+  },
+  "lundstrom2026verifiable": {
+   "id": "2605.21002",
+   "arxiv_id_full": "2605.21002v1",
+   "title": "Verifiable Provenance and Watermarking for Generative AI: An Evidentiary Framework for International Operational Law and Domestic Courts",
+   "authors": [
+    "Gustav Olaf Yunus Laitinen-Fredriksson Lundström-Imanov",
+    "Nurana Abdullayeva"
+   ],
+   "published": "2026-05-20",
+   "source": "arxiv",
+   "bib_key": "lundstrom2026verifiable",
+   "match": true
+  },
+  "ziglio2026enhanced": {
+   "id": "2610.38639",
+   "arxiv_id_full": "2610.38639v1",
+   "title": "Enhanced image forensics through partial C2PA-based provenance information",
+   "authors": [
+    "Riccardo Ziglio",
+    "Eleonora Marchesini",
+    "Andrea Montibeller",
+    "Giulia Boato",
+    "Silvio Ranise",
+    "Cecilia Pasquini"
+   ],
+   "published": "2026-10-28",
+   "source": "arxiv",
+   "bib_key": "ziglio2026enhanced",
+   "match": true
+  },
+  "barhillel1980": {
+   "doi": "10.1016/0001-6918(80)90046-3",
+   "title": "The base-rate fallacy in probability judgments",
+   "authors": [
+    "Maya Bar-Hillel"
+   ],
+   "year": 1980,
+   "source": "crossref",
+   "container": "Acta Psychologica",
+   "bib_key": "barhillel1980",
+   "match": true
+  },
+  "thompson1987": {
+   "doi": "10.1007/BF01044641",
+   "title": "Interpretation of statistical evidence in criminal trials: The prosecutor's fallacy and the defense attorney's fallacy.",
+   "authors": [
+    "William C. Thompson",
+    "Edward L. Schumann"
+   ],
+   "year": 1987,
+   "source": "crossref",
+   "container": "Law and Human Behavior",
+   "bib_key": "thompson1987",
+   "match": true
+  },
+  "anderson2006economics": {
+   "doi": "10.1126/science.1130992",
+   "title": "The Economics of Information Security",
+   "authors": [
+    "Ross Anderson",
+    "Tyler Moore"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Science",
+   "bib_key": "anderson2006economics",
+   "match": true
+  },
+  "gordon2002economics": {
+   "doi": "10.1145/581271.581274",
+   "title": "The economics of information security investment",
+   "authors": [
+    "Lawrence A. Gordon",
+    "Martin P. Loeb"
+   ],
+   "year": 2002,
+   "source": "crossref",
+   "container": "ACM Transactions on Information and System Security",
+   "bib_key": "gordon2002economics",
+   "match": true
+  },
+  "sunstein2020sludge": {
+   "doi": "10.1017/bpp.2019.32",
+   "title": "Sludge Audits",
+   "authors": [
+    "CASS R. SUNSTEIN"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "Behavioural Public Policy",
+   "bib_key": "sunstein2020sludge",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 45,
+ "n_matched": 45,
+ "n_arxiv": 40,
+ "n_doi": 5,
+ "n_cited": 45,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "an2024waves",
+  "anderson2006economics",
+  "balan2023ekila",
+  "barhillel1980",
+  "christ2023undetectable",
+  "cozzolino2024zeroshot",
+  "dao2026are",
+  "england2020amp",
+  "epstein2023online",
+  "fernandez2023stable",
+  "frankovits2023discussion",
+  "gloaguen2024discovering",
+  "golaszewski2026verifying",
+  "goonatilake2026removing",
+  "gordon2002economics",
+  "hashmi2026certification",
+  "hu2023unbiased",
+  "hu2024stableunstable",
+  "jiang2024certifiably",
+  "jovanovic2024stealing",
+  "kirchenbauer2023reliability",
+  "kirchenbauer2023watermark",
+  "korus2018content",
+  "kuditipudi2023robust",
+  "larubbio2025intergenerational",
+  "lin2025crack",
+  "lundstrom2026verifiable",
+  "mirsky2020creation",
+  "nemecek2026authenticated",
+  "nguyen2026when",
+  "sadasivan2023can",
+  "sanroman2024proactive",
+  "shen2025enhancing",
+  "simmons2024interoperable",
+  "sippy2024behind",
+  "sunstein2020sludge",
+  "thompson1987",
+  "wen2023treering",
+  "wu2025waveverify",
+  "yan2023deepfakebench",
+  "yao2026whatbreaks",
+  "zhang2023watersand",
+  "zhang2026provably",
+  "zhao2023invisible",
+  "ziglio2026enhanced"
+ ],
+ "bib_keys": [
+  "an2024waves",
+  "anderson2006economics",
+  "balan2023ekila",
+  "barhillel1980",
+  "christ2023undetectable",
+  "cozzolino2024zeroshot",
+  "dao2026are",
+  "england2020amp",
+  "epstein2023online",
+  "fernandez2023stable",
+  "frankovits2023discussion",
+  "gloaguen2024discovering",
+  "golaszewski2026verifying",
+  "goonatilake2026removing",
+  "gordon2002economics",
+  "hashmi2026certification",
+  "hu2023unbiased",
+  "hu2024stableunstable",
+  "jiang2024certifiably",
+  "jovanovic2024stealing",
+  "kirchenbauer2023reliability",
+  "kirchenbauer2023watermark",
+  "korus2018content",
+  "kuditipudi2023robust",
+  "larubbio2025intergenerational",
+  "lin2025crack",
+  "lundstrom2026verifiable",
+  "mirsky2020creation",
+  "nemecek2026authenticated",
+  "nguyen2026when",
+  "sadasivan2023can",
+  "sanroman2024proactive",
+  "shen2025enhancing",
+  "simmons2024interoperable",
+  "sippy2024behind",
+  "sunstein2020sludge",
+  "thompson1987",
+  "wen2023treering",
+  "wu2025waveverify",
+  "yan2023deepfakebench",
+  "yao2026whatbreaks",
+  "zhang2023watersand",
+  "zhang2026provably",
+  "zhao2023invisible",
+  "ziglio2026enhanced"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "191f0e09b1b9476ad8a814bb4815b4562039c53a241f5897421651dde0b0c252",
+  "main_tex_sha256": "77490f9a61398136d8129eb54000bc34867b91cd5f1a664bffabc9d75fa48919"
+ }
+}

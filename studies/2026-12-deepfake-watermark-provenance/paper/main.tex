@@ -1,0 +1,757 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf What survives the editor:\\[2pt]
+\large Removal attacks, spoofing and the provenance threshold for synthetic media}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Watermarking and cryptographic provenance are now proposed as the infrastructure of trust
+for generative media, yet a watermark detector must separate synthetic from authentic
+content with a threshold that trades false accusations against missed fakes, an attacker
+can attenuate or spoof the mark, and normal sharing transforms erode it. This study
+builds five closed-form propositions---detection threshold and removal-attack threshold;
+spoofing and the collapse of a positive flag; embedding strength under normal
+transformations; a platform policy menu with tiered detector thresholds; and the adoption
+rate at which ``unsigned'' can be read as ``synthetic''---and checks every closed form by
+independent-route numerics and two CPU simulation environments. At the baseline
+($s=\WmS$, $\pi=\WmPi$, $C_A=\WmCA$, $C_M=\WmCM$) the cost-minimising threshold is
+$t^{\star}=\WmTstar$ with false-accusation rate $\alpha^{\star}=\WmFpr$ and detection
+power $\WmPower$; it falls below the signal mean only when the prior exceeds
+$\pi_b=\WmPiBound$ (signal boundary $s_b=\WmSbound$). A removal attack succeeds once its
+intensity reaches $x_{\min}=\WmXmin$, giving the critical attacker cost
+$c_a^{\rm crit}=\WmCcrit$ (attacker profit $\WmAttProfit$ at $c_a=\WmCa$). With
+$d=\WmD$, $\alpha=\WmAlpha$ and spoofing $\sigma=\WmSigma$ the effective false-flag rate
+is $f=\WmFalpha$ and a flagged item is synthetic with posterior $q=\WmQwm$; the flag is
+more likely wrong than right below $\pi_c=\WmPic$, and spoofing only $\sigma_c=\WmSigmac$
+of authentic content collapses it at $\pi=\WmPi$. Under normal transformations the
+optimal embedding strength is $\beta^{\star}=\WmBetastar$ (survival $\WmSurvstar$,
+residual miss $\WmMissstar$, social cost $\WmCoststar$), adopted only when
+$H>H_{\rm adopt}=\WmHadopt$ or $c_q<\WmCqcrit$. The policy menu switches from no label
+to ex-post detection at $L_{NW}=\WmLNW$ and to cryptographic provenance at
+$L_{WC}=\WmLWC$; under a false-accusation cap $A_{\rm cap}=\WmAcap$ the tier thresholds
+move from $(t_1^0,t_2^0,t_3^0,t_4^0)=(\WmTzeroOne,\WmTzeroTwo,\WmTzeroThree,\WmTzeroFour)$
+to $(\WmTstarOne,\WmTstarTwo,\WmTstarThree,\WmTstarFour)$, independent of signal strength
+and false-accusation cost. Finally, the verified badge is trustworthy (at most
+$\varepsilon$ synthetic share) once $a>a_{\rm bad}=\WmAbad$ of authentic content is
+signed, but calling unsigned content fake is more likely wrong than right until
+$a>a_{\min}=\WmAmin$; the strict signature presumption pays from $a>a_{\rm switch}=\WmAswitch$.
+Every statement is re-derived by $\WmVerifGroups$ independent-route verification groups
+($\WmVerifChecks$ checks, $\WmVerifFail$ failures, largest residual $\WmVerifWorst$) and
+cross-checked by two CPU environments ($\WmNCond$ conditions $\times$ $\WmNSeeds$ seeds).
+All parameters are illustrative; no real deepfake incident log, no language model and no
+human subject was used. A first-round third-party independent adversarial audit
+(score $7.0/10$, conditional hold) found four major and twelve minor defects; all were
+fixed and recorded in \texttt{audit\_response.md}, and a second-round independent
+re-audit of the revised manuscript (score $9.4/10$, publishable) found every defect
+resolved and raised two new minor wording items and one residual minor item, all
+closed in this version. A third-round re-audit of this closing
+revision, human peer review and a real incident log or field experiment have not
+been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Synthetic media have moved from research demonstrations to everyday fraud: real-time
+voice and video cloning are feasible \citep{frankovits2023discussion}, deepfake scams
+target older adults \citep{larubbio2025intergenerational}, surveys report broad public
+exposure and concern \citep{sippy2024behind}, and detection remains a moving target as
+generators improve \citep{mirsky2020creation,yan2023deepfakebench,nguyen2026when}. The
+policy response has two technical pillars. The first is \emph{watermarking}: a signal
+embedded in the generated content or its tokens, detectable by a statistical test
+\citep{kirchenbauer2023watermark,kuditipudi2023robust,fernandez2023stable,wen2023treering,sanroman2024proactive}.
+The second is \emph{cryptographic provenance}: signed content credentials that travel
+with the media, in the spirit of C2PA-style ``content credentials''
+\citep{england2020amp,simmons2024interoperable,korus2018content,balan2023ekila}.
+
+Neither pillar is a free lunch. A watermark detector has a threshold; any threshold that
+catches synthetic content also accuses some authentic content, and the base-rate fallacy
+\citep{barhillel1980} and its forensic counterpart, the prosecutor's fallacy
+\citep{thompson1987}, warn that a low-precision positive is easily worth less than the
+prior. Meanwhile watermark removal is provably easy for image watermarks in several
+settings \citep{zhao2023invisible,hu2024stableunstable,an2024waves,yao2026whatbreaks,lin2025crack},
+text watermarks can be stolen, spoofed or scrubbed
+\citep{jovanovic2024stealing,gloaguen2024discovering,shen2025enhancing,sadasivan2023can,zhang2023watersand},
+and provenance standards themselves have documented gaps
+\citep{golaszewski2026verifying,nemecek2026authenticated,dao2026are}. An attacker can
+also stamp a fake mark on authentic content (spoofing), which poisons the meaning of a
+positive flag; and in a mixed ecosystem of signed and unsigned legacy media, ``unsigned''
+is not the same as ``synthetic'' until enough authentic content is signed.
+
+This paper connects these pieces with five small closed-form models. Each answers a
+question a platform, a regulator or a court actually faces: where should the detector
+threshold sit; how much must an attacker pay before the watermark stops protecting;
+when does a positive flag cease to be evidence; how strong should the embedding be given
+normal re-encoding and crop; which of three policies is optimal at a given harm level
+and how should the false-accusation budget be split across risk tiers; and when may an
+unsigned item be presumed synthetic. The models are deliberately minimal and the
+parameters illustrative; the contribution is the arithmetic that links a measurable
+quantity (prevalence, detection rate, false-positive rate, spoofing rate, forgery rate,
+adoption) to a decision threshold.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Threshold, false-accusation cost and removal resistance
+(Proposition~\ref{prop:p1}).} A Gaussian detection model gives the cost-minimising
+threshold $t^{\star}=\WmTstar$, the false-accusation rate $\alpha^{\star}=\WmFpr$, the
+prior boundary $\pi_b=\WmPiBound$ below which the threshold exceeds the signal mean, the
+cheapest evasion intensity $x_{\min}=\WmXmin$ and the critical attack cost
+$c_a^{\rm crit}=\WmCcrit$ below which the attacker evades.
+\item \textbf{Spoofing and posterior collapse (Proposition~\ref{prop:p2}).} With
+spoofing rate $\sigma$ the effective false-flag rate is $f=\alpha+(1-\alpha)\sigma$; the
+posterior $q$ of a flagged item collapses below one half at $\pi_c=\WmPic$ or
+$\sigma_c=\WmSigmac$; a cryptographic credential branch has a much higher collapse prior
+$\pi_c^{\rm cred}=\WmPiccred$.
+\item \textbf{Embedding strength under normal transformations
+(Proposition~\ref{prop:p3}).} Exponential erosion yields the closed-form optimal
+strength $\beta^{\star}=\WmBetastar$, the adoption boundary $H_{\rm adopt}=\WmHadopt$, the
+quality ceiling $\beta_q=\WmBetaq$ and two conditional comparative statics with explicit
+sign boundaries.
+\item \textbf{Policy menu and tiered thresholds (Proposition~\ref{prop:p4}).} The lower
+envelope of no label, ex-post detection and mandatory provenance switches at
+$L_{NW}=\WmLNW$ and $L_{WC}=\WmLWC$, with the menu consistency condition
+$k_W(1-\phi)<dk_C$; under a false-accusation cap the Laplace-score tier thresholds move by
+a closed-form shift that is independent of signal strength and false-accusation cost.
+\item \textbf{Partial adoption (Proposition~\ref{prop:p5}).} The posteriors $q_u$ and
+$q_s$ give the adoption thresholds $a_{\min}=\WmAmin$ (unsigned as synthetic),
+$a_{\rm bad}=\WmAbad$ (badge trustworthiness) and $a_{\rm switch}=\WmAswitch$ (strict
+presumption pays), which differ by an order of magnitude.
+\end{itemize}
+
+\paragraph{Real-world value and who benefits.}
+The practical decision the models inform is the choice of a detection threshold and a
+provenance policy for a media platform, a newsroom or a regulator. A platform that
+reports its deepfake prevalence $\pi$, detector power $1-\beta$ and false-positive rate
+$\alpha$ can check whether a positive flag is more informative than the prior
+($\pi>\pi_c$) and how much spoofing the flag can absorb before it collapses
+($\sigma_c$). A standards body can compare the robustness of a statistical watermark to
+that of a signed credential. Creators of authentic media gain from thresholds that
+limit false accusations; victims of deepfakes gain from thresholds that catch enough
+fakes to matter; and courts and election officials gain a transparent condition under
+which ``unsigned'' or ``flagged'' is evidence at all. All numbers below are illustrative
+settings, not estimates of any real system.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{Watermarking of generative content.} Kirchenbauer et al.\ introduced a
+statistical watermark for language models \citep{kirchenbauer2023watermark} and studied
+its reliability under attacks \citep{kirchenbauer2023reliability}; robust distortion-free
+and unbiased variants followed \citep{kuditipudi2023robust,hu2023unbiased}, together with
+cryptographic undetectability results \citep{christ2023undetectable}. For images, the
+Stable Signature roots a watermark in a latent diffusion decoder
+\citep{fernandez2023stable}, Tree-Ring fingerprints the initial noise
+\citep{wen2023treering}, and localized audio watermarking detects voice cloning
+\citep{sanroman2024proactive,wu2025waveverify}. Our Proposition~\ref{prop:p1} takes the
+detector's false-positive and miss rates as the primitives that any such scheme exposes,
+and asks where the threshold should sit once false accusations carry a cost.
+
+\paragraph{Removal, stealing, spoofing and impossibility.} Watermarks can be removed
+with generative models \citep{zhao2023invisible}, by attacking the decoder
+\citep{hu2024stableunstable}, by leveraging public knowledge \citep{lin2025crack}, and
+within benchmarks of regeneration and distortion \citep{an2024waves,yao2026whatbreaks};
+forensic stealth and provably secure diffusion watermarks have been analysed in reply
+\citep{goonatilake2026removing,zhang2026provably}. Text watermarks can be stolen
+\citep{jovanovic2024stealing}, spoofed \citep{gloaguen2024discovering} and scrubbed
+\citep{shen2025enhancing}, and stronger impossibility results question detection itself
+\citep{sadasivan2023can,zhang2023watersand}. Validity of AI watermarks and calibrable
+content authentication are now studied directly \citep{dao2026are,hashmi2026certification}.
+Propositions~\ref{prop:p1} and \ref{prop:p2} translate this literature into two scalar
+thresholds: the attacker cost at which removal pays, and the spoofing rate at which a
+positive flag loses its evidence value. Certifiably robust image watermarks
+\citep{jiang2024certifiably} are one route to raising that first threshold.
+
+\paragraph{Provenance and credentials.} The AMP framework proposed media authentication
+via provenance \citep{england2020amp}, EKILA attached provenance and attribution to
+generative art \citep{balan2023ekila}, and broadcast provenance combines open-standard
+metadata, watermarking and cryptography \citep{simmons2024interoperable}. Recent work
+documents where the C2PA specifications fall short \citep{golaszewski2026verifying},
+how partial C2PA provenance helps forensics \citep{ziglio2026enhanced}, how
+desynchronized provenance and watermarking can contradict each other
+\citep{nemecek2026authenticated}, and what a credible evidentiary framework would need
+\citep{lundstrom2026verifiable}. Propositions~\ref{prop:p4} and \ref{prop:p5} treat the
+credential as a policy option with a forgery rate $\phi$ and an adoption rate $a$, so
+that the comparison with a statistical watermark is explicit.
+
+\paragraph{Detection and the base-rate problem.} Deepfake detection is surveyed by
+Mirsky and Lee \citep{mirsky2020creation} and benchmarked by DeepfakeBench
+\citep{yan2023deepfakebench}; online and zero-shot image detection are studied by
+Epstein et al.\ and Cozzolino et al.\ \citep{epstein2023online,cozzolino2024zeroshot},
+and evaluation under domain shift can mislead \citep{nguyen2026when}. Bayesian
+base-rate and prosecutor's-fallacy results \citep{barhillel1980,thompson1987} are the
+direct ancestors of Proposition~\ref{prop:p2}: a positive test is only as strong as the
+prior divided by the false-positive rate allows. Our contribution is to write the
+spoofed and forged branches side by side and to extract the exact collapse thresholds.
+
+\paragraph{Economics of security and friction.} Gordon and Loeb model security
+investment \citep{gordon2002economics}, Anderson and Moore survey the economics of
+information security \citep{anderson2006economics}, and Sunstein formalizes ``sludge''
+and sludge audits \citep{sunstein2020sludge}. Our policy menu (Proposition~\ref{prop:p4})
+is a cost comparison of three friction-bearing policies, and the false-accusation
+budget is allocated with an explicit shadow price.
+
+\section{Model and propositions}\label{sec:model}
+
+All models are small, with closed forms and boundaries that can be checked numerically.
+Table~\ref{tab:params} lists the baseline parameters. Throughout, $\pi$ is the prior
+share of synthetic (deepfake) content, $\Phi$ the standard normal CDF and $\phi$ the
+standard normal density.
+
+\input{tables/tab_params}
+
+\subsection{Detection threshold, false-accusation cost and the removal threshold}
+
+A detector scores content with a statistic that is standard normal for authentic
+content and shifted by $s>0$ for watermarked synthetic content, and flags it when the
+statistic exceeds a threshold $t$. With authentic-content prior $1-\pi$, cost $C_A$ per
+authentic item wrongly flagged and cost $C_M$ per synthetic item missed, the expected
+cost per item is $(1-\pi)C_A\alpha(t)+\pi C_M\beta(t)$ with
+\begin{equation}\label{eq:roccurve}
+\alpha(t)=\Phi(-t),\qquad \beta(t)=\Phi(t-s).
+\end{equation}
+A removal attack of intensity $x\ge 0$ attenuates the signal to $s(x)=s e^{-\theta x}$
+at cost $c_a x$; the detector's power on the attacked item falls to one half once
+$s(x)\le t$.
+
+\begin{proposition}[Threshold and removal-attack threshold]\label{prop:p1}
+The cost-minimising threshold is
+\begin{equation}\label{eq:threshold}
+t^{\star}=\frac{s}{2}+\frac{1}{s}\ln\frac{(1-\pi)C_A}{\pi C_M},
+\end{equation}
+with false-accusation rate $\alpha(t^{\star})$ and miss rate $\beta(t^{\star})$. It lies
+below the signal mean ($t^{\star}<s$) if and only if
+$(1-\pi)C_A/(\pi C_M)<e^{s^{2}/2}$, i.e.\ $s>s_b=\sqrt{2\ln\{ (1-\pi)C_A/(\pi C_M)\}}$
+when $(1-\pi)C_A/(\pi C_M)>1$ (otherwise there is no boundary and $t^{\star}<s$ for every
+$s>0$), or $s>0$ with $\pi>\pi_b=C_A/[C_A+e^{s^{2}/2}C_M]$. The threshold increases in $C_A$ and
+decreases in $C_M$ and $\pi$; its derivative in $s$ is positive if $t^{\star}<s$ and
+negative if $t^{\star}>s$. The cheapest evasion intensity is
+\begin{equation}\label{eq:xmin}
+x_{\min}=\frac{1}{\theta}\ln\frac{s}{t^{\star}}
+\end{equation}
+when $s>t^{\star}$, and $x_{\min}=0$ otherwise. With value $V$ per evaded item the
+attacker enters if and only if $c_a<c_a^{\rm crit}$, where
+\begin{equation}\label{eq:ccrit}
+c_a^{\rm crit}=\frac{V\theta}{\ln(s/t^{\star})}
+\end{equation}
+(and $c_a^{\rm crit}=\infty$ if $t^{\star}\ge s$). Under an edit ceiling $x_b$ the
+watermark still protects an item if and only if $x_{\min}>x_b$ (at equality the attack
+succeeds), i.e.\ $\ln(s/t^{\star})>\theta x_b$. The critical cost increases in $V$, $\theta$ and $t$
+and decreases in $s$; $x_{\min}$ increases in $s$ and decreases in $t$ and $\theta$.
+\end{proposition}
+
+At the baseline ($s=\WmS$, $\pi=\WmPi$, $C_A=\WmCA$, $C_M=\WmCM$, $\theta=\WmTheta$,
+$V=\WmV$, $c_a=\WmCa$, $x_b=\WmXb$) the cost-minimising threshold is
+$t^{\star}=\WmTstar$ (prior odds $\WmOdds$), with $\alpha^{\star}=\WmFpr$, miss rate $\WmMiss$, detection power
+$\WmPower$, cheapest evasion intensity $x_{\min}=\WmXmin$, critical cost
+$c_a^{\rm crit}=\WmCcrit$ and attacker profit $\WmAttProfit$; with edit ceiling
+$x_b=\WmXb$ the item is \emph{not} protected because $x_{\min}<x_b$. The prior
+boundary is $\pi_b=\WmPiBound$: at $\pi=\WmPi$ the signal boundary is $s_b=\WmSbound$
+and the baseline $s=\WmS$ lies above it. At $\pi=0.035$ the threshold is $\WmTstarPiThreeFive$, still below $s$. Lowering the prior to $\pi=0.02$ pushes the
+threshold to $\WmTstarPiTwo>s$, above the signal mean, so the cost-minimising detector
+is vacuous (at $s=1.5$ the threshold is $t^{\star}=\WmTstarSOneFive>s$ with power
+$\WmPowerSOneFive$).
+Raising prevalence to $\pi=0.10$ lowers the threshold and raises the evasion intensity
+required to strip the mark (the critical per-unit cost falls): at
+$\pi=\WmPi$ we have $x_{\min}=\WmXmin$ and $c_a^{\rm crit}=\WmCcrit$, at $\pi=0.10$
+we get $x_{\min}=\WmXminPiTen$ and $c_a^{\rm crit}=\WmCcritPiTen$, and at $\pi=0.25$,
+$x_{\min}=\WmXminPiTwentyFive$ and $c_a^{\rm crit}=\WmCcritPiTwentyFive$ with
+$\alpha^{\star}=\WmFprPiTwentyFive$ and power $\WmPowerPiTwentyFive$. At $s=2.5$ the
+signal is strong enough that $x_{\min}=\WmXminSTwoFive$ and $c_a^{\rm crit}=\WmCcritSTwoFive$,
+which lies below the baseline $c_a=\WmCa$, so the baseline attacker stays out
+($c_a>c_a^{\rm crit}$); at $s=1.8$,
+$x_{\min}=\WmXminSOneEight$ and $c_a^{\rm crit}=\WmCcritSOneEight$. Raising the
+false-accusation cost to $C_A=100$ lowers the critical cost to
+$c_a^{\rm crit}=\WmCcritCAOneHundred$. Table~\ref{tab:p1threshold} reports all
+conditions and Figure~\ref{fig:threshold} plots the cost curve, the ROC curves and the
+simulated conditions.
+
+\subsection{Spoofing, forgery and the collapse of a positive flag}
+
+Synthetic content has prior $\pi$, is flagged by the detector with probability $d$, and
+authentic content is flagged with probability $\alpha$. An attacker can also stamp the
+mark on a fraction $\sigma$ of authentic content (spoofing). Let
+\begin{equation}\label{eq:fq}
+f=\alpha+(1-\alpha)\sigma,\qquad q=\frac{\pi d}{\pi d+(1-\pi)f}
+\end{equation}
+be the effective false-flag rate and the posterior that a flagged item is synthetic.
+A cryptographic credential branch has forgery rate $\phi$ on synthetic content and
+verification coverage $v$ on authentic content, with posterior $q_{\rm cred}$.
+
+\begin{proposition}[Spoofing, forgery and posterior collapse]\label{prop:p2}
+A flag is more likely right than wrong ($q\ge 1/2$) if and only if
+\begin{equation}\label{eq:pic}
+\pi_c=\frac{f}{d+f}
+\end{equation}
+(equivalently, for fixed $\pi,\alpha,d$, the spoofing rate must satisfy
+\begin{equation}\label{eq:sigmac}
+\sigma_c=\frac{\pi d/(1-\pi)-\alpha}{1-\alpha}
+\end{equation}
+at the boundary). The posterior that an unmarked item is authentic is
+\begin{equation}\label{eq:runmarked}
+r=\frac{(1-\pi)(1-f)}{(1-\pi)(1-f)+\pi(1-d)},
+\end{equation}
+which exceeds one half iff $\pi<\pi_u=(1-f)/(2-d-f)$. The credential branch has
+\begin{equation}\label{eq:qcred}
+q_{\rm cred}=\frac{\pi\phi}{\pi\phi+(1-\pi)v},\qquad \pi_c^{\rm cred}=\frac{v}{v+\phi},
+\end{equation}
+and is credible ($q_{\rm cred}\le 1/2$) iff $\pi\le\pi_c^{\rm cred}$. The posterior $q$
+increases in $\pi$ and $d$ and decreases in $\alpha$ and $\sigma$; $r$ increases in $d$
+and decreases in $\pi$, $\alpha$ and $\sigma$; $\pi_c$ increases in $\alpha$ and
+$\sigma$ and decreases in $d$; $\sigma_c$ increases in $\pi$ and $d$ and decreases in
+$\alpha$ for $\pi<1/(1+d)$, is constant at $\pi=1/(1+d)$ (where $\sigma_c=1$), and
+increases in $\alpha$ for $\pi>1/(1+d)$; $\pi_c^{\rm cred}$ decreases in $\phi$ and
+increases in $v$.
+\end{proposition}
+
+At the baseline ($d=\WmD$, $\alpha=\WmAlpha$, $\sigma=\WmSigma$, $\phi=\WmPhi$,
+$v=\WmVcov$, $\pi=\WmPi$) the effective false-flag rate is $f=\WmFalpha$, a flagged item
+is synthetic with posterior $q=\WmQwm$ (above one half) and the collapse prior is
+$\pi_c=\WmPic$: a prevalence below $\pi_c$ makes the flag more likely wrong than right.
+The critical spoofing rate is $\sigma_c=\WmSigmac$: if about three percent of authentic
+content is stamped with the mark, the flag collapses at $\pi=\WmPi$. The spurious
+spread is large: at $\pi=0.03$ the posterior is $\WmQPithree$ and at $\pi=0.02$ it is
+$\WmQPitwo$, both below one half, while $\pi=0.04$ gives $\WmQPifour$. Without spoofing
+($\sigma=0$) the posterior is $\WmQSigzero$; with $\sigma=0.05$ it falls to
+$\WmQSigfive$ and with $\sigma=0.10$ to $\WmQSigten$. A weaker detector ($d=0.60$)
+raises the collapse prior to $\WmPicDzeroSix$ and lowers the critical spoofing rate to
+$\WmSigmacDzeroSix$; a higher natural false-positive rate ($\alpha=0.05$) pushes
+$\pi_c$ to $\WmPicAlphaFive$ and makes the flag already collapsed at $\sigma=0$. An
+unmarked item is almost surely authentic at the baseline ($r=\WmRunm$) and remains so
+until $\pi_u=\WmPiu$. On the credential branch at $\pi=\WmPi$ the posterior is only
+$q_{\rm cred}=\WmQcred$ and the collapse prior is $\pi_c^{\rm cred}=\WmPiccred$, far
+above the watermark branch; only at a very high prior ($\pi=0.55$ with $\phi=v=0.9$)
+does the credential turn more likely wrong than right
+($q_{\rm cred}=\WmQCredHi>1/2=\pi_c^{\rm cred}$). Spoofing and
+forgery attacks on statistical watermarks are documented empirically
+\citep{gloaguen2024discovering,jovanovic2024stealing,shen2025enhancing}, which is why
+the effective false-flag rate $f$ rather than $\alpha$ is the quantity to measure.
+Table~\ref{tab:p2spoofing} and Figure~\ref{fig:posterior} report all conditions.
+
+\subsection{Embedding strength under normal transformations}
+
+Watermark strength $\beta\ge 0$ gives signal $s_0\beta$ against threshold $t$, so the
+minimum strength that survives zero transformation is $\beta_{\min}=t/s_0$. A normal
+sharing transformation (re-encoding, crop, rescale) of intensity $Y\sim{\rm Exp}(\mu)$
+erodes the signal as $s_0\beta e^{-\gamma Y}$; the watermark survives when
+$Y\le\ln(\beta/\beta_{\min})/\gamma$. Writing $\rho=\mu/\gamma$:
+\begin{equation}\label{eq:survival}
+S(\beta)=1-\left(\frac{\beta_{\min}}{\beta}\right)^{\rho},\qquad \beta_{\min}=\frac{t}{s_0}
+\end{equation}
+for $\beta\ge\beta_{\min}$ (and $S=0$ below), with quality distortion $c_q\beta^p$ and
+harm $H$ per missed watermark,
+\begin{equation}\label{eq:scost}
+C(\beta)=H\left(\frac{\beta_{\min}}{\beta}\right)^{\rho}+c_q\beta^{p}
+\end{equation}
+on $[\beta_{\min},\infty)$, while $C(0)=H$ stands for ``no watermark''.
+
+\begin{proposition}[Embedding strength: survival versus quality]\label{prop:p3}
+On the interior $\beta\ge\beta_{\min}$ the stationary point of $C$ is
+\begin{equation}\label{eq:betastar}
+\beta^{\star}=\left[\frac{\rho H\beta_{\min}^{\rho}}{p c_q}\right]^{1/(p+\rho)},
+\end{equation}
+with residual miss probability
+\begin{equation}\label{eq:missstar}
+M^{\star}=\left(\frac{\beta_{\min}}{\beta^{\star}}\right)^{\rho}=\left[\frac{p c_q\beta_{\min}^{p}}{\rho H}\right]^{\rho/(p+\rho)}.
+\end{equation}
+Watermarking is adopted ($\beta^{\star}$ chosen over $0$) if and only if $C(\beta^{\star})<H$,
+i.e.\ $M^{\star}<p/(p+\rho)$, equivalently
+$c_q\beta_{\min}^{p}<H[\rho/(p+\rho)][p/(p+\rho)]^{p/\rho}$, i.e.\
+$H>H_{\rm adopt}=c_q\beta_{\min}^{p}\frac{p+\rho}{\rho}(\frac{p+\rho}{p})^{p/\rho}$.
+A quality ceiling caps the strength at
+\begin{equation}\label{eq:betaq}
+\beta_q=\left(\frac{D_{\max}}{c_q}\right)^{1/p},
+\end{equation}
+so the chosen strength is $\beta_{\rm opt}=\min\{\beta^{\star},\beta_q\}$ when adopted
+and $0$ otherwise (and $0$ if $\beta_q<\beta_{\min}$). In the adopted interior
+$\beta^{\star}$ increases in $H$ and $\beta_{\min}$ and decreases in $c_q$; its
+derivative in $\rho$ is positive iff $\beta^{\star}<\beta_{\min}e^{1/\rho}$ and its
+derivative in $p$ is negative iff $\beta^{\star}>e^{-1/p}$. Requiring the attacker to
+spend at least $x_{\rm req}$ needs $\beta\ge\beta_{\min}e^{\theta x_{\rm req}}$.
+\end{proposition}
+
+At the baseline ($s_0=\WmSzero$, $t=\WmT$, $\rho=\WmRho$, $p=\WmP$, $c_q=\WmCq$,
+$H=\WmH$, $D_{\max}=\WmDmax$) we have $\beta_{\min}=\WmBetamin$,
+$\beta^{\star}=\WmBetastar$, $M^{\star}=\WmMissstar$, survival $\WmSurvstar$ and social
+cost $C(\beta^{\star})=\WmCoststar<H$ (adoption flag $\WmWorth$); the quality ceiling is $\beta_q=\WmBetaq$, above
+$\beta^{\star}$, so the cap does not bind and $\beta_{\rm opt}=\WmBetaopt$. The
+adoption boundary in the harm is $H_{\rm adopt}=\WmHadopt$ (so $H=1000$ gives
+$\beta^{\star}=\WmBetastarHTen$ but no watermark, while $H=1200$ gives
+$\beta^{\star}=\WmBetastarHTwelve$ and adoption) and the boundary in the quality cost
+is $c_q^{\rm crit}=\WmCqcrit$. At $c_q=400$ the quality ceiling $\beta_q$ binds and
+$\beta_{\rm opt}=\WmBetaoptCqFourHundred$ with survival $\WmSurvoptCqFourHundred$; at
+$D_{\max}=500$ the optimum is $\WmBetaoptCapFiveHundred$ and at $D_{\max}=400$ it is
+$\WmBetaoptCapFourHundred$ (survival $\WmSurvoptCapFourHundred$). Changing the erosion
+exponent to $\rho=0.5$ gives $\beta^{\star}=\WmBetastarRhoHalf$, to $\rho=3$ it gives
+$\WmBetastarRhoThree$ (beyond the sign boundary of the $\rho$ derivative); changing the
+curvature to $p=1.5$ gives $\WmBetastarPOneFive$ and to $p=3$ gives $\WmBetastarPThree$;
+with $s_0=1.0$ the cap binds at $\beta_{\rm opt}=\WmBetaoptSZeroTen$.
+Table~\ref{tab:p3strength} and Figure~\ref{fig:strength} report all conditions.
+
+\subsection{Policy menu and tiered detector thresholds}
+
+Consider a context with deepfake prevalence $\pi$ and harm $L$ per undetected deepfake.
+Three policies are available: no label ($N$), ex-post watermark detection ($W$) with
+detection rate $d$, false-positive rate $\alpha$, false-accusation cost $C_F$ per
+removed authentic item and running cost $c_W$, and mandatory cryptographic provenance
+($C$) with forgery rate $\phi$, signing coverage $v$ of authentic content, exclusion
+cost $C_E$ of blocking an unsigned authentic item and running cost $c_C$. The expected
+costs per posted item are
+\begin{equation}\label{eq:menucosts}
+J_N=\pi L,\qquad J_W=\pi L(1-d)+(1-\pi)\alpha C_F+c_W,\qquad J_C=\pi L\phi+(1-\pi)(1-v)C_E+c_C.
+\end{equation}
+Write $k_W=(1-\pi)\alpha C_F+c_W$ and $k_C=(1-\pi)(1-v)C_E+c_C$.
+
+\begin{proposition}[Policy menu and tiered thresholds]\label{prop:p4}
+(a) Suppose $d+\phi<1$. The pairwise switch harms are
+\begin{equation}\label{eq:menuthresholds}
+L_{NW}=\frac{k_W}{\pi d},\qquad L_{NC}=\frac{k_C}{\pi(1-\phi)},\qquad L_{WC}=\frac{k_C-k_W}{\pi(1-d-\phi)}.
+\end{equation}
+If the menu is consistent,
+\begin{equation}\label{eq:menuconsistency}
+k_W(1-\phi)<dk_C,
+\end{equation}
+then $N$ is optimal for $L<L_{NW}$, $W$ for $L_{NW}<L<L_{WC}$ and $C$ for $L>L_{WC}$;
+if instead $k_W(1-\phi)\ge dk_C$ then $W$ is never optimal and the switch is $N\to C$ at
+$L_{NC}$. When $d+\phi\ge 1$ the credential slope $\pi\phi$ is at least the detector
+slope $\pi(1-d)$, so $C$ cannot overtake $W$ at high harm unless $k_C<k_W$.
+(b) In a context whose Laplace score has scale $b$ and signal location shift $s$, the
+false-positive and miss rates at threshold $t\in[0,s]$ are
+\begin{equation}\label{eq:tierlaplace}
+\alpha(t)=\frac{1}{2}e^{-t/b},\qquad \beta(t)=\frac{1}{2}e^{-(s-t)/b}.
+\end{equation}
+A regulator sets a threshold $t_i$ per tier $i$ (weight $w_i$, prevalence $\pi_i$, harm
+$H_i$) to minimise $\sum_i w_i[C_A(1-\pi_i)\alpha(t_i)+H_i\pi_i\beta(t_i)]$ subject to a
+total false-accusation cap $\sum_i w_i(1-\pi_i)\alpha(t_i)\le A_{\rm cap}$. The
+unconstrained optimum is
+\begin{equation}\label{eq:tiertzero}
+t_i^{0}=\frac{s}{2}+\frac{b}{2}\ln\frac{C_A(1-\pi_i)}{H_i\pi_i}.
+\end{equation}
+With multiplier $\lambda\ge 0$ the capped solution is
+\begin{equation}\label{eq:tiershift}
+t_i^{\star}=t_i^{0}+\frac{b}{2}\ln(1+\lambda),\qquad S_0=\frac{1}{2}e^{-s/(2b)}Z,\qquad Z=\sum_i w_i\sqrt{\frac{(1-\pi_i)H_i\pi_i}{C_A}},
+\end{equation}
+where the cap binds iff $S_0>A_{\rm cap}$, with $(1+\lambda)=(S_0/A_{\rm cap})^2$;
+otherwise $t_i^{\star}=t_i^{0}$. When the cap binds the threshold has the closed form
+\begin{equation}\label{eq:tierbind}
+t_i^{\star}=b\ln\left[\frac{K}{2A_{\rm cap}}\sqrt{\frac{1-\pi_i}{H_i\pi_i}}\right],\qquad K=\sum_j w_j\sqrt{(1-\pi_j)H_j\pi_j},
+\end{equation}
+independent of $s$ and $C_A$. In the binding regime $t_i^{\star}$ increases in $b$ (when
+positive) and decreases in $A_{\rm cap}$, $H_i$ and $\pi_i$; in the slack regime
+$t_i^{0}$ increases in $s$ and $C_A$, decreases in $\pi_i$ and $H_i$, and increases in
+$b$ when $t_i^{0}>s/2$ (decreases when $t_i^{0}<s/2$).
+\end{proposition}
+
+At the baseline menu parameters ($\pi=\WmPi$, $d=\WmDfour$, $\alpha=\WmAlphafour$,
+$C_F=\WmCF$, $c_W=\WmCW$, $v=\WmVfour$, $C_E=\WmCE$, $c_C=\WmCC$, $\phi=\WmPhifour$)
+we have $k_W=\WmKW$ and $k_C=\WmKC$; the consistency check reads
+$\WmConsL<\WmConsR$ and holds, and the switch harms are $L_{NW}=\WmLNW$,
+$L_{NC}=\WmLNC$ and $L_{WC}=\WmLWC$. At $L=\WmL$ the optimal policy is
+$\WmChosenBase$ (costs $J_N=\WmJN$, $J_W=\WmJW$, $J_C=\WmJC$); at $L=10000$ it is
+$\WmChosenHigh$ ($J_N=\WmJNhigh$, $J_W=\WmJWhigh$, $J_C=\WmJChigh$). A higher forgery
+rate $\phi=0.15$ raises $L_{WC}$ to $\WmLWCPhiFifteen$, while $\phi=0.25$ pushes
+$d+\phi$ above one and leaves $W$ optimal at $L=10000$ ($\WmChoicePhiTwentyFive$). A
+higher natural false-positive rate ($\alpha=0.03$) raises the switch to
+$L_{NW}=\WmLNWAlphaThree$, $L_{WC}=\WmLWCAlphaThree$; a higher prevalence
+($\pi=0.10$) lowers them to $L_{NW}=\WmLNWPiTen$, $L_{WC}=\WmLWCPiTen$. With a large
+false-accusation cost $C_F=2500$ the menu becomes inconsistent: $L_{NW}=\WmLNWTwoFive>L_{NC}=\WmLNCTwoFive$
+and the choice at $L=1000$ is $\WmChoiceTwoFive$. Table~\ref{tab:p4menu} reports all
+menu conditions and Figure~\ref{fig:menutiers}(a) plots the envelope.
+
+At the baseline tier problem the tier weights, prevalences and harms are
+\begin{equation*}
+w=(\WmWone,\WmWtwo,\WmWthree,\WmWfour),\quad
+\pi=(\WmPifourone,\WmPifourtwo,\WmPifourthree,\WmPifourfour),\quad
+H=(\WmHfourone,\WmHfourtwo,\WmHfourthree,\WmHfourfour),
+\end{equation*}
+with $s=\WmSfour$, $b=\WmB$, $C_A=\WmCAfour$ and $A_{\rm cap}=\WmAcap$. Here
+$Z=\WmZ$, $K=\WmK$, $S_0=\WmSvol$ and the cap
+binds ($\WmBinds$); the shift is $\delta=\WmShift$, the unconstrained thresholds are
+$(\WmTzeroOne,\WmTzeroTwo,\WmTzeroThree,\WmTzeroFour)$ and the optimal thresholds are
+$(\WmTstarOne,\WmTstarTwo,\WmTstarThree,\WmTstarFour)$ with total cost $\WmTierTotal$
+and realised volume $\WmCapVol=A_{\rm cap}$. With a loose cap ($A_{\rm cap}=0.20$) the
+cap does not bind ($\WmBindsSlack$), the shift is $\WmShiftSlack$ and the first
+threshold equals $t_1^0=\WmTstarOneSlack$; tightening to $A_{\rm cap}=0.075$ raises the
+shift to $\WmShiftTight$ and the fourth threshold to $\WmTstarFourTight$. With
+$b=2$ and $s=5$ the shift is $\WmShiftBtwo$ and $t_1^{\star}=\WmTstarOneBtwo$; with
+$C_A=100$ the shift is $\WmShiftCAtwo$ while the thresholds are unchanged from the
+baseline ($t_1^{\star}=\WmTstarOneBase$). Table~\ref{tab:p4tier} lists all tier
+conditions, Figure~\ref{fig:menutiers}(b) compares the unconstrained and capped
+thresholds tier by tier, and every condition lies strictly inside the interval
+$(0,s)$.
+
+\subsection{Partial adoption: when can ``unsigned'' be read as ``synthetic''?}
+
+A fraction $a$ of authentic content is signed; synthetic content carries a valid
+credential only by forgery (rate $\phi$). The posterior that an unsigned item is
+synthetic and the posterior that a signed item is authentic are
+\begin{equation}\label{eq:qu}
+q_u(a)=\frac{\pi(1-\phi)}{\pi(1-\phi)+(1-\pi)(1-a)}
+\end{equation}
+and
+\begin{equation}\label{eq:qs}
+q_s(a)=\frac{(1-\pi)a}{(1-\pi)a+\pi\phi}.
+\end{equation}
+A mandatory-signature policy blocks unsigned items and costs
+$\pi\phi L+(1-a)(1-\pi)C_E+c_v$, while no presumption costs $\pi L$.
+
+\begin{proposition}[Partial adoption thresholds]\label{prop:p5}
+``Unsigned is synthetic'' holds with confidence $\bar q$ ($q_u\ge\bar q$) if and only if
+\begin{equation}\label{eq:amin}
+a_{\min}(\bar q)=1-\frac{1-\bar q}{\bar q}\frac{\pi(1-\phi)}{1-\pi}
+\end{equation}
+(clipped at zero when the right side is negative). The verified badge carries synthetic
+share at most $\varepsilon$ ($q_s\ge 1-\varepsilon$) if and only if
+\begin{equation}\label{eq:abad}
+a_{\rm bad}(\varepsilon)=\frac{\pi\phi}{1-\pi}\frac{1-\varepsilon}{\varepsilon}.
+\end{equation}
+The strict signature presumption beats no presumption if and only if $a>a_{\rm switch}$,
+where
+\begin{equation}\label{eq:aswitch}
+a_{\rm switch}=1-\frac{\pi L(1-\phi)-c_v}{(1-\pi)C_E}.
+\end{equation}
+$q_u$ increases in $a$ and $\pi$ and decreases in $\phi$; $q_s$ increases in $a$ and
+decreases in $\pi$ and $\phi$; $a_{\min}$ increases in $\phi$ and $\bar q$ and decreases
+in $\pi$; $a_{\rm bad}$ increases in $\pi$ and $\phi$ and decreases in $\varepsilon$;
+$a_{\rm switch}$ increases in $c_v$ and $\phi$ and decreases in $L$ and $\pi$ (for $\pi$
+when $L(1-\phi)>c_v$) and increases in $C_E$ (when $\pi L(1-\phi)>c_v$).
+\end{proposition}
+
+At the baseline ($\pi=\WmPifive$, $\phi=\WmPhifive$, $a=\WmA$, $L=\WmLfive$,
+$C_E=\WmCEfive$, $c_v=\WmCv$, $\bar q=\WmQbar$, $\varepsilon=\WmEps$) the two posteriors
+are $q_u=\WmQu$ and $q_s=\WmQs$: the verified badge is almost surely authentic while an
+unsigned item is mostly authentic too. The ``unsigned as synthetic'' threshold is
+$a_{\min}=\WmAmin$ at $\bar q=\WmQbar$, whereas the badge is trustworthy from
+$a_{\rm bad}=\WmAbad$; the strict presumption pays only above $a_{\rm switch}=\WmAswitch$: at the baseline adoption $a=\WmA$ the strict policy costs $\WmCostStrict$ against $\WmCostOpen$ for no presumption.
+At $a=0.95$ the unsigned posterior reaches $q_u=\WmQuNinetyFive$ and at $a=0.99$ it is
+$\WmQuNinetyNine$; at $a=0.05$ it is only $\WmQuFive$. Raising prevalence to $\pi=0.10$
+lowers $a_{\min}$ to $\WmAminPiTen$ and raises $a_{\rm bad}$ to $\WmAbadPiTen$ (with
+$q_s=\WmQsPiTen$ and $a_{\rm switch}=\WmAswitchPiTen$, negative so the strict policy
+pays at every adoption); lowering the harm to $L=300$ raises $a_{\rm switch}$ to
+$\WmAswitchLThree$; asking for confidence $\bar q=0.8$ raises $a_{\min}$ to
+$\WmAminQbarEight$; and a stricter badge tolerance $\varepsilon=0.01$ raises $a_{\rm bad}$
+to $\WmAbadEpsOne$. Table~\ref{tab:p5adoption} lists all conditions.
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+Environment~A (PCG64, \texttt{src/env\_noise.py}) is a continuous-score simulator: for
+P1 it draws $m=\WmMscore$ authentic $\mathcal{N}(0,1)$ scores, watermarked
+$\mathcal{N}(s,1)$ scores and attacked $\mathcal{N}(se^{-\theta x},1)$ scores per seed;
+for P2 it draws $m=\WmMitem$ items and computes the empirical posteriors among flagged,
+unmarked and credential-verified items; for P3 it draws an exponential transformation
+intensity and records survival. Environment~B (MT19937, \texttt{src/env\_market.py})
+is a discrete market simulator: for P4(a) it draws $m=\WmMpost$ posted items and
+evaluates the three policy costs; for P4(b) it draws Laplace scores per tier
+($m=\WmMtier$); for P5 it draws $m=\WmMeco$ items with signing and forgery and computes
+the empirical posteriors and policy costs. Every condition has one explicit seed
+(\texttt{SEED\_BASE} plus a thousand times its index, so replicate streams never overlap
+between conditions) and one resumable JSON part; a condition carries
+$\WmNSeeds$ seeds and $\WmBboot$ bootstrap resamples. The registry holds $\WmNCond$ conditions: $\WmNcondPone$ for P1, $\WmNcondPtwo$ for P2, $\WmNcondPthree$ for P3, $\WmNcondPfourA$ for P4(a), $\WmNcondPfourB$ for P4(b) and $\WmNcondPfive$ for P5 (environment A uses $m=\WmMtransform$ transformation draws for P3). The two environments use
+independent generators and code paths but implement the same mathematical model, so
+their agreement is an implementation check rather than independent evidence for the
+model assumptions.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:keythresholds} collects the baseline thresholds. Figures
+\ref{fig:threshold}--\ref{fig:menutiers} plot the closed forms against the simulated
+conditions, and Table~\ref{tab:simsummary} reports the largest deviation between the
+simulated mean and the closed form for each block: $\WmPoneDev$ (P1 rates),
+$\WmPtwoDev$ (P2 posteriors), $\WmPthreeDev$ (P3 survival), $\WmPfourMenuDev$ (P4(a)
+costs), $\WmPfourTierDev$ (P4(b) tier costs) and $\WmPfiveDev$ (P5 posteriors and
+costs), all of the order expected from Monte Carlo noise with these sample sizes.
+
+\input{tables/tab_key_thresholds}
+\input{tables/tab_p1_threshold}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_threshold.png}
+\caption{P1. (a) Expected cost $(1-\pi)C_A\Phi(-t)+\pi C_M\Phi(t-s)$ and the
+cost-minimising threshold $t^{\star}$ against the signal mean $s$. (b) Gaussian ROC
+curves for several signal-to-noise ratios and the simulated conditions (open circles).}
+\label{fig:threshold}
+\end{figure}
+
+\input{tables/tab_p2_spoofing}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_posterior.png}
+\caption{P2. (a) Posterior that a flagged item is synthetic against the prior for three
+spoofing rates, with the collapse prior $\pi_c$ and the simulated conditions. (b)
+Posterior against the spoofing rate at $\pi=0.05$; the flag crosses one half at $\sigma_c$.}
+\label{fig:posterior}
+\end{figure}
+
+\input{tables/tab_p3_strength}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_strength.png}
+\caption{P3. (a) Social cost $C(\beta)$ for three harm levels with the stationary points
+$\beta^{\star}$, the minimum strength $\beta_{\min}$, the quality ceiling $\beta_q$ and the
+optima of the baseline-parameter grid conditions (open circles).
+(b) Survival and miss probability against embedding strength with simulated survival.}
+\label{fig:strength}
+\end{figure}
+
+\input{tables/tab_p4_menu}
+\input{tables/tab_p4_tier}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_menu_tiers.png}
+\caption{P4. (a) Lower envelope of the three policy costs against harm $L$ with the
+switch harms $L_{NW}$ and $L_{WC}$ and the simulated chosen costs. (b) Tier thresholds
+$t_i^{0}$ (unconstrained) and $t_i^{\star}$ (under the false-accusation cap).}
+\label{fig:menutiers}
+\end{figure}
+
+\input{tables/tab_p5_adoption}
+\input{tables/tab_sim_summary}
+
+\section{Verification and audit}\label{sec:verify}
+
+Every closed form is re-derived by independent-route numerics in
+\texttt{src/verify\_theory.py}: bounded numerical optimisation of the cost and of
+$C(\beta)$, bisection roots, numerical quadrature of the Laplace and exponential
+distributions, SLSQP constrained optimisation of the tier problem, exhaustive grid
+enumeration of the menu envelope, and a sixty-digit mpmath cross-check. Comparative statics
+are checked by central finite differences for every parameter appearing in a
+proposition, and every boundary is sampled on both sides (Table~\ref{tab:verify}:
+$\WmVerifGroups$ groups, $\WmVerifChecks$ checks, $\WmVerifFail$ failures, largest
+residual $\WmVerifWorst$). In addition, $\WmNFormClaims$ display formulas are matched
+against literal transcriptions at three parameter points, the merged results JSON is
+reproduced byte for byte on two forced re-runs (SHA-256 \texttt{\WmResShaFull}, prefix \texttt{\WmResSha}, $\WmShabits$-bit), the
+bibliography of $\WmNBib$ entries ($\WmNBibArxiv$ arXiv, $\WmNBibDoi$ DOI) is checked
+live against arXiv and Crossref ($\WmNBibMatched$ matched, $\WmNBibCited$ cited), and the number audit confirms every macro, $\WmNTables$ generated tables and $\WmNFigs$ figures; the unit suite holds $\WmNTests$ tests. A first-round third-party independent adversarial audit (score $7.0/10$, conditional hold) found four major and twelve minor defects, all fixed and recorded in \texttt{audit\_response.md}. A second-round independent re-audit of the revised manuscript (score $9.4/10$, publishable) confirmed every defect resolved and raised two new minor wording items and one residual minor item, closed in this revision; a third-round independent re-audit of this closing revision has not yet been performed.
+
+\input{tables/tab_verify}
+
+\section{Limitations}\label{sec:limits}
+
+The models are stylised: Gaussian or Laplace scores, a single scalar signal-to-noise
+ratio, exponential erosion of the watermark, linear harm and a single false-accusation
+cost per item. Real attackers adapt to the detector, real transformations are
+heterogeneous across platforms, and real behaviour responds to the policy itself.
+All parameters are illustrative and not estimates of any real system; the models say
+what to measure (prevalence, detection and false-positive rates, spoofing and forgery
+rates, signing coverage, quality cost) and how the thresholds move with them. The two
+CPU environments check the implementation, not the assumptions. A first-round
+third-party independent adversarial audit was performed (score $7.0/10$, conditional
+hold), all sixteen defects it found were fixed, and a second-round independent re-audit
+of the revised manuscript scored $9.4/10$ (publishable) with every defect resolved and
+three minor wording items closed in this revision; a third-round re-audit of this
+closing revision, human peer review and a real incident log or field experiment have
+not been performed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The arithmetic of provenance is a set of thresholds. A detector threshold is worth
+having only above a prior boundary; a watermark protects only while removal costs more
+than the attacker's value; a positive flag collapses under a few percent of spoofing at
+low prevalence while a signed credential resists forgery far longer; embedding strength
+balances survival against quality only up to a closed-form optimum and a quality
+ceiling; the policy menu switches at explicit harm levels and a false-accusation cap
+pins the tier thresholds independently of signal strength; and ``unsigned'' can be read
+as ``synthetic'' only after adoption passes a much higher threshold than the one that
+makes the verified badge trustworthy. These are small formulas, and that is the point:
+they can be recomputed as soon as a platform knows its own numbers.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.} Differentiating
+$(1-\pi)C_A\Phi(-t)+\pi C_M\Phi(t-s)$ gives
+$-(1-\pi)C_A\phi(t)+\pi C_M\phi(t-s)=0$, i.e.\
+$\phi(t-s)/\phi(t)=(1-\pi)C_A/(\pi C_M)$; taking logs with
+$\phi(t-s)/\phi(t)=e^{st-s^{2}/2}$ yields $t^{\star}=s/2+(1/s)\ln[(1-\pi)C_A/(\pi C_M)]$.
+The second derivative $(1-\pi)C_A t\phi(t)+\pi C_M(s-t)\phi(t-s)$ is positive for
+$t\in(0,s)$; if $t^{\star}\in(0,s)$ the point is the unique minimiser, and on the
+convexity interval the sign of $\partial t^{\star}/\partial s=1/2-s^{-2}\ln[(1-\pi)C_A/(\pi C_M)]$
+equals the sign of $s-t^{\star}$. The boundary $t^{\star}=s$ gives
+$\ln[(1-\pi)C_A/(\pi C_M)]=s^{2}/2$. The attack succeeds when $se^{-\theta x}\le t$,
+hence $x_{\min}=(1/\theta)\ln(s/t)$; profit $V-c_ax_{\min}>0$ is $c_a<V/x_{\min}$, and
+$x_{\min}>x_b$ is $\ln(s/t)>\theta x_b$ (at equality the attack succeeds). $\square$
+
+\paragraph{Proposition~\ref{prop:p2}.} By Bayes' rule
+$q=\pi d/[\pi d+(1-\pi)f]$ with $f=\alpha+(1-\alpha)\sigma$; $q\ge 1/2$ is
+$\pi d\ge(1-\pi)f$, i.e.\ $\pi\ge f/(d+f)$; solving for $\sigma$ gives
+$\sigma_c=(\pi d/(1-\pi)-\alpha)/(1-\alpha)$. The unmarked posterior is
+$r=(1-\pi)(1-f)/[(1-\pi)(1-f)+\pi(1-d)]$, and $r\ge 1/2$ is $\pi\le(1-f)/(2-d-f)$. The
+credential posterior is $q_{\rm cred}=\pi\phi/[\pi\phi+(1-\pi)v]$, and $q_{\rm cred}\le 1/2$
+is $\pi\le v/(v+\phi)$. Signs follow from differentiating the ratios. $\square$
+
+\paragraph{Proposition~\ref{prop:p3}.} For $Y\sim{\rm Exp}(\mu)$ and $\gamma>0$,
+$P(Y\le \ln(\beta/\beta_{\min})/\gamma)=1-e^{-\mu\ln(\beta/\beta_{\min})/\gamma}=1-(\beta_{\min}/\beta)^{\rho}$
+with $\rho=\mu/\gamma$. Then $C'(\beta)=-\rho H\beta_{\min}^{\rho}\beta^{-\rho-1}+pc_q\beta^{p-1}=0$
+gives $\beta^{\star\,p+\rho}=\rho H\beta_{\min}^{\rho}/(pc_q)$, and
+$C''(\beta)>0$ at the root. Substituting the FOC gives
+$C(\beta^{\star})=HM^{\star}(1+\rho/p)$, so $C(\beta^{\star})<H\iff M^{\star}<p/(p+\rho)$.
+In logarithms $\ln\beta^{\star}=[\ln(\rho/p)+\ln H+\rho\ln\beta_{\min}-\ln c_q]/(p+\rho)$,
+whence $\partial\ln\beta^{\star}/\partial\rho=(1/\rho+\ln\beta_{\min}-\ln\beta^{\star})/(p+\rho)$
+and $\partial\ln\beta^{\star}/\partial p=-(1/p+\ln\beta^{\star})/(p+\rho)$. $\square$
+
+\paragraph{Proposition~\ref{prop:p4}.} (a) $J_N=J_W$ at $L=k_W/(\pi d)$, $J_N=J_C$ at
+$L=k_C/[\pi(1-\phi)]$ and $J_W=J_C$ at $L=(k_C-k_W)/[\pi(1-d-\phi)]$; the three lines
+have slopes $\pi>\pi(1-d)>\pi\phi$ when $d+\phi<1$. The lower envelope uses $W$ iff
+$L_{NW}<L_{WC}$, which multiplies out to $k_W(1-\phi)<dk_C$; otherwise $L_{NC}<L_{NW}$
+and $N\to C$ at $L_{NC}$.
+(b) The Laplace tails give the stated $\alpha(t)$, $\beta(t)$ on $t\in[0,s]$. The
+unconstrained FOC $(1-\pi_i)C_Ae^{-t_i/b}=\pi_iH_ie^{-(s-t_i)/b}$ gives $t_i^0$. With
+multiplier $\lambda$ the FOC becomes $(1+\lambda)C_A(1-\pi_i)e^{-t_i/b}=H_i\pi_ie^{-(s-t_i)/b}$,
+so $t_i=t_i^0+(b/2)\ln(1+\lambda)$; evaluating the cap at these thresholds yields
+$A_{\rm cap}=(1+\lambda)^{-1/2}S_0$, hence $(1+\lambda)=(S_0/A_{\rm cap})^2$ when the
+cap binds. Substituting back gives $t_i^{\star}=b\ln[(Z/(2A_{\rm cap}))\sqrt{C_A(1-\pi_i)/(H_i\pi_i)}]$
+and, with $Z=K/\sqrt{C_A}$, the stated $K$-form; the convexity of each $J_i$ and of the
+constraint makes the KKT point the global optimum. $\square$
+
+\paragraph{Proposition~\ref{prop:p5}.} The four joint probabilities are
+$\pi(1-\phi)$, $(1-\pi)(1-a)$, $(1-\pi)a$ and $\pi\phi$; dividing gives $q_u$ and $q_s$.
+$q_u\ge\bar q$ rearranges to $a\ge 1-[(1-\bar q)/\bar q]\pi(1-\phi)/(1-\pi)$ and
+$q_s\ge 1-\varepsilon$ to $a\ge[\pi\phi/(1-\pi)][(1-\varepsilon)/\varepsilon]$. The
+strict policy beats no presumption when
+$\pi\phi L+(1-a)(1-\pi)C_E+c_v<\pi L$, i.e.\ $a>1-[\pi L(1-\phi)-c_v]/[(1-\pi)C_E]$.
+All comparative statics follow by differentiation. $\square$
+
+\section{Simulation details}\label{app:sim}
+
+Environment~A draws standard normal, shifted normal and exponentially transformed
+variates with numpy's PCG64 generator; Environment~B draws discrete items, Laplace
+scores and signing/forgery events with numpy's legacy MT19937 generator. For each
+condition and seed the simulation returns scalar rates, posteriors or expected costs;
+the reported numbers are the mean over $\WmNSeeds$ seeds with percentile bootstrap
+intervals ($\WmBboot$ resamples). The merged file
+\texttt{results/watermark\_results.json} carries the code hash, the condition hashes of
+all $\WmNCond$ parts and the parameter set, and is byte-identical on a forced re-run.
+
+\bibliography{refs}
+
+\end{document}

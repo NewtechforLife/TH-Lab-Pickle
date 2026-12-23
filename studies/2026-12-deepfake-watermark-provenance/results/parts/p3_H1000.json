@@ -1,0 +1,99 @@
+{
+ "id": "p3_H1000",
+ "kind": "p3",
+ "group": "P3",
+ "seed": 2026165301,
+ "hyper": {
+  "s0": 1.25,
+  "t": 1.0,
+  "rho": 1.0,
+  "p": 2.0,
+  "c_q": 250.0,
+  "H": 1000.0,
+  "D_max": 600.0,
+  "beta_opt": 0.0,
+  "beta_min": 0.8,
+  "adopted": 0
+ },
+ "theory": {
+  "beta_min": 0.8,
+  "beta_star": 1.1696070952851465,
+  "miss_star": 0.6839903786706788,
+  "survival_star": 0.3160096213293212,
+  "cost_star": 1025.9855680060182,
+  "worth": 0.0,
+  "beta_q": 1.5491933384829668,
+  "cap_binds": 0.0,
+  "beta_opt": 0.0,
+  "adopted": 0.0,
+  "survival_opt": 0.0,
+  "cost_opt": 1000.0
+ },
+ "meas": {
+  "survival": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "seed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "provenance": {
+  "code_sha256": "3fc57415c14d6f6a10f8faeb63d1c22f2fe5cca5c6425c6686d55cca135d356a",
+  "code_files": {
+   "theory.py": "ea9574b13444d93b3b7c1b1a096439f4fa0e07540bda1433240b6db2671ff059",
+   "env_noise.py": "8d3a7c006cd298186ea8817ca439dd517d832bb9fb070a1e9e0560d070b6c186",
+   "env_market.py": "f071e9c276c1e978c1a4a043f6d49bd938d19797a3e30ee90c9e1811d6e4121a",
+   "experiments.py": "2ef5f1e5e8637ba05d5fb8eb7692dd9404519fd2978d6548e9d336382dbf94c2"
+  },
+  "condition_sha256": "ad50f632e8bd50d158900831d2201050ef11d445893669b5beae304f2fbde6ad",
+  "constants": {
+   "N_SEEDS": 30,
+   "B_BOOT": 2000,
+   "SEED_BASE": 2026122301,
+   "SEED_STRIDE": 1000,
+   "CONSTANTS": {
+    "N_SEEDS": 30,
+    "B_BOOT": 2000,
+    "SEED_STRIDE": 1000,
+    "M_SCORE": 200000,
+    "M_ITEM": 200000,
+    "M_TRANSFORM": 200000,
+    "M_POST": 200000,
+    "M_TIER": 200000,
+    "M_ECO": 200000
+   }
+  },
+  "part_sha256": "50fcf6feb7bdf7833d9bf1f08f826ca6a85fb45be6d863584a1f93732d1fbeda"
+ }
+}

@@ -3862,6 +3862,139 @@
     "studies/2026-12-ai-phishing-cooling-defense/paper/tables/tab_sim_summary.tex"
    ],
    "updated": "2026-12-23"
+  },
+  {
+   "id": "S23",
+   "study_group": "2026-12-deepfake-watermark-provenance",
+   "title": "What survives the editor: removal attacks, spoofing and the provenance threshold for synthetic media",
+   "title_ko": "편집을 살아남는 것: 딥페이크 워터마크 제거 공격·스푸핑과 출처 인증 임계",
+   "folder": "studies/2026-12-deepfake-watermark-provenance/",
+   "landing_page": "studies/2026-12-deepfake-watermark-provenance/README.md",
+   "pdf": "studies/2026-12-deepfake-watermark-provenance/paper/main.pdf",
+   "package": "studies/2026-12-deepfake-watermark-provenance/deepfake_watermark_package.zip",
+   "question": "When is a watermark flag or a signature still evidence for synthetic media: where should the detection threshold sit against false accusations, how costly must removal be before a watermark protects, when does spoofing collapse a positive flag, what embedding strength balances survival against quality, which platform policy and tier thresholds are optimal, and what adoption rate lets 'unsigned' mean 'synthetic'?",
+   "method": "Closed-form theory (Propositions 1-5: Gaussian detection threshold and removal-attack threshold; spoofing and Bayes posterior collapse; embedding strength under exponential transformations with a quality ceiling; platform policy menu and Laplace tier thresholds under a false-accusation cap; partial-adoption thresholds), two CPU environments (PCG64 continuous scores, MT19937 discrete market), 108 conditions x 30 seeds, 14 independent-route verification groups, 26 statement-level formula claims, 10 generated tables, 4 figures.",
+   "status": "measured",
+   "key_numbers": [
+    {
+     "label": "P1 detection threshold and removal attack (baseline s=2.0, pi=0.05, C_A=200, C_M=1000, theta=0.5, V=100, c_a=200, x_b=0.5)",
+     "value": "odds 3.8; t* = s/2 + ln(odds)/s = 1.6675; alpha* = 0.0477; miss 0.3698; power 0.6302; signal boundary s_b = 1.634 (defined for odds>1; none otherwise); prior boundary pi_b = 0.0264; x_min = ln(s/t*)/theta = 0.3636; c_a^crit = V theta/ln(s/t*) = 275.0; attacker profit 27.27 (enters); t*=2.1412 > s at pi=0.02 (vacuous); x_min=0.8710 and c_a^crit=114.8 at pi=0.10; at s=2.5 c_a^crit=148.2 < baseline c_a=200 (stays out); 21 conditions; max rate deviation 0.00051",
+     "grade": "A"
+    },
+    {
+     "label": "P2 spoofing, forgery and posterior collapse (baseline d=0.80, alpha=0.01, sigma=0.02, phi=0.05, v=0.90, pi=0.05)",
+     "value": "f = alpha+(1-alpha)sigma = 0.0298; q = 0.5856; collapse prior pi_c = f/(d+f) = 0.0359; critical spoofing sigma_c = 0.0324; unmarked posterior r = 0.9893, pi_u = 0.8291; credential posterior q_cred = 0.0029, pi_c^cred = v/(v+phi) = 0.9474; q=0.4536 at pi=0.03, q=0.3540 at pi=0.02; q=0.8081 at sigma=0, q=0.4144 at sigma=0.05; 20 conditions; max deviation 0.00135",
+     "grade": "A"
+    },
+    {
+     "label": "P3 embedding strength under normal transformations (baseline s0=1.25, t=1.0, rho=1.0, p=2.0, c_q=250, H=2000, D_max=600)",
+     "value": "beta_min = t/s0 = 0.8; beta* = [rho H beta_min^rho/(p c_q)]^{1/(p+rho)} = 1.4736; M* = 0.5429; survival 0.4571; C* = 1628.65 < H; beta_q = 1.5492; H_adopt = 1080.0 (H=1000 not adopted, H=1200 beta*=1.2429 adopted); c_q crit = 463.0; D_max=400 gives beta_opt=1.2649 and survival 0.3675; beta* at rho=0.5 is 1.2619 and at rho=3 is 1.4378 (beyond the sign boundary beta*=beta_min e^{1/rho}); c_q=400 gives beta_opt=1.2247 and survival_opt 0.3468 (survival_star 0.3650 at the unconstrained beta*=1.2599); 18 conditions; max survival deviation 0.00048",
+     "grade": "A"
+    },
+    {
+     "label": "P4(a) platform policy menu (baseline pi=0.05, d=0.80, alpha=0.01, C_F=200, c_W=0.5, v=0.75, C_E=100, c_C=2.0, phi=0.05, L=1000)",
+     "value": "k_W = 2.4; k_C = 25.75; consistency k_W(1-phi)=2.28 < d k_C=20.60; L_NW = 60.0; L_NC = 542.1; L_WC = 3113.3; at L=1000 J_N=50.0, J_W=12.4, J_C=28.25 (W optimal); at L=10000 J_N=500.0, J_W=102.4, J_C=50.75 (C optimal); phi=0.15 gives L_WC=9340.0; phi=0.25 gives W optimal at L=10000; C_F=2500 makes the menu inconsistent (L_NW=606.2 > L_NC=542.1); 20 conditions; max cost deviation 1.278",
+     "grade": "A"
+    },
+    {
+     "label": "P4(b) tier thresholds under a false-accusation cap (baseline w=(0.10,0.15,0.05,0.70), pi=(0.05,0.10,0.03,0.15), H=(5000,2000,4000,400), s=2.0, b=1.0, C_A=200, A_cap=0.08)",
+     "value": "Z = 0.6429; S_0 = 0.1183 > A_cap (binds); shift 0.3908; t0 = (0.8628, 0.9473, 1.2402, 1.5207) to t* = (1.2536, 1.3381, 1.6310, 1.9115); total cost 50.9608; volume 0.08 = A_cap; binding thresholds independent of s and C_A; 10 conditions; max tier-cost deviation 0.085",
+     "grade": "A"
+    },
+    {
+     "label": "P5 partial adoption (baseline pi=0.05, phi=0.05, a=0.50, L=1000, C_E=100, c_v=1.0, qbar=0.5, eps=0.05)",
+     "value": "q_u = 0.0909; q_s = 0.9948; a_min = 0.95; a_bad = 0.05; a_switch = 0.5105; strict cost 51.0 vs open 50.0 at a=0.50; q_u=0.5000 at a=0.95 and 0.8333 at a=0.99; at pi=0.10 a_min=0.8944, a_bad=0.1056, a_switch negative; at qbar=0.8 a_min=0.9875; at eps=0.01 a_bad=0.2605; 19 conditions; max deviation 0.242",
+     "grade": "A"
+    },
+    {
+     "label": "verification, simulation, audit and reproducibility",
+     "value": "14 independent-route verification groups, 4598 checks, 0 failures, worst residual 1.5e-07 (finite-difference comparative statics for every proposition parameter, both-sides boundary checks, bounded optimisation, lobatto/quad quadrature, SLSQP tier solve, complete menu grid, mpmath 60-digit route; 10 previously vacuous P1 checks replaced by real identities); 108 conditions x 30 seeds (21 P1, 20 P2, 18 P3, 20 P4a, 10 P4b, 19 P5), 2000 bootstrap resamples, condition seeds spaced by SEED_STRIDE=1000 (non-overlapping replicate streams); 53 pytest tests passed (33 + 16 audit regression tests + 4 Round 2 regression tests for N-1, N-2, R-1 and status sync); 26 formula claims; 220 macros; 10 generated tables; 4 figures; 17-page PDF; bibliography 45 entries (40 arXiv, 5 DOI) all matched and cited; merged JSON SHA-256 7a2ad6b045f7e73861ea5dbf21c77d4919858e40f2e833345f076658782334da, byte-identical on 2 forced re-runs; static pre-gates G1-G4 with 0 findings; ZIP byte-identity gate 0 issues; first-round third-party independent adversarial audit completed 2026-12-23: 7.0/10, conditional hold (0 fatal, 4 major M-1..M-4, 12 minor m-1..m-12), all 16 fixed and recorded in audit_response.md; second-round third-party independent re-audit of the revised manuscript (2026-12-23, separate independent agent, isolated copy): 9.4/10, publicly releasable, 0 critical / 0 major / 0 unresolved Round-1 defects, all m-1..m-12 resolved, new minor items N-1 (lesson range in AUDIT_CHECKLIST.md) and N-2 (Proposition 2 boundary pi=1/(1+d): sigma_c constant, derivative 0) and residual minor R-1 (theory.py docstring <=) closed in the closing revision; no third re-audit of the closing revision",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "All five models are stylised: Gaussian or Laplace scores, a single scalar signal-to-noise ratio, exponential erosion of the watermark, linear harm and one false-accusation cost per item; all parameters are illustrative and not estimates of any real system; no real deepfake incident log, language model or human subject was used.",
+    "The two CPU environments use independent generators and code paths but implement the same mathematical model, so their agreement is an implementation check, not independent evidence for the model assumptions.",
+    "The P1 threshold's derivative in s, the P2 sigma_c derivative in alpha (pi<1/(1+d)), the P3 beta* derivatives in rho and p, the P4(b) t_i^0 derivative in b (sign of t_i^0 - s/2) and the P5 a_switch derivatives in C_E and pi are conditional; the conditions are stated in each proposition, the sign boundaries are located and sampled on both sides, and the printed proposition statements are asserted by regression tests.",
+    "Third-party independent adversarial verification was run twice. Round 1 (2026-12-23, separate independent agent, isolated copy) scored the first release 7.0/10 with a conditional hold: 0 fatal, 4 major (M-1..M-4) and 12 minor (m-1..m-12) defects, all 16 fixed and recorded in audit_response.md with 16 regression tests. Round 2 re-audit (2026-12-23, separate independent agent, isolated copy) scored the revised manuscript 9.4/10, publicly releasable: 0 critical, 0 major, 0 unresolved Round-1 defects; new minor items N-1 (lesson range) and N-2 (Proposition 2 boundary point pi=1/(1+d)) and residual minor R-1 (docstring <=) closed in the closing revision with the Round 2 status synced; 18 tampering trials all detected. A third re-audit of this closing revision, human peer review and a real incident-log, field or LLM/human-subject experiment have NOT been performed."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions 1-5) proved in Appendix A and re-derived by 14 independent-route verification groups: 4598 checks, 0 failures, worst residual 1.5e-07 (bounded numerical optimisation, bisection roots, quadrature of exponential and Laplace tails, SLSQP constrained tier optimisation, complete grid enumeration of the menu, mpmath 60-digit cross-check, both-sides checks of t*=s, pi_c, sigma_c, pi_u, pi_c^cred, adoption boundary C(beta*)=H, quality cap beta_q=beta* and beta_q=beta_min, rho and p sign boundaries, menu consistency boundary, d+phi=1, cap boundary S_0=A_cap, a_min, a_bad and a_switch)",
+     "comparative statics: central finite-difference sign checks for every parameter of every proposition; conditional signs located and sampled on both sides (P1 threshold in s, P2 sigma_c in alpha, P3 beta* in rho and p, P4(b) t0 in b, P5 a_switch in C_E and pi); printed proposition and boundary statements asserted by regression tests",
+     "environment A (PCG64 continuous scores: 21 P1, 20 P2 and 18 P3 conditions) and environment B (MT19937 discrete market: 20 P4a, 10 P4b and 19 P5 conditions), 108 conditions x 30 seeds with SEED_STRIDE=1000 (non-overlapping replicate streams), 2000 bootstrap resamples; max deviations P1 0.00051 (rates), P2 0.00135 (posteriors), P3 0.00048 (survival), P4a 1.278 (costs), P4b 0.085 (tier costs), P5 0.242 (posteriors and costs)",
+     "part provenance: all 108 parts carry code_sha256, condition_sha256 and part_sha256; --check and --merge refuse stale or edited parts; tamper tests included; merged JSON SHA-256 7a2ad6b045f7e73861ea5dbf21c77d4919858e40f2e833345f076658782334da, byte-identical on 2 forced re-runs",
+     "number audit PASS with 0 mismatches (220 macros, 10 generated tables, 4 figures, 26 statement-level formula claims, 17-page PDF, bibliography gate bound to refs.bib/main.tex hashes, part-provenance gate, static pre-gates G1-G4 with 0 findings, ZIP byte-identity gate 0 issues)",
+     "bibliography: 45 entries (40 arXiv eprints, 5 DOI), 45 matched live to arXiv/Crossref, 45 cited",
+     "unit tests: 53 passed (33 original + 16 audit regression tests for M-1..M-4 and m-1..m-12 + 4 Round 2 regression tests for N-1, N-2, R-1 and the Round 2 status sync)",
+     "Tectonic build: paper/main.pdf, 17 pages, zero warnings, no overfull boxes",
+     "first-round third-party independent adversarial verification (separate independent verification agent, isolated copy, 2026-12-23): 7.0/10, conditional hold — 0 fatal, 4 major (M-1..M-4), 12 minor (m-1..m-12); all 16 defects fixed and recorded in audit_response.md; Round 1 body preserved unmodified in independent_verification_report.md",
+     "second-round third-party independent re-audit (separate independent verification agent, isolated copy, 2026-12-23): 9.4/10, publicly releasable — 0 critical, 0 major, 0 unresolved; all m-1..m-12 confirmed resolved; new minor N-1 and N-2 and residual minor R-1 closed in the closing revision (audit_response.md section 8); 18 tampering trials detected; all gates re-run PASS (108 conditions re-run after the theory.py docstring change, merged JSON SHA-256 unchanged 7a2ad6b045f7e73861ea5dbf21c77d4919858e40f2e833345f076658782334da, 53 tests, 4598 checks, 45/45 bibliography live, number audit 0 mismatches, G1-G4 0, Tectonic 17 pages, ZIP byte-identical, privacy 0 hits)"
+    ],
+    "not_run": [
+     "third re-audit of the N-1-N-2-R-1 closing revision (rule 5) — rounds 1 (7.0/10, conditional hold) and 2 (9.4/10, publicly releasable) are recorded in independent_verification_report.md and audit_response.md",
+     "human peer review",
+     "real deepfake incident log, platform measurement, language model experiment or human-subject experiment (illustrative parameters only)"
+    ],
+    "estimate": [
+     "all numerical thresholds are exact functions of the illustrative baseline parameters, not estimates of any real system"
+    ]
+   },
+   "open_gaps": [
+    "measure deepfake prevalence pi, detection rate d, false-positive rate alpha, spoofing rate sigma, credential forgery rate phi, signing coverage v, quality cost c_q and harm H on a real platform, newsroom or election dataset and test the thresholds against them",
+    "endogenise attacker adaptation to the threshold and policy (adaptive removal, spoofing strategy), heterogeneous transformations across platforms and heterogeneous false-accusation costs",
+    "correlated detectors and credential verifiers, multi-signal fusion of watermark and provenance, and a Stackelberg timing game between attacker and platform in closed form",
+    "third independent re-audit of the closing revision, human peer review, then a sandbox or field test of the proposed threshold and adoption policies"
+   ],
+   "artefacts": [
+    "studies/2026-12-deepfake-watermark-provenance/README.md",
+    "studies/2026-12-deepfake-watermark-provenance/README.ko.md",
+    "studies/2026-12-deepfake-watermark-provenance/manuscript_kr.md",
+    "studies/2026-12-deepfake-watermark-provenance/AUDIT_CHECKLIST.md",
+    "studies/2026-12-deepfake-watermark-provenance/requirements.txt",
+    "studies/2026-12-deepfake-watermark-provenance/paper/main.pdf",
+    "studies/2026-12-deepfake-watermark-provenance/paper/main.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/macros.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/refs.bib",
+    "studies/2026-12-deepfake-watermark-provenance/src/theory.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/env_noise.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/env_market.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/experiments.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/verify_theory.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/formula_claims.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/build_tables.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/check_numbers.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/verify_bib.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/make_figures.py",
+    "studies/2026-12-deepfake-watermark-provenance/src/build_package.py",
+    "studies/2026-12-deepfake-watermark-provenance/tests/test_watermark.py",
+    "studies/2026-12-deepfake-watermark-provenance/results/watermark_results.json",
+    "studies/2026-12-deepfake-watermark-provenance/results/theory_verification.json",
+    "studies/2026-12-deepfake-watermark-provenance/results/bib_verification.json",
+    "studies/2026-12-deepfake-watermark-provenance/results/macro_claims.json",
+    "studies/2026-12-deepfake-watermark-provenance/deepfake_watermark_package.zip",
+    "studies/2026-12-deepfake-watermark-provenance/figures/fig1_threshold.png",
+    "studies/2026-12-deepfake-watermark-provenance/figures/fig2_posterior.png",
+    "studies/2026-12-deepfake-watermark-provenance/figures/fig3_strength.png",
+    "studies/2026-12-deepfake-watermark-provenance/figures/fig4_menu_tiers.png",
+    "studies/2026-12-deepfake-watermark-provenance/paper/figures/fig1_threshold.png",
+    "studies/2026-12-deepfake-watermark-provenance/paper/figures/fig2_posterior.png",
+    "studies/2026-12-deepfake-watermark-provenance/paper/figures/fig3_strength.png",
+    "studies/2026-12-deepfake-watermark-provenance/paper/figures/fig4_menu_tiers.png",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_params.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_key_thresholds.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p1_threshold.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p2_spoofing.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p3_strength.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p4_menu.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p4_tier.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_p5_adoption.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_verify.tex",
+    "studies/2026-12-deepfake-watermark-provenance/paper/tables/tab_sim_summary.tex",
+    "studies/2026-12-deepfake-watermark-provenance/independent_verification_report.md",
+    "studies/2026-12-deepfake-watermark-provenance/audit_response.md"
+   ],
+   "updated": "2026-12-23"
   }
  ]
 }
