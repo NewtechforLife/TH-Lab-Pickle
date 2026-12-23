@@ -31,7 +31,7 @@ TH-Lab/
 ├── platform/
 │   ├── new_study.py                       # studies/YYYY-MM-slug/ 골격 생성 CLI
 │   ├── normalized_hash.py                 # AST 정규화 코드 해시(주석·docstring 제외)
-│   ├── publish_study.py                   # docs/ 배포 CLI (허브 메타·lede·요약 동기화)
+│   ├── publish_study.py                   # docs/ 배포 CLI (허브 메타·요약 동기화; h1·lede는 고정)
 │   └── audit_repo.py                      # 커밋·푸시 전 통합 품질 게이트
 ├── tests/test_platform.py                 # 플랫폼 도구·지식 인덱스 테스트
 ├── docs/                                  # GitHub Pages 사이트 루트 (main 브랜치 /docs)
@@ -120,7 +120,7 @@ TH-Lab/
 | `knowledge/LESSONS_LEARNED.md` | R1·R3·S2·S3에서 실제 적출한 결함 20건과 방어 규칙(1스텝 오일러 적분기 착시, EPV·중앙값 대체 함정, 매크로+숫자 접착, arXiv 공저자 누락, 대조 모형 welfare 지표 방향 오기, 비영 랜덤 기준선 Δ_rand, 점근 임계 vs 모든 압력 임계, 매크로 문맥, 그림 캡션 교차점, 제약 위반 보고 등) |
 | `knowledge/METHODS_AND_TOOLS.md` | 재사용 가능한 시뮬레이션·통계·JSON→LaTeX→PDF 수치 감사·Tectonic·pytest·독립 검증·사이트 배포 레시피 |
 | `platform/new_study.py` | 새 연구 폴더(`studies/YYYY-MM-slug/`)와 표준 골격(README.md, README.ko.md, tests/, 수치 감사 스텁+정적 사전 게이트 G1–G4가 든 src/check_numbers.py, src/code_hash.py, AUDIT_CHECKLIST.md) 자동 생성 CLI |
-| `platform/publish_study.py` | 연구를 `docs/`에 배포하는 CLI: 자산 복사, sitemap, 허브 카드·통계·내비·푸터 초안 삽입, 허브 제목·메타·lede·카운트·연구목록·갱신일 동기화(`--dry-run`/`--check`, 멱등), `validate_site.py --strict` 실행 |
+| `platform/publish_study.py` | 연구를 `docs/`에 배포하는 CLI: 자산 복사, sitemap, 허브 카드·통계·내비·푸터 초안 삽입, 허브 제목·메타·카운트·연구목록·갱신일 동기화(`--dry-run`/`--check`, 멱등), `validate_site.py --strict` 실행. 히어로 `<h1>`과 `<p class="lede">`는 짧은 고정 문구라 연구를 배포해도 늘리지 않는다 |
 | `platform/normalized_hash.py` | AST 정규화 Python 코드 해시(docstring 제거 후 `ast.unparse`, 주석은 파싱 단계에서 제외) — docstring·주석 수정으로 연구의 `code_sha256`이 바뀌지 않게 함 |
 | `platform/audit_repo.py` | 커밋·푸시 전 통합 품질 게이트: 전체 연구 테스트, RESEARCH_INDEX 스키마, 정적 사전 게이트 5종(공허 테스트 단언, 원고 상태 vs 인덱스, 그림 일치, 성명·개인정보·경로 스캔, 감사 상태 문구 vs 인덱스), `docs/validate_site.py --strict`, 텍스트+PDF+ZIP 개인정보·내부경로 스캔 |
 | `tests/test_platform.py` | 플랫폼 도구와 지식 인덱스 검증 테스트 |

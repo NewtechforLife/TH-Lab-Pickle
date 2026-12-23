@@ -13,19 +13,19 @@ What it does for one study entry of knowledge/RESEARCH_INDEX.json:
          dropdown) still get the link on index.html and the paper page only,
        - cite-section button and footer links (paper page + PDF),
        - hub prose sync (2026-12-23): <title> / og:title, meta description /
-         og:description and hero lede (ko + en) for a study not yet named in the
-         hub, plus the derived counts (studies / strands), the study-list status
-         sentence and the last-updated date in the byline (the hero <h1> is a short
-         fixed title and is never edited: see 2026-12-24);
+         og:description for a study not yet named in the hub, plus the derived
+         counts (studies / strands), the study-list status sentence and the
+         last-updated date in the byline (the hero <h1> and <p class="lede"> are
+         short fixed text and are never edited: see 2026-12-24);
   4. validates the site (docs/validate_site.py --strict) after writing.
 docs/validate_site.py registers new studies automatically from RESEARCH_INDEX.json
 (PAPERS, PDF list, ZIP list and the sitemap page count are derived), so no manual
 validator edit is needed.
 
 Hub prose for a newly published study is generated from its RESEARCH_INDEX entry
-(and an optional --hub-topic-ko / --hub-topic-en short phrase) as a draft and listed
-for review; an entry whose label already appears in the hub description/lede is left
-alone, so re-running on an unchanged site reports up_to_date with no changes.
+(and an optional --hub-topic-en short phrase for the meta description) as a draft and
+listed for review; an entry whose label already appears in the hub description is
+left alone, so re-running on an unchanged site reports up_to_date with no changes.
 Card, stat and nav labels that need human prose are inserted as clearly marked drafts
 and listed in the report; the headline-findings summary, verification-status table
 and README study list stay manual fields.
@@ -286,8 +286,9 @@ def build_card_draft(st: dict, label: str, paper_name: str, key_numbers: list[di
 
 
 # ---------------------------------------------------------------------------
-# Hub prose sync (2026-12-23) — title, meta description, hero h1 and lede,
-# summary counts and the study-list status sentence of docs/index.html.
+# Hub prose sync (2026-12-23) — title, meta description, summary counts and the
+# study-list status sentence of docs/index.html. The hero <h1> and <p class="lede">
+# are short fixed text (2026-12-24) and are never rewritten by a publish.
 # ---------------------------------------------------------------------------
 
 _KO_ONES = ("", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉")
@@ -428,12 +429,14 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
     Pure text transform: returns (new_text, changes, drafts). An entry whose display
     label already appears in the meta description or the hero lede is treated as
     covered and left alone; only an entry with a published paper page that is not yet
-    named in the hub gets draft sentences appended to <title>/og:title, the meta and
-    og description and the lede. The hero <h1> is a short fixed lab title and is never
-    edited here (2026-12-24: it used to accumulate one topic clause per study and grew
-    into a wall of text). Derived fields (study/strand counts in the axes heading, the
-    study-list status sentence and the byline last-updated date) are always recomputed
-    from the index, so they stay in step with it.
+    named in the hub gets draft sentences appended to <title>/og:title and the meta and
+    og description. The hero <h1> is a short fixed lab title and the hero
+    <p class="lede"> is a short fixed lab overview; neither is edited here (2026-12-24:
+    both used to accumulate one clause or sentence per study and grew into a wall of
+    text). Derived fields (study/strand counts in the axes heading, the study-list
+    status sentence and the byline last-updated date) are always recomputed from the
+    index, so they stay in step with it. ``topic_ko`` is accepted for CLI/API
+    compatibility and ignored.
     """
     changes: list[dict] = []
     drafts: list[str] = []
@@ -456,39 +459,27 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
 
     title_add: list[str] = []
     desc_add: list[str] = []
-    lede_ko_add: list[str] = []
-    lede_en_add: list[str] = []
     for st in uncovered:
         label = display_label(st)
         n = _study_number(st)
         t_en = str(topic_en if single is not None and topic_en else (st.get("title") or st.get("question") or "")).strip().rstrip(".")
-        t_ko = str(topic_ko if single is not None and topic_ko else (st.get("title_ko") or st.get("title") or "")).strip().rstrip(".")
         if not t_en:
             continue
         en_ord = en_ordinal_word(n) if n else label
-        ko_ord = f"{ko_native_number(n)} 번째 " if n else ""
         bits = _hub_key_bits(st)
         esc_en = html.escape(_lower_first(t_en), quote=False)
-        esc_ko = html.escape(t_ko, quote=False)
         title_add.append(f", and {esc_en}")
         sentence = f" and a {en_ord} study on {html.escape(t_en, quote=True)}"
         if bits:
             sentence += f": {html.escape(bits, quote=True)}"
         sentence += f" ({html.escape(label, quote=True)})."
         desc_add.append(sentence)
-        lede_en = f" A {en_ord} study ({label}) adds {html.escape(t_en, quote=False)}"
-        lede_ko = f" {ko_ord}연구({label})는 {esc_ko}{_ko_particle(t_ko, '을', '를')} 다룹니다"
-        if bits:
-            lede_en += f": {html.escape(bits, quote=False)}"
-            lede_ko += f": {html.escape(bits, quote=False)}"
-        lede_en_add.append(lede_en + ".")
-        lede_ko_add.append(lede_ko + ".")
 
         if single is not None:
             drafts.append(
-                f"hub prose for {label} was generated from RESEARCH_INDEX — review <title>/og:title, "
-                f"meta/og description and lede wording (use --hub-topic-ko / --hub-topic-en "
-                f"for a short topic phrase; the hero <h1> is intentionally left untouched)")
+                f"hub prose for {label} was generated from RESEARCH_INDEX — review <title>/og:title "
+                f"and meta/og description wording (use --hub-topic-en for a short topic phrase; "
+                f"the hero <h1> and <p class=\"lede\"> are fixed and intentionally left untouched)")
         else:
             drafts.append(f"hub prose for {label} was generated from RESEARCH_INDEX — review wording")
 
@@ -521,13 +512,8 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
             changes.append({"kind": "hub_meta_description",
                             "detail": f"append study sentence for {display_label(uncovered[-1])} to og:description"})
 
-    if lede_ko_add:
-        m = _HUB_LEDE_RE.search(text)
-        if m:
-            text = (text[:m.start(2)] + m.group(2) + "".join(lede_ko_add) + text[m.end(2):m.start(4)]
-                    + m.group(4) + "".join(lede_en_add) + text[m.end(4):])
-            changes.append({"kind": "hub_lede",
-                            "detail": f"append study sentence for {display_label(uncovered[-1])} to hero lede (ko/en)"})
+    # The hero <p class="lede"> is a short fixed lab overview (2026-12-24) and is
+    # never appended to here: study details live in the cards, findings and tables.
 
     # ---- derived counts in the axes heading (studies = study groups, strands = papers)
     if published:
@@ -736,7 +722,7 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
                 idx_text = idx_text[:pos] + li + idx_text[pos:]
                 changes.append({"kind": "index_footer_pdf", "detail": f"add footer PDF link assets/{pdf_name}"})
                 drafts.append(f"footer PDF label '{pdf_li_short} PDF' — review short name")
-    # ---- 3b. hub prose sync: title/meta, hero lede, counts, study list, date (never the <h1>)
+    # ---- 3b. hub prose sync: title/meta, counts, study list, date (never the <h1> or lede)
     if not is_kit:
         idx_text, hub_changes, hub_drafts = plan_hub_sync(
             idx_text, root, index_data, hub_topic_ko, hub_topic_en)
@@ -842,7 +828,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--nav-en", default="", help="short English nav label (draft default: study label)")
     ap.add_argument("--footer-label", default="", help="short English footer label")
     ap.add_argument("--hub-topic-ko", default="",
-                    help="short Korean topic phrase for the hub lede draft (default: index title_ko)")
+                    help="deprecated no-op: the hero lede is fixed (kept for CLI compatibility)")
     ap.add_argument("--hub-topic-en", default="",
                     help="short English topic phrase for the hub title/description draft (default: index title)")
     ap.add_argument("--skip-validate", action="store_true", help="do not run validate_site.py after writing")

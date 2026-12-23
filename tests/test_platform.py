@@ -735,18 +735,21 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
 
 def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -> None:
     root, entry = _live_hub_copy(tmp_path)
+    live_hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
     h1_rx = re.compile(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", re.S)
-    h1_before = h1_rx.search((root / "docs" / "index.html").read_text(encoding="utf-8")).groups()
+    h1_before = h1_rx.search(live_hub).groups()
+    lede_rx = re.compile(r'<p class="lede">.*?</p>', re.S)
+    lede_before = lede_rx.search(live_hub).group(0)
     plan = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
                                       footer_label="Watermark",
                                       hub_topic_ko="딥페이크 워터마크 출처 추적",
                                       hub_topic_en="deepfake watermark provenance")
     assert plan["ok"], plan["errors"]
     kinds = {c["kind"] for c in plan["changes"]}
-    for expected in ("hub_title", "hub_meta_description", "hub_lede",
+    for expected in ("hub_title", "hub_meta_description",
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
-    assert "hub_h1" not in kinds, sorted(kinds)
+    assert "hub_h1" not in kinds and "hub_lede" not in kinds, sorted(kinds)
     assert any("hub prose for Study 27" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
@@ -765,9 +768,12 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     assert h1_after == h1_before
     assert "딥페이크" not in h1_after[0] and "watermark" not in h1_after[1]
     assert len(h1_after[1]) < 120, h1_after[1]
+    # the hero lede is a short fixed overview: a new study is never appended to it
+    assert lede_rx.search(hub).group(0) == lede_before
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
-    assert "스물일곱 번째 연구(Study 27)는 딥페이크 워터마크 출처 추적을 다룹니다" in lede.group(1)
-    assert "A twenty-seventh study (Study 27) adds deepfake watermark provenance" in lede.group(2)
+    assert "Study 27" not in lede.group(1) and "Study 27" not in lede.group(2)
+    assert "딥페이크" not in lede.group(1) and "watermark" not in lede.group(2)
+    assert len(lede.group(1)) < 600 and len(lede.group(2)) < 1200, (len(lede.group(1)), len(lede.group(2)))
     assert "스물일곱 연구, 스물여덟 갈래 한눈에 보기" in hub
     assert "Twenty-seven studies, twenty-eight strands at a glance" in hub
     assert "Study 26·Study 27는 실측이 끝났고" in hub
@@ -782,11 +788,11 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
 
 
-def test_hub_sync_never_touches_hero_h1_even_with_several_new_studies(tmp_path: Path) -> None:
-    """Regression (2026-12-24): the hero h1 must not accumulate topic clauses.
+def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tmp_path: Path) -> None:
+    """Regression (2026-12-24): hero h1 and lede must not accumulate study prose.
 
-    Several uncovered studies at once still leave the h1 byte-for-byte unchanged;
-    only the title/meta/lede prose absorbs them."""
+    Several uncovered studies at once still leave both the h1 and the <p class="lede">
+    byte-for-byte unchanged and no longer; only the title/meta descriptions absorb them."""
     root, entry = _live_hub_copy(tmp_path)
     idx_path = root / "knowledge" / "RESEARCH_INDEX.json"
     data = json.loads(idx_path.read_text(encoding="utf-8"))
@@ -817,14 +823,25 @@ def test_hub_sync_never_touches_hero_h1_even_with_several_new_studies(tmp_path: 
     before = hub_path.read_text(encoding="utf-8")
     h1_rx = re.compile(r"<h1>.*?</h1>", re.S)
     h1_before = h1_rx.search(before).group(0)
+    lede_rx = re.compile(r'<p class="lede">.*?</p>', re.S)
+    lede_before = lede_rx.search(before).group(0)
     text, changes, _ = publish_study.plan_hub_sync(
         before, root, data, topic_ko="데모 주제", topic_en="demo topic")
-    assert "hub_h1" not in {c["kind"] for c in changes}, changes
+    kinds = {c["kind"] for c in changes}
+    assert "hub_h1" not in kinds and "hub_lede" not in kinds, changes
     assert h1_rx.search(text).group(0) == h1_before
-    # both new studies reached the lede instead
+    # the lede is byte-for-byte unchanged and does not grow with the two new studies
+    assert lede_rx.search(text).group(0) == lede_before
+    assert len(lede_rx.search(text).group(0)) == len(lede_before)
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', text, re.S)
-    assert "Study 27" in lede.group(1) and "Study 28" in lede.group(1)
-    assert "Study 27" in lede.group(2) and "Study 28" in lede.group(2)
+    assert "Study 27" not in lede.group(1) and "Study 28" not in lede.group(1)
+    assert "Study 27" not in lede.group(2) and "Study 28" not in lede.group(2)
+    # the two new studies are still absorbed by the title and meta descriptions
+    assert "hub_title" in kinds and "hub_meta_description" in kinds, kinds
+    title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
+    assert "demo escrow settlement" in title.lower()
+    desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S).group(1)
+    assert "(Study 27)." in desc and "(Study 28)." in desc
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
@@ -849,8 +866,10 @@ def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Pa
     assert "Study 25·Study 26는 실측이 끝났고" in new_text
     assert "R1, R3, Study 2 to Study 26 are complete" in new_text
     assert "최신 갱신 2026-12-23" in new_text
-    # a covered study (Study 27 already named) gets no prose appended
-    assert "스물일곱 번째 연구" in new_text  # the Study 27 sentence written earlier stays
+    # a covered study (Study 27 already named in the meta description) gets no prose added,
+    # and the fixed hero lede never receives study sentences
+    lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', new_text, re.S)
+    assert "Study 27" not in lede.group(1) and "Study 27" not in lede.group(2)
     new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
     assert new_text2 == new_text and len(changes2) == len(changes)
 

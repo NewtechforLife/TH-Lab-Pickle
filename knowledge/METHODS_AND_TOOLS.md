@@ -196,7 +196,9 @@ grep -rnE "[/]workspace|[/]Users/|[/]home/|C:.{0,2}Users|@(gmail|naver)[.]com|01
      button and footer links into `docs/index.html` (items already present are left untouched,
      so a second run prints `up_to_date` — idempotent).
    Review the drafts marked `publish_study:draft` and the manual prose fields it lists
-   (hub `<title>`/description, hero lede, 20-sentence summary, verification-status table).
+   (hub `<title>`/description, 20-sentence summary, verification-status table). The hero
+   `<h1>` and `<p class="lede">` are short fixed text (2026-12-24) and are never
+   appended to by the script.
 2. Create `docs/papers/<slug>.html` from an existing paper page. Requirements checked by
    `docs/validate_site.py`:
    - English default (`<html lang="en">`, `<body class="lang-en">`) and a language toggle
