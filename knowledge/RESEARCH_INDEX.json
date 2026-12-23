@@ -4130,6 +4130,105 @@
     "studies/2026-12-ai-race-safety-standards/paper/tables/tab_verify.tex"
    ],
    "updated": "2026-12-23"
+  },
+  {
+   "id": "S25",
+   "study_group": "2026-12-agent-payment-escrow",
+   "title": "Who pays when the agent gets it wrong: escrow delays, liability splits and the thresholds for AI agent payment protection",
+   "title_ko": "에이전트가 결제를 틀렸을 때 누가 내는가: 에스크로 지연·책임 분담과 AI 에이전트 결제 보호의 임계",
+   "folder": "studies/2026-12-agent-payment-escrow/",
+   "landing_page": "studies/2026-12-agent-payment-escrow/README.md",
+   "pdf": "studies/2026-12-agent-payment-escrow/paper/main.pdf",
+   "package": "studies/2026-12-agent-payment-escrow/agent_payment_package.zip",
+   "question": "When an AI agent buys, books or pays on a user's behalf, what makes escrow delay, liability-sharing rules, seller bonds or staged payment limits, a limited dispute-mediation budget and noisy dispute mediation efficient, and where are the collapse thresholds?",
+   "method": "Closed-form theory (Propositions 1-5: escrow delay optimal threshold with cap and break-even value; liability split with team wedge, split threshold H/k=2/3, corner crossover sqrt(3)-1 and participation collapse threshold H_col; four-instrument ladder immediate/escrow/staged/seller bond with switch values V_ES and V_SB; N asymmetric agent classes with capped audit gaps and KKT water-filling of mediation budget; noisy mediation with linear ROC, separating threshold q*, cutoff t* and zero-review boundary), two CPU environments (PCG64 escrow/asymmetry/mediation draws, MT19937 split/ladder/noisy mediation), 108 conditions x 30 seeds with SEED_STRIDE=1000, 13 independent-route verification groups, 23 statement-level formula claims, 10 generated tables, 4 figures; AST-normalized code_sha256.",
+   "status": "measured",
+   "status_note": "1차 독립검증(6.0/10, 조건부 보류) → 결함 12건 수정 → 별도 독립검증 에이전트의 Round 2 재감사 9.2/10(공개 가능, 치명 0·중대 0·미해소 0, 신규 경미 R2-N1·R2-N2) → R2-N1·R2-N2 마감·전 문서 동기화. 마감본 3차 재감사·인간 동료심사·실제 결제 데이터/현장·LLM 실험 미수행 (Round 1 independent verification 6.0/10 conditional hold; all 12 fixed; Round 2 re-audit 9.2/10 publishable; new minor items R2-N1, R2-N2 closed; third-round re-audit, human peer review, real payment data and LLM experiments not run)",
+   "key_numbers": [
+    {
+     "label": "P1 escrow delay (baseline V=400, q=0.05, lam=0.8, f=2, d=20, taumax=4)",
+     "value": "z=7.60; tau*=ln(z)/lam=2.5352; tau_o=2.5352; C(tau_o)=8.5704 vs C(0)=20.00; saving (f/lam)(z-1-ln z)=11.4296; caught probability 0.8684; V*=d+f/(lam q)=70; V_cap=1246.6; V_E=186.8; tau* at V=50,200 is 0 and 1.6012 (saving 3.2977); tau* at q=0.02,0.10 is 1.3898,3.4016; at f=1,4 is 3.4016,1.6688; at lam=0.2,1.2 is 3.2093,2.0280; cap 1.5 gives tau_o=1.50, cost 9.7227, saving 10.2773; cap 2.5 gives tau_o=2.50; 20 conditions; max sim deviation 0.11547",
+     "grade": "A"
+    },
+    {
+     "label": "P2 liability split (baseline H=60, kA=kU=100, s=0.5, gamma=0, phi=2)",
+     "value": "a^N=u^N=0.2308; a^o=u^o=0.3750; J=40.8284 vs J^o=37.5000 (wedge 3.3284); theta=sqrt(2 k phi)=20.0; 2 theta=40.0; H_col=2 k theta/(k-theta)=50.0; three participation regimes: symmetric both-active equilibrium iff H_p=(1-gamma)H > H_col, single-party entry for 2 theta < H_p <= H_col (one party takes a=min{1,H_p/(2k)}, the other zero; J=(k/2)a^2+H(1-a): H_p^2/(8k)+H(1-H_p/(2k)) for H_p<=2k, and a=1, J=k/2 for 2k<H_p<=H_col, the corner theta>k/2), zero care for H_p <= 2 theta (J=H); gamma=0.2 gives H_p=48.0 in the single-entry regime: equilibrium a^eq=0.2400, u^eq=0, J^eq=48.4800 (lone-entrant gain 2.88 > phi=2, rival gain 1.663 < phi); the interior formula a^N=0.1935 (J=42.7680) violates participation (k a^N=19.35 < theta=20); gamma=0.1 gives H_p=54.0 and a=0.2126; s=0.3 gives u^eq=0.4200 (mirror s=0.7: a^eq=0.4200); kA=80,kU=140 gives a^eq=0.3750, u^eq=0; H=40 gives zero care J=40.00; H=50 is the boundary both-active (weakly, a=0.2000; lone entrant 0.2500 also an equilibrium); H=55,70,90 gives 0.2157,0.2593,0.3103; balanced split s=1/2 minimises J iff H/k <= 2/3=0.6667; corner crossover sqrt(3)-1=0.7321; 18 conditions; max sim deviation 0.15191 (P2 simulation at equilibrium care)",
+     "grade": "A"
+    },
+    {
+     "label": "P3 instrument ladder (baseline q=0.05, lam=0.8, f=2, d=20, taumax=2, a=1.5, Lmax=250, r=0.001, theta=0.5, AB=25)",
+     "value": "V*=70.0; V_cap=267.65; V_ES=1872.66; V_S=2083.33; V_SB=3125.00; m_E=0.010095; c0=4.7981; slopes a/Lmax=0.0060 and r/theta=0.0020; at V=1000: tau_o=2.0, L*=173.21, C_0=50.00, C_E=14.8929, C_S=17.3205, C_B=27.00 (escrow); at V=300: C_E=7.8266 vs C_S=9.4868; at V=2000: C_S=24.4949; at V=3500: C_B=32.00 vs C_E=40.1300; A_B=15 gives V_SB=625.00 < V_ES (staged rung skipped); 28 conditions; max sim deviation 1.6630",
+     "grade": "A"
+    },
+    {
+     "label": "P4(a) asymmetric agent classes (baseline D=100, n=(900,600,300,120,60), q0=(0.008,0.012,0.015,0.025,0.04), k=(1500,1200,1000,800,600), beta=0.4)",
+     "value": "H=(720,720,450,300,240); leader class 2 with H/k=0.600; leader a^N=0.2400, a^o=0.6000, gap 0.3600; last class 0.1600, 0.4000, 0.2400; leader-to-last ratio 1.50 (a^N_leader/a^N_last; ratio_leader_last fixed for all 12 conditions); sum of gaps 1.3830; total harm 1954.56 vs 1241.40; at D=200 leader H/k=1.20 in the capped-social regime (1<H/k<=1/beta) and the gap rises from 0.3600 to 0.5200 (slower than the uncapped extrapolation 0.72); gap 0 above H/k=1/beta; 12 conditions; max sim deviation 5.685",
+     "grade": "A"
+    },
+    {
+     "label": "P4(b) mediation budget water-filling (baseline gamma=0.05, B=60)",
+     "value": "x=gamma H=(36.00,36.00,22.50,15.00,12.00); mu=12.1478 (closed form (prod x)^{1/|A|} e^{-gamma B/|A|}); 4 active; e=(21.7274,21.7274,12.3273,4.2180,0); prevented 1218.1733; residual 1211.8267 of total exposure 2430 (share 0.5013); B=5 gives mu=31.7699 (2 active); B=30 gives mu=18.6688 (3 active); B=120 gives mu=6.6506 (5 active) and prevented 1764.9434; 12 conditions; max sim deviation 0.00054",
+     "grade": "A"
+    },
+    {
+     "label": "P5 noisy mediation and friendly fraud (baseline V=100, S=40, c=30, cw=5, cF=8, zeta=0.30, kappa=1)",
+     "value": "Delta c=25; alpha_F=cF/V=0.0800; theta_req=(Delta c+zeta cF)/(V+S)=0.1957; delta*=(theta_req-alpha_F)/(1-alpha_F)=0.1258; q*=(1/kappa) ln[(1-alpha_F)/(1-theta_req)]=0.1344; t*=(1-delta*)(1-alpha_F)=0.8043; theta(t*)=0.1957, alpha(t*)=0.0800; q* at V=50,200 is 0.1887,0.0804; at S=80,20 is 0.0818,0.1758; at c=35,25 is 0.1798,0.0910; at cF=12,4 is 0.1007,0.1664; at zeta=0.5,0.1 is 0.1487,0.1203; at kappa=0.5,2 is 0.2688,0.0672; V=16 gives q*=0, delta*=0, t*=0.5000; zero-review boundary V_b=16.49; q*(V) rises continuously from zero at V_b (zero below it), peaks at 0.1964 near V=38.4 and then falls; 18 conditions; max sim deviation 0.03793",
+     "grade": "A"
+    },
+    {
+     "label": "verification, simulation and reproducibility (Round 1 audit 6.0/10 conditional hold, 12 defects fixed; Round 2 re-audit 9.2/10 publishable, R2-N1, R2-N2 closed; no third re-audit)",
+     "value": "13 groups, 1540 checks, 0 failures, worst residual 3.7e-07 (incl. corner witness theta>k/2, H_p>2k where a=min{1,H_p/(2k)}=1); 108 conditions x 30 seeds (P2 simulation at equilibrium care); merged JSON SHA-256 855612c32e36a32e9c411102f842c664e7c2878d81562453e6c3303dbac0256e (first 8 855612c3), byte-identical on two forced runs; --check 0 provenance problems; number audit PASS (0 mismatches, 241 macros, 10 tables, 4 figures, 23 formula claims, 18-page PDF); static pre-gates G1-G4 0 findings; 48 pytest tests passed (31 original + 15 Round 1 audit regression tests + 2 Round 2 regression tests); bibliography 43 entries (16 arXiv, 27 DOI) all matched live; ZIP byte-identity 0 issues; tectonic build zero warnings; first-round independent adversarial verification 6.0/10 conditional hold (C-1 fatal, M-1..M-6 major, m-1..m-5 minor), all 12 fixed in audit_response.md; second-round independent re-audit 2026-12-23: 9.2/10 publishable (0 critical, 0 major, 0 unresolved; all 12 Round 1 defects resolved; tamper detection 19/21, 20/21 with ZIP gate), new minor items R2-N1 (Prop 2(c)(ii) care cap min{1,H_p/(2k)}) and R2-N2 (status-block test scope, A15 negative control) closed in audit_response.md section 6; third-round re-audit of the closing revision NOT RUN",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "The models are deliberate reductions: one hazard rate and deterministic friction (P1), two caring parties with quadratic costs and a single platform share (P2), four stylised instruments with constant administrative costs and a deterministic seller bond (P3), five agent classes with exponential residual losses (P4), a linear ROC from uniform evidence (P5).",
+    "Platform care, the seller's honest/fraudulent choice beyond the bond and penalty, repeated transactions, reputation and the agent's own unauthorised purchases are not modelled.",
+    "All parameters are illustrative settings, not estimates of any real payment system; the two CPU environments check the implementation, not the assumptions.",
+    "The participation game of Proposition 2(c) is analysed for the symmetric case (k_A=k_U, equal set-up costs, s=1/2); above H_col a single-entrant equilibrium can coexist in a coordination region (H_p <= k - sqrt(k^2-4k*theta) or H_p >= k + sqrt(k^2-4k*theta) when theta<k/4) without moving the two thresholds.",
+    "First-round third-party independent adversarial verification scored the earlier version 6.0/10 (conditional hold; 1 fatal, 6 major, 5 minor) and all 12 defects were fixed. A second-round independent re-audit of the revised package (2026-12-23, separate independent verification agent, isolated copy) scored 9.2/10, publishable (0 critical, 0 major, 0 unresolved; new minor items R2-N1 and R2-N2 closed in the closing revision). A third-round re-audit of the closing revision, human peer review, field data and LLM experiments have not been run."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions P1-P5) proved in Appendix A and re-derived by 13 independent-route verification groups: 1540 checks, 0 failures, worst residual 3.7e-07 (bounded numerical optimisation, bisection roots, SLSQP water-filling, mpmath 60-digit cross-check, both-sides checks of z=1, V_cap, V_E, the single-entry threshold H_p=2 theta and participation threshold H_p=H_col with the three-regime equilibrium, the domain edge s H_p = k_A, V_S, V_ES, V_SB, H/k=1, H/k=1/beta, x_i=mu, theta_req=alpha_F and separation in q around q*, plus the corner theta>k/2, H_p=250 or 300 where the single entrant's care is capped at 1 and J=k/2)",
+     "two CPU environments: 108 conditions x 30 seeds (environment A PCG64, environment B MT19937; the P2 simulation evaluates the equilibrium care), max deviation 0.00054 (P4b) to 5.685 (P4a)",
+     "deterministic merge: --force twice after the final code change, merged JSON byte-identical, SHA-256 855612c32e36a32e9c411102f842c664e7c2878d81562453e6c3303dbac0256e (prefix 855612c3); --check 0 provenance problems; AST-normalized code_sha256 8e6000eb3d5980fee7a7e67fefc7905a7aeadb11083b90cca1b45e92762f05a1",
+     "number audit PASS: 0 mismatches, 241 macros, 10 tables, 4 figures, 23 formula claims, 18-page PDF; static pre-gates G1-G4 0 findings; 48 pytest tests passed (31 original + 15 Round 1 audit regression tests incl. direction/inequality/qualitative phrase pins with negative controls + 2 Round 2 regression tests for the care cap and the Round 2 document sync; the status-block test was rewritten); ZIP byte-identity 0 issues; tectonic build 18 pages zero warnings",
+     "bibliography 43 entries (16 arXiv, 27 DOI) matched live against arXiv/Crossref and all cited",
+     "first-round third-party independent adversarial verification (rule 5, separate agent, isolated copy, 2026-12-23): 6.0/10, conditional hold; 1 fatal (C-1), 6 major (M-1..M-6), 5 minor (m-1..m-5); all gates PASS; tamper detection 17/20; report kept unmodified in independent_verification_report.md; all 12 defects fixed and recorded in audit_response.md",
+     "second-round third-party independent re-audit (rule 5, separate independent agent, isolated copy, 2026-12-23): 9.2/10, publishable; 0 critical, 0 major, 0 unresolved Round 1 defects; all 12 Round 1 defects confirmed resolved; independent re-derivation of all 108 condition theory blocks 100% (1878 fields, 0 mismatches); all gates re-run PASS in the isolated copy; tamper detection 19/21 (20/21 with ZIP gate); new minor items R2-N1 (Proposition 2(c)(ii) printed without the care cap min{1,H_p/(2k)} at the corner theta>k/2, H_p>2k) and R2-N2 (status-block regression test searched the whole manuscript; A15 tamper missed), both closed in this closing revision (audit_response.md section 6; verify_theory 1536 -> 1540 checks, tests 46 -> 48; lessons L-169, L-170)"
+    ],
+    "not_run": [
+     "third-round independent re-audit of this closing revision (rule 5) — not performed",
+     "human peer review, field data, LLM/agent experiments"
+    ],
+    "estimate": []
+   },
+   "open_gaps": [
+    "Endogenous platform care and platform liability share with a strategic platform are not modelled.",
+    "Repeated transactions and reputation dynamics with AI agents (delegation, revocation, dispute history) are open.",
+    "An empirical calibration of q, lambda, f and d from real agent-payment dispute records has not been done.",
+    "A model in which the seller chooses between honest trade and fraud beyond the bond (pooling equilibria) is left for a follow-up."
+   ],
+   "artefacts": [
+    "studies/2026-12-agent-payment-escrow/README.md",
+    "studies/2026-12-agent-payment-escrow/README.ko.md",
+    "studies/2026-12-agent-payment-escrow/manuscript_kr.md",
+    "studies/2026-12-agent-payment-escrow/AUDIT_CHECKLIST.md",
+    "studies/2026-12-agent-payment-escrow/paper/main.tex",
+    "studies/2026-12-agent-payment-escrow/paper/main.pdf",
+    "studies/2026-12-agent-payment-escrow/paper/refs.bib",
+    "studies/2026-12-agent-payment-escrow/src/theory.py",
+    "studies/2026-12-agent-payment-escrow/src/verify_theory.py",
+    "studies/2026-12-agent-payment-escrow/src/check_numbers.py",
+    "studies/2026-12-agent-payment-escrow/results/payment_results.json",
+    "studies/2026-12-agent-payment-escrow/results/theory_verification.json",
+    "studies/2026-12-agent-payment-escrow/results/bib_verification.json",
+    "studies/2026-12-agent-payment-escrow/agent_payment_package.zip",
+    "studies/2026-12-agent-payment-escrow/audit_response.md",
+    "studies/2026-12-agent-payment-escrow/independent_verification_report.md"
+   ],
+   "updated": "2026-12-23"
   }
  ]
 }

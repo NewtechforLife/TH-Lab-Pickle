@@ -1,0 +1,896 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf Who pays when the agent gets it wrong:\\[2pt]
+\large Escrow delays, liability splits and the thresholds for AI agent payment protection}
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI agents now buy, book and pay on a user's behalf, and when the agent gets the wrong
+item, hallucinates a purchase or is tricked by a malicious seller, someone has to
+decide who pays and when the money moves. This study reduces that question to five
+closed-form propositions and two CPU simulation environments. First, an escrow delay
+$\tau$ trades friction $f\tau$ against the expected loss of a bad transaction
+$qV$; the expected cost is strictly convex, the optimal delay is
+$\tau^{\star}=\ln z/\lambda$ with $z=\lambda q(V-d)/f$ (and zero when $z\le 1$), the
+escrow switch value is $V^{*}=\ApVStar$ at the baseline ($V=\ApVone$,
+$q=\ApQone$, $\lambda=\ApLamOne$, $f=\ApFone$, $d=\ApDone$,
+$\tau_{\max}=\ApTmaxOne$), and at the baseline the optimal delay is
+$\tau^{\star}=\ApTauStar$ with cost $\ApCostOpt$ against $\ApCostZero$ for immediate
+payment (saving $\ApSaving$). Second, when an agent provider and a user share the
+liability for the residual loss $H$ with care costs $k_A,k_U$ and a platform share
+$\gamma$, private care has a closed form with a strict team wedge: no liability split
+reaches the first best, the balanced split is the global cost minimiser only while
+$H/k\le 2/3$ (at the symmetric baseline $a^N=\ApAstar$ against $a^{o}=\ApAopt$ and
+$J=\ApJbase$ against $J^{o}=\ApJopt$), and with a set-up cost $\phi=\ApPhi$ the
+participation game has three regimes: the symmetric interior equilibrium holds only
+while $(1-\gamma)H>H_{\rm col}=\ApHcol$, for
+$2\theta<(1-\gamma)H\le H_{\rm col}$ ($\theta=\sqrt{2k\phi}$) a single party
+enters alone, and below $2\theta=\ApTwoTheta$ both take zero care.
+Third, comparing immediate payment, escrow, staged payment with a per-stage cap and a
+seller bond gives a closed-form instrument ladder in the transaction value, with
+switch values $V_{ES}=\ApVES$ and $V_{SB}=\ApVSB$ at the baseline. Fourth, with $N$
+asymmetric agent classes the audit gap is proportional to the risk-to-cost ratio
+$H_i/k_i$ (leader gap $\ApLeadGap$), and a limited dispute-mediation budget is
+allocated by a KKT water-filling rule with water level $\mu=\ApMu$ and prevented
+dispute loss $\ApPrevented$. Fifth, under noisy mediation with malicious sellers and
+friendly fraud, separation requires review intensity
+$q\ge q^{\star}=(\ln[(1-\alpha_F)/(1-\theta_{\rm req})])/\kappa=\ApQstar$ at the
+baseline, with separating cutoff $t^{\star}=\ApTstar$. Every statement is re-derived
+by $\ApVerifGroups$ independent-route verification groups ($\ApVerifChecks$ checks,
+$\ApVerifFail$ failures, largest residual $\ApVerifWorst$) and cross-checked by two
+CPU environments ($\ApNCond$ conditions $\times$ $\ApNSeeds$ seeds). All parameters are
+illustrative; no real payment data, language model or human subject was used.
+A first round of independent adversarial verification by a separate agent scored the
+earlier version $6.0/10$ (conditional hold) and listed twelve defects, all fixed in
+this revision (recorded in the audit response); a second-round independent re-audit
+scored the revised version $9.2/10$ (publishable) and raised two new minor items, both
+closed in this revision. A third-round re-audit of this closing revision, human peer
+review, real payment data and language-model experiments have not been performed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Agentic commerce is moving from demonstration to payment rails: AI agents hold
+credentials, request authorisations, initiate payments and complete purchases on a
+user's behalf, and a fast-growing literature examines the security, identity and
+payment-authorisation questions this raises
+\citep{mao2026sok,uchibeke2026aport,li2026a402,zhang2026agentvalve,gong2026agentfinance,zhang2026sokpay,lei2026strategic,south2025authenticated,south2025identity,chen2026agentmoney,bose2026wallet,hou2025mcp,evtimov2025wasp,zhang2024agentsafetybench,you2026signed,ivanov2024principal}.
+The legal and economic question behind the technical one is old: when something goes
+wrong in a transaction with an intermediary, who bears the loss, and which protection
+instrument is worth its cost? Online marketplaces have answered a version of this
+question with escrow, buyer protection, chargebacks and reputation
+\citep{hu2004hope,pavlou2004building,tadelis2016reputation,pavlou2006nature,li2020buying,nosko2026limits,moorthy1995signaling,mcwilliams2012money,hayashi2016chargebacks,guo2017sell,amasiatu2018first,ulku2018impact}.
+Platform liability, the economics of care, auditing and enforcement, and the law of
+intermediaries supply the theory
+\citep{lefouili2022economics,riordan2016liability,notoladiega2024can,holmstrom1982moral,klein1981role,darby1973free,townsend1979optimal,polinsky2000economic,allingham1972income,chander1998general,kim2024operational,kaplow1996accuracy,boyd2004convex,ferrag2026from,debenedetti2024agentdojo}.
+
+This paper reduces the design problem of AI agent payment protection to five small
+closed-form games. Each answers a question a platform, a regulator or a standard
+setter actually faces: \emph{how long should an escrow delay be, and at what
+transaction value does it start paying off?} (Proposition~\ref{prop:p1}); \emph{how
+should liability for a bad agent transaction be split between the platform, the agent
+provider and the user, and when does care collapse?} (Proposition~\ref{prop:p2});
+\emph{in which order should immediate payment, escrow, staged payment limits and
+seller bonds be used as the transaction value rises?} (Proposition~\ref{prop:p3});
+\emph{how do asymmetric agent classes differ in diligence, and how should a limited
+dispute-mediation budget be divided?} (Proposition~\ref{prop:p4}); and \emph{when
+does a noisy dispute mediator separate malicious sellers from friendly fraud, and how
+much review does that take?} (Proposition~\ref{prop:p5}).
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Escrow delay threshold (Proposition~\ref{prop:p1}).} A strictly convex
+delay problem gives $\tau^{\star}=\ln z/\lambda$, the escrow switch value
+$V^{*}=d+f/(\lambda q)$ and the cost saving $(f/\lambda)(z-1-\ln z)$.
+\item \textbf{Liability split and participation (Proposition~\ref{prop:p2}).} Closed-form
+provider and user care under a split, the team wedge that makes the first best
+unattainable, the split threshold $H/k=2/3$, and the participation thresholds
+$2\theta$ and $H_{\rm col}$ separating zero care, single-party entry and the
+symmetric interior equilibrium.
+\item \textbf{Instrument ladder (Proposition~\ref{prop:p3}).} Costs of immediate
+payment, capped escrow, staged payment with a per-stage limit and a seller bond, and
+closed-form switch values $V_{ES}$ and $V_{SB}$.
+\item \textbf{Asymmetry and water-filling (Proposition~\ref{prop:p4}).} The audit gap
+is proportional to $H_i/k_i$ (with the capped regimes stated), and a mediation budget
+is allocated by a KKT water-filling rule.
+\item \textbf{Noisy mediation (Proposition~\ref{prop:p5}).} A linear ROC from an
+evidence-gap signal gives the separating threshold $q^{\star}$, the cutoff
+$t^{\star}$ and the zero-review boundary.
+\end{itemize}
+
+\paragraph{Real-world value and impact.}
+The thresholds are written so that a payment platform, an agent provider or a
+regulator can plug in its own numbers: a platform can compute whether an escrow
+delay is worth its friction at its own transaction values; a legislator can see at
+which harm levels symmetric care by providers and users breaks down into single-party
+entry or zero care; a platform can read off the
+order in which payment limits and seller bonds become the cheaper instrument; a
+dispute-resolution team can see how a fixed mediation budget should be split across
+agent classes; and a mediator can see how much review intensity is needed before a
+noisy process can both deter malicious sellers and resist friendly fraud.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{Trust, escrow and reputation in online marketplaces.}
+Institution-based trust, escrow services and feedback systems are the classical
+answers to transaction risk in online markets
+\citep{pavlou2004building,hu2004hope,tadelis2016reputation,pavlou2006nature,li2020buying,nosko2026limits}.
+Empirical work shows that reputation has limits and that feedback text matters
+\citep{nosko2026limits,pavlou2006nature}; money-back guarantees and refund rules
+signal quality and can be exploited
+\citep{moorthy1995signaling,mcwilliams2012money,ulku2018impact}. Chargebacks and
+first-party fraud are the payment-card counterparts of the bad transaction
+\citep{hayashi2016chargebacks,guo2017sell,amasiatu2018first}. This paper takes the
+protection instruments as given and asks for their cost thresholds in transaction
+value.
+
+\paragraph{Liability, care and enforcement.}
+The liability-split problem is the team moral-hazard problem \citep{holmstrom1982moral}
+with a platform share: private care is proportional to a party's exposure, so the
+sum of the internalisation coefficients falls short of what efficiency requires.
+Platform and intermediary liability have been analysed from the economics and law
+perspectives \citep{lefouili2022economics,riordan2016liability,notoladiega2024can}.
+Public enforcement with limited resources, costly verification and enforcement
+budgets appear in \citet{townsend1979optimal}, \citet{polinsky2000economic},
+\citet{allingham1972income}, \citet{chander1998general} and \citet{kim2024operational};
+accuracy of adjudication is studied by \citet{kaplow1996accuracy}. Quality inference
+and fraud in markets go back to \citet{darby1973free} and \citet{klein1981role}. The
+water-filling allocation rests on standard convex-optimisation duality
+\citet{boyd2004convex}.
+
+\paragraph{AI agents, payments and security.}
+Recent work maps the security landscape of autonomous LLM agents in agentic commerce,
+agent payment authorisation, blockchain payment rails, agent identity and delegation,
+and benchmarks of whether agents can be trusted to spend money
+\citep{mao2026sok,uchibeke2026aport,li2026a402,zhang2026agentvalve,gong2026agentfinance,zhang2026sokpay,lei2026strategic,south2025authenticated,south2025identity,chen2026agentmoney,bose2026wallet,hou2025mcp,evtimov2025wasp,zhang2024agentsafetybench,you2026signed,ivanov2024principal}.
+Threat studies document prompt injection and protocol exploits in tool-using agents
+\citep{ferrag2026from,debenedetti2024agentdojo,evtimov2025wasp,hou2025mcp}. Those
+works describe the attack surface; this paper studies the economic design of the
+protection layer that sits on top of it.
+
+\section{Model and propositions}\label{sec:model}
+
+All models share one story: a transaction of value $V$ has a bad-outcome
+probability (fraud, wrong item, unauthorised purchase). The protection instruments
+are delay (escrow), liability rules, staged limits, bonds, mediation budgets and
+noisy dispute review. Table~\ref{tab:params} lists the baseline parameters; they are
+illustrative settings, not estimates of any real system. Throughout, $o$ marks a
+social optimum and $N$ a private equilibrium.
+
+\input{tables/tab_params}
+
+\subsection{Escrow delay and the optimal delay threshold}\label{sec:p1}
+
+A transaction has value $V>0$ and is bad with probability $q\in(0,1)$. An escrow
+delay $\tau\ge 0$ holds the payment back: a bad transaction is caught before release
+with probability $1-e^{-\lambda\tau}$ (hazard $\lambda>0$), in which case the buyer
+recovers the money and pays a dispute cost $d$ with $0\le d<V$; otherwise the loss
+$V$ is realised. Every transaction pays a delay friction $f\tau$. The expected cost
+of a delay $\tau$ is
+\begin{equation}\label{eq:escrowcost}
+C(\tau)=f\tau+q\big[d+(V-d)e^{-\lambda\tau}\big].
+\end{equation}
+Write $z=\lambda q(V-d)/f$.
+
+\begin{proposition}\label{prop:p1}
+\emph{(a)} $C$ is strictly convex with $C'(\tau)=f-\lambda q(V-d)e^{-\lambda\tau}$;
+its minimiser is
+\begin{equation}\label{eq:taustar}
+\tau^{\star}=\frac{1}{\lambda}\ln z,\qquad z=\frac{\lambda q(V-d)}{f}
+\end{equation}
+when $z>1$, and $\tau^{\star}=0$ (immediate payment) when $z\le 1$. With a statutory
+delay cap $\tau_{\max}\ge 0$ the optimal delay is $\tau_o=\min\{\tau^{\star},\tau_{\max}\}$;
+the cap binds if and only if $V\ge V_{\rm cap}$, and escrow is worth a positive delay
+if and only if $V>V^{*}$, where
+\begin{equation}\label{eq:p1caps}
+V_{\rm cap}=d+\frac{f e^{\lambda\tau_{\max}}}{\lambda q},\qquad V_E=d+\frac{f\tau_{\max}}{q\big(1-e^{-\lambda\tau_{\max}}\big)},
+\end{equation}
+and $V^{*}=d+\frac{f}{\lambda q}$ is the cap-free switch value; $V_E$ is the value at
+which a fixed delay $\tau_{\max}$ breaks even against immediate payment.
+\emph{(b)} For $z>1$ and an uncapped delay,
+\begin{equation}\label{eq:p1coststar}
+C(\tau^{\star})=qd+\frac{f}{\lambda}\big(1+\ln z\big),
+\end{equation}
+and the saving against immediate payment $C(0)=qV$ is
+\begin{equation}\label{eq:p1saving}
+C(0)-C(\tau^{\star})=\frac{f}{\lambda}\big(z-1-\ln z\big)>0.
+\end{equation}
+\emph{(c)} $\tau^{\star}$ increases in $V$ and $q$ and decreases in $d$ and $f$; its
+derivative in $\lambda$ has the sign of $1-\ln z$ (negative when $z>e$, positive when
+$1<z<e$). \emph{(d)} Without a cap, escrow lowers the expected cost below immediate
+payment for every $V>V^{*}$.
+\end{proposition}
+
+At the baseline ($V=\ApVone$, $q=\ApQone$, $\lambda=\ApLamOne$, $f=\ApFone$,
+$d=\ApDone$, $\tau_{\max}=\ApTmaxOne$) we have $z=\ApZed$, $\tau^{\star}=\ApTauStar$,
+$\tau_o=\ApTauOpt$, $C(\tau_o)=\ApCostOpt$ against $C(0)=\ApCostZero$, a saving of
+$\ApSaving$, a caught probability of $\ApCaughtBase$, $V^{*}=\ApVStar$,
+$V_{\rm cap}=\ApVCap$ and $V_E=\ApVBreak$. At $V=50$ the delay is zero ($\tau^{*}=\ApTauVfifty$)
+and the cost equals immediate payment, $\ApCostVfifty$ (saving $\ApSavingVfifty$); at
+$V=200$ the delay is $\ApTauVtwohundred$ with saving $\ApSavingVtwohundred$. The delay
+rises with the bad rate and falls with the friction and the dispute cost: at $q=0.02$
+it is $\ApTauQtwo$, at $q=0.10$ it is $\ApTauQten$; at $f=1$ it is $\ApTauFlower$ and at
+$f=4$ it is $\ApTauFhigher$.
+The hazard rate has a non-monotone effect: at $\lambda=0.2$ (where $z$ is small) the delay
+is $\ApTauLamLow$ and rises with $\lambda$, whereas at $\lambda=1.2$ the delay is
+$\ApTauLamHigh$ and falls with $\lambda$. A cap of $1.5$ binds and gives
+$\tau_o=\ApTauCapFifteen$, cost $\ApCostCapFifteen$ and saving $\ApSavingCapFifteen$;
+a cap of $2.5$ gives $\tau_o=\ApTauCapTwentyfive$. The mixed conditions give delays
+$\ApTauMixA$, $\ApTauMixB$ and $\ApTauMixC$ (the last one is zero).
+
+\subsection{Liability split and the participation thresholds}\label{sec:p2}
+
+A bad transaction causes expected loss $H=q_0D$ if no party acts. The agent provider
+chooses verification care $a\in[0,1]$ at cost $\frac{k_A}{2}a^2$ and the user chooses
+confirmation care $u\in[0,1]$ at cost $\frac{k_U}{2}u^2$. The residual loss
+probability is $q_0(1-a)(1-u)$. The platform carries a share $\gamma$ of the loss and
+the rest is split between provider (share $s$) and user (share $1-s$); the private
+exposure is $(1-\gamma)H$. Write
+\begin{equation}\label{eq:p2hp}
+H_p=(1-\gamma)H.
+\end{equation}
+
+\begin{proposition}\label{prop:p2}
+\emph{(a)} The private first-order conditions $k_Aa=sH_p(1-u)$ and
+$k_Uu=(1-s)H_p(1-a)$ give
+\begin{equation}\label{eq:p2care}
+a^N(s)=\frac{sH_p\big[k_U-(1-s)H_p\big]}{k_Ak_U-s(1-s)H_p^2},\qquad u^N(s)=\frac{(1-s)H_p\big[k_A-sH_p\big]}{k_Ak_U-s(1-s)H_p^2},
+\end{equation}
+which lie in $(0,1)$ when $sH_p<k_A$ and $(1-s)H_p<k_U$. The first best solves
+$k_Aa=H(1-u)$ and $k_Uu=H(1-a)$:
+\begin{equation}\label{eq:p2opt}
+a^{o}=\frac{H(k_U-H)}{k_Ak_U-H^2},\qquad u^{o}=\frac{H(k_A-H)}{k_Ak_U-H^2},
+\end{equation}
+in $(0,1)$ when $H<\min\{k_A,k_U\}$.
+\emph{(b)} No split implements the first best: the two internalisation coefficients
+sum to $(1-\gamma)s+(1-\gamma)(1-s)=1-\gamma$, while efficiency requires each to equal
+one. The social cost
+\begin{equation}\label{eq:p2cost}
+J(s)=\frac{k_A}{2}a^2+\frac{k_U}{2}u^2+H(1-a)(1-u)
+\end{equation}
+therefore satisfies $J(s)>J^{o}$ for every $s\in[0,1]$ when $0<H<\min\{k_A,k_U\}$.
+With $k_A=k_U=k$ and $\gamma=0$, $s=\frac{1}{2}$ is the global minimiser of $J(s)$ if
+and only if $H/k\le\frac{2}{3}$ (the second derivative of $J$ at $s=\frac{1}{2}$ is
+$32H^2k^3(2k-3H)/[(2k-H)^2(2k+H)^3]$); for larger $H/k$ the minimising split is
+asymmetric, and $J(\frac{1}{2})$ exceeds the corner cost $J(0)$ once
+$H/k>\sqrt{3}-1$.
+\emph{(c)} If party $i$ pays a set-up cost $\phi_i$ to take positive care, it stays
+active only if its gain exceeds it, i.e.\ $\sigma_iH(1-v)>\theta_i$ where $\sigma_i$
+is its effective share, $v$ the other party's care and $\theta_i=\sqrt{2k_i\phi_i}$.
+With $k_A=k_U=k$, $\phi_A=\phi_U=\phi$, $s=\frac{1}{2}$ and a platform share $\gamma$,
+write $H_p=(1-\gamma)H$, $\sigma=\frac{1}{2}(1-\gamma)$ and $\theta=\sqrt{2k\phi}<k$.
+The symmetric interior care $a^N=u^N=H_p/(2k+H_p)$ satisfies the participation
+constraint of both parties if and only if
+\begin{equation}\label{eq:hcol}
+H_p>H_{\rm col}=\frac{2k\theta}{k-\theta},\qquad \theta=\sqrt{2k\phi}<k,
+\end{equation}
+where $2\theta<H_{\rm col}$. A party facing $v=0$ enters if and only if
+$\sigma H>\theta$, i.e.\ $H_p>2\theta$. The equilibrium therefore has three regimes:
+\emph{(i)} if $H_p\le 2\theta$, neither party gains strictly from entering alone and
+both take zero care ($a=u=0$, loss probability $q_0$, $J=H$);
+\emph{(ii)} if $2\theta<H_p\le H_{\rm col}$, the symmetric interior solution violates
+participation ($ka^N\le\theta$) and the equilibrium is asymmetric: one party alone
+takes care $a=\min\{1,H_p/(2k)\}$ and the other none, with
+$J=\frac{k}{2}a^2+H(1-a)$ (that is $a=H_p/(2k)$, $J=H_p^2/(8k)+H(1-H_p/(2k))$ for
+$H_p\le 2k$, and $a=1$, $J=k/2$ for $2k<H_p\le H_{\rm col}$);
+\emph{(iii)} if $H_p>H_{\rm col}$, the symmetric interior equilibrium
+$a^N=u^N=H_p/(2k+H_p)$ is a Nash equilibrium. Above $H_{\rm col}$ a single-entrant
+equilibrium can coexist---up to $H_p=k-\sqrt{k^2-4k\theta}$ when $\theta<k/4$ (and for
+every $H_p>2\theta$ when $\theta\ge k/4$), and again above
+$H_p=k+\sqrt{k^2-4k\theta}$---without moving the two thresholds.
+\end{proposition}
+
+At the symmetric baseline ($H=\ApHtwo$, $k_A=\ApKA$, $k_U=\ApKU$, $s=\ApSh$,
+$\gamma=\ApGam$, $\phi=\ApPhi$) we have $H_p=\ApHpBase$, $a^N=\ApAstar$ and
+$u^N=\ApUstar$ against $a^{o}=\ApAopt$ and $u^{o}=\ApUopt$, $J=\ApJbase$ against
+$J^{o}=\ApJopt$ (wedge $\ApJgap$),
+$\theta=\ApTheta$, $2\theta=\ApTwoTheta$ and $H_{\rm col}=\ApHcol$; since
+$H_p>H_{\rm col}$ both parties are active. With $\gamma=0.2$ the private exposure
+falls to $H_p=\ApHpGam$, which lies in $2\theta=\ApTwoTheta<H_p\le H_{\rm col}$, the
+single-entry regime: the symmetric interior formula gives $a^N=\ApAGam$ and
+$J=\ApJGam$ but violates participation ($ka^N=\ApGamKa<\theta=\ApTheta$; the
+lone-entrant gain $(\sigma H)^2/(2k)=\ApGamGain$ exceeds $\phi$ while the rival's
+potential gain $\ApGamOtherGain$ stays below it), so the equilibrium is asymmetric,
+one party alone takes care $\ApAGamEq$ and the other zero, with social cost
+$J=\ApJGamEq$ instead of $\ApJbase$; with $\gamma=0.1$ we have $H_p>H_{\rm col}$ and
+symmetric care $\ApAGamLow$. Unbalanced splits push the low-share party below its
+participation threshold: at $s=0.3$ the interior formula gives $a=\ApALowShare$,
+$u=\ApUHighShare$, but the provider's share $\sigma_AH$ is below $\theta$, so the
+provider stays out and the user alone takes care $\ApEqSthreeU$; at $s=0.7$ the
+interior formula gives $a=\ApAHighShare$, $u=\ApULowShare$, and the mirror-image
+equilibrium has $a=\ApEqSsevenA$, $u=0$. With asymmetric costs ($k_A=80$,
+$k_U=140$) the interior formula gives $a=\ApAAsymA$, $u=\ApUAsymA$, but only the
+provider enters, with care $\ApEqAsymA$ and $u=0$. Care turns on as the loss rises: at
+$H=40=2\theta$ the interior formula gives $\ApAHforty$ but no party gains strictly
+from entering alone, so both take zero care and $J=\ApEqHfortyJ$; at $H=50=H_{\rm col}$ the symmetric interior
+care $\ApAHfifty$ meets the participation constraint exactly (weakly active; the
+single entrant $\ApEqHfiftyAlone$ is also an equilibrium); at $H=55$ it is
+$\ApAHfiftyfive$, at $H=70$ it is $\ApAHseventy$ and at $H=90$ it is
+$\ApAHninety$ (all both-active). The split threshold is $\ApSplitThreshold$ and the
+corner crossover is $\ApSplitCross$.
+
+\subsection{Seller bond, escrow and the staged payment-limit ladder}\label{sec:p3}
+
+The platform protects a transaction of value $V$ (bad probability $q$) with one of
+four instruments:
+\begin{equation}\label{eq:p3costs}
+C_0(V)=qV,\quad C_E(V)=\min_{0\le\tau\le\tau_{\max}}C(\tau),\quad C_S(V)=qL+\frac{aV}{L},\quad C_B(V)=\frac{r}{\theta}V+A_B,
+\end{equation}
+namely immediate payment (0), escrow with a delay cap (E, the problem of
+Proposition~\ref{prop:p1}), staged payment (S) with a per-stage cap $L\le L_{\max}$
+and per-stage administration cost $a$, where the fraud loss on a bad transaction is
+bounded by one stage $L$ and the number of stages is $V/L$, and a seller bond (B)
+with $B=V/\theta$ (forfeited on detection with probability $\theta$ and capital cost
+$r$ per unit, plus administration $A_B$).
+
+\begin{proposition}\label{prop:p3}
+\emph{(a)} The optimal per-stage limit is $L^{\star}=\min\{L_{\max},\sqrt{aV/q}\}$, so
+\begin{equation}\label{eq:p3staged}
+C_S(V)=2\sqrt{aqV}\ \ (V\le V_S),\qquad C_S(V)=qL_{\max}+\frac{a}{L_{\max}}V\ \ (V>V_S),\qquad V_S=\frac{qL_{\max}^2}{a}.
+\end{equation}
+\emph{(b)} Where the escrow cap binds ($V\ge V_{\rm cap}$ with $V_{\rm cap}$ from
+Proposition~\ref{prop:p1}) the escrow cost is linear, $C_E(V)=c_0+m_EV$, with
+\begin{equation}\label{eq:c0me}
+m_E=qe^{-\lambda\tau_{\max}},\qquad c_0=f\tau_{\max}+qd\big(1-e^{-\lambda\tau_{\max}}\big).
+\end{equation}
+\emph{(c)} Under the ordering conditions listed below, the cost-minimising instrument
+follows a ladder in $V$: immediate payment for $V<V^{*}$ (with $V^{*}$ from
+Proposition~\ref{prop:p1}), escrow for $V^{*}<V<V_{ES}$, staged payment for
+$V_{ES}<V<V_{SB}$ and the seller bond for $V>V_{SB}$, where
+\begin{equation}\label{eq:ves}
+V_{ES}=\Big(\frac{\sqrt{aq}+\sqrt{aq-m_Ec_0}}{m_E}\Big)^2
+\end{equation}
+is the larger root of $C_E(V)=2\sqrt{aqV}$ on the capped-escrow and interior-staged
+branches (needs $aq>m_Ec_0$ and $V_{\rm cap}\le V_{ES}\le V_S$), and
+\begin{equation}\label{eq:vsb}
+V_{SB}=\frac{A_B-qL_{\max}}{a/L_{\max}-r/\theta}
+\end{equation}
+is the bond crossing (needs $a/L_{\max}>r/\theta$, $A_B>qL_{\max}$ and $V_{SB}\ge V_S$).
+\emph{(d)} Escrow precedes staged payment when $a>qV^{*}/4$; staged payment has the
+smaller asymptotic slope when $a/L_{\max}<m_E$; the bond has the smallest slope when
+$r/\theta<a/L_{\max}$.
+\end{proposition}
+
+At the baseline ($q=\ApQthree$, $\lambda=\ApLamThree$, $f=\ApFthree$,
+$d=\ApDthree$, $\tau_{\max}=\ApTmaxThree$, $a=\ApAthree$, $L_{\max}=\ApLmax$,
+$r=\ApRthree$, $\theta=\ApThetaThree$, $A_B=\ApABthree$) the thresholds are
+$V^{*}=\ApVth$, $V_{\rm cap}=\ApVCapE$, $V_{ES}=\ApVES$, $V_S=\ApVS$ and
+$V_{SB}=\ApVSB$, with $m_E=\ApME$, $c_0=\ApCzero$ and slopes
+$a/L_{\max}=\ApSlopeStage$, $m_E=\ApME$, $r/\theta=\ApSlopeBond$. At the baseline
+value $V=\ApVthree$ the escrow delay is the cap $\tau_o=\ApTauOptBase$, the per-stage
+limit is $L^{\star}=\ApLstarBase$ and the four costs are
+$C_0=\ApCZeroBase$, $C_E=\ApCEBase$, $C_S=\ApCSBase$ and $C_B=\ApCBBase$, so escrow is
+chosen (a bond of $\ApStakeBase$ is required to make the deterrence condition
+$\theta B=V$ bind). At $V=300$ the capped escrow already beats staged payment
+($C_E=\ApCEVtwohundred$, $C_S=\ApCSVtwohundred$); at $V=2000$ the costs reverse
+($C_S=\ApCSVtwo$); at $V=3500$ the bond costs $\ApCBVthreefive$ against escrow
+$\ApCEVthreefive$. A cheap bond with $A_B=15$ moves its crossing to
+$V_{SB}=\ApVSBcheap$, below $V_{ES}$, so the staged rung disappears.
+
+\subsection{Asymmetric agent classes and the KKT water-filling of mediation}\label{sec:p4}
+
+\emph{(a) Care.} There are $N$ agent classes. Class $i$ has transaction volume $n_i$,
+bad-transaction probability $q_i$ and common harm $D$ per bad transaction, so its
+exposure is $H_i=Dn_iq_i$; care costs $\frac{k_i}{2}a_i^2$ and the private liability
+share is $\beta$.
+
+\begin{proposition}\label{prop:p4}
+\emph{(a)} Choices decouple:
+\begin{equation}\label{eq:p4asym}
+a_i^N=\min\{1,\beta H_i/k_i\},\qquad a_i^{o}=\min\{1,H_i/k_i\},\qquad a_i^{o}-a_i^N=\min\{1,H_i/k_i\}-\min\{1,\beta H_i/k_i\}.
+\end{equation}
+In the interior regime $H_i/k_i\le 1$ the gap is $(1-\beta)H_i/k_i$; for
+$1<H_i/k_i\le 1/\beta$ the social audit is capped at one and the gap is
+$1-\beta H_i/k_i$; for $H_i/k_i\ge 1/\beta$ both are capped and the gap is zero. The
+audit leader is the class with the largest ratio $H_i/k_i$, not necessarily the
+largest volume; in the interior the audit ratio is $(H_i/k_i)/(H_j/k_j)$.
+\emph{(b)} A mediator with budget $B$ chooses efforts $e_i\ge 0$ across the same
+classes to minimise residual dispute loss $\sum_i H_ie^{-\gamma e_i}$. With
+$x_i=\gamma H_i$ and the active set $\mathcal A=\{i:x_i>\mu\}$, the KKT solution is
+\begin{equation}\label{eq:p4kkt}
+e_i^{\star}=\max\Big\{0,\frac{1}{\gamma}\ln\frac{x_i}{\mu}\Big\},\qquad x_i=\gamma H_i,
+\end{equation}
+with the water level $\mu$ solving $\sum_ie_i^{\star}=B$ in closed form,
+\begin{equation}\label{eq:mu}
+\mu=\Big(\prod_{i\in\mathcal A}x_i\Big)^{1/|\mathcal A|}e^{-\gamma B/|\mathcal A|},
+\end{equation}
+and total prevented dispute loss
+\begin{equation}\label{eq:prev}
+\text{prevented}=\sum_{i\in\mathcal A}\Big(H_i-\frac{\mu}{\gamma}\Big).
+\end{equation}
+\end{proposition}
+
+At the baseline ($D=\ApDfour$, $n=(\ApVolOne,\ApVolTwo,\ApVolThree,\ApVolFour,\ApVolFive)$,
+$q_0=(\ApRiskOne,\ApRiskTwo,\ApRiskThree,\ApRiskFour,\ApRiskFive)$,
+$k=(\ApCostOne,\ApCostTwo,\ApCostThree,\ApCostFour,\ApCostFive)$,
+$\beta=\ApBetaFour$) exposures are $H=(\ApHarmOne,\ApHarmTwo,\ApHarmThree,\ApHarmFour,\ApHarmFive)$.
+The leader is class $\ApLeadIdx$ with ratio $\ApLeadRatio$, private care
+$\ApLeadA$, social care $\ApLeadAO$ and gap $\ApLeadGap$; the last class has
+$\ApLastA$, $\ApLastAO$ and gap $\ApLastGap$, the leader-to-last audit ratio is
+$\ApRatioLeadLast$, the sum of gaps is $\ApTotalGap$, and total expected harm is
+$\ApHarmN$ under private choices against $\ApHarmOpt$ at the optimum. At $D=200$ the
+leader enters the capped-social regime ($H/k=\ApLeadRatioSat$) and its gap rises from
+$\ApLeadGap$ to $\ApLeadGapSat$, more slowly than the uncapped extrapolation
+$(1-\beta)H/k$ because the social audit is capped at one. For the mediation budget ($\gamma=\ApGamFour$, $B=\ApBudFour$) the
+indices are $x=(\ApXOne,\ApXTwo,\ApXThree,\ApXFour,\ApXFive)$, the water level is
+$\mu=\ApMu$ (closed form $\ApMuClosed$), $\ApNActive$ classes are active, efforts are
+$e=(\ApEOne,\ApETwo,\ApEThree,\ApEFour,0)$, prevented loss is $\ApPrevented$ out of
+exposure $\ApTotalExposure$ (share $\ApPrevShare$) and residual loss is
+$\ApResidual$. Smaller budgets change the active set: at $B=5$ the level is
+$\ApMuBfive$ with $\ApNActBfive$ active classes; at $B=30$ it is $\ApMuBthirty$
+with $\ApNActBthirty$; at $B=120$ it is $\ApMuBOnehundredtwenty$ with all
+$\ApNActBOnehundredtwenty$ classes active and prevented loss $\ApPrevBOnehundredtwenty$.
+
+\subsection{Noisy mediation with malicious sellers and friendly fraud}\label{sec:p5}
+
+A seller is honest (cost $c$) or malicious (cost $c_w<c$: takes the payment and
+delivers nothing, saving $\Delta c=c-c_w$). A cheated buyer files a legitimate claim;
+with rate $\zeta$ an opportunistic buyer of an honest seller files a false claim
+(friendly fraud) at cost $c_F$. The mediator reviews at intensity $q$, producing
+evidence separation $\delta(q)=1-e^{-\kappa q}$: evidence is uniform on $[0,1]$ under
+a legitimate claim and on $[0,1-\delta]$ under a false claim, and a claim is approved
+when the evidence exceeds a cutoff $t$. The ROC line is
+\begin{equation}\label{eq:p5roc}
+\theta=\delta+(1-\delta)\alpha,\qquad \delta(q)=1-e^{-\kappa q},
+\end{equation}
+where $\theta=1-t$ is the true-approval probability of a legitimate claim and
+$\alpha=1-t/(1-\delta)$ (zero when $t\ge 1-\delta$) the false-approval probability of a
+friendly-fraud claim. A malicious seller is deterred iff
+$\theta(V+S)\ge\Delta c+\zeta\alpha V$, where $S$ is the penalty; friendly fraud is
+deterred iff $\alpha\le\alpha_F:=c_F/V$. Define
+\begin{equation}\label{eq:p5req}
+\theta_{\rm req}=\frac{\Delta c+\zeta c_F}{V+S},\qquad \alpha_F=\frac{c_F}{V}.
+\end{equation}
+
+\begin{proposition}\label{prop:p5}
+A separating equilibrium (all sellers honest, no friendly fraud) exists if and only if
+$q\ge q^{\star}$, where
+\begin{equation}\label{eq:p5qstar}
+q^{\star}=\frac{1}{\kappa}\ln\frac{1-\alpha_F}{1-\theta_{\rm req}},\qquad \delta^{\star}=\frac{\theta_{\rm req}-\alpha_F}{1-\alpha_F},
+\end{equation}
+when $\theta_{\rm req}>\alpha_F$ (and $q^{\star}=0$ when $\theta_{\rm req}\le\alpha_F$;
+no review can separate when $\theta_{\rm req}\ge 1$). At $q=q^{\star}$ the separating
+cutoff is
+\begin{equation}\label{eq:p5cut}
+t^{\star}=(1-\delta^{\star})(1-\alpha_F),
+\end{equation}
+which sets $\alpha(t^{\star})=\alpha_F$ and $\theta(t^{\star})=\theta_{\rm req}$
+exactly: any lower cutoff breaks friendly-fraud deterrence, and any higher cutoff
+breaks seller deterrence. At the baseline, $q^{\star}$ increases in $\Delta c$, $\zeta$
+and $1/\kappa$, and decreases in $S$, $c_F$ and $V$.
+\end{proposition}
+
+At the baseline ($V=\ApVfive$, $S=\ApPenFive$, $c=\ApCfive$, $c_w=\ApCwFive$,
+$c_F=\ApCFfive$, $\zeta=\ApZeta$, $\kappa=\ApKappa$) we have $\Delta c=\ApDc$,
+$\alpha_F=\ApAlphaF$, $\theta_{\rm req}=\ApThetaReq$, $\delta^{\star}=\ApDeltaStar$,
+$q^{\star}=\ApQstar$, $t^{\star}=\ApTstar$, $\theta(t^{\star})=\ApThetaAt$ and
+$\alpha(t^{\star})=\ApAlphaAt$. Holding the other parameters fixed, $q^{\star}$ is
+$\ApQstarVfifty$ at $V=50$ and $\ApQstarVtwohundred$ at $V=200$; $\ApQstarSeighty$ at
+$S=80$ and $\ApQstarStwenty$ at $S=20$; $\ApQstarCthirtyfive$ at $c=35$ and
+$\ApQstarCtwentyfive$ at $c=25$; $\ApQstarCFtwelve$ at $c_F=12$ and $\ApQstarCFfour$
+at $c_F=4$; $\ApQstarZetafive$ at $\zeta=0.5$ and $\ApQstarZetaone$ at $\zeta=0.1$;
+$\ApQstarKaphalf$ at $\kappa=0.5$ and $\ApQstarKaptwo$ at $\kappa=2$. At $V=16$ the
+threshold is zero ($q^{\star}=\ApQstarVsixteen$, $\delta^{\star}=\ApDeltaStarVsixteen$)
+and the cutoff is simply $t^{\star}=\ApTstarVsixteen$; the zero-review boundary in
+value is $V_b=\ApVboundary$.
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+Two independent environments check the closed forms against simulation. The first is
+the continuous-draw simulator \texttt{env\_continuous.py} (numpy PCG64), which draws
+continuous and Bernoulli events for the escrow delay (P1), the asymmetric classes (P4a)
+and the mediation water-filling (P4b). The second is the discrete-event simulator
+\texttt{env\_market.py} (numpy MT19937), which resolves the events of the liability
+split (P2), the four instruments (P3) and the noisy mediation (P5). The two environments
+use different generators and different code paths, so their agreement with the closed
+forms checks the implementation, not the assumptions. Every
+condition has one explicit seed (stride $\ApNSeeds$-disjoint windows: seed
+$\text{base}+1000\times\text{index}$, $\ApNSeeds=\ApNSeeds$ replicates of
+$\text{seed}+s$), one resumable part file and an AST-normalised code hash; the
+per-draw sample sizes are $\ApMescrow$ (escrow), $\ApMfirm$ (classes), $\ApMmediate$
+(mediation), $\ApMtx$ (transactions) and $\ApMclaim$ (claims), and each condition
+reports a bootstrap interval over $\ApBboot$ resamples. Table~\ref{tab:simsummary}
+summarises the conditions and the largest absolute deviation between simulated mean
+and closed form: $\ApPoneDev$ (P1), $\ApPtwoDev$ (P2), $\ApPthreeDev$ (P3, where large
+transaction values amplify the Bernoulli noise of the loss draw), $\ApPfourADev$
+(P4a), $\ApPfourBDev$ (P4b) and $\ApPfiveDev$ (P5). The full condition counts are $\ApNcondPone$ (P1), $\ApNcondPtwo$ (P2),
+$\ApNcondPthree$ (P3), $\ApNcondPfourA$ (P4a), $\ApNcondPfourB$ (P4b) and
+$\ApNcondPfive$ (P5), $\ApNCond$ in total. The merged results JSON is byte-identical on
+two forced re-runs; its SHA-256 digest is {\small\texttt{\ApResShaFull}} (first eight hex
+digits \texttt{\ApResSha}), a $\ApShabits$-bit hash.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:keythresholds} collects the baseline thresholds; the condition-level
+results follow in Tables~\ref{tab:p1escrow}--\ref{tab:p5mediation} and
+Figures~\ref{fig:escrow}--\ref{fig:kktmediation}.
+
+\input{tables/tab_key_thresholds}
+
+\paragraph{Escrow delay (P1).}
+Table~\ref{tab:p1escrow} reports every escrow condition. The optimal delay rises with
+the transaction value and the bad rate and falls with friction and the dispute cost;
+the cap binds in the capped conditions and the saving stays positive whenever the
+delay is positive. Figure~\ref{fig:escrow}(a) plots $C(\tau)$ for three values and
+marks $\tau^{\star}$; panel (b) shows the simulated mean cost against the closed form
+for all $\ApNcondPone$ conditions.
+
+\input{tables/tab_p1_escrow}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_escrow.png}
+\caption{Escrow delay (P1). (a) Expected cost $C(\tau)$ for $V\in\{100,400,800\}$;
+circles mark $\tau^{\star}$. (b) Simulated mean cost at $\tau_o$ against the closed
+form for all P1 conditions.}
+\label{fig:escrow}
+\end{figure}
+
+\paragraph{Liability split (P2).}
+Table~\ref{tab:p2split} gives the equilibrium care, social cost and participation
+regime for all conditions: both parties are active where the symmetric interior
+solution satisfies both participation constraints, one party alone enters in the
+single-entry regime, and both take zero care where neither gains from entering.
+Figure~\ref{fig:split}(a) plots the interior-formula $J(s)$ for several $H$: at $H/k$
+below $\ApSplitThreshold$ the balanced split is the minimum, while above it the
+minimiser is asymmetric and the curve flattens toward the corner; at $H/k=0.9$ the
+profile is a single hump at the centre. Where the interior solution violates a
+participation constraint (for example $H=40$) the plotted curve is the interior
+formula, not an equilibrium. Panel (b) compares simulated and closed-form social
+costs at the equilibrium care.
+
+\input{tables/tab_p2_split}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_split.png}
+\caption{Liability split (P2). (a) Interior-formula social cost $J(s)$ (the private
+first-order conditions of Proposition~\ref{prop:p2}(a), without participation) against
+the provider share $s$ for $H\in\{40,60,70,90\}$ with $k_A=k_U=100$ and $\gamma=0$;
+the dotted line is $s=\frac{1}{2}$. Where the interior solution violates a
+participation constraint (e.g.\ $H=40$) the curve is not an equilibrium, and
+Table~\ref{tab:p2split} reports the equilibrium instead. (b) Simulated mean social
+cost at the equilibrium care against the closed form $J^{\rm eq}$ for all P2
+conditions.}
+\label{fig:split}
+\end{figure}
+
+\paragraph{Instrument ladder (P3).}
+Table~\ref{tab:p3ladder} reports the four instrument costs and the chosen instrument
+for every condition. Figure~\ref{fig:ladder}(a) plots the four cost curves against
+$V$ on a log scale for the baseline and marks $V^{*}$, $V_{ES}$ and $V_{SB}$: the
+lower envelope moves from immediate payment through escrow and staged payment to the
+bond. Panel (b) compares simulated and closed-form costs for all four instruments
+across all $\ApNcondPthree$ conditions.
+
+\input{tables/tab_p3_ladder}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_ladder.png}
+\caption{Instrument ladder (P3). (a) Expected cost of immediate payment, escrow,
+staged payment and the seller bond against the transaction value $V$ (log scale),
+with the switch values $V^{*}$, $V_{ES}$ and $V_{SB}$. (b) Simulated mean cost
+against the closed form for the four instruments over all P3 conditions.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Asymmetric classes and mediation budget (P4).}
+Table~\ref{tab:p4asym} shows that the audit leader is the class with the largest
+risk-to-cost ratio, not the largest volume: the largest volume is class one, while the
+leader at the baseline is class $\ApLeadIdx$. Table~\ref{tab:p4kkt} reports the
+water-filling allocation: as the budget rises from $B=5$ through $B=30$ and $B=60$ to
+$B=120$, the number of active classes rises from $\ApNActBfive$ to $\ApNActBthirty$,
+$\ApNActive$ and $\ApNActBOnehundredtwenty$, and the water level falls from
+$\ApMuBfive$ to $\ApMuBthirty$, $\ApMu$ and $\ApMuBOnehundredtwenty$.
+Figure~\ref{fig:kktmediation}(a) plots the effort schedule and the residual dispute
+share against the index $x_i=\gamma H_i$.
+
+\input{tables/tab_p4_asym}
+\input{tables/tab_p4_kkt}
+
+\paragraph{Noisy mediation (P5).}
+Table~\ref{tab:p5mediation} reports the screening thresholds for all conditions.
+Figure~\ref{fig:kktmediation}(b) plots $q^{\star}$ against $V$: it rises continuously
+from zero at the zero-review boundary $V_b=\ApVboundary$ (and is zero below it),
+reaches a maximum of $\ApQstarPeak$ near $V=\ApQstarPeakV$, and then falls; it is
+hump-shaped because both $\alpha_F=c_F/V$ and $\theta_{\rm req}$ move with $V$.
+
+\input{tables/tab_p5_mediation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_kkt_mediation.png}
+\caption{(a) KKT water-filling of the dispute-mediation budget (P4b): effort
+$e^{\star}(x)$ (left axis) and residual dispute share $r^{\star}(x)$ (right axis)
+against the index $x_i=\gamma H_i$ at the baseline budget $B=\ApBudFour$; circles
+mark the agent classes (classes 1 and 2 share $x_i=36$). (b) Separating threshold
+$q^{\star}(V)$ of noisy
+mediation (P5) against the transaction value $V$; the dotted line is the zero-review
+boundary $V_b$, and circles mark the P5 conditions that vary $V$.}
+\label{fig:kktmediation}
+\end{figure}
+
+\input{tables/tab_sim_summary}
+
+\section{Verification and audit}\label{sec:verify}
+
+Every closed form is re-derived by an independent route in
+\texttt{src/verify\_theory.py}: bounded numerical optimisation, bisection roots,
+finite-difference derivatives, constrained SLSQP optimisation and 60-digit mpmath
+arithmetic, plus a central finite-difference sign check for every parameter in every
+printed comparative-statics claim and both-side sampling of every boundary (the escrow
+switch $z=1$, the delay cap, the single-entry threshold $H_p=2\theta$, the participation
+threshold $H_p=H_{\rm col}$, the split-domain edge, the
+branch switches of the ladder, the audit caps, the active-set boundary and the
+zero-review boundary). Table~\ref{tab:verify} summarises the $\ApVerifGroups$ groups:
+$\ApVerifChecks$ checks, $\ApVerifFail$ failures, largest residual $\ApVerifWorst$.
+The number audit ($\texttt{src/check\_numbers.py}$) regenerates every macro, table and
+figure, resolves each macro claim, compares the compiled PDF text and runs the static
+pre-gates: the study ships $\ApNTables$ generated tables, $\ApNFigs$ figures and
+$\ApNTests$ pytest tests. The bibliography of $\ApNBib$ entries ($\ApNBibArxiv$
+arXiv, $\ApNBibDoi$ DOI) is checked live against the arXiv and Crossref APIs: all
+$\ApNBibMatched$ entries match, and all $\ApNBibCited$ cited entries are in the
+bibliography. A first round of independent adversarial verification by a separate
+agent scored the earlier version $6.0/10$ (conditional hold) and identified twelve
+defects, all addressed in this revision (the itemised audit response accompanies the
+package); a second-round independent re-audit of the revised package scored it
+$9.2/10$ (publishable: 0 critical, 0 major, 0 unresolved Round 1 defects) and raised
+two new minor items, both closed in this closing revision. A third-round re-audit of
+this closing revision, human peer review, real payment data and language-model
+experiments have not been run, and none of the numbers are estimates of a real system.
+
+\input{tables/tab_verify}
+
+\section{Discussion: from thresholds to policy}\label{sec:discussion}
+
+\paragraph{When is escrow worth its friction?}
+The switch value $V^{*}=d+f/(\lambda q)$ separates transactions for which immediate
+payment is cheaper from those where delay pays. The formula is usable directly: a
+platform that knows its dispute cost, its friction per day and its detection hazard
+can compare a transaction's value with $V^{*}$ rather than applying one escrow rule to
+everything. The delay itself grows only logarithmically with value, which is why a
+cap rarely binds except at the very top; the break-even value $V_E$ tells a regulator
+whether a fixed statutory delay is worthwhile at the values it covers.
+
+\paragraph{Who should carry the loss?}
+The split result is a warning against reading liability as a costless lever. Private
+care rises with a party's own share, so pushing all liability to one side zeroes the
+other's care; and because the internalisation coefficients sum to $1-\gamma$, no split
+reaches the first best even with perfect enforcement. The platform share has the same
+double effect: it reduces both parties' exposure and can push the symmetric interior
+equilibrium below its participation threshold $H_{\rm col}$: at $\gamma=0.2$ the
+example moves to the single-entry regime, where only one party takes care, and a
+larger share would move it below $2\theta$ to zero care. A regulator
+that mandates a platform liability share should check both participation thresholds,
+not only the direct loss it shifts.
+
+\paragraph{Which instrument at which value?}
+The ladder orders instruments by their asymptotic slopes: the capped escrow slope
+$m_E=qe^{-\lambda\tau_{\max}}$, the staged slope $a/L_{\max}$ and the bond slope
+$r/\theta$. When the ordering conditions hold, the lower envelope visits immediate
+payment, escrow, staged payment and the bond in that order; when a seller bond becomes
+cheap (as in the $A_B=15$ example) the staged rung disappears. The same formulas tell
+a platform what a tighter delay cap or a tighter per-stage limit does to the switch
+values.
+
+\paragraph{Splitting a mediation budget.}
+The water-filling rule says to fill the classes with the largest index $x_i=\gamma H_i$
+first and stop when the marginal residual falls to the water level $\mu$. Equal
+exposures receive equal effort, and as the budget grows an active class becomes
+active at the budget where $\mu$ falls to its $x_i$. This is the same logic as
+allocating inspection effort across firms in the enforcement literature
+\citep{kim2024operational,polinsky2000economic}.
+
+\paragraph{How much review separates cheating from friendly fraud?}
+A noisy mediator faces two errors: approving a friendly-fraud claim ($\alpha$) and
+missing a legitimate one. The linear ROC from the evidence gap gives the exact review
+intensity $q^{\star}$ at which the two constraints bind at once. Below it a mediator
+must choose between letting some malicious sellers cheat and inviting friendly fraud;
+the cut-off $t^{\star}$ tells it which evidence threshold to set once it reaches
+$q^{\star}$.
+
+\section{Limitations}\label{sec:limits}
+
+The models are deliberate reductions. The escrow problem has a single hazard rate and
+a deterministic friction; the liability model has two caring parties, quadratic care
+costs and a single platform share; the ladder compares four stylised instruments with
+constant administrative costs and a deterministic seller bond; the mediation problem
+allocates a scalar budget over five classes with exponential residual losses; and the
+noisy mediator uses a linear ROC from uniform evidence. The platform's own care, the
+seller's choice between honest and fraudulent trade beyond the bond, repeated
+transactions and reputation are not modelled, nor is the agent's own misbehaviour
+(unauthorised purchases) separated from seller fraud. All parameters are illustrative
+and the two CPU environments check the implementation, not the assumptions. No human
+review, field data, language model or payment network was used. A first-round
+independent adversarial verification by a separate agent ($6.0/10$, conditional hold)
+was performed on the earlier version and its twelve defects were fixed; a
+second-round independent re-audit of the revised package ($9.2/10$, publishable) had
+its two new minor items closed in this closing revision. A third-round re-audit of
+this closing revision, human peer review, real payment data, a field experiment and
+language-model experiments have not been run.
+
+\section{Conclusion}\label{sec:conclusion}
+
+AI agents will make mistakes and will be targeted by bad actors, so the design
+question is not whether a payment can go wrong but who pays when it does and when the
+money moves. This paper gives closed-form thresholds for five parts of that design:
+how long an escrow delay should be, how a liability split shapes care and when
+symmetric care gives way to single-party entry or zero care, in which order escrow,
+staged limits and seller bonds become the cheapest
+protection as the transaction value rises, how a limited dispute-mediation budget
+should be shared across asymmetric agent classes, and how much review a noisy
+mediator needs to separate malicious sellers from friendly fraud. The formulas are
+small enough to be recomputed by the institution that has to use them, and each is
+tied to a verification route and a deterministic simulation so that the numbers can
+be re-derived, audited and replaced with the reader's own parameters.
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.}
+Differentiating \eqref{eq:escrowcost} gives
+$C'(\tau)=f-\lambda q(V-d)e^{-\lambda\tau}$ and
+$C''(\tau)=\lambda^2q(V-d)e^{-\lambda\tau}>0$, so $C$ is strictly convex. Setting
+$C'(\tau)=0$ gives $e^{\lambda\tau}=\lambda q(V-d)/f=z$, so $\tau^{\star}=\ln z/\lambda$
+when $z>1$ and the boundary $\tau^{\star}=0$ otherwise (since $C'(0)\ge 0$). With a
+cap the minimiser of a convex function over $[0,\tau_{\max}]$ is
+$\min\{\tau^{\star},\tau_{\max}\}$; the cap binds iff $\tau^{\star}\ge\tau_{\max}$,
+i.e.\ $z\ge e^{\lambda\tau_{\max}}$, which rearranges to $V\ge V_{\rm cap}$. Positive
+delay requires $z>1$, i.e.\ $V>V^{*}=d+f/(\lambda q)$. Substituting $\tau^{\star}$
+into \eqref{eq:escrowcost} gives \eqref{eq:p1coststar}, and subtracting from
+$C(0)=qV=qd+q(V-d)$ gives $q(V-d)-\frac{f}{\lambda}(1+\ln z)=\frac{f}{\lambda}(z-1-\ln z)$,
+which is positive for $z>1$ since $z-1-\ln z$ has derivative $1-1/z>0$ and vanishes at
+$z=1$. The comparative statics follow from
+$\partial\tau^{\star}/\partial V=1/[\lambda(V-d)]$,
+$\partial\tau^{\star}/\partial q=1/(\lambda q)$,
+$\partial\tau^{\star}/\partial d=-1/[\lambda(V-d)]$,
+$\partial\tau^{\star}/\partial f=-1/(\lambda f)$ and
+$\partial\tau^{\star}/\partial\lambda=(1-\ln z)/\lambda^2$. Finally, setting
+$C(\tau_{\max})=qV$ gives $f\tau_{\max}=q(V-d)(1-e^{-\lambda\tau_{\max}})$, which
+solves to $V_E$.
+
+\paragraph{Proposition~\ref{prop:p2}.}
+The provider's problem $sH_p(1-u)a-\frac{k_A}{2}a^2$ has interior maximiser
+$a=sH_p(1-u)/k_A$ (the boundary $a=1$ applies when $sH_p(1-u)\ge k_A$), and similarly
+$u=(1-s)H_p(1-a)/k_U$. Solving the two linear equations gives \eqref{eq:p2care}; its
+denominator is positive and $a<1$ iff $sH_p(k_U-(1-s)H_p)<k_Ak_U-s(1-s)H_p^2$, i.e.\
+$sH_p<k_A$; similarly $u<1$ iff $(1-s)H_p<k_U$. The first-best FOCs follow by
+differentiating $J$ in \eqref{eq:p2cost}; their solution is \eqref{eq:p2opt}, interior
+iff $H<\min\{k_A,k_U\}$. At the first best, the provider's private FOC would need
+$s(1-\gamma)=k_Aa^{o}/[H(1-u^{o})]=1$ and the user's would need
+$(1-s)(1-\gamma)=1$; the two cannot both hold because their sum is $1-\gamma<2$ (for
+$\gamma\ge0$ the first gives $s=1/(1-\gamma)$ and the second
+$1-s=1/(1-\gamma)$). The second derivative of $J$ at $s=1/2$ for $k_A=k_U=k$,
+$\gamma=0$ is $32H^2k^3(2k-3H)/[(2k-H)^2(2k+H)^3]$, positive iff $H<2k/3$; at
+$H/k=\sqrt{3}-1$ the balanced and corner costs are equal. For the participation
+condition, the net gain of party $i$ with effective share $\sigma_i$ and the other
+party's care $v$ is $\max_a\{\sigma_iH(1-v)a-\frac{k_i}{2}a^2\}-\phi_i
+=(\sigma_iH(1-v))^2/(2k_i)-\phi_i$, positive iff $\sigma_iH(1-v)>\theta_i$, and its
+best-response care is $\sigma_iH(1-v)/k_i$. Write $\sigma=\frac{1}{2}(1-\gamma)$ and
+$H_p=(1-\gamma)H$; the symmetric interior solution of the first-order conditions is
+$a^N=u^N=\sigma H/(k+\sigma H)=H_p/(2k+H_p)$, and $ka^N>\theta$ rearranges to
+$H_p>2k\theta/(k-\theta)=H_{\rm col}$, positive and finite iff $\theta<k$. A party
+facing $v=0$ enters iff $(\sigma H)^2/(2k)>\phi$, i.e.\ $\sigma H>\theta$ or
+$H_p>2\theta$; its care is then $\sigma H/k=H_p/(2k)\le 1$ for $H_p\le 2k$, and the
+other party stays out iff $\sigma H(1-H_p/(2k))\le\theta$, i.e.\
+$h(H_p):=(H_p/2)(1-H_p/(2k))\le\theta$. The function $h$ increases on $[0,k]$ to $k/4$
+and decreases on $[k,2k]$. On $[2\theta,2k]$ the inequality $h(H_p)<\theta$ holds:
+when $H_{\rm col}\le k$ because $h(2\theta)=\theta(1-\theta/k)<\theta$ and
+$h(H_{\rm col})=k\theta(k-2\theta)/(k-\theta)^2<\theta$, and when $H_{\rm col}>k$
+because $H_{\rm col}>k$ implies $\theta>k/3$ and hence $k/4<\theta$. So every
+$H_p\in(2\theta,H_{\rm col}]$ admits the single-entrant equilibrium with
+$a=\min\{1,H_p/(2k)\}$, zero care by the other party and
+$J=(k/2)a^2+H(1-a)$ ($=H_p^2/(8k)+H(1-H_p/(2k))$ for $H_p\le 2k$, and $k/2$ for
+$H_p>2k$). For $H_p\le 2\theta$ no
+party gains strictly from entering alone (at equality the entrant is indifferent), so
+zero care by both is an equilibrium. For $H_p>H_{\rm col}$ the symmetric interior
+solution satisfies $\sigma H(1-a^N)=ka^N>\theta$ and is a Nash equilibrium. The
+single-entrant profile remains an equilibrium whenever $h(H_p)\le\theta$: when
+$\theta<k/4$ for $H_p\le k-\sqrt{k^2-4k\theta}$ and $H_p\ge k+\sqrt{k^2-4k\theta}$,
+and when $\theta\ge k/4$ (so $h\le k/4\le\theta$ on $[0,2k]$) for every
+$H_p>2\theta$; once $H_p>2k$ the entrant's care is one and the other party's gain is
+zero.
+
+\paragraph{Proposition~\ref{prop:p3}.}
+For fixed $V$, $C_S(V;L)=qL+aV/L$ is convex in $L$ with minimiser $\sqrt{aV/q}$; the
+constraint $L\le L_{\max}$ gives $L^{\star}=\min\{L_{\max},\sqrt{aV/q}\}$. Below
+$V_S=qL_{\max}^2/a$ the unconstrained minimiser is feasible and the cost is
+$2\sqrt{aqV}$; above it the cap binds and the cost is linear. For $V\ge V_{\rm cap}$
+the escrow minimiser is $\tau_{\max}$, and
+$C_E(V)=f\tau_{\max}+qd+q(V-d)e^{-\lambda\tau_{\max}}=c_0+m_EV$ with $c_0$ and $m_E$
+in \eqref{eq:c0me}, where $c_0=f\tau_{\max}+qd(1-e^{-\lambda\tau_{\max}})$ collects the
+terms independent of $V$. Setting $c_0+m_EV=2\sqrt{aqV}$, squaring after writing
+$u=\sqrt{V}$, gives $m_Eu^2-2\sqrt{aq}u+c_0=0$ with real roots iff $aq>m_Ec_0$; the
+larger root is $u=(\sqrt{aq}+\sqrt{aq-m_Ec_0})/m_E$ and $V_{ES}=u^2$. The bond
+crossing $c_0+m_EV=(r/\theta)V+A_B$ involves the staged linear branch
+$qL_{\max}+(a/L_{\max})V$, giving \eqref{eq:vsb}. At $V^{*}$ the escrow cost equals
+$C_0$; escrow is below staged there iff $2\sqrt{aqV^{*}}>qV^{*}$, i.e.\ $a>qV^{*}/4$.
+Single crossing on the relevant branches requires staged slope below capped-escrow
+slope, $a/L_{\max}<m_E$, and bond slope below staged slope, $r/\theta<a/L_{\max}$.
+
+\paragraph{Proposition~\ref{prop:p4}.}
+Part (a): each class minimises $\frac{k_i}{2}a_i^2+\beta H_i(1-a_i)$ over $[0,1]$,
+giving $a_i^N=\min\{1,\beta H_i/k_i\}$; the social problem minimises
+$\sum_i\frac{k_i}{2}a_i^2+H_i(1-a_i)$ and gives $a_i^{o}=\min\{1,H_i/k_i\}$. The gap
+follows in the three regimes. Part (b): the Lagrangian is
+$\sum_iH_ie^{-\gamma e_i}+\lambda(\sum_ie_i-B)-\sum_i\nu_ie_i$, so stationarity is
+$\gamma H_ie^{-\gamma e_i}=\lambda-\nu_i\le\lambda$ with equality when $e_i>0$, hence
+$e_i^{\star}=\max\{0,(1/\gamma)\ln(\gamma H_i/\lambda)\}$; writing $\mu$ for the
+multiplier gives \eqref{eq:p4kkt}. Summing the effort over the active set $\mathcal A$,
+$\sum_{i\in\mathcal A}\frac{1}{\gamma}\ln(x_i/\mu)=B$, so
+$\ln\mu=\frac{1}{|\mathcal A|}\sum_{i\in\mathcal A}\ln x_i-\frac{\gamma B}{|\mathcal A|}$
+and \eqref{eq:mu} follows; the active set is the one for which $x_i>\mu\ge x_j$ for
+$j\notin\mathcal A$. Substituting into $H_ie^{-\gamma e_i^{\star}}$ gives $\mu/\gamma$
+on the active set and $H_i$ off it, so prevented loss is \eqref{eq:prev}.
+
+\paragraph{Proposition~\ref{prop:p5}.}
+Under the uniform evidence distributions, $\theta(t)=P(e\ge t\mid\text{legit})=1-t$
+for $t\in[0,1]$ and $\alpha(t)=P(e\ge t\mid\text{false})=(1-t/(1-\delta))^+$, so
+$\theta=\delta+(1-\delta)\alpha$. Seller deterrence is
+$\theta(V+S)\ge\Delta c+\zeta\alpha V$ and friendly-fraud deterrence is
+$\alpha\le\alpha_F$. Because $\alpha(t)$ falls with $t$ while $\theta(t)$ falls with
+$t$, the highest deterrence compatible with $\alpha\le\alpha_F$ is obtained at
+$\alpha=\alpha_F$, where $t=(1-\delta)(1-\alpha_F)$ and
+$\theta=\delta+(1-\delta)\alpha_F$. Separation therefore requires
+$\delta+(1-\delta)\alpha_F\ge(\Delta c+\zeta\alpha_FV)/(V+S)$, i.e.\
+$\delta\ge(\theta_{\rm req}-\alpha_F)/(1-\alpha_F)=\delta^{\star}$ since
+$\zeta\alpha_FV=\zeta c_F$. With $\delta(q)=1-e^{-\kappa q}$ this is
+$e^{-\kappa q}\le(1-\alpha_F)/(1-\theta_{\rm req})$, i.e.\ $q\ge q^{\star}$ in
+\eqref{eq:p5qstar}; at $q^{\star}$ the cutoff is \eqref{eq:p5cut} and attains
+$\theta_{\rm req}$ and $\alpha_F$ exactly. If $\theta_{\rm req}\le\alpha_F$ then
+$\delta^{\star}=0$ and $q^{\star}=0$, and $t^{\star}=1-\alpha_F$ already deters both.
+The comparative statics follow by differentiation of the logarithmic expression.
+
+\section{Simulation details}\label{app:sim}
+
+Environment~A (\texttt{env\_continuous.py}, PCG64 via \texttt{default\_rng}) draws for
+P1 $m=\ApMescrow$ transactions: bad with probability $q$, caught with probability
+$1-e^{-\lambda\tau}$, cost $f\tau$ plus $d$ when caught and $V$ otherwise. For P4a it
+draws $m=\ApMfirm$ volume bundles per class with loss probability $q_i(1-a_i^N)$ and
+loss $Dn_i$. For P4b it draws $m=\ApMmediate$ dispute events per class with unresolved
+probability $\mu/x_i$ on the active set and one off it. Environment~B
+(\texttt{env\_market.py}, MT19937 via \texttt{RandomState}) draws for P2 $m=\ApMtx$
+transactions with loss probability $q_0(1-a)(1-u)$ and harm $D=\ApDtx$; for P3 it draws
+$m=\ApMtx$ transactions per instrument (bad draw $q$, escrow catch draw, staged loss
+$L$, bond forfeiture draw $\theta$ against stake $V/\theta$); for P5 it draws
+$m=\ApMclaim$ legitimate and $m=\ApMclaim$ false claims with the uniform evidence
+distributions of Proposition~\ref{prop:p5}. Each condition part stores the seed,
+hyper-parameters, closed-form theory block, the bootstrap summary of every measured
+quantity and the provenance hashes; the merged file is obtained by concatenating the
+parts in registry order, which is why two forced re-runs produce the same SHA-256
+digest {\small\texttt{\ApResShaFull}}.
+
+\bibliography{refs}
+
+\end{document}

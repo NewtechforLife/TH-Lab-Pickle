@@ -1,0 +1,744 @@
+{
+ "checked": "2026-12-23",
+ "entries": {
+  "hu2004hope": {
+   "doi": "10.1287/isre.1040.0027",
+   "title": "Hope or Hype: On the Viability of Escrow Services as Trusted Third Parties in Online Auction Environments",
+   "authors": [
+    "Xiaorui Hu",
+    "Zhangxi Lin",
+    "Andrew B. Whinston",
+    "Han Zhang"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "Information Systems Research",
+   "bib_key": "hu2004hope",
+   "match": true
+  },
+  "pavlou2004building": {
+   "doi": "10.1287/isre.1040.0015",
+   "title": "Building Effective Online Marketplaces with Institution-Based Trust",
+   "authors": [
+    "Paul A. Pavlou",
+    "David Gefen"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "Information Systems Research",
+   "bib_key": "pavlou2004building",
+   "match": true
+  },
+  "tadelis2016reputation": {
+   "doi": "10.1146/annurev-economics-080315-015325",
+   "title": "Reputation and Feedback Systems in Online Platform Markets",
+   "authors": [
+    "Steven Tadelis"
+   ],
+   "year": 2016,
+   "source": "crossref",
+   "container": "Annual Review of Economics",
+   "bib_key": "tadelis2016reputation",
+   "match": true
+  },
+  "moorthy1995signaling": {
+   "doi": "10.1287/mksc.14.4.442",
+   "title": "Signaling Quality with a Money-Back Guarantee: The Role of Transaction Costs",
+   "authors": [
+    "Sridhar Moorthy",
+    "Kannan Srinivasan"
+   ],
+   "year": 1995,
+   "source": "crossref",
+   "container": "Marketing Science",
+   "bib_key": "moorthy1995signaling",
+   "match": true
+  },
+  "mcwilliams2012money": {
+   "doi": "10.1287/mnsc.1110.1497",
+   "title": "Money-Back Guarantees: Helping the Low-Quality Retailer",
+   "authors": [
+    "Bruce McWilliams"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Management Science",
+   "bib_key": "mcwilliams2012money",
+   "match": true
+  },
+  "hayashi2016chargebacks": {
+   "doi": "10.18651/rwp2016-01",
+   "title": "Chargebacks: Another Payment Card Acceptance Cost for Merchants",
+   "authors": [
+    "Fumiko Hayashi",
+    "Zach Markiewicz",
+    "Richard Sullivan"
+   ],
+   "year": 2016,
+   "source": "crossref",
+   "container": "The Federal Reserve Bank of Kansas City Research Working Paper",
+   "bib_key": "hayashi2016chargebacks",
+   "match": true
+  },
+  "guo2017sell": {
+   "doi": "10.1111/isj.12144",
+   "title": "To sell or not to sell: Exploring sellers' trust and risk of chargeback fraud in cross‐border electronic commerce",
+   "authors": [
+    "Yue Guo",
+    "Yongchuan Bao",
+    "Barnes J. Stuart",
+    "Khuong Le‐Nguyen"
+   ],
+   "year": 2017,
+   "source": "crossref",
+   "container": "Information Systems Journal",
+   "bib_key": "guo2017sell",
+   "match": true
+  },
+  "amasiatu2018first": {
+   "doi": "10.1108/ijrdm-10-2016-0185",
+   "title": "First party fraud management: framework for the retail industry",
+   "authors": [
+    "Chioma Vivian Amasiatu",
+    "Mahmood Hussain Shah"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "International Journal of Retail &amp; Distribution Management",
+   "bib_key": "amasiatu2018first",
+   "match": true
+  },
+  "ulku2018impact": {
+   "doi": "10.1016/j.ijpe.2018.05.016",
+   "title": "The impact of abusing return policies: A newsvendor model with opportunistic consumers",
+   "authors": [
+    "M. Ali Ülkü",
+    "Ülkü Gürler"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "International Journal of Production Economics",
+   "bib_key": "ulku2018impact",
+   "match": true
+  },
+  "pavlou2006nature": {
+   "doi": "10.1287/isre.1060.0106",
+   "title": "The Nature and Role of Feedback Text Comments in Online Marketplaces: Implications for Trust Building, Price Premiums, and Seller Differentiation",
+   "authors": [
+    "Paul A. Pavlou",
+    "Angelika Dimoka"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Information Systems Research",
+   "bib_key": "pavlou2006nature",
+   "match": true
+  },
+  "li2020buying": {
+   "doi": "10.1111/1756-2171.12346",
+   "title": "Buying reputation as a signal of quality: Evidence from an online marketplace",
+   "authors": [
+    "Lingfang (Ivy) Li",
+    "Steven Tadelis",
+    "Xiaolan Zhou"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "The RAND Journal of Economics",
+   "bib_key": "li2020buying",
+   "match": true
+  },
+  "nosko2026limits": {
+   "doi": "10.1007/s11129-026-09313-1",
+   "title": "The limits of reputation in platform markets: An empirical analysis and field experiment",
+   "authors": [
+    "Chris Nosko",
+    "Steven Tadelis"
+   ],
+   "year": 2026,
+   "source": "crossref",
+   "container": "Quantitative Marketing and Economics",
+   "bib_key": "nosko2026limits",
+   "match": true
+  },
+  "riordan2016liability": {
+   "doi": "10.1093/oso/9780198719779.001.0001",
+   "title": "The Liability of Internet Intermediaries",
+   "authors": [
+    "Jaani Riordan"
+   ],
+   "year": 2016,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "riordan2016liability",
+   "match": true
+  },
+  "townsend1979optimal": {
+   "doi": "10.1016/0022-0531(79)90031-0",
+   "title": "Optimal contracts and competitive markets with costly state verification",
+   "authors": [
+    "Robert M Townsend"
+   ],
+   "year": 1979,
+   "source": "crossref",
+   "container": "Journal of Economic Theory",
+   "bib_key": "townsend1979optimal",
+   "match": true
+  },
+  "polinsky2000economic": {
+   "doi": "10.1257/jel.38.1.45",
+   "title": "The Economic Theory of Public Enforcement of Law",
+   "authors": [
+    "A. Mitchell Polinsky",
+    "Steven Shavell"
+   ],
+   "year": 2000,
+   "source": "crossref",
+   "container": "Journal of Economic Literature",
+   "bib_key": "polinsky2000economic",
+   "match": true
+  },
+  "allingham1972income": {
+   "doi": "10.1016/0047-2727(72)90010-2",
+   "title": "Income tax evasion: a theoretical analysis",
+   "authors": [
+    "Michael G. Allingham",
+    "Agnar Sandmo"
+   ],
+   "year": 1972,
+   "source": "crossref",
+   "container": "Journal of Public Economics",
+   "bib_key": "allingham1972income",
+   "match": true
+  },
+  "holmstrom1982moral": {
+   "doi": "10.2307/3003457",
+   "title": "Moral Hazard in Teams",
+   "authors": [
+    "Bengt Holmstrom"
+   ],
+   "year": 1982,
+   "source": "crossref",
+   "container": "The Bell Journal of Economics",
+   "bib_key": "holmstrom1982moral",
+   "match": true
+  },
+  "klein1981role": {
+   "doi": "10.1086/260996",
+   "title": "The Role of Market Forces in Assuring Contractual Performance",
+   "authors": [
+    "Benjamin Klein",
+    "Keith B. Leffler"
+   ],
+   "year": 1981,
+   "source": "crossref",
+   "container": "Journal of Political Economy",
+   "bib_key": "klein1981role",
+   "match": true
+  },
+  "darby1973free": {
+   "doi": "10.1086/466756",
+   "title": "Free Competition and the Optimal Amount of Fraud",
+   "authors": [
+    "Michael R. Darby",
+    "Edi Karni"
+   ],
+   "year": 1973,
+   "source": "crossref",
+   "container": "The Journal of Law and Economics",
+   "bib_key": "darby1973free",
+   "match": true
+  },
+  "boyd2004convex": {
+   "doi": "10.1017/CBO9780511804441",
+   "title": "Convex Optimization",
+   "authors": [
+    "Stephen Boyd",
+    "Lieven Vandenberghe"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "boyd2004convex",
+   "match": true
+  },
+  "chander1998general": {
+   "doi": "10.1111/1467-937x.00040",
+   "title": "A General Characterization of Optimal Income Tax Enforcement",
+   "authors": [
+    "Parkash Chander",
+    "Louis L. Wilde"
+   ],
+   "year": 1998,
+   "source": "crossref",
+   "container": "Review of Economic Studies",
+   "bib_key": "chander1998general",
+   "match": true
+  },
+  "kim2024operational": {
+   "doi": "10.1287/mnsc.2021.00322",
+   "title": "Operational Risk Management: Optimal Inspection Policy",
+   "authors": [
+    "Youngsoo Kim",
+    "Yuqian Xu"
+   ],
+   "year": 2024,
+   "source": "crossref",
+   "container": "Management Science",
+   "bib_key": "kim2024operational",
+   "match": true
+  },
+  "notoladiega2024can": {
+   "doi": "10.1093/ijlit/eaae021",
+   "title": "Can there be responsible AI without AI liability? Incentivizing generative AI safety through ex-post tort liability under the EU AI liability directive",
+   "authors": [
+    "Guido Noto La Diega",
+    "Leonardo C T Bezerra"
+   ],
+   "year": 2024,
+   "source": "crossref",
+   "container": "International Journal of Law and Information Technology",
+   "bib_key": "notoladiega2024can",
+   "match": true
+  },
+  "lefouili2022economics": {
+   "doi": "10.1007/s10657-022-09728-7",
+   "title": "The economics of platform liability",
+   "authors": [
+    "Yassine Lefouili",
+    "Leonardo Madio"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "European Journal of Law and Economics",
+   "bib_key": "lefouili2022economics",
+   "match": true
+  },
+  "kaplow1996accuracy": {
+   "doi": "10.1086/467347",
+   "title": "Accuracy in the Assessment of Damages",
+   "authors": [
+    "Louis Kaplow",
+    "Steven Shavell"
+   ],
+   "year": 1996,
+   "source": "crossref",
+   "container": "The Journal of Law and Economics",
+   "bib_key": "kaplow1996accuracy",
+   "match": true
+  },
+  "ferrag2026from": {
+   "doi": "10.1016/j.icte.2025.12.001",
+   "title": "From prompt injections to protocol exploits: Threats in LLM-powered AI agents workflows",
+   "authors": [
+    "Mohamed Amine Ferrag",
+    "Norbert Tihanyi",
+    "Djallel Hamouda",
+    "Leandros Maglaras",
+    "Abderrahmane Lakas",
+    "Merouane Debbah"
+   ],
+   "year": 2026,
+   "source": "crossref",
+   "container": "ICT Express",
+   "bib_key": "ferrag2026from",
+   "match": true
+  },
+  "debenedetti2024agentdojo": {
+   "doi": "10.52202/079017-2636",
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "authors": [
+    "Edoardo Debenedetti",
+    "Jie Zhang",
+    "Mislav Balunovic",
+    "Luca Beurer-Kellner",
+    "Marc Fischer",
+    "Florian Tramèr"
+   ],
+   "year": 2024,
+   "source": "crossref",
+   "container": "Advances in Neural Information Processing Systems 37",
+   "bib_key": "debenedetti2024agentdojo",
+   "match": true
+  },
+  "mao2026sok": {
+   "id": "2604.15367",
+   "arxiv_id_full": "2604.15367v2",
+   "title": "SoK: Security of Autonomous LLM Agents in Agentic Commerce",
+   "authors": [
+    "Qian'ang Mao",
+    "Jiaxin Wang",
+    "Ya Liu",
+    "Li Zhu",
+    "Cong Ma",
+    "Jiaqi Yan"
+   ],
+   "published": "2026-04-15",
+   "source": "arxiv",
+   "bib_key": "mao2026sok",
+   "match": true
+  },
+  "uchibeke2026aport": {
+   "id": "2609.22076",
+   "arxiv_id_full": "2609.22076v1",
+   "title": "APort Vault: Benchmarking AI Agent Payment Authorization with the Open Agent Passport",
+   "authors": [
+    "Uchi Uchibeke"
+   ],
+   "published": "2026-09-18",
+   "source": "arxiv",
+   "bib_key": "uchibeke2026aport",
+   "match": true
+  },
+  "li2026a402": {
+   "id": "2603.01179",
+   "arxiv_id_full": "2603.01179v2",
+   "title": "A402: Binding Cryptocurrency Payments to Service Execution for Agentic Commerce",
+   "authors": [
+    "Yue Li",
+    "Lei Wang",
+    "Kaixuan Wang",
+    "Zhiqiang Yang",
+    "Ke Wang",
+    "Zhi Guan",
+    "Jianbo Gao"
+   ],
+   "published": "2026-03-01",
+   "source": "arxiv",
+   "bib_key": "li2026a402",
+   "match": true
+  },
+  "zhang2026agentvalve": {
+   "id": "2610.12948",
+   "arxiv_id_full": "2610.12948v1",
+   "title": "AgentValve: Sybil-Resilient Payment Authorization for Permissionless AI Markets",
+   "authors": [
+    "Jianting Zhang",
+    "Zhongtang Luo",
+    "Aniket Kate"
+   ],
+   "published": "2026-10-09",
+   "source": "arxiv",
+   "bib_key": "zhang2026agentvalve",
+   "match": true
+  },
+  "gong2026agentfinance": {
+   "id": "2607.00245",
+   "arxiv_id_full": "2607.00245v2",
+   "title": "Agent-to-Agent Finance: Blockchain Payments and Trust Infrastructure for Autonomous AI Agents",
+   "authors": [
+    "Hui Gong"
+   ],
+   "published": "2026-06-30",
+   "source": "arxiv",
+   "bib_key": "gong2026agentfinance",
+   "match": true
+  },
+  "zhang2026sokpay": {
+   "id": "2604.03733",
+   "arxiv_id_full": "2604.03733v1",
+   "title": "SoK: Blockchain Agent-to-Agent Payments",
+   "authors": [
+    "Yuanzhe Zhang",
+    "Yuexin Xiang",
+    "Yuchen Lei",
+    "Qin Wang",
+    "Tian Qiu",
+    "Yujing Sun",
+    "Spiridon Zarkov",
+    "Tsz Hon Yuen",
+    "Andreas Deppeler",
+    "Jiangshan Yu",
+    "Kwok-Yan Lam"
+   ],
+   "published": "2026-04-04",
+   "source": "arxiv",
+   "bib_key": "zhang2026sokpay",
+   "match": true
+  },
+  "lei2026strategic": {
+   "id": "2605.10059",
+   "arxiv_id_full": "2605.10059v3",
+   "title": "Strategic Exploitation in LLM Agent Markets: A Simulation Framework for E-Commerce Trust",
+   "authors": [
+    "Shijun Lei",
+    "Quang Nguyen",
+    "Swapneel S Mehta",
+    "Zeping Li",
+    "Huichuan Fu",
+    "Xiaolong Zheng",
+    "Siki Chen",
+    "Yunji Liang",
+    "Philip Torr",
+    "Zhenfei Yin"
+   ],
+   "published": "2026-05-11",
+   "source": "arxiv",
+   "bib_key": "lei2026strategic",
+   "match": true
+  },
+  "south2025authenticated": {
+   "id": "2501.09674",
+   "arxiv_id_full": "2501.09674v1",
+   "title": "Authenticated Delegation and Authorized AI Agents",
+   "authors": [
+    "Tobin South",
+    "Samuele Marro",
+    "Thomas Hardjono",
+    "Robert Mahari",
+    "Cedric Deslandes Whitney",
+    "Dazza Greenwood",
+    "Alan Chan",
+    "Alex Pentland"
+   ],
+   "published": "2025-01-16",
+   "source": "arxiv",
+   "bib_key": "south2025authenticated",
+   "match": true
+  },
+  "south2025identity": {
+   "id": "2510.25819",
+   "arxiv_id_full": "2510.25819v1",
+   "title": "Identity Management for Agentic AI: The new frontier of authorization, authentication, and security for an AI agent world",
+   "authors": [
+    "Tobin South",
+    "Subramanya Nagabhushanaradhya",
+    "Ayesha Dissanayaka",
+    "Sarah Cecchetti",
+    "George Fletcher",
+    "Victor Lu",
+    "Aldo Pietropaolo",
+    "Dean H. Saxe",
+    "Jeff Lombardo",
+    "Abhishek Maligehalli Shivalingaiah",
+    "Stan Bounev",
+    "Alex Keisner",
+    "Andor Kesselman",
+    "Zack Proser",
+    "Ginny Fahs",
+    "Andrew Bunyea",
+    "Ben Moskowitz",
+    "Atul Tulshibagwale",
+    "Dazza Greenwood",
+    "Jiaxin Pei",
+    "Alex Pentland"
+   ],
+   "published": "2025-10-29",
+   "source": "arxiv",
+   "bib_key": "south2025identity",
+   "match": true
+  },
+  "chen2026agentmoney": {
+   "id": "2611.28610",
+   "arxiv_id_full": "2611.28610v1",
+   "title": "Agent Money Benchmark: Can AI Agents Be Trusted to Spend Money?",
+   "authors": [
+    "Zhe Chen",
+    "Emma Hsieh",
+    "Vicky Fu"
+   ],
+   "published": "2026-11-21",
+   "source": "arxiv",
+   "bib_key": "chen2026agentmoney",
+   "match": true
+  },
+  "bose2026wallet": {
+   "id": "2612.30153",
+   "arxiv_id_full": "2612.30153v1",
+   "title": "Who Holds the Wallet? A Multivocal Review of Authorization and Recovery Disclosures in Transactional AI Agents",
+   "authors": [
+    "Apurba Bose",
+    "Sandip Nandi",
+    "Aishwarya Bose",
+    "Soovadeep Bakshi"
+   ],
+   "published": "2026-12-18",
+   "source": "arxiv",
+   "bib_key": "bose2026wallet",
+   "match": true
+  },
+  "hou2025mcp": {
+   "id": "2503.23278",
+   "arxiv_id_full": "2503.23278v3",
+   "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
+   "authors": [
+    "Xinyi Hou",
+    "Yanjie Zhao",
+    "Shenao Wang",
+    "Haoyu Wang"
+   ],
+   "published": "2025-03-30",
+   "source": "arxiv",
+   "bib_key": "hou2025mcp",
+   "match": true
+  },
+  "evtimov2025wasp": {
+   "id": "2504.18575",
+   "arxiv_id_full": "2504.18575v3",
+   "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+   "authors": [
+    "Ivan Evtimov",
+    "Arman Zharmagambetov",
+    "Aaron Grattafiori",
+    "Chuan Guo",
+    "Kamalika Chaudhuri"
+   ],
+   "published": "2025-04-22",
+   "source": "arxiv",
+   "bib_key": "evtimov2025wasp",
+   "match": true
+  },
+  "zhang2024agentsafetybench": {
+   "id": "2412.14470",
+   "arxiv_id_full": "2412.14470v2",
+   "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+   "authors": [
+    "Zhexin Zhang",
+    "Shiyao Cui",
+    "Yida Lu",
+    "Jingzhuo Zhou",
+    "Junxiao Yang",
+    "Hongning Wang",
+    "Minlie Huang"
+   ],
+   "published": "2024-12-19",
+   "source": "arxiv",
+   "bib_key": "zhang2024agentsafetybench",
+   "match": true
+  },
+  "you2026signed": {
+   "id": "2611.24989",
+   "arxiv_id_full": "2611.24989v1",
+   "title": "Signed, Valid, and Unauthorized: Authority Closure at the Trust Boundary Between Agent Commerce Protocols and Crypto Wallets",
+   "authors": [
+    "Shengwei You",
+    "Aditya Joshi",
+    "Andrey Kuehlkamp",
+    "Jarek Nabrzyski"
+   ],
+   "published": "2026-11-18",
+   "source": "arxiv",
+   "bib_key": "you2026signed",
+   "match": true
+  },
+  "ivanov2024principal": {
+   "id": "2407.18074",
+   "arxiv_id_full": "2407.18074v2",
+   "title": "Principal-Agent Reinforcement Learning: Orchestrating AI Agents with Contracts",
+   "authors": [
+    "Dima Ivanov",
+    "Paul Dütting",
+    "Inbal Talgam-Cohen",
+    "Tonghan Wang",
+    "David C. Parkes"
+   ],
+   "published": "2024-07-25",
+   "source": "arxiv",
+   "bib_key": "ivanov2024principal",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 43,
+ "n_matched": 43,
+ "n_arxiv": 16,
+ "n_doi": 27,
+ "n_cited": 43,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "allingham1972income",
+  "amasiatu2018first",
+  "bose2026wallet",
+  "boyd2004convex",
+  "chander1998general",
+  "chen2026agentmoney",
+  "darby1973free",
+  "debenedetti2024agentdojo",
+  "evtimov2025wasp",
+  "ferrag2026from",
+  "gong2026agentfinance",
+  "guo2017sell",
+  "hayashi2016chargebacks",
+  "holmstrom1982moral",
+  "hou2025mcp",
+  "hu2004hope",
+  "ivanov2024principal",
+  "kaplow1996accuracy",
+  "kim2024operational",
+  "klein1981role",
+  "lefouili2022economics",
+  "lei2026strategic",
+  "li2020buying",
+  "li2026a402",
+  "mao2026sok",
+  "mcwilliams2012money",
+  "moorthy1995signaling",
+  "nosko2026limits",
+  "notoladiega2024can",
+  "pavlou2004building",
+  "pavlou2006nature",
+  "polinsky2000economic",
+  "riordan2016liability",
+  "south2025authenticated",
+  "south2025identity",
+  "tadelis2016reputation",
+  "townsend1979optimal",
+  "uchibeke2026aport",
+  "ulku2018impact",
+  "you2026signed",
+  "zhang2024agentsafetybench",
+  "zhang2026agentvalve",
+  "zhang2026sokpay"
+ ],
+ "bib_keys": [
+  "allingham1972income",
+  "amasiatu2018first",
+  "bose2026wallet",
+  "boyd2004convex",
+  "chander1998general",
+  "chen2026agentmoney",
+  "darby1973free",
+  "debenedetti2024agentdojo",
+  "evtimov2025wasp",
+  "ferrag2026from",
+  "gong2026agentfinance",
+  "guo2017sell",
+  "hayashi2016chargebacks",
+  "holmstrom1982moral",
+  "hou2025mcp",
+  "hu2004hope",
+  "ivanov2024principal",
+  "kaplow1996accuracy",
+  "kim2024operational",
+  "klein1981role",
+  "lefouili2022economics",
+  "lei2026strategic",
+  "li2020buying",
+  "li2026a402",
+  "mao2026sok",
+  "mcwilliams2012money",
+  "moorthy1995signaling",
+  "nosko2026limits",
+  "notoladiega2024can",
+  "pavlou2004building",
+  "pavlou2006nature",
+  "polinsky2000economic",
+  "riordan2016liability",
+  "south2025authenticated",
+  "south2025identity",
+  "tadelis2016reputation",
+  "townsend1979optimal",
+  "uchibeke2026aport",
+  "ulku2018impact",
+  "you2026signed",
+  "zhang2024agentsafetybench",
+  "zhang2026agentvalve",
+  "zhang2026sokpay"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "a2696ead31ed73c5063e6eac8c6d73cabe9f6bb732c96db4f63b08b5eaf80d32",
+  "main_tex_sha256": "74d0a1524c23898110ac86a01ecf71a455c06a129e30826b3a85e400ee250fce"
+ }
+}
