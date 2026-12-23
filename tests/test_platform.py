@@ -165,6 +165,28 @@ def test_deployed_site_html_hygiene_is_clean() -> None:
         assert findings == [], (rel, findings)
 
 
+def test_site_header_nav_is_compact_on_all_pages() -> None:
+    """Compact header (2026-12-23): study links sit in one Studies dropdown, and every
+    dropdown on every page carries the full study list (24 papers)."""
+    docs = ROOT / "docs"
+    pages = sorted(docs.rglob("*.html"))
+    checked = 0
+    for page in pages:
+        rel = page.relative_to(docs).as_posix()
+        if rel in validate_site.SELF_CONTAINED:
+            continue
+        text = page.read_text(encoding="utf-8")
+        assert validate_site.nav_compact_findings(rel, text) == [], rel
+        menu = re.search(r'<ul class="nav-menu-list">(.*?)</ul>', text, re.S).group(1)
+        assert len(re.findall(r"<li>\s*<a\b", menu)) == 24, rel
+        checked += 1
+    assert checked >= 26, checked
+    # the gate catches the old packed-row nav
+    flat = '<nav class="site-nav">' + '<a href="x.html">x</a>' * 25 + "</nav>"
+    findings = validate_site.nav_compact_findings("papers/old.html", flat)
+    assert any("드롭다운" in f for f in findings), findings
+
+
 # --------------------------------------------------------------------------
 # new_study CLI / skeleton
 # --------------------------------------------------------------------------
@@ -543,6 +565,63 @@ def test_publish_study_plans_and_applies_new_study_idempotently(tmp_path: Path) 
     plan2 = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
     assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
     assert publish_study.main(["--root", str(tmp_path), "--id", "S19", "--check", "--json"]) == 0
+
+
+def test_publish_study_inserts_nav_item_into_studies_dropdown(tmp_path: Path) -> None:
+    """New studies go into <ul class="nav-menu-list"> on every page carrying the
+    dropdown (index, other papers, the new paper), with per-page relative hrefs."""
+    entry = _mini_site(tmp_path)
+    docs = tmp_path / "docs"
+
+    def page_html(rel: str, items: str, extra: str = "") -> str:
+        up = "../" if rel.startswith("papers/") else ""
+        return (
+            '<!doctype html><html lang="ko"><body>'
+            f'<nav class="site-nav"><a href="{up}index.html">Overview</a>'
+            '<details class="nav-menu"><summary>Studies</summary>'
+            f'<ul class="nav-menu-list">\n{items}\n</ul></details>'
+            f'<a href="{up}kit/repro-kit.html">Kit</a></nav>'
+            f'{extra}'
+            '<a href="../assets/demo_package.zip">zip</a></body></html>'
+        )
+
+    hub_extra = (
+        '<ul class="card-grid">\n<li class="card">\n  <span class="card-tag">Kit</span>\n'
+        '  <a class="card-link" href="kit/repro-kit.html">Read the kit</a>\n</li>\n</ul>\n'
+        '<ul class="stats">\n<li><span class="stat-value">0</span></li>\n</ul>\n'
+        '<section id="cite"><div class="btn-row">\n'
+        '<a class="btn btn--ghost" href="kit/repro-kit.html">GPU kit</a>\n'
+        '</div></section>\n'
+        '<footer class="site-footer"><ul class="footer-links">\n'
+        '<li><a href="kit/repro-kit.html">Kit</a></li>\n'
+        '<li><a href="sitemap.xml">sitemap.xml</a></li>\n'
+        '</ul></footer>'
+    )
+    (docs / "index.html").write_text(page_html(
+        "index.html", '          <li><a href="papers/other-study.html">Other</a></li>', hub_extra),
+        encoding="utf-8")
+    (docs / "papers" / "other-study.html").write_text(page_html(
+        "papers/other-study.html", '          <li><a href="other-study.html" aria-current="page">Other</a></li>'),
+        encoding="utf-8")
+    (docs / "papers" / "demo-study.html").write_text(page_html("papers/demo-study.html", ""),
+                                                       encoding="utf-8")
+    plan = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
+    assert plan["ok"], plan["errors"]
+    publish_study.apply_plan(tmp_path, plan)
+    hub = (docs / "index.html").read_text(encoding="utf-8")
+    other = (docs / "papers" / "other-study.html").read_text(encoding="utf-8")
+    demo = (docs / "papers" / "demo-study.html").read_text(encoding="utf-8")
+    assert ('<li><a href="papers/demo-study.html"><span class="nav-num">S19</span> '
+            '<span class="t-ko">데모</span><span class="t-en">Demo</span></a></li>') in hub
+    assert ('<li><a href="demo-study.html"><span class="nav-num">S19</span> '
+            '<span class="t-ko">데모</span><span class="t-en">Demo</span></a></li>') in other
+    assert ('<li><a href="demo-study.html" aria-current="page"><span class="nav-num">S19</span> '
+            '<span class="t-ko">데모</span><span class="t-en">Demo</span></a></li>') in demo
+    for text in (hub, other, demo):
+        assert text.count("t-ko") == text.count("t-en")
+    # idempotent: second run plans nothing
+    plan2 = publish_study.plan_publish(tmp_path, entry, nav_ko="데모", nav_en="Demo", footer_label="Demo")
+    assert plan2["ok"] and plan2["changes"] == [], plan2["changes"]
 
 
 def test_publish_study_footer_insertions_keep_every_li_line_intact(tmp_path: Path) -> None:

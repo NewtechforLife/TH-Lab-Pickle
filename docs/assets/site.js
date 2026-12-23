@@ -126,6 +126,25 @@
     });
   });
 
+  /* studies dropdown: close on an outside click or Escape (works without JS too) */
+  var navMenu = document.querySelector(".nav-menu");
+  if (navMenu) {
+    document.addEventListener("click", function (event) {
+      if (navMenu.open && !navMenu.contains(event.target)) {
+        navMenu.open = false;
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navMenu.open) {
+        navMenu.open = false;
+        var summary = navMenu.querySelector("summary");
+        if (summary) {
+          summary.focus();
+        }
+      }
+    });
+  }
+
   /* footer year */
   var yearNodes = document.querySelectorAll("[data-year]");
   Array.prototype.forEach.call(yearNodes, function (node) {

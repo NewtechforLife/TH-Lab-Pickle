@@ -8,7 +8,9 @@ What it does for one study entry of knowledge/RESEARCH_INDEX.json:
   3. updates docs/index.html and every page's header navigation:
        - hub card (only if the paper page is not yet linked as a card),
        - headline-stat draft (only if no key number is present in ul.stats),
-       - nav link in every docs/**/*.html that has .site-nav,
+       - nav item in the compact Studies dropdown (<ul class="nav-menu-list">) on
+         every docs/**/*.html that carries it; legacy plain-link navs (no
+         dropdown) still get the link on index.html and the paper page only,
        - cite-section button and footer links (paper page + PDF),
        - hub prose sync (2026-12-23): <title> / og:title, meta description /
          og:description, hero <h1> and lede (ko + en) for a study not yet named in the
@@ -203,6 +205,27 @@ def _nav_block_span(text: str) -> tuple[int, int] | None:
     if end < 0:
         return None
     return start, end + len("</nav>")
+
+
+def _nav_list_span(text: str) -> tuple[int, int] | None:
+    start = text.find('<ul class="nav-menu-list">')
+    if start < 0:
+        return None
+    end = text.find("</ul>", start)
+    if end < 0:
+        return None
+    return start, end + len("</ul>")
+
+
+def _insert_in_nav_list(text: str, new_item: str) -> str | None:
+    span = _nav_list_span(text)
+    if span is None:
+        return None
+    start, end = span
+    close = end - len("</ul>")
+    line_start = text.rfind("\n", start, close) + 1
+    indent = "          "
+    return text[:line_start] + indent + new_item + "\n" + text[line_start:]
 
 
 def _insert_in_nav(text: str, new_link: str) -> str | None:
@@ -733,13 +756,22 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
     if idx_text != index_path.read_text(encoding="utf-8"):
         text_writes[index_path] = idx_text
 
-    # ---- 4. header nav link in the hub and the paper page itself
-    # (older paper pages keep the nav they were published with; only index.html and the
-    #  new study page are touched, matching the historical manual-release convention)
+    # ---- 4. header nav link: insert into the compact Studies dropdown on every page
+    # that has it (index, papers, kit stay in sync); legacy plain-link navs (no
+    # dropdown) fall back to the old index + new paper-page behaviour.
     nav_ko_label = nav_ko or (label if not is_kit else "키트")
     nav_en_label = nav_en or (label if not is_kit else "Kit")
+    nav_num = ""
+    m_num = re.fullmatch(r"Study\s+(\d+)", label)
+    if m_num:
+        nav_num = f'<span class="nav-num">S{m_num.group(1)}</span> '
     nav_changed = 0
     nav_targets = [root / "docs" / "index.html", root / "docs" / paper_rel]
+    for extra in sorted((root / "docs").rglob("*.html")):
+        if extra in nav_targets or any(part in SKIP_DIRS for part in extra.parts):
+            continue
+        if '<ul class="nav-menu-list">' in extra.read_text(encoding="utf-8", errors="ignore"):
+            nav_targets.append(extra)
     for path in nav_targets:
         if not path.is_file():
             continue
@@ -757,10 +789,16 @@ def plan_publish(root: Path, entry: dict, nav_ko: str = "", nav_en: str = "",
         if f'href="{href}"' in block:
             continue
         current = ' aria-current="page"' if rel == paper_rel else ""
-        link = (f'<a href="{href}"{current}>'
-                f'<span class="t-ko">{html.escape(nav_ko_label)}</span>'
-                f'<span class="t-en">{html.escape(nav_en_label)}</span></a>')
-        new_text = _insert_in_nav(text, link)
+        if '<ul class="nav-menu-list">' in block:
+            item = (f'<li><a href="{href}"{current}>{nav_num}'
+                    f'<span class="t-ko">{html.escape(nav_ko_label)}</span>'
+                    f'<span class="t-en">{html.escape(nav_en_label)}</span></a></li>')
+            new_text = _insert_in_nav_list(text, item)
+        else:
+            link = (f'<a href="{href}"{current}>'
+                    f'<span class="t-ko">{html.escape(nav_ko_label)}</span>'
+                    f'<span class="t-en">{html.escape(nav_en_label)}</span></a>')
+            new_text = _insert_in_nav(text, link)
         if new_text is None or new_text == text:
             continue
         text_writes[path] = new_text

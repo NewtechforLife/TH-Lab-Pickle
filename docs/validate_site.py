@@ -366,6 +366,40 @@ def html_hygiene_findings(rel: str, html_text: str) -> list[str]:
     return out
 
 
+_NAV_BLOCK_RE = re.compile(r'<nav class="site-nav"[^>]*>(.*?)</nav>', re.S)
+_NAV_MENU_RE = re.compile(r'<details class="nav-menu">.*?</details>', re.S)
+_NAV_MENU_LIST_RE = re.compile(r'<ul class="nav-menu-list">(.*?)</ul>', re.S)
+
+
+def nav_compact_findings(rel: str, html_text: str) -> list[str]:
+    """Header nav must stay compact: study links live in one Studies dropdown.
+
+    Guards the fix for 25 study links packed into the header row: every page carries
+    <details class="nav-menu"> with <ul class="nav-menu-list"> (the study index),
+    and at most 3 direct links stay outside the dropdown (Overview, GPU Kit, ...).
+    """
+    out: list[str] = []
+    m = _NAV_BLOCK_RE.search(html_text)
+    if not m:
+        return [f"{rel}: site-nav 이 없습니다"]
+    nav = m.group(1)
+    menu = _NAV_MENU_RE.search(nav)
+    if not menu:
+        out.append(f"{rel}: 연구 목록 드롭다운(details.nav-menu)이 없습니다")
+    lst = _NAV_MENU_LIST_RE.search(nav)
+    if not lst:
+        out.append(f"{rel}: 연구 목록 목록(ul.nav-menu-list)이 없습니다")
+    else:
+        items = re.findall(r"<li>\s*<a\b", lst.group(1))
+        if len(items) < 20:
+            out.append(f"{rel}: 연구 목록 항목이 {len(items)}개뿐입니다 (드롭다운에 모여야 합니다)")
+    outside = nav.replace(menu.group(0), "") if menu else nav
+    top_links = len(re.findall(r"<a\b", outside))
+    if top_links > 3:
+        out.append(f"{rel}: 상단 내비 직접 링크가 {top_links}개입니다 (드롭다운 밖은 최대 3개)")
+    return out
+
+
 def check_page(rel: str) -> None:
     path = SITE / rel
     if not path.exists():
@@ -396,6 +430,12 @@ def check_page(rel: str) -> None:
     # --- HTML syntax hygiene (escaped quotes, nested sub/sup, raw $ math)
     for finding in html_hygiene_findings(rel, path.read_text(encoding="utf-8")):
         err(f"{rel}: HTML 위생: {finding}")
+    ok()
+
+    # --- compact header nav (Studies dropdown, few direct links)
+    if rel not in SELF_CONTAINED:
+        for finding in nav_compact_findings(rel, path.read_text(encoding="utf-8")):
+            err(finding)
     ok()
 
     # --- internal links
