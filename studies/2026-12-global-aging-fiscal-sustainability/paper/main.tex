@@ -1,0 +1,822 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies\\[2pt]
+\large An empirical study of public primary data (Study 29, S29)}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Population ageing is reshaping the fiscal basis of the state: a smaller share of working-age
+people supports a larger share of older people, while health care absorbs a growing part of
+output. We assemble public primary data for \AgEconomies{} economies: World Bank World
+Development Indicators (demographic, macro, health-spending, labour and tax series), IMF
+World Economic Outlook general government debt, revenue and expenditure, and the UN World
+Population Prospects 2024 mirror published by Our World in Data (population by age group
+1950--2100: UN WPP 2024 estimates to 2023 and medium-variant projections after 2023). We analyse a 2023 cross-section of \AgCrossN{} economies (analysis sample
+\AgBaseN{}; \AgHealthN{} with health spending), a panel of \AgPanelN{} country-years in
+\AgPanelCountries{} economies (2000--2023) and the transition trajectories of \AgUnCountries{}
+countries.
+
+Three findings stand out. First, the demographic transition is fast and uneven: \AgGeTwentyNow{} countries
+already have a 65+ share of at least $20\%$ in 2023, home to \AgPopShareTwenty\% of world
+population, whereas in Korea the 65+ share rose from
+\AgKorShareStart\% in \AgKorYearSeven{} to \AgKorShareNow\% in \AgRefYear{} and the
+country passed the $14\%$ threshold in \AgKorYearFourteen{} and is projected to pass $20\%$ in
+\AgKorYearTwenty{}. Korea took \AgKorSpeedSevenFourteen{} years to move from $7\%$ to $14\%$,
+against a median of \AgSpeedMedian{} years among the \AgSpeedN{} economies whose transition
+was completed by 2023 (\AgSpeedKoreaRank{}th fastest; \AgSpeedKoreaRankBig{}nd fastest
+among the \AgSpeedBigN{} economies of at least one million people). Second, fiscal and health
+data are incomplete in a patterned way: health spending, IMF debt, IMF revenue and female
+labour force participation are all present for \AgAnyCov{} of \AgEconomies{} economies
+(\AgAnyCovPct\%), and the \AgAnyMiss{} economies missing at least one of them hold
+\AgPopAnyMiss{} million people (\AgPopAnyMissPct\% of world population): revenue series are
+missing for Egypt (\AgEgyptPop{} million), Iraq (\AgIraqPop{} million) and Afghanistan
+(\AgAfgPop{} million), and \AgLowPopMissPct\% of the population of low-income economies
+lives in an economy missing at least one series. Third, in the 2023 cross-section one
+standard deviation (SD) of the old-age dependency ratio (ageing) is associated, after
+controlling for income, urbanisation and population, with \AgHeAdj{} percentage points (pp)
+more current health spending relative to GDP [\AgHeAdjLo, \AgHeAdjHi], \AgGhAdj{} pp more
+government health spending [\AgGhAdjLo, \AgGhAdjHi], \AgGrAdj{} pp lower real GDP growth
+[\AgGrAdjLo, \AgGrAdjHi], \AgTxAdj{} pp more tax revenue [\AgTxAdjLo, \AgTxAdjHi],
+\AgRvAdj{} pp more government revenue [\AgRvAdjLo, \AgRvAdjHi] and \AgDbAdj{} pp more gross
+debt [\AgDbAdjLo, \AgDbAdjHi] (interval including zero; region fixed effects give
+\AgDbReg{} and population weights \AgDbPopw). The panel with country and year fixed effects
+confirms the debt association (\AgPanDb{} pp [\AgPanDbLo, \AgPanDbHi]) and shows a negative
+within-country tax association (\AgPanTx{} pp [\AgPanTxLo, \AgPanTxHi]), while the
+two-way fixed-effects health-spending association is close to zero (\AgPanHe{} pp
+[\AgPanHeLo, \AgPanHeHi]). Among three cushion levers, life expectancy has the largest
+standardised association with old-age dependency (\AgLevStdLif{} SD per SD), fertility the
+next (\AgLevStdFrt) and female labour force participation the smallest and positive
+(\AgLevStdLfp). Observational scenarios (not causal effects) that move the top quartile of
+life expectancy to the median, or the lowest quartile of fertility to the median, are
+associated with \AgLevLifOdScAdj{} points [\AgLevLifOdScAdjLo, \AgLevLifOdScAdjHi] and
+\AgLevFrtOdScAdj{} points [\AgLevFrtOdScAdjLo, \AgLevFrtOdScAdjHi] lower old-age dependency,
+while raising the lowest quartile of female participation to the median is associated with
+\AgLevLfpOdScAdj{} points higher [\AgLevLfpOdScAdjLo, \AgLevLfpOdScAdjHi]. Closing the
+fiscal-data blind spots and planning for the dependency transition on measured, not
+projected, fiscal capacity are the priorities these data support.
+\end{abstract}
+
+\section{Introduction}
+
+Population ageing is the common demographic shock of the century. The share of people aged
+65 and over is rising in every world region, and the institutional debate has long linked
+it to slower growth of the labour force and of saving \citep{cutler1990,bloom2007,bloom2010},
+to rising public pension costs \citep{bongaarts2004,bazzana2020,blake2006}, to health and
+long-term-care spending \citep{zweifel1999,werblow2007,hyun2015,kabongo2026,karagiannidou2022} and to fiscal
+sustainability and government debt \citep{faruqee2003,park2024,park2025}. The National
+Transfer Accounts literature framed the same transition as a change in the generational
+economy: the working ages produce more than they consume and the gap is transferred to
+children and the old \citep{lee2011}. More recent work on the United States and on the
+demographic transition in life expectancy emphasises that gains in life expectancy are now
+realised late in life, so the support burden at older ages is the margin that moves
+\citep{lee2014,eggleston2012}.
+
+The policy stakes are clearest in East Asia. Korea's 65+ share rose from \AgKorShareStart\%
+in \AgKorYearSeven{} and reached \AgKorShareNow\% in \AgRefYear{}; its fertility rate was
+\AgKorFertility{} births per woman in 2023, the lowest in the world, and its old-age
+dependency ratio reached \AgKorOldDep{} dependants per $100$ people aged $15$--$64$. Japan, which
+crossed the same thresholds decades earlier, had a 65+ share of \AgJpnShareNow\% in
+\AgRefYear{} and a projected share of \AgJpnShareFc\% in 2050 \citep{harper2011,eun2008}.
+The Korean literature has documented the speed of the transition and its fiscal consequences
+\citep{hyun2015,park2024,yoo2018}, and studies of other East and Southeast Asian economies
+have asked whether migration can offset population decline \citep{huguet2003}. What is
+missing is a cross-country account that places Korea in a comparable measurement framework
+and separates the income gradient from the conditional demographic association.
+
+This study asks three questions using public primary data and a fixed, reproducible
+pipeline. First, how fast are economies moving through the 65+ thresholds of $7\%$, $14\%$ and
+$20\%$ (ageing, aged and super-aged societies), where does Korea stand in that distribution,
+and where are the blind spots in the fiscal, health and labour data needed to judge
+sustainability? Second, once income, urbanisation and population are held fixed, how
+strongly is the old-age dependency ratio associated with health spending, its public share,
+GDP growth, tax and government revenue, government debt and labour force participation; and
+does the within-country panel confirm the cross-country gradients? Third, how do three
+"cushion levers" that are discussed in ageing policy --- higher female labour force
+participation, higher fertility and longer life expectancy --- compare in their observational
+association with dependency pressure and with fiscal outcomes, and how large would the
+associated move be if the lowest (or highest) quartile of each lever moved to the median?
+
+The contribution is empirical rather than theoretical. The demographic series come from a
+single consistent source (UN WPP 2024 as republished by the World Bank and Our World in
+Data), the fiscal outcomes combine two official sources (WHO GHED health spending via the
+World Bank; IMF WEO debt, revenue and expenditure), every number can be regenerated from
+the raw public downloads by the code described in the appendix, and the analysis reports
+its failures as well as its successes: bivariate gradients that shrink or change sign after
+adjustment, a panel coefficient that is close to zero for health spending but large for
+debt, sign reversals across income strata, and data blind spots that no regression can fill.
+The study is an association analysis, and every scenario is explicitly observational; none
+of the estimates is a causal effect.
+
+\section{Data}
+
+\subsection{Demographic series}
+
+The World Bank World Development Indicators (WDI) provide eight demographic series for
+\AgEconomies{} economies (2000--2024): the population share aged 65 and over
+(\texttt{SP.POP.65UP.TO.ZS}), the share aged $15$--$64$ (\texttt{SP.POP.1564.TO.ZS}), the
+old-age dependency ratio (\texttt{SP.POP.DPND.OL}, people aged 65+ per $100$ people aged
+$15$--$64$), the total dependency ratio (\texttt{SP.POP.DPND}), the total fertility rate
+(\texttt{SP.DYN.TFRT.IN}), life expectancy at birth (\texttt{SP.DYN.LE00.IN}), total
+population (\texttt{SP.POP.TOTL}) and the urban population share
+(\texttt{SP.URB.TOTL.IN.ZS}). All are national estimates built on the UN Population
+Division's World Population Prospects 2024, so the cross-country comparisons are internally
+consistent.
+
+For the long transition trajectories we use the Our World in Data mirror of UN WPP 2024
+(population by age group with projections, median age, fertility), which carries
+\AgUnCountries{} ISO3 countries for 1950--2100: estimates to 2023 and the UN medium-variant
+projection from 2024 to 2100. We compute the 65+ share as the 65+ population divided by the
+total population of the same year. Projected years are always labelled as projections; the
+2023 World Bank and UN WPP 65+ shares agree closely (mean absolute difference
+\AgUnWppMad{} percentage points across \AgUnWppOverlap{} overlapping countries; the exact
+agreement statistics are recorded in the data inventory).
+
+\subsection{Health, fiscal and labour series}
+
+From the WDI we take thirteen further series: GDP per capita at purchasing power parity
+(constant 2021 international \$), real GDP growth, current health expenditure as a share of
+GDP (\texttt{SH.XPD.CHEX.GD.ZS}, WHO GHED), domestic general government health expenditure
+as a share of GDP (\texttt{SH.XPD.GHED.GD.ZS}), current health expenditure per capita,
+out-of-pocket spending as a share of health expenditure, female, total and male labour force
+participation rates (ILO modelled estimates), the employment-to-population ratio, the
+unemployment rate, tax revenue as a share of GDP (\texttt{GC.TAX.TOTL.GD.ZS}) and central
+government debt as a share of GDP (\texttt{GC.DOD.TOTL.GD.ZS}). The last series is sparse
+and contains numerically impossible values in some economies; it is used only as a
+cross-check. Because central-government debt has a latest value on or before 2023 for only
+\AgDebtWbCovPct\% of economies, the main debt outcome is the IMF World Economic Outlook general government gross debt
+(\texttt{GGXWDG\_NGDP}, \AgDebtN{} economies with a latest value on or before 2023), together with general government
+revenue (\texttt{rev}, \AgRevN{} economies) and expenditure (\texttt{exp}, \AgRevN{}
+economies). We use IMF years 2000--2023 only; the WEO projections for later years are not
+used. The public share of health spending is derived as government health expenditure
+divided by current health expenditure (percent, \AgHealthN{} economies with a latest value on or before 2023).
+
+Two source records with numerically impossible percentages of GDP were set to missing and
+listed in the data inventory: Somalia's tax revenue ($54{,}485.7$\% of GDP) and its central
+government debt ($1{,}152{,}868.4$\% of GDP) in the World Bank files. No value is imputed or
+interpolated anywhere. Four candidate sources could not be collected and are recorded with
+their HTTP status in the inventory: the UN Population Division Data Portal API (HTTP $401$),
+the OECD social-expenditure SDMX endpoint (HTTP $404$) and two OWID charts (old-age dependency
+ratio; life expectancy at age 65; HTTP $404$). Public pension spending is therefore not
+analysed in any regression, and life expectancy at birth is the life-expectancy variable.
+
+\subsection{Samples, reference year and missingness}
+
+The cross-section uses \AgRefYear{} as the reference year: every variable is the latest
+observation on or before 2023. We chose 2023 because the 2024 vintage of the health-spending
+series was still populated for only a handful of economies at download, while the latest-on-or-before-2023 values cover
+\AgHealthN{} of \AgEconomies{} economies. Of the \AgCrossN{} economies, \AgBaseN{} are
+complete on the old-age dependency ratio and the three controls (log GDP per capita,
+urbanisation, log population); once the three controls are required, the adjusted
+health-spending models use \AgHeAdjN{} economies, the growth models \AgGrAdjN{}, the IMF
+debt models \AgDbAdjN{}, the revenue models \AgRvAdjN{} and the tax models \AgTxAdjN{},
+against outcome availability of \AgHealthN{} (health spending), \AgGrowthN{} (growth),
+\AgDebtN{} (IMF debt), \AgRevN{} (revenue) and \AgTaxN{} (tax) economies. Table~\ref{tab:missing} reports the missingness of
+every variable. The panel is the full 2000--2023 grid of \AgPanelN{} country-year rows in
+\AgPanelCountries{} economies, with exact-year values and no carry-forward. Predictor lags in
+the cross-section are short for most series (at most two years for health spending) but
+long for tax revenue, where the latest available value is more than two years old for
+\AgTaxLagGtTwo{} economies (up to \AgTaxLagMax{} years).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Primary data sources, coverage and evidence type. UN WPP values are national
+population estimates (with medium-variant projections for 2024--2100); WHO GHED, ILO and IMF
+values are national estimates and administrative fiscal data. Outcome-availability rows
+count economies with the outcome; the adjusted model N in parentheses requires the controls
+and equals the $N$ column of Table~\ref{tab:main}.}
+\label{tab:sources}
+\input{tables/tab_data_sources}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Missingness in the \AgRefYear{} cross-section of \AgCrossN{} economies. Missing
+values are never imputed; complete-case sample sizes vary by outcome.}
+\label{tab:missing}
+\input{tables/tab_missingness}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Descriptive statistics of the \AgBaseN-economy analysis sample (2023 cross-section;
+complete on old-age dependency and the three controls).}
+\label{tab:desc}
+\input{tables/tab_descriptives}
+\end{table}
+
+\section{Methods}
+
+\subsection{Transition speed}
+
+For each of the \AgUnCountries{} countries in the UN WPP series we define the crossing year
+of a threshold $\theta \in \{7, 14, 20\}$ as the first year between 1950 and 2100 in the series (UN WPP 2024 estimates to 2023
+and the medium-variant projection after 2023) in which
+the 65+ share is at least $\theta$ per cent. A crossing is ``observed'' when it occurs in or
+before 2023 and ``projected'' when it is later. Transition speed is the number of years
+between the $7\%$ and $14\%$ crossings, and separately between the $14\%$ and $20\%$ crossings. We
+summarise the distribution among economies whose $14\%$ crossing was observed by 2023 (median,
+interquartile range, extremes), rank Korea within it and within the subset of economies with
+at least one million people in 2023, and report the same crossings for Japan, Germany, China,
+India, the United States and the World aggregate. Population-weighted 65+ shares and
+old-age dependency ratios for 2023 are computed over the \AgEconomies{} World Bank economies
+by income group.
+
+\subsection{Cross-country association models}
+
+For each outcome $y$ and the standardised old-age dependency ratio $z_x$ we fit
+\begin{equation}
+y_i = \alpha + \beta z_{x,i} + \gamma' z_{c,i} + \varepsilon_i,
+\end{equation}
+where $z_{c,i}$ are the standardised controls (log GDP per capita at PPP, urban population
+share, log population) and $\varepsilon_i$ is a heteroskedasticity-robust (HC1) error. We
+report the bivariate coefficient ($\gamma = 0$), the adjusted coefficient, and five
+sensitivity models: region fixed effects; population weights; removal of outliers with
+studentised residuals above three in absolute value or Cook's distance above $4/n$;
+restriction to low and lower-middle income economies; and restriction to upper-middle and
+high income economies. The coefficient is the change in the outcome (in its native unit,
+percentage points for share outcomes) per one SD of the old-age dependency ratio, which is
+\AgSdOldDep{} points in the analysis sample. We also report the standardised coefficient
+(\(\hat\beta\) divided by the outcome SD) and the variance inflation factor (VIF) of the
+focal predictor and each control. We repeat the main models with the 65+ population share in
+place of the dependency ratio.
+
+\subsection{Panel fixed effects}
+
+The panel models standardise the old-age dependency ratio by its pooled SD across the
+estimation sample (in points) and estimate
+\begin{equation}
+y_{it} = \beta z_{x,it} + \gamma' z_{c,it} + \mu_i + \lambda_t + \varepsilon_{it},
+\end{equation}
+with country fixed effects $\mu_i$, year fixed effects $\lambda_t$ (two-way model) or
+country fixed effects only, and country-cluster-robust standard errors with $G-1$ degrees of
+freedom. Because within-country variation in the dependency ratio is much smaller than the
+cross-country spread (across the twelve outcomes the median within-country SD ranges from
+\AgPanWithinMin{} to \AgPanWithinMax{} points against a pooled SD of \AgPanPooledMin{} to
+\AgPanPooledMax{}; for gross debt it is \AgPanWithinMedian{} against \AgPanPooledSd{}), we
+report the within-country SD next to each panel coefficient so the reader can see how much
+movement the panel actually exploits.
+
+\subsection{Nonlinearity}
+
+We fit a restricted cubic spline in the old-age dependency ratio with knots at the tenth,
+median and ninetieth percentiles, holding the controls at their sample means, and report the
+average slope over each quartile of the predictor. We also fit a piecewise-linear model with
+a knot at the sample median; the reported slope above the knot is the total slope (the sum of
+the below-knot slope and the slope change). Slopes are per one point of the dependency ratio
+unless stated otherwise.
+
+\subsection{Observational association scenarios}
+
+For each lever (female labour force participation, fertility, life expectancy) and each
+outcome we move the lowest quartile of the lever (or the highest quartile for life
+expectancy) to the cross-section median and compute the implied change in the outcome from
+the adjusted linear model, the adjusted spline, the unadjusted (marginal) model and the
+population-weighted model, with delta-method $95\%$ confidence intervals and a fixed-seed
+simulation interval for the spline. These are observational association scenarios: they
+describe how the outcome differs between the quartile group and the median under the fitted
+association and assume that the association transports to a within-country move, which our
+design cannot establish. We also fit a missing-indicator model for female participation
+(which is missing for some economies) so that the full sample is retained, and a spline of
+each lever against the old-age dependency ratio.
+
+\subsection{Inference and multiple outcomes}
+
+We report twelve outcomes and several sensitivity models without a multiple-testing
+correction; borderline intervals (for example a p-value just below 0.05) are weak evidence
+and we say so. All estimates are associations; reverse causation and omitted variables
+(health-system design, tax structure, pension generosity, private saving, migration, the
+business cycle) cannot be excluded.
+
+\section{Results}
+
+\subsection{RQ1: transition speed and Korea's position}
+
+Table~\ref{tab:transition} and Figure~\ref{fig:transition} show the measured and projected
+trajectories. Of the \AgUnCountries{} UN WPP countries, \AgCrossedSeven{} crossed the $7\%$
+threshold by 2023, \AgCrossedFourteen{} crossed $14\%$ and \AgCrossedTwenty{} crossed $20\%$;
+\AgGeTwentyNow{} countries had a 65+ share of at least $20\%$ in 2023 (Table~\ref{tab:transition_income}).
+Because the super-aged economies are small in population, only \AgPopShareTwenty\% of world
+population lives in a country at or above $20\%$ in 2023, while \AgPopShareSeven\% lives in
+one at or above $7\%$. If the UN medium-variant projection holds, \AgGeFourteenFc{} countries
+will have a 65+ share of at least $14\%$ in 2050 and \AgGeTwentyFc{} at least $20\%$;
+\AgNeverFourteen{} countries never reach $14\%$ and \AgNeverTwenty{} never reach $20\%$ by 2100.
+
+Korea's position is extreme. Its 65+ share was \AgKorShareStart\% in \AgKorYearSeven{} and
+\AgKorShareNow\% in \AgRefYear{} (Figure~\ref{fig:transition}a); it crossed $14\%$ in
+\AgKorYearFourteen{} and is projected to cross $20\%$ in \AgKorYearTwenty{}. Korea moved from
+$7\%$ to $14\%$ in \AgKorSpeedSevenFourteen{} years, against a median of \AgSpeedMedian{} years
+(interquartile range \AgSpeedQOne{} to \AgSpeedQThree) among the \AgSpeedN{} economies whose
+$14\%$ crossing was observed by 2023; only four economies moved faster (Monaco and Isle
+of Man already above $7\%$ in 1950; St Martin in \AgSpeedMaf{} years; Bosnia and Herzegovina in
+\AgSpeedBih{} years). Among the \AgSpeedBigN{} economies with at least one million people,
+Korea is joint \AgSpeedKoreaRankBig{}nd fastest (tied with Thailand, both
+\AgSpeedKorea{} years, behind Bosnia and Herzegovina at \AgSpeedBih{}). Japan took
+\AgJpnSpeedSevenFourteen{} years ($14\%$ in \AgJpnYearFourteen{}, $20\%$ in
+\AgJpnYearTwenty{}), Germany \AgDeuSpeedSevenFourteen{} years ($14\%$ in \AgDeuYearFourteen{},
+$20\%$ in \AgDeuYearTwenty{}), China \AgChnSpeedSevenFourteen{} years ($14\%$ in
+\AgChnYearFourteen{}, $20\%$ projected in \AgChnYearTwenty{}) and the United States
+\AgUsaSpeedSevenFourteen{} years ($14\%$ in \AgUsaYearFourteen{}). The world as a whole
+crossed $7\%$ in \AgWorldYearSeven{} and is projected to cross $14\%$ in \AgWorldYearFourteen{}
+(\AgWorldSpeedSevenFourteen{} years), with a 65+ share of \AgWorldShareNow\% in \AgRefYear{}
+(up from \AgWorldShareStart\% in 2000; Table~\ref{tab:transition}).
+
+The $14\%$ to $20\%$ leg is shorter than the first leg for most countries: it took fewer
+years than their own $7\%$ to $14\%$ leg in \AgSecondLegShorter{} of the
+\AgSecondLegN{} economies that reached $20\%$ by 2023, and the median was
+\AgSpeedFourteenTwentyMedian{} years (Japan \AgJpnSpeedFourteenTwenty{}, Germany
+\AgDeuSpeedFourteenTwenty{}, China \AgChnSpeedFourteenTwenty{} projected). Korea's projected
+$14\%$ to $20\%$ interval is \AgKorSpeedFourteenTwenty{} years. The ordering matters for fiscal
+planning: the second threshold arrives roughly twice as fast as the first, so a country that
+has just reached $14\%$ has less time than its earlier experience suggests.
+
+Table~\ref{tab:transition_income} reports the 2023 income-group comparison. Population-weighted
+65+ shares in 2023 were \AgHiShareNowPopw\% in high-income, \AgUpMidShareNowPopw\% in
+upper-middle, \AgLowMidShareNowPopw\% in lower-middle and \AgLowShareNowPopw\% in low-income
+economies; \AgHiGeTwentyNow{} high-income economies and \AgUpMidGeTwentyNow{}
+upper-middle-income economies were already at or above $20\%$, and the projection has
+\AgHiGeTwentyFc{} high-income, \AgUpMidGeTwentyFc{} upper-middle, \AgLowMidGeTwentyFc{}
+lower-middle and \AgLowGeTwentyFc{} low-income economies there by 2050. Korea's own 2023
+values are a 65+ share of \AgKorShareNow\%, an old-age dependency ratio of \AgKorOldDep{}, a
+fertility rate of \AgKorFertility{} and life expectancy of \AgKorLifeExp{} years.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Transition trajectories for selected economies and the world (UN WPP 2024).
+The 2050 column and crossing years after 2023 are medium-variant projections.}
+\label{tab:transition}
+\input{tables/tab_transition}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Population ageing by World Bank income group, 2023 cross-section of
+\AgCrossN{} economies. ``$\ge$20\%'' columns count economies at or above a $20\%$ 65+ share
+in 2023 and projected in 2050; speeds are in years.}
+\label{tab:transition_income}
+\input{tables/tab_transition_income}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_transition.png}
+\caption{Demographic transition trajectories. (a) 65+ population share 1950--2050 for Korea,
+Japan, Germany, China, India, the United States and the world; solid lines are UN WPP 2024
+estimates to 2023 and dashed lines the medium-variant projection. Horizontal lines mark the
+$7\%$, $14\%$ and $20\%$ thresholds. (b) Distribution of years taken to move from $7\%$ to $14\%$
+among the \AgSpeedN{} economies whose transition was completed by 2023, by income group,
+with Korea marked.}
+\label{fig:transition}
+\end{figure}
+
+\subsection{RQ1: where the fiscal, health and labour data are blind}
+
+Table~\ref{tab:blind_spots} and Figure~\ref{fig:blind_spots} summarise coverage of the
+four series needed to judge sustainability in the 2023 cross-section (latest value on or before
+2023): health spending (WHO GHED via the World
+Bank), general government gross debt (IMF), general government revenue (IMF) and female
+labour force participation. Health spending is present for \AgHealthCovPct\% of economies,
+IMF debt for \AgDebtCovPct\%, IMF revenue for \AgRevCovPct\% and female participation for
+\AgFlfpCovPct\%; tax revenue from the World Bank is present for \AgTaxCovPct\% and
+central-government debt for only \AgDebtWbCovPct\%. All four headline series are present
+for \AgAnyCov{} of \AgEconomies{} economies (\AgAnyCovPct\%); \AgAnyMiss{} economies
+(\AgAnyMissPct\%) are missing at least one, and they hold \AgPopAnyMiss{} million people,
+\AgPopAnyMissPct\% of world population. Using the stricter definition that also requires a
+tax-revenue observation, only \AgFullCovPct\% of economies are complete and
+\AgFullPopMissPct\% of world population lives in an incomplete economy.
+
+The gap is patterned by income and by region. Among low-income economies only
+\AgLowAnyCovPct\% have all four series, and \AgLowPopMissPct\% of their population lives in
+an economy missing at least one; the revenue series alone is present for \AgLowRevCovPct\%
+of low-income economies. In high-income economies \AgHiAnyCovPct\% have all four, the
+lowest health-spending coverage of any group (\AgHiHealthCovPct\%) because small high-income
+states often lack a GHED record, and revenue coverage is \AgHiRevCovPct\%. By region
+(Table~\ref{tab:blind_spots_region}), all four series are present for \AgEapAnyCovPct\% of
+East Asia and Pacific economies, \AgEcaAnyCovPct\% of Europe and Central Asia,
+\AgLacAnyCovPct\% of Latin America and the Caribbean, and \AgSsaAnyCovPct\% of Sub-Saharan
+Africa; the population without a complete set is largest in the Middle East, North Africa,
+Afghanistan and Pakistan (\AgMenapPopMissPct\% of the region's population) and Sub-Saharan
+Africa (\AgSsaPopMissPct\%). The largest economies missing a headline series are Egypt
+(\AgEgyptPop{} million, revenue), Iraq (\AgIraqPop{} million, revenue), Afghanistan
+(\AgAfgPop{} million, revenue), Yemen (\AgYemenPop{} million, debt), Nepal (\AgNepalPop{}
+million, revenue), Venezuela (\AgVenPop{} million, debt), Cameroon (\AgCmPop{} million,
+revenue) and North Korea (\AgPrkPop{} million, health, debt and revenue).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data coverage of fiscal, health and labour series by income group, 2023 cross-section. Entries
+are the percentage of economies in the group with a latest value on or before 2023; ``All four'' requires
+health spending, IMF debt, IMF revenue and female labour force participation.}
+\label{tab:blind_spots}
+\input{tables/tab_blind_spots}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data coverage by World Bank region, 2023.}
+\label{tab:blind_spots_region}
+\input{tables/tab_blind_spots_region}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_blind_spots.png}
+\caption{Coverage of the fiscal, health and labour series in the 2023 cross-section (latest value on or before 2023). (a) Share of economies
+with each series by income group. (b) Share of the group's population living in an economy
+missing at least one of the four headline series (health spending, IMF debt, IMF revenue,
+female labour force participation).}
+\label{fig:blind_spots}
+\end{figure}
+
+\subsection{RQ2: cross-country associations with old-age dependency}
+
+Table~\ref{tab:main} reports the bivariate and adjusted associations of the old-age
+dependency ratio with the twelve outcomes; Figure~\ref{fig:associations} shows the
+standardised coefficients. One SD of old-age dependency (\AgSdOldDep{} points) is
+associated with \AgHeAdj{} pp higher current health spending relative to GDP
+[\AgHeAdjLo, \AgHeAdjHi] after controls, up from a bivariate \AgHeBiv{} pp
+[\AgHeBivLo, \AgHeBivHi]; with \AgGhAdj{} pp higher government health spending
+[\AgGhAdjLo, \AgGhAdjHi]; and with \AgGrAdj{} pp lower real GDP growth [\AgGrAdjLo,
+\AgGrAdjHi], the bivariate growth gradient being close to zero (\AgGrBiv{} pp
+[\AgGrBivLo, \AgGrBivHi]). The public share of health spending has a steep bivariate
+gradient (\AgPsBiv{} pp [\AgPsBivLo, \AgPsBivHi]) that shrinks to \AgPsAdj{} pp
+[\AgPsAdjLo, \AgPsAdjHi] after controls, and the out-of-pocket share behaves symmetrically
+(\AgOoBiv{} bivariate, \AgOoAdj{} adjusted). Tax revenue is \AgTxAdj{} pp higher per SD of
+old-age dependency [\AgTxAdjLo, \AgTxAdjHi] and IMF government revenue \AgRvAdj{} pp higher
+[\AgRvAdjLo, \AgRvAdjHi], with government expenditure \AgExAdj{} pp higher
+[\AgExAdjLo, \AgExAdjHi]. Gross debt is \AgDbAdj{} pp higher [\AgDbAdjLo, \AgDbAdjHi]
+(interval including zero; standardised \AgDbStd). Female labour force participation is
+\AgFeAdj{} pp higher [\AgFeAdjLo, \AgFeAdjHi] (standardised \AgFeStd), while total
+participation is \AgLfAdj{} pp lower [\AgLfAdjLo, \AgLfAdjHi] and the
+employment-to-population ratio \AgErAdj{} pp lower [\AgErAdjLo, \AgErAdjHi]. Repeating the
+models with the 65+ population share instead of the dependency ratio gives very similar
+associations (for example \AgPHeAdj{} pp for health spending [\AgPHeAdjLo, \AgPHeAdjHi] and
+\AgPGrAdj{} pp for growth [\AgPGrAdjLo, \AgPGrAdjHi]). Of the twelve adjusted associations in
+Table~\ref{tab:main}, eight have $95\%$ intervals that exclude zero (five positive and three
+negative) and four include zero.
+
+The sensitivity models tell a more cautious story (Tables~\ref{tab:sensitivity_health} and
+\ref{tab:sensitivity_fiscal}). The health-spending association is stable: region fixed
+effects give \AgHeReg{} pp [\AgHeRegLo, \AgHeRegHi], population weights \AgHePopw{}
+[\AgHePopwLo, \AgHePopwHi], outlier removal \AgHeNoout{} and the upper-middle and
+high-income stratum \AgHeUh{} pp; it is small and indistinguishable from zero in the low and
+lower-middle income stratum (\AgHeLm{} pp [\AgHeLmLo, \AgHeLmHi]). The same pattern holds for
+government health spending (\AgGhReg{}, \AgGhPopw{}, \AgGhUh{}, \AgGhLm{}). The growth
+association survives region fixed effects (\AgGrReg{} [\AgGrRegLo, \AgGrRegHi]) and outlier
+removal (\AgGrNoout{} [\AgGrNooutLo, \AgGrNooutHi]) but not population weighting
+(\AgGrPopw{} [\AgGrPopwLo, \AgGrPopwHi]) or the income strata (low and lower-middle
+\AgGrLm{}; upper-middle and high \AgGrUh{}). The debt association is larger with region
+fixed effects (\AgDbReg{} [\AgDbRegLo, \AgDbRegHi]), with population weights
+(\AgDbPopw{} [\AgDbPopwLo, \AgDbPopwHi]) and without outliers (\AgDbNoout{}
+[\AgDbNooutLo, \AgDbNooutHi]), but is not distinguishable from zero in either income
+stratum (low and lower-middle \AgDbLm{}; upper-middle and high \AgDbUh{}). IMF revenue keeps
+its positive association under population weights (\AgRvPopw{}) and outlier removal
+(\AgRvNoout{}) but not with region fixed effects (\AgRvReg{} [\AgRvRegLo, \AgRvRegHi]),
+whereas tax revenue is stable across almost all models (\AgTxReg{}, \AgTxPopw{},
+\AgTxNoout{}, \AgTxUh{}) and only the low and lower-middle stratum is null (\AgTxLm{}).
+Female participation changes sign with region fixed effects (\AgFeReg{} [\AgFeRegLo,
+\AgFeRegHi]) and is strongly negative in the low and lower-middle stratum (\AgFeLm{}
+[\AgFeLmLo, \AgFeLmHi]).
+
+Collinearity is moderate: the VIF of the old-age dependency ratio is \AgVifOld{} and its
+correlation with log GDP per capita is \AgCorrOldGdp{} (with urbanisation \AgCorrOldUrban),
+while the VIFs of the controls are \AgVifGdp{} (log GDP), \AgVifUrban{} (urbanisation) and
+\AgVifPop{} (log population) (Table~\ref{tab:vif}). The 65+ share has a VIF of \AgVifPSixFive{}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cross-country associations of the old-age dependency ratio with twelve outcomes,
+2023 cross-section. Entries are change in the outcome per 1 SD of the old-age dependency
+ratio (HC1 $95\%$ confidence intervals); adjusted model controls for log GDP per capita,
+urbanisation and log population. Observational associations.}
+\label{tab:main}
+\input{tables/tab_main_associations}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the health-spending associations (per 1 SD of old-age dependency).}
+\label{tab:sensitivity_health}
+\input{tables/tab_sensitivity_health}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the growth, debt, revenue and tax associations (per 1 SD of
+old-age dependency).}
+\label{tab:sensitivity_fiscal}
+\input{tables/tab_sensitivity_fiscal}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Variance inflation factors (VIF) of the focal predictor and the controls, and the
+correlation of the predictor with log GDP per capita.}
+\label{tab:vif}
+\input{tables/tab_vif}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_associations.png}
+\caption{Standardised cross-country associations of the old-age dependency ratio with the
+outcomes, per 1 SD of old-age dependency (bivariate and adjusted; adjusted model controls
+for log GDP per capita, urbanisation and log population). Points are coefficients and lines
+$95\%$ HC1 confidence intervals. Observational associations.}
+\label{fig:associations}
+\end{figure}
+
+\subsection{RQ2: within-country panel evidence}
+
+The panel with country and year fixed effects (Table~\ref{tab:panel} and
+Figure~\ref{fig:panel_fe}) gives a different picture for some outcomes. The two-way
+fixed-effects association with current health spending is close to zero (\AgPanHe{} pp
+[\AgPanHeLo, \AgPanHeHi], p-value \AgPanHeP; \AgPanHeG{} economies, \AgPanHeN{}
+country-years), whereas the country fixed-effects (year effects excluded) estimate is
+\AgPanHeCfe{} pp [\AgPanHeCfeLo, \AgPanHeCfeHi]: a common year trend in health spending
+across countries absorbs the within-country gradient. Government health spending keeps a
+modest positive two-way association (\AgPanGh{} pp [\AgPanGhLo, \AgPanGhHi], p-value
+\AgPanGhP). Gross debt rises within countries as dependency rises: \AgPanDb{} pp per pooled
+SD [\AgPanDbLo, \AgPanDbHi] (p-value \AgPanDbP), and the country-only estimate is larger
+(\AgPanDbCfe{} pp). Tax revenue falls within countries (\AgPanTx{} pp [\AgPanTxLo,
+\AgPanTxHi],
+p-value \AgPanTxP), while total government revenue (\AgPanRv{} pp [\AgPanRvLo, \AgPanRvHi])
+and expenditure (\AgPanEx{} pp [\AgPanExLo, \AgPanExHi]) are not distinguishable from zero.
+Real GDP growth is not associated with dependency within countries (\AgPanGr{} pp
+[\AgPanGrLo, \AgPanGrHi]); female labour force participation is higher when dependency is
+higher within countries (\AgPanFe{} pp [\AgPanFeLo, \AgPanFeHi]), as is the
+employment-to-population ratio (\AgPanEr{} pp [\AgPanErLo, \AgPanErHi]), and the public
+share of health spending (\AgPanPs{} pp) and out-of-pocket share (\AgPanOo{} pp) are null.
+Because the within-country SD of dependency is small (\AgPanWithinMin{} to
+\AgPanWithinMax{} points across outcomes) while the coefficients are per pooled SD
+(\AgPanPooledMin{} to \AgPanPooledMax{} points), the implied move per one point of
+within-country dependency is roughly a tenth of the printed coefficient. Using the 65+ share
+as the panel predictor gives similar results (debt \AgPPanDb{} pp [\AgPPanDbLo,
+\AgPPanDbHi], tax \AgPPanTx{} pp [\AgPPanTxLo, \AgPPanTxHi], health spending \AgPPanHe{}
+pp).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Panel fixed-effects estimates, 2000--2023 (country-cluster-robust standard errors).
+Coefficients are per 1 pooled SD of the old-age dependency ratio; the within-country SD is
+shown for comparison. Observational associations.}
+\label{tab:panel}
+\input{tables/tab_panel_fe}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_panel_fe.png}
+\caption{Panel fixed-effects estimates in standardised units (SD of the outcome per 1
+pooled SD of the old-age dependency ratio: the per-pooled-SD coefficient divided by the
+outcome SD), 2000--2023, with $95\%$ confidence intervals clustered by country. Circles are
+the two-way (country + year) fixed effects and squares the country-fixed-effects-only model.}
+\label{fig:panel_fe}
+\end{figure}
+
+\subsection{RQ2: nonlinearity}
+
+Table~\ref{tab:nonlinear} and Figure~\ref{fig:nonlinear} show the spline and hinge fits.
+The health-spending association is close to linear: the quartile slopes per one point of
+old-age dependency run from \AgNlHeQOne{} [\AgNlHeQOneLo, \AgNlHeQOneHi] in the lowest
+quartile to \AgNlHeQFour{} [\AgNlHeQFourLo, \AgNlHeQFourHi] in the highest, and the hinge at
+\AgNlHeKnot{} gives \AgNlHeBelow{} below and \AgNlHeAbove{} above the knot. Government
+health spending steepens at the top: \AgNlGhQOne{} in the lowest quartile to
+\AgNlGhQFour{} [\AgNlGhQFourLo, \AgNlGhQFourHi] in the highest, hinge above
+\AgNlGhAbove{} [\AgNlGhAboveLo, \AgNlGhAboveHi]. Real GDP growth is flat or slightly
+positive below the median (quartiles \AgNlGrQOne{} and \AgNlGrQTwo{}; hinge below
+\AgNlGrBelow{} [\AgNlGrBelowLo, \AgNlGrBelowHi]) and turns negative above it (quartiles
+\AgNlGrQThree{} [\AgNlGrQThreeLo, \AgNlGrQThreeHi] and \AgNlGrQFour{} [\AgNlGrQFourLo,
+\AgNlGrQFourHi]; hinge above \AgNlGrAbove{} [\AgNlGrAboveLo, \AgNlGrAboveHi]). Government
+revenue is flat below the median (\AgNlRvQOne{}, \AgNlRvQTwo{}) and rises above it
+(\AgNlRvQThree{} [\AgNlRvQThreeLo, \AgNlRvQThreeHi], \AgNlRvQFour{} [\AgNlRvQFourLo,
+\AgNlRvQFourHi]; hinge above \AgNlRvAbove{} [\AgNlRvAboveLo, \AgNlRvAboveHi]), while the
+debt spline stays positive and imprecise across quartiles (\AgNlDbQOne{} to \AgNlDbQFour{}).
+Female labour force participation has a small positive point estimate in the lowest
+dependency quartile (\AgNlFeQOne{} [\AgNlFeQOneLo, \AgNlFeQOneHi]) and in the highest
+(\AgNlFeQFour{} [\AgNlFeQFourLo, \AgNlFeQFourHi]), both intervals including zero. The
+nonlinearity is therefore mostly in the fiscal outcomes, not in health spending.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Restricted cubic spline quartile slopes and median-knot hinge slopes of the
+old-age dependency ratio, per 1 point of old-age dependency ($95\%$ confidence intervals).
+Observational associations.}
+\label{tab:nonlinear}
+\input{tables/tab_nonlinear}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_nonlinear.png}
+\caption{Restricted cubic splines of the old-age dependency ratio against four outcomes
+(controls at sample means, $95\%$ confidence band), with every observed economy plotted.}
+\label{fig:nonlinear}
+\end{figure}
+
+\subsection{RQ3: comparing the three cushion levers}
+
+Table~\ref{tab:lever_assoc} reports the per-SD associations of the three levers with
+dependency and fiscal outcomes; Table~\ref{tab:levers} and Figure~\ref{fig:levers} report
+the observational scenarios. In the cross-section, the standardised adjusted association
+with old-age dependency is largest for life expectancy (\AgLevStdLif{} SD per SD;
+adjusted coefficient \AgLevLifOdAdj{} points per SD [\AgLevLifOdAdjLo, \AgLevLifOdAdjHi]),
+next for fertility (\AgLevStdFrt; \AgLevFrtOdAdj{} points [\AgLevFrtOdAdjLo,
+\AgLevFrtOdAdjHi]) and smallest for female labour force participation (\AgLevStdLfp;
+\AgLevLfpOdAdj{} points [\AgLevLfpOdAdjLo, \AgLevLfpOdAdjHi], p-value \AgLevLfpOdAdjP).
+The fertility association is partly mechanical: today's old-age dependency reflects past
+births, so a higher current fertility rate accompanies a younger population and lower
+dependency today, while fewer births today are followed, with a lag of decades, by higher
+dependency that a cross-section cannot capture. Female participation is also positively associated with
+dependency in the cross-section (correlation \AgCorrOldFlfp{}), a reminder that high-income
+economies have both high participation and old populations; the association turns negative
+with region fixed effects (\AgFeReg) and in the low and lower-middle income stratum
+(\AgFeLm), and is positive in the panel (\AgPanFe).
+
+The scenarios make the magnitudes comparable. Moving the top quartile of life expectancy
+(mean \AgLevLifOdGroupMean{} years) to the median (\AgLevLifOdTarget{} years, a move of
+\AgLevLifOdDelta{} years) is associated with a change of \AgLevLifOdScAdj{} old-age
+dependency points [\AgLevLifOdScAdjLo, \AgLevLifOdScAdjHi] in the adjusted linear model, \AgLevLifOdScSpl{}
+in the spline, \AgLevLifOdScMarg{} in the unadjusted model and \AgLevLifOdScPopw{} with
+population weights; read in the opposite direction (median to the top quartile, i.e.\ a life
+expectancy gain of that size) the association is +\AgLevLifOdRev{} points. Moving the lowest
+fertility quartile (mean \AgLevFrtOdGroupMean{} births per woman) to the median
+(\AgLevFrtOdTarget) is associated with \AgLevFrtOdScAdj{} points [\AgLevFrtOdScAdjLo,
+\AgLevFrtOdScAdjHi] (spline \AgLevFrtOdScSpl, marginal \AgLevFrtOdScMarg), and moving the
+lowest female participation quartile (mean \AgLevLfpOdGroupMean\%) to the median
+(\AgLevLfpOdTarget\%; a move of \AgLevLfpOdDelta{} pp) is associated with
++\AgLevLfpOdScAdj{} points [\AgLevLfpOdScAdjLo, \AgLevLfpOdScAdjHi] (spline
+\AgLevLfpOdScSpl, marginal \AgLevLfpOdScMarg). The missing-indicator models for female
+participation retain the full sample (\AgLevLfpOdMiN{} economies) and give
+\AgLevLfpOdMi{} points [\AgLevLfpOdMiLo, \AgLevLfpOdMiHi], almost identical to the
+complete-case estimate.
+
+The levers also differ in their fiscal associations. Female participation is associated with
+higher total dependency (\AgLevLfpTdAdj{} points per SD [\AgLevLfpTdAdjLo, \AgLevLfpTdAdjHi]),
+higher tax revenue (\AgLevLfpTxAdj{} pp [\AgLevLfpTxAdjLo, \AgLevLfpTxAdjHi]) and similar
+GDP growth (\AgLevLfpGrAdj{} pp); fertility is associated with lower health spending
+(\AgLevFrtHeAdj{} pp [\AgLevFrtHeAdjLo, \AgLevFrtHeAdjHi]) and lower debt
+(\AgLevFrtDbAdj{} pp [\AgLevFrtDbAdjLo, \AgLevFrtDbAdjHi]); life expectancy is associated
+with higher debt (\AgLevLifDbAdj{} pp [\AgLevLifDbAdjLo, \AgLevLifDbAdjHi]) and higher
+health spending (\AgLevLifHeAdj{} pp, p-value \AgLevLifHeAdjP). The spline of the levers
+against old-age dependency shows the same shape: fertility is steep below its median
+(\AgNlLevFrtBelow{} points per birth below \AgNlLevFrtKnot) and nearly flat above
+(\AgNlLevFrtAbove); life expectancy is positive on both sides (\AgNlLevLifBelow{} below,
+\AgNlLevLifAbove{} above the median of \AgNlLevLifKnot{}); and female participation is
+positive below its median (\AgNlLevLfpBelow) and near zero above (\AgNlLevLfpAbove, knot
+\AgNlLevLfpKnot). The very steep low-fertility segment is carried by a small number of
+very-low-fertility, very-old economies and should not be read as a dose-response over that
+range. None of these associations is a causal effect: a policy that raised participation or
+fertility would not mechanically reproduce them.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Associations of the three cushion levers with dependency and fiscal outcomes,
+2023 cross-section (per 1 SD of the lever; HC1 $95\%$ confidence intervals). Observational
+associations.}
+\label{tab:lever_assoc}
+\input{tables/tab_lever_associations}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Observational association scenarios for the three levers: lowest quartile (top
+quartile for life expectancy) moved to the median. Not causal effects or policy forecasts.}
+\label{tab:levers}
+\input{tables/tab_levers}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_levers.png}
+\caption{Observational scenarios for the three levers (adjusted linear, adjusted spline and
+unadjusted marginal associations with $95\%$ confidence intervals). (a) Old-age dependency
+ratio (points); negative values indicate a smaller ratio. (b) Government gross debt (\% of
+GDP); negative values indicate lower debt. Observational associations only.}
+\label{fig:levers}
+\end{figure}
+
+\section{Discussion}
+
+Three conclusions emerge from the measured data. First, the speed of ageing, not only its
+level, is the policy variable. Korea moved through the $7\%$ to $14\%$ transition in
+\AgKorSpeedSevenFourteen{} years against a cross-country median of \AgSpeedMedian, and the
+$14\%$ to $20\%$ leg is shorter still for most countries; the income-group trajectories show
+that upper-middle-income economies will cross the second threshold within about a decade.
+The demographic outlook is a projection (UN medium variant), and projections have been
+wrong before, but the direction of the transition is already in the age structure of
+today's population: even if fertility recovered immediately, the 65+ share would keep rising
+for decades.
+
+Second, the fiscal and health data needed to prepare for that transition are missing where
+capacity is weakest. Revenue series are missing for the largest economies of North Africa
+and the Middle East and for several low-income economies, health spending is missing for
+small high-income states and for North Korea, and only \AgAnyCovPct\% of economies have the
+four headline series. The cross-country regressions show strong adjusted associations of
+dependency with health spending, government health spending, tax revenue and government
+revenue, and a negative association with GDP growth; the panel with country and year fixed
+effects confirms the debt association and the negative tax association but not the
+health-spending one, which is absorbed by common year effects. Both readings are
+informative: the cross-section describes the level differences that fiscal planners face
+today, and the panel describes what moves within countries over two decades.
+
+Third, the three cushion levers are not interchangeable. Life expectancy carries the largest
+standardised association with old-age dependency, fertility the next, and female labour
+force participation the smallest; the cross-sectional participation association is positive,
+not negative, once income is held fixed, and it turns negative only with region fixed
+effects or in lower-income strata. The participation lever is therefore better understood as
+a labour-supply and tax-base channel (it is associated with more tax revenue per SD,
+\AgLevLfpTxAdj{} pp) than as a lever on measured dependency. Fertility affects dependency
+with a lag the cross-section cannot see, and the contemporaneous negative association should
+not be read as the effect of a pronatalist policy. Life expectancy is a consequence of
+development and health systems as much as a lever; its association with dependency is
+largely the other side of the same age-structure coin.
+
+\paragraph{Limitations.} The design is observational; reverse causation and omitted
+variables cannot be excluded. The cross-section is a single year (2023) with latest-on-or-before
+values, so measurement error from lags (especially in tax revenue) attenuates associations.
+The outcomes come from different statistical systems (WHO GHED, national accounts, ILO
+models, IMF fiscal reporting) with different definitions: IMF debt is general government
+gross debt while the World Bank series is central government debt. The panel standardises
+by the pooled SD, while within-country variation is about a tenth of it, so the panel
+coefficients are imprecise for small within-country moves. Multiple outcomes and sensitivity
+models were not corrected for multiple testing. Public pension spending, long-term-care
+spending and private saving could not be collected (the OECD social-expenditure endpoint
+returned HTTP $404$; the UN API HTTP $401$) and are not modelled. The UN WPP 2050 values and
+crossing years after 2023 are projections, not observations. The leverage of a few
+very-low-fertility and micro-state observations shapes the spline edges, and we have flagged
+those ranges.
+
+\section{Conclusion}
+
+Ageing is not a distant projection: \AgGeTwentyNow{} economies were already super-aged in
+2023 and Korea traversed the $7\%$ to $14\%$ threshold in \AgKorSpeedSevenFourteen{} years
+before entering the $20\%$ range. Across \AgEconomies{} economies, higher old-age dependency
+is associated with more health spending relative to GDP, more government health spending,
+higher tax and government revenue, slower real GDP growth in the cross-section and higher
+government debt; within countries over 2000--2023, higher dependency is associated with
+higher debt and lower tax revenue, while the health-spending association is taken up by
+common year effects. Among the three levers, life expectancy and fertility carry the larger
+associations with dependency, and female labour force participation the smallest and a
+positive one; the scenarios in this paper are observational associations, not causal
+effects. The most concrete next step is data, not modelling: \AgAnyMiss{} economies holding
+\AgPopAnyMiss{} million people lack at least one of the four headline fiscal, health and
+labour series, and no regression can fill that gap.
+
+\appendix
+
+\section{Reproducibility and data availability}
+
+All raw files are public and zero-cost: World Bank WDI (\texttt{api.worldbank.org}), IMF
+DataMapper (\texttt{www.imf.org/external/datamapper}) and Our World in Data grapher CSV
+exports (UN WPP 2024 mirror). The pipeline in \texttt{src/} downloads the raw files and
+fixes their SHA-$256$ in \texttt{data/manifest.json}, builds the processed tables without
+imputation, runs the analysis into a single \texttt{results/analysis\_results.json} (re-run
+byte-identical), emits every number in this paper as a LaTeX macro from that file, draws the
+figures, verifies the bibliography live against Crossref, and runs the number audit and
+static gates. The analysis uses numpy and scipy only; figures use matplotlib; the document
+compiles with Tectonic. The data inventory records the sources that could not be collected
+with their HTTP statuses and the two numerically impossible source records that were set to
+missing.
+
+\bibliography{refs}
+
+\end{document}

@@ -167,7 +167,7 @@ def test_deployed_site_html_hygiene_is_clean() -> None:
 
 def test_site_header_nav_is_compact_on_all_pages() -> None:
     """Compact header (2026-12-23): study links sit in one Studies dropdown, and every
-    dropdown on every page carries the full study list (29 papers: R1, R3 and S2..S28)."""
+    dropdown on every page carries the full study list (30 papers: R1, R3 and S2..S29)."""
     docs = ROOT / "docs"
     pages = sorted(docs.rglob("*.html"))
     checked = 0
@@ -178,7 +178,7 @@ def test_site_header_nav_is_compact_on_all_pages() -> None:
         text = page.read_text(encoding="utf-8")
         assert validate_site.nav_compact_findings(rel, text) == [], rel
         menu = re.search(r'<ul class="nav-menu-list">(.*?)</ul>', text, re.S).group(1)
-        assert len(re.findall(r"<li>\s*<a\b", menu)) == 29, rel
+        assert len(re.findall(r"<li>\s*<a\b", menu)) == 30, rel
         checked += 1
     assert checked >= 30, checked
     # the gate catches the old packed-row nav
@@ -744,7 +744,7 @@ def test_hub_number_words_and_particles() -> None:
 
 
 def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
-    """Copy the live hub pages/index (read-only source, 28 studies) and register a synthetic Study 29."""
+    """Copy the live hub pages/index (read-only source, 29 studies) and register a synthetic Study 30."""
     docs = tmp_path / "docs"
     (docs / "papers").mkdir(parents=True)
     shutil.copy(ROOT / "docs" / "index.html", docs / "index.html")
@@ -756,7 +756,7 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
     (tmp_path / "knowledge").mkdir()
     data = json.loads((ROOT / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
     entry = {
-        "id": "S29", "study_group": "2026-12-demo-watermark",
+        "id": "S30", "study_group": "2026-12-demo-watermark",
         "title": "Demo watermark provenance: closed-form demo",
         "title_ko": "데모 워터마크 출처 추적",
         "folder": "studies/2026-12-demo-watermark/",
@@ -809,7 +809,7 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
     assert "hub_h1" not in kinds and "hub_lede" not in kinds, sorted(kinds)
-    assert any("hub prose for Study 29" in d for d in plan["drafts"]), plan["drafts"]
+    assert any("hub prose for Study 30" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
 
@@ -818,10 +818,10 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     og_title = re.search(r'<meta property="og:title" content="(.*?)">', hub, re.S).group(1)
     assert og_title.endswith(", and deepfake watermark provenance")
     desc = re.search(r'<meta name="description" content="(.*?)">', hub, re.S).group(1)
-    assert "a twenty-ninth study on deepfake watermark provenance" in desc
-    assert "(Study 29)." in desc
+    assert "a thirtieth study on deepfake watermark provenance" in desc
+    assert "(Study 30)." in desc
     og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
-    assert "(Study 29)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
+    assert "(Study 30)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
     # the hero <h1> is a short fixed lab title: a new study is never appended to it
     h1_after = h1_rx.search(hub).groups()
     assert h1_after == h1_before
@@ -830,13 +830,13 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     # the hero lede is a short fixed overview: a new study is never appended to it
     assert lede_rx.search(hub).group(0) == lede_before
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
-    assert "Study 29" not in lede.group(1) and "Study 29" not in lede.group(2)
+    assert "Study 30" not in lede.group(1) and "Study 30" not in lede.group(2)
     assert "딥페이크" not in lede.group(1) and "watermark" not in lede.group(2)
     assert len(lede.group(1)) < 600 and len(lede.group(2)) < 1200, (len(lede.group(1)), len(lede.group(2)))
-    assert "스물아홉 연구, 서른 갈래 한눈에 보기" in hub
-    assert "Twenty-nine studies, thirty strands at a glance" in hub
-    assert "Study 27·Study 28·Study 29는 실측이 끝났고" in hub
-    assert "R1, R3, Study 2 to Study 29 are complete" in hub
+    assert "서른 연구, 서른한 갈래 한눈에 보기" in hub
+    assert "Thirty studies, thirty-one strands at a glance" in hub
+    assert "Study 27·Study 28·Study 29·Study 30는 실측이 끝났고" in hub
+    assert "R1, R3, Study 2 to Study 30 are complete" in hub
     assert "최신 갱신 2026-12-26" in hub and "last updated 26 Dec 2026" in hub
     assert hub.count("t-ko") == hub.count("t-en")
     # idempotent: a second publish plans nothing
@@ -857,7 +857,7 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     data = json.loads(idx_path.read_text(encoding="utf-8"))
     entry2 = dict(entry)
     entry2.update({
-        "id": "S30", "study_group": "2026-12-demo-escrow",
+        "id": "S31", "study_group": "2026-12-demo-escrow",
         "title": "Demo escrow settlement: closed-form demo",
         "title_ko": "데모 에스크로 정산",
         "folder": "studies/2026-12-demo-escrow/",
@@ -893,42 +893,42 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     assert lede_rx.search(text).group(0) == lede_before
     assert len(lede_rx.search(text).group(0)) == len(lede_before)
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', text, re.S)
-    assert "Study 29" not in lede.group(1) and "Study 30" not in lede.group(1)
-    assert "Study 29" not in lede.group(2) and "Study 30" not in lede.group(2)
+    assert "Study 30" not in lede.group(1) and "Study 31" not in lede.group(1)
+    assert "Study 30" not in lede.group(2) and "Study 31" not in lede.group(2)
     # the two new studies are still absorbed by the title and meta descriptions
     assert "hub_title" in kinds and "hub_meta_description" in kinds, kinds
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
     assert "demo escrow settlement" in title.lower()
     desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S).group(1)
-    assert "(Study 29)." in desc and "(Study 30)." in desc
+    assert "(Study 30)." in desc and "(Study 31)." in desc
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
-    """Dropping the S29 entry again leaves counts/list at the live 28/29 values."""
+    """Dropping the S30 entry again leaves counts/list at the live 29/30 values."""
     root, entry = _live_hub_copy(tmp_path)
     plan = publish_study.plan_publish(root, entry, hub_topic_en="deepfake watermark provenance")
     publish_study.apply_plan(root, plan)
     data = json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
-    data["studies"] = [st for st in data["studies"] if st["id"] != "S29"]
+    data["studies"] = [st for st in data["studies"] if st["id"] != "S30"]
     (root / "knowledge" / "RESEARCH_INDEX.json").write_text(
         json.dumps(data, ensure_ascii=False), encoding="utf-8")
     hub_path = root / "docs" / "index.html"
     text = hub_path.read_text(encoding="utf-8")
-    # Simulate the index dropping S29 while the hub still carries its count/list:
+    # Simulate the index dropping S30 while the hub still carries its count/list:
     # the derived count and list sentence must roll back to the index values.
-    assert "스물아홉 연구, 서른 갈래" in text
+    assert "서른 연구, 서른한 갈래" in text
     new_text, changes, _ = publish_study.plan_hub_sync(text, root, data)
     kinds = {c["kind"] for c in changes}
     assert "hub_counts" in kinds and "hub_study_list" in kinds and "hub_byline_date" in kinds, kinds
-    assert "스물여덟 연구, 스물아홉 갈래 한눈에 보기" in new_text
-    assert "Twenty-eight studies, twenty-nine strands at a glance" in new_text
-    assert "Study 27·Study 28는 실측이 끝났고" in new_text
-    assert "R1, R3, Study 2 to Study 28 are complete" in new_text
+    assert "스물아홉 연구, 서른 갈래 한눈에 보기" in new_text
+    assert "Twenty-nine studies, thirty strands at a glance" in new_text
+    assert "Study 27·Study 28·Study 29는 실측이 끝났고" in new_text
+    assert "R1, R3, Study 2 to Study 29 are complete" in new_text
     assert "최신 갱신 2026-12-24" in new_text
     # a covered study (Study 29 already named in the meta description) gets no prose added,
     # and the fixed hero lede never receives study sentences
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', new_text, re.S)
-    assert "Study 29" not in lede.group(1) and "Study 29" not in lede.group(2)
+    assert "Study 30" not in lede.group(1) and "Study 30" not in lede.group(2)
     new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
     assert new_text2 == new_text and len(changes2) == len(changes)
 

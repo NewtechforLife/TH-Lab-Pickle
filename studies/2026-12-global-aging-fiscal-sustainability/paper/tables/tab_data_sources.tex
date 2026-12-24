@@ -1,0 +1,19 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+Source / series & Economies (rows) & Years & Evidence type \\
+\midrule
+World Bank WDI: demographic series (8 indicators: 65+ share, 15--64 share, old-age and total dependency, fertility, life expectancy, population, urbanisation) & 217 (6,650 raw rows each) & 2000--2024 & UN WPP national estimates \\
+World Bank WDI: macro, health, labour, tax (13 indicators: GDP pc PPP, GDP growth, health spending, government health spending, out-of-pocket share, female/total/male LFP, employment, unemployment, tax, central debt) & 217 (6,650 raw rows each) & 2000--2024 & national accounts, WHO GHED, ILO, IMF/World Bank \\
+IMF WEO DataMapper: gross debt, revenue, expenditure (\% of GDP) & 191 / 151 / 151 (latest on or before 2023) & 2000--2023 & IMF general government fiscal data \\
+OWID mirror of UN WPP 2024: population by age group with projections, median age, fertility & 236 ISO3 entities & 1950--2100 & UN WPP 2024 estimates (to 2023) and medium-variant projection (2024--2100) \\
+Cross-section (reference year 2023) & 217 economies & 2023 & analysis sample \\
+Analysis sample (old-age dependency + controls) & 199 & -- & analysis sample \\
+Outcome availability: health spending (adjusted model N=186) & 193 & -- & outcome availability \\
+Outcome availability: IMF debt / revenue (adjusted model N=188 / 149) & 191 / 151 & -- & outcome availability \\
+Outcome availability: tax revenue (adjusted model N=154) & 154 & -- & outcome availability (one implausible value excluded) \\
+Panel (country-year) & 5208 rows, 217 economies & 2000--2023 & exact-year values \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Outcome-availability rows count economies with a non-missing outcome in the 2023 cross-section; the adjusted model N in parentheses additionally requires the three controls (log GDP per capita, urbanisation, log population) and equals the $N$ column of Table~\ref{tab:main}.\end{minipage}
+\par\smallskip\begin{minipage}{\linewidth}\small Not collected (recorded in the data inventory): UN Population Division Data Portal API (HTTP 401), the OECD social-expenditure SDMX endpoint (HTTP 404) and two OWID charts (old-age dependency ratio; life expectancy at age 65; HTTP 404). No value is imputed for any missing economy. World Bank files hold 6,650 raw records per indicator (266 economies including aggregates, 25 years); the analysis keeps the 217 economies with a region and an income group.\end{minipage}

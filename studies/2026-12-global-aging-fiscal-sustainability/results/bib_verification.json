@@ -1,0 +1,336 @@
+{
+ "entries": {
+  "bloom2010": {
+   "doi": "10.1093/oxrep/grq038",
+   "title": "Implications of population ageing for economic growth",
+   "authors": [
+    "D. E. Bloom",
+    "D. Canning",
+    "G. Fink"
+   ],
+   "year": 2010,
+   "source": "crossref",
+   "container": "Oxford Review of Economic Policy",
+   "bib_key": "bloom2010",
+   "match": true
+  },
+  "bloom2007": {
+   "doi": "10.1016/j.jmoneco.2006.12.004",
+   "title": "Demographic change, social security systems, and savings",
+   "authors": [
+    "David E. Bloom",
+    "David Canning",
+    "Richard K. Mansfield",
+    "Michael Moore"
+   ],
+   "year": 2007,
+   "source": "crossref",
+   "container": "Journal of Monetary Economics",
+   "bib_key": "bloom2007",
+   "match": true
+  },
+  "lee2011": {
+   "doi": "10.1111/j.1728-4457.2011.00380.x",
+   "title": "Generational Economics in a Changing World",
+   "authors": [
+    "Ronald D. Lee",
+    "Andrew Mason"
+   ],
+   "year": 2011,
+   "source": "crossref",
+   "container": "Population and Development Review",
+   "bib_key": "lee2011",
+   "match": true
+  },
+  "bongaarts2004": {
+   "doi": "10.1111/j.1728-4457.2004.00001.x",
+   "title": "Population Aging and the Rising Cost of Public Pensions",
+   "authors": [
+    "John Bongaarts"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "Population and Development Review",
+   "bib_key": "bongaarts2004",
+   "match": true
+  },
+  "cutler1990": {
+   "doi": "10.2307/2534525",
+   "title": "An Aging Society: Opportunity or Challenge?",
+   "authors": [
+    "David M. Cutler",
+    "James M. Poterba",
+    "Louise M. Sheiner",
+    "Lawrence H. Summers",
+    "George A. Akerlof"
+   ],
+   "year": 1990,
+   "source": "crossref",
+   "container": "Brookings Papers on Economic Activity",
+   "bib_key": "cutler1990",
+   "match": true
+  },
+  "eggleston2012": {
+   "doi": "10.1257/jep.26.3.137",
+   "title": "The New Demographic Transition: Most Gains in Life Expectancy Now Realized Late in Life",
+   "authors": [
+    "Karen N Eggleston",
+    "Victor R Fuchs"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Journal of Economic Perspectives",
+   "bib_key": "eggleston2012",
+   "match": true
+  },
+  "zweifel1999": {
+   "doi": "10.1002/(sici)1099-1050(199909)8:6<485::aid-hec461>3.0.co;2-4",
+   "title": "Ageing of population and health care expenditure: a red herring?",
+   "authors": [
+    "Peter Zweifel",
+    "Stefan Felder",
+    "Markus Meiers"
+   ],
+   "year": 1999,
+   "source": "crossref",
+   "container": "Health Economics",
+   "bib_key": "zweifel1999",
+   "match": true
+  },
+  "werblow2007": {
+   "doi": "10.1002/hec.1213",
+   "title": "Population ageing and health care expenditure: a school of ‘red herrings’?",
+   "authors": [
+    "Andreas Werblow",
+    "Stefan Felder",
+    "Peter Zweifel"
+   ],
+   "year": 2007,
+   "source": "crossref",
+   "container": "Health Economics",
+   "bib_key": "werblow2007",
+   "match": true
+  },
+  "park2024": {
+   "doi": "10.1016/j.asieco.2024.101831",
+   "title": "An aging population and sustainable government debt: The case of Korea",
+   "authors": [
+    "Kwangyong Park"
+   ],
+   "year": 2024,
+   "source": "crossref",
+   "container": "Journal of Asian Economics",
+   "bib_key": "park2024",
+   "match": true
+  },
+  "hyun2015": {
+   "doi": "10.1002/hec.3209",
+   "title": "Population Aging and Healthcare Expenditure in Korea",
+   "authors": [
+    "Kyung‐Rae Hyun",
+    "Sungwook Kang",
+    "Sunmi Lee"
+   ],
+   "year": 2015,
+   "source": "crossref",
+   "container": "Health Economics",
+   "bib_key": "hyun2015",
+   "match": true
+  },
+  "bazzana2020": {
+   "doi": "10.1007/s40888-020-00183-8",
+   "title": "Ageing population and pension system sustainability: reforms and redistributive implications",
+   "authors": [
+    "Davide Bazzana"
+   ],
+   "year": 2020,
+   "source": "crossref",
+   "container": "Economia Politica",
+   "bib_key": "bazzana2020",
+   "match": true
+  },
+  "blake2006": {
+   "doi": "10.1111/j.1468-0297.2006.01100.x",
+   "title": "On The Sustainability of the UK State Pension System in the Light of Population Ageing and Declining Fertility",
+   "authors": [
+    "David Blake",
+    "Les Mayhew"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "The Economic Journal",
+   "bib_key": "blake2006",
+   "match": true
+  },
+  "harper2011": {
+   "doi": "10.1007/s12062-011-9050-8",
+   "title": "Demographic Transition: Positioning the Age-structural Change Perspective",
+   "authors": [
+    "Sarah Harper"
+   ],
+   "year": 2011,
+   "source": "crossref",
+   "container": "Journal of Population Ageing",
+   "bib_key": "harper2011",
+   "match": true
+  },
+  "park2025": {
+   "doi": "10.1080/13504851.2025.2486719",
+   "title": "Does population ageing affect fiscal response to government debt?*",
+   "authors": [
+    "Kwangyong Park"
+   ],
+   "year": 2025,
+   "source": "crossref",
+   "container": "Applied Economics Letters",
+   "bib_key": "park2025",
+   "match": true
+  },
+  "kabongo2026": {
+   "doi": "10.1186/s13561-026-00857-2",
+   "title": "Population aging and public health expenditure: a dynamic macro-panel decomposition of mortality-linked and morbidity channels",
+   "authors": [
+    "Wa Ntita Serge Kabongo"
+   ],
+   "year": 2026,
+   "source": "crossref",
+   "container": "Health Economics Review",
+   "bib_key": "kabongo2026",
+   "match": true
+  },
+  "eun2008": {
+   "doi": "10.25024/kj.2008.48.4.5",
+   "title": "Population Aging and Social Strategies for Aging Problems in Korea",
+   "authors": [
+    "Ki-Soo Eun"
+   ],
+   "year": 2008,
+   "source": "crossref",
+   "container": "Korea Journal",
+   "bib_key": "eun2008",
+   "match": true
+  },
+  "lee2014": {
+   "doi": "10.1257/aer.104.5.234",
+   "title": "Macroeconomic Consequences of Population Aging in the United States: Overview of a National Academy Report",
+   "authors": [
+    "Ronald D. Lee"
+   ],
+   "year": 2014,
+   "source": "crossref",
+   "container": "American Economic Review",
+   "bib_key": "lee2014",
+   "match": true
+  },
+  "huguet2003": {
+   "doi": "10.1007/bf03031798",
+   "title": "Can migration avert population decline and ageing in East and Southeast Asia?",
+   "authors": [
+    "Jerrold W. Huguet"
+   ],
+   "year": 2003,
+   "source": "crossref",
+   "container": "Journal of Population Research",
+   "bib_key": "huguet2003",
+   "match": true
+  },
+  "faruqee2003": {
+   "doi": "10.1016/s0922-1425(02)00017-8",
+   "title": "Population aging in Japan: demographic shock and fiscal sustainability",
+   "authors": [
+    "Hamid Faruqee",
+    "Martin Mühleisen"
+   ],
+   "year": 2003,
+   "source": "crossref",
+   "container": "Japan and the World Economy",
+   "bib_key": "faruqee2003",
+   "match": true
+  },
+  "yoo2018": {
+   "doi": "10.4054/demres.2018.38.22",
+   "title": "Ultra-low fertility in South Korea: The role of the tempo effect",
+   "authors": [
+    "Sam Hyun Yoo",
+    "Tomáš Sobotka"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "Demographic Research",
+   "bib_key": "yoo2018",
+   "match": true
+  },
+  "karagiannidou2022": {
+   "doi": "10.1007/s12062-022-09366-6",
+   "title": "Social Insurance for Long-term Care",
+   "authors": [
+    "Maria Karagiannidou",
+    "Raphael Wittenberg"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "Journal of Population Ageing",
+   "bib_key": "karagiannidou2022",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 21,
+ "n_matched": 21,
+ "n_doi": 21,
+ "n_collaboration": 0,
+ "n_cited": 21,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "bazzana2020",
+  "blake2006",
+  "bloom2007",
+  "bloom2010",
+  "bongaarts2004",
+  "cutler1990",
+  "eggleston2012",
+  "eun2008",
+  "faruqee2003",
+  "harper2011",
+  "huguet2003",
+  "hyun2015",
+  "kabongo2026",
+  "karagiannidou2022",
+  "lee2011",
+  "lee2014",
+  "park2024",
+  "park2025",
+  "werblow2007",
+  "yoo2018",
+  "zweifel1999"
+ ],
+ "bib_keys": [
+  "bazzana2020",
+  "blake2006",
+  "bloom2007",
+  "bloom2010",
+  "bongaarts2004",
+  "cutler1990",
+  "eggleston2012",
+  "eun2008",
+  "faruqee2003",
+  "harper2011",
+  "huguet2003",
+  "hyun2015",
+  "kabongo2026",
+  "karagiannidou2022",
+  "lee2011",
+  "lee2014",
+  "park2024",
+  "park2025",
+  "werblow2007",
+  "yoo2018",
+  "zweifel1999"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "3c4d5a359521a21e7ea71a685f284e21364da82d6b3e1c3a90e53a058a5c3518",
+  "main_tex_sha256": "ca651d883f8b191f6884e73f6a61fe3547cfc85b1e0cda196445d540c228f184"
+ }
+}

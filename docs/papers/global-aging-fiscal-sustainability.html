@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 29 · Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies · TH-Lab</title>
+<meta name="description" content="Study 29: empirical analysis of public primary data (World Bank WDI, IMF WEO DataMapper, OWID mirror of UN WPP 2024) across 217 economies, a 5,208 country-year panel (2000–2023) and 215 UN WPP transition trajectories. In 2023, 30 countries had a 65+ share of at least 20% (6.51% of world population) and 118 were at or above 7% (52.41%); Korea took 18 years for 7%→14% against a median of 42.0 among 66 economies (joint 5th fastest, 2nd of 49 with at least 1 million people) and is projected to pass 20% in 2025. Health spending, IMF debt, IMF revenue and female labour force participation are all present for 139 of 217 economies (64.06%); the 78 economies missing at least one hold 623.4 million people (7.75%). Per 1 SD of old-age dependency (10.67 points), adjusted associations: health spending +1.88 pp [1.43, 2.32], government health spending +1.32 pp, GDP growth −1.63 pp, tax revenue +3.46 pp, government revenue +6.34 pp, gross debt +8.91 pp [−1.24, 19.06]; two-way FE panel: debt +17.70 pp [4.08, 31.32], tax −2.21 pp, health +0.12 pp [−0.64, 0.88]. Lever scenarios: life expectancy −4.88 points, fertility −1.79, female participation +1.32 (observational, not causal). 81 tests, 403 macros, 15 tables, 6 figures, 21 live references, 20-page PDF, 96-entry package; Round 1 audit 7.5/10 all defects fixed, Round 2 re-audit 8.5/10 publishable (n-m1 to n-m3 closed); no third re-audit, human peer review or pension/long-term-care data (HTTP 404/401).">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/global-aging-fiscal-sustainability.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-aging-fiscal-sustainability.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="population ageing; demographic transition; old-age dependency; health spending; government debt; tax revenue; fiscal sustainability; data coverage; panel fixed effects; observational association; empirical analysis">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/24">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 29 · Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies">
+<meta property="og:description" content="Empirical analysis of World Bank WDI, IMF and OWID/UN WPP 2024 data for 217 economies: 30 countries at a 65+ share of 20% or more in 2023 (6.51% of world population); Korea 7%→14% in 18 years (median 42.0, joint 5th fastest); 139 of 217 economies (64.06%) have all four fiscal and health series; per 1 SD of old-age dependency health spending +1.88 pp, GDP growth −1.63 pp, tax revenue +3.46 pp, debt +8.91 pp (two-way FE +17.70 pp); lever scenarios −4.88 / −1.79 / +1.32 points; 81 tests, 21 references; Round 1 audit 7.5/10, Round 2 re-audit 8.5/10 publishable (n-m1 to n-m3 closed).">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-aging-fiscal-sustainability.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/aging-fig1-transition.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-aging-fiscal-sustainability.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span>
+        <span class="t-ko">TH-Lab 연구</span>
+        <span class="t-en">TH-Lab Research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <details class="nav-menu">
+        <summary><span class="t-ko">연구 목록</span><span class="t-en">Studies</span><span class="nav-menu-count">30</span></summary>
+        <ul class="nav-menu-list">
+          <li><a href="r1-libero-audit.html">R1 <span class="t-ko">감사</span><span class="t-en">Audit</span></a></li>
+          <li><a href="r3-chunk-latency.html">R3 <span class="t-ko">청킹</span><span class="t-en">Chunking</span></a></li>
+          <li><a href="multi-agent-collusion.html"><span class="nav-num">S2</span> <span class="t-ko">담합</span><span class="t-en">Collusion</span></a></li>
+          <li><a href="reward-hacking-goodhart.html"><span class="nav-num">S3</span> <span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a></li>
+          <li><a href="deceptive-alignment-sandbagging.html"><span class="nav-num">S4</span> <span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a></li>
+          <li><a href="scalable-oversight-debate.html"><span class="nav-num">S5</span> <span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a></li>
+          <li><a href="sycophancy-truthfulness-collapse.html"><span class="nav-num">S6</span> <span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a></li>
+          <li><a href="delegation-chain-moral-hazard.html"><span class="nav-num">S7</span> <span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a></li>
+          <li><a href="ai-control-protocol-pareto.html"><span class="nav-num">S8</span> <span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a></li>
+          <li><a href="recursive-self-modification-collapse.html"><span class="nav-num">S9</span> <span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a></li>
+          <li><a href="test-time-compute-safety-inversion.html"><span class="nav-num">S10</span> <span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a></li>
+          <li><a href="hitl-fatigue-automation-bias.html"><span class="nav-num">S11</span> <span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a></li>
+          <li><a href="judge-capture-evaluator-collusion.html"><span class="nav-num">S12</span> <span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a></li>
+          <li><a href="agent-memory-tool-contamination.html"><span class="nav-num">S13</span> <span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a></li>
+          <li><a href="safetywashing-capability-entanglement.html"><span class="nav-num">S14</span> <span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a></li>
+          <li><a href="instruction-hierarchy-pareto.html"><span class="nav-num">S15</span> <span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a></li>
+          <li><a href="human-ai-coevolution-polarization.html"><span class="nav-num">S16</span> <span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a></li>
+          <li><a href="open-weight-tamper-resistance.html"><span class="nav-num">S17</span> <span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a></li>
+          <li><a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="nav-num">S18</span> <span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a></li>
+          <li><a href="agent-least-privilege-pareto.html"><span class="nav-num">S19</span> <span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a></li>
+          <li><a href="long-term-memory-poisoning-forgetting.html"><span class="nav-num">S20</span> <span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a></li>
+          <li><a href="ai-deskilling-error-transfer.html"><span class="nav-num">S21</span> <span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a></li>
+          <li><a href="ai-phishing-cooling-defense.html"><span class="nav-num">S22</span> <span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a></li>
+          <li><a href="deepfake-watermark-provenance.html"><span class="nav-num">S23</span> <span class="t-ko">워터마크</span><span class="t-en">Watermark</span></a></li>
+          <li><a href="ai-race-safety-standards.html"><span class="nav-num">S24</span> <span class="t-ko">배포 경쟁</span><span class="t-en">Deployment race</span></a></li>
+          <li><a href="agent-payment-escrow.html"><span class="nav-num">S25</span> <span class="t-ko">결제 보호</span><span class="t-en">Payment escrow</span></a></li>
+          <li><a href="clinical-triage-fairness.html"><span class="nav-num">S26</span> <span class="t-ko">임상 트리아지</span><span class="t-en">Clinical triage</span></a></li>
+          <li><a href="dp-budget-minority-protection.html"><span class="nav-num">S27</span> <span class="t-ko">DP 예산</span><span class="t-en">DP budget</span></a></li>
+          <li><a href="global-amr-intervention-empirical.html"><span class="nav-num">S28</span> <span class="t-ko">AMR 실증</span><span class="t-en">AMR empirical</span></a></li>
+          <li><a href="global-aging-fiscal-sustainability.html" aria-current="page"><span class="nav-num">S29</span> <span class="t-ko">고령화 재정</span><span class="t-en">Ageing &amp; fiscal</span></a></li>
+        </ul>
+      </details>
+      <a href="../kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 29</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 29 · <span class="t-ko">실증 데이터 분석 · 공개 1차 자료</span><span class="t-en">Empirical analysis · public primary data</span></p>
+      <h1>
+        <span class="t-ko">고령화, 부양 부담, 그리고 국가 재정: 인구 전환 속도·재정·의료 연관과 관찰 기반 완충 시나리오</span><span class="t-en">Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">공개 1차 자료로 세 가지를 묻습니다. <strong>첫째</strong>, 2023년에 이미 65세 이상 비중이 20%를 넘은 나라는 <strong>30개국</strong>(세계 인구 6.51%)이고 7%를 넘은 나라에는 세계 인구의 <strong>52.41%</strong>가 삽니다. 한국은 2000년 7.09%에서 2023년 18.32%로 올라 7%→14%를 <strong>18년</strong>에 통과했고(66개국 중위 42.0년, 공동 5위) 20%는 2025년에 넘을 전망입니다. <strong>둘째</strong>, 의료비·IMF 부채·IMF 수입·여성 노동참가율 네 가지가 모두 있는 나라는 217개국 중 <strong>139개국(64.06%)</strong>뿐이고, 하나라도 빠진 78개국(35.94%)에 세계 인구의 <strong>7.75%</strong>(6억 2,340만 명)가 삽니다. <strong>셋째</strong>, 노년부양비 1표준편차(10.67점)는 소득·도시화·인구를 통제하면 의료비/GDP <strong>+1.88%p [1.43, 2.32]</strong>, 성장률 <strong>−1.63%p</strong>, 조세수입 <strong>+3.46%p</strong>, 정부수입 <strong>+6.34%p</strong>, 부채 <strong>+8.91%p [−1.24, 19.06]</strong>와 연관되며, 국가+연도 고정효과 패널에서는 부채 <strong>+17.70%p [4.08, 31.32]</strong>와 조세 <strong>−2.21%p</strong>만 남고 의료비는 0 근처(+0.12%p)입니다. 세 완충 레버의 표준화 연관은 기대수명 0.42, 출산율 −0.31, 여성 노동참가율 +0.08이고, 관찰 시나리오는 기대수명 −4.88점, 출산율 −1.79점, 여성참가 +1.32점입니다(인과 아님). 공개 1차 자료 32개 파일, 403개 매크로, 15개 표, 6개 그림, 20쪽 PDF, 81개 테스트, 21개 실시간 문헌 대조, 96개 항목 패키지로 검증했습니다. 제3자 적대적 독립검증 1차 <strong>7.5/10</strong>(조건부 보류: 중대 4·경미 14)의 결함을 전건 수정하고, 별도 독립검증 에이전트의 <strong>Round 2 재감사 8.5/10</strong>(공개 가능: 치명 0·중대 0, 신규 경미 n-m1–n-m3 마감)를 받았습니다. <strong>마감본 3차 재감사, 인간 동료심사, 공공연금·장기요양 지출 자료(OECD SDMX HTTP 404·UN API HTTP 401)는 하지 않았거나 수집하지 못했습니다.</strong></span><span class="t-en">Three questions answered with public primary data. <strong>First</strong>, in 2023 <strong>30 countries</strong> already had a 65+ share of at least 20% (6.51% of world population) and 118 were at or above 7% (52.41% of world population). Korea rose from 7.09% in 2000 to 18.32% in 2023 and took <strong>18 years</strong> for the 7%→14% transition (median 42.0 among 66 economies; joint 5th fastest) and is projected to pass 20% in 2025. <strong>Second</strong>, health spending, IMF debt, IMF revenue and female labour force participation are all present for only <strong>139 of 217 economies (64.06%)</strong>, and the 78 economies (35.94%) missing at least one hold <strong>7.75%</strong> of the world population (623.4 million people). <strong>Third</strong>, one SD of old-age dependency (10.67 points), adjusted for income, urbanisation and population, is associated with health spending <strong>+1.88 pp [1.43, 2.32]</strong>, GDP growth <strong>−1.63 pp</strong>, tax revenue <strong>+3.46 pp</strong>, government revenue <strong>+6.34 pp</strong> and gross debt <strong>+8.91 pp [−1.24, 19.06]</strong>; in the two-way fixed-effects panel only debt <strong>+17.70 pp [4.08, 31.32]</strong> and tax <strong>−2.21 pp</strong> remain, and health spending is near zero (+0.12 pp). The three cushion levers have standardised associations of 0.42 (life expectancy), −0.31 (fertility) and +0.08 (female participation), with observational scenarios of −4.88, −1.79 and +1.32 points (not causal). Checked with 32 public primary files, 403 macros, 15 tables, 6 figures, a 20-page PDF, 81 tests, 21 live-verified references and a 96-entry package. A first third-party adversarial independent verification (<strong>7.5/10</strong>: conditional hold, 4 major, 14 minor) found defects that were all fixed; a separate independent agent's <strong>Round 2 re-audit (8.5/10</strong>: publishable, 0 critical, 0 major; minor n-m1 to n-m3 closed) followed. <strong>A third-round re-audit of this closing revision, human peer review, and public pension / long-term-care spending (OECD SDMX HTTP 404, UN API HTTP 401) have not been performed or collected.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-24</span><span class="t-en">Preprint · 24 Dec 2026</span></span>
+        <span><span class="t-ko">20쪽 PDF</span><span class="t-en">20-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">실증 · 공개 1차 자료</span><span class="t-en">Empirical · public primary data</span></li>
+        <li><span class="t-ko">217개국 횡단면 · 5,208개 국가-연도</span><span class="t-en">217 economies · 5,208 country-years</span></li>
+        <li><span class="t-ko">제3자 감사 7.5 → Round 2 재감사 8.5/10</span><span class="t-en">Third-party audit 7.5 → re-audit 8.5/10</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 · 연금 자료 없음</span><span class="t-en">No third re-audit, peer review or pension data</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/global-aging-fiscal-sustainability.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (20쪽)</span><span class="t-en">Download paper PDF (20 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/aging_fiscal_package.zip" download>
+          <span class="t-ko">재현 패키지 (ZIP, 96개 항목)</span><span class="t-en">Reproduction package (ZIP, 96 entries)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>인구 고령화는 국가 재정의 기반을 바꾸고 있다. 일하는 연령층은 줄고 돌봐야 할 노년층은 늘며, 의료비는 산출에서 차지하는 몫을 키운다. 이 연구는 비용 0원의 공개 1차 자료 — World Bank 세계개발지표(인구·거시·의료비·노동·조세 시리즈), IMF 세계경제전망의 일반정부 부채·수입·지출, Our World in Data가 옮긴 UN 세계인구전망 2024(연령군별 인구 1950–2100년, 2023년까지 추정·이후 중위 전망) — 를 결합해 217개 경제의 2023년 횡단면(분석표본 199개국, 의료비 보유 193개국), 5,208개 국가-연도 패널(217개국, 2000–2023), 215개국의 전환 궤적을 분석했다. 세 가지 발견이 두드러진다. <strong>첫째</strong>, 인구 전환은 빠르고 고르지 않다. 2023년에 이미 65세 이상 비중이 20% 이상인 나라는 30개국(세계 인구 6.51%)이고, 한국은 65세 이상 비중이 2000년 7.09%에서 2023년 18.32%로 올라 2018년에 14%를 통과했으며 2025년에 20%를 넘을 전망이다. 한국이 7%에서 14%까지 걸린 18년은 2023년까지 전환을 마친 66개국의 중위값 42.0년보다 짧고(공동 5위, 인구 100만 이상 49개국 중 2위) 것이다. <strong>둘째</strong>, 재정·의료 자료는 체계적으로 비어 있다. 의료비·IMF 부채·IMF 수입·여성 노동참가율이 모두 있는 나라는 217개국 중 139개국(64.06%)이고, 하나라도 빠진 78개국(35.94%)에 6억 2,340만 명(세계 인구 7.75%)이 산다. 이집트(1억 1,450만 명)·이라크(4,510만 명)·아프가니스탄(4,150만 명)은 정부수입 자료가 없고, 저소득국 인구의 31.04%가 이런 결측 국가에 산다. <strong>셋째</strong>, 2023년 횡단면에서 노년부양비 1표준편차(10.67점)는 소득·도시화·인구를 통제하면 의료비/GDP +1.88%p [1.43, 2.32], 정부의료비 +1.32%p [0.96, 1.69], 실질 GDP 성장률 −1.63%p [−3.05, −0.21], 조세수입 +3.46%p [2.08, 4.85], 정부수입 +6.34%p [3.42, 9.27], 정부 총부채 +8.91%p [−1.24, 19.06](구간이 0 포함; 지역 고정효과 20.03, 인구 가중 30.14)와 연관된다. 국가+연도 고정효과 패널은 부채 연관(+17.70%p [4.08, 31.32])과 음의 조세 연관(−2.21%p [−4.02, −0.40])을 확인하는 반면, 양방향 고정효과의 의료비 연관은 0에 가깝다(+0.12%p [−0.64, 0.88]). 세 완충 레버 중 기대수명의 표준화 연관이 가장 크고(0.42 SD), 출산율(−0.31)이 그다음이며 여성 노동참가율(+0.08, p=0.049)이 가장 작다. 모든 수치는 저장된 결과 JSON에서 인용했고 81개 테스트, 403개 매크로, 15개 표, 6개 그림, 20쪽 PDF, 21개 실시간 문헌 대조로 검증했다. 제3자 적대적 독립검증 1차 7.5/10(조건부 보류)의 결함을 전건 수정하고, 별도 독립검증 에이전트의 Round 2 재감사 8.5/10(공개 가능: 치명 0·중대 0, 신규 경미 n-m1–n-m3 마감)를 받았다. 마감본 3차 재감사, 인간 동료심사, 공공연금·장기요양 지출 자료(OECD SDMX HTTP 404, UN API HTTP 401)는 미수행·미수집이다.</p>
+      </div>
+      <div class="only-en">
+        <p>Population ageing is reshaping the fiscal basis of the state: a smaller share of working-age people supports a larger share of older people, while health care absorbs a growing part of output. This study combines zero-cost public primary data — World Bank World Development Indicators (demographic, macro, health-spending, labour and tax series), IMF World Economic Outlook general government debt, revenue and expenditure, and the UN World Population Prospects 2024 mirror published by Our World in Data (population by age group 1950–2100: estimates to 2023, medium-variant projections after 2023) — to analyse a 2023 cross-section of 217 economies (analysis sample 199; 193 with health spending), a panel of 5,208 country-years in 217 economies (2000–2023) and the transition trajectories of 215 countries. Three findings stand out. <strong>First</strong>, the demographic transition is fast and uneven: 30 countries already had a 65+ share of at least 20% in 2023 (6.51% of world population); Korea rose from 7.09% in 2000 to 18.32% in 2023, passed the 14% threshold in 2018 and is projected to pass 20% in 2025. Its 18 years from 7% to 14% is shorter than the median of 42.0 years among the 66 economies whose transition was completed by 2023 (joint 5th fastest; 2nd fastest among the 49 economies of at least one million people). <strong>Second</strong>, fiscal and health data are incomplete in a patterned way: health spending, IMF debt, IMF revenue and female labour force participation are all present for 139 of 217 economies (64.06%), and the 78 economies (35.94%) missing at least one hold 623.4 million people (7.75% of world population). Revenue series are missing for Egypt (114.5 million), Iraq (45.1 million) and Afghanistan (41.5 million), and 31.04% of the population of low-income economies lives in an economy missing at least one series. <strong>Third</strong>, in the 2023 cross-section one SD of the old-age dependency ratio (10.67 points), adjusted for income, urbanisation and population, is associated with health spending +1.88 pp [1.43, 2.32], government health spending +1.32 pp [0.96, 1.69], real GDP growth −1.63 pp [−3.05, −0.21], tax revenue +3.46 pp [2.08, 4.85], government revenue +6.34 pp [3.42, 9.27] and gross debt +8.91 pp [−1.24, 19.06] (interval including zero; region fixed effects 20.03, population weights 30.14). The country and year fixed-effects panel confirms the debt association (+17.70 pp [4.08, 31.32]) and a negative tax association (−2.21 pp [−4.02, −0.40]), while the two-way fixed-effects health-spending association is close to zero (+0.12 pp [−0.64, 0.88]). Among three cushion levers, life expectancy has the largest standardised association (0.42 SD), followed by fertility (−0.31) and female labour force participation (+0.08, p=0.049). Every number is quoted from the stored results JSON and checked with 81 tests, 403 macros, 15 tables, 6 figures, a 20-page PDF and 21 live-verified references. A first round of third-party adversarial independent verification (7.5/10, conditional hold) found defects that were all fixed, and a separate independent agent's Round 2 re-audit scored 8.5/10 (publishable: 0 critical, 0 major; minor n-m1 to n-m3 closed). A third-round re-audit of this closing revision, human peer review, and public pension / long-term-care spending (OECD SDMX HTTP 404, UN API HTTP 401) were not performed or collected.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">30 · 118 · 18 yrs</span>
+          <span class="stat-note"><span class="t-ko"><strong>인구 전환 속도 [A: 실측, 전망 표시].</strong> 2023년 65세 이상 비중 20% 이상 30개국(세계 인구 6.51%), 7% 이상 118개국(52.41%). 한국은 7.09%(2000)→18.32%(2023), 14% 2018년 통과, 20% 2025년 전망. 7%→14% 18년(66개국 중위 42.0년, IQR 27.2–54.0, 공동 5위; 인구 100만 이상 49개국 중 2위), 14%→20% 7년 전망(30개국 중위 21.0년). 14%→20%가 7%→14%보다 짧은 나라가 30개국 중 23개국이며, 2050년 20% 이상 전망은 94개국입니다.</span><span class="t-en"><strong>Transition speed [A: measured, projections labelled].</strong> In 2023, 30 countries at a 65+ share of 20% or more (6.51% of world population) and 118 at 7% or more (52.41%). Korea: 7.09% (2000) → 18.32% (2023), passed 14% in 2018, projected to pass 20% in 2025. 7%→14% in 18 years (median 42.0 among 66 economies, IQR 27.2–54.0, joint 5th fastest; 2nd of 49 economies with at least one million people); 14%→20% 7 years projected (median 21.0 among 30). The second leg is shorter than the first in 23 of 30 economies; 94 countries are projected at 20% or more by 2050.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">139 / 217 · 7.75%</span>
+          <span class="stat-note"><span class="t-ko"><strong>재정·의료 데이터 사각지대 [A: 측정된 커버리지].</strong> 의료비·IMF 부채·IMF 수입·여성 노동참가율이 모두 있는 나라는 139개국(64.06%), 하나라도 빠진 78개국(35.94%)에 6억 2,340만 명(7.75%)이 삽니다. 커버리지: 의료비 88.94%, IMF 부채 88.02%, IMF 수입 69.59%, 여성 노동참가율 86.18%, 조세 70.97%, 세계은행 중앙정부 부채 39.63%. 이집트(1억 1,450만 명)·이라크(4,510만 명)·아프가니스탄(4,150만 명)은 정부수입 결측이고, 저소득국 인구의 31.04%가 결측 국가에 사는 반면 동아시아·태평양은 4개 핵심 시리즈가 45.95%에서 모두 있습니다.</span><span class="t-en"><strong>Fiscal and health data blind spots [A: measured coverage].</strong> Health spending, IMF debt, IMF revenue and female labour force participation are all present for 139 of 217 economies (64.06%); the 78 economies (35.94%) missing at least one hold 623.4 million people (7.75%). Coverage: health 88.94%, IMF debt 88.02%, IMF revenue 69.59%, female participation 86.18%, tax 70.97%, World Bank central debt 39.63%. Revenue is missing for Egypt (114.5 million), Iraq (45.1 million) and Afghanistan (41.5 million); 31.04% of the population of low-income economies lives in an economy missing a headline series, against 45.95% with all four in East Asia and Pacific.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">+1.88 · −1.63 · +3.46</span>
+          <span class="stat-note"><span class="t-ko"><strong>국가 간 연관, 노년부양비 1 SD(10.67점)당 [A: 관찰 연관].</strong> 소득·도시화·인구 통제: 의료비 +1.88%p [1.43, 2.32](N=186), 정부의료비 +1.32 [0.96, 1.69], 실질 GDP 성장률 −1.63 [−3.05, −0.21](N=199), 조세수입 +3.46 [2.08, 4.85](N=154), IMF 정부수입 +6.34 [3.42, 9.27](N=149), 정부 총부채 +8.91 [−1.24, 19.06](N=188; 지역 고정효과 20.03, 인구 가중 30.14). 공적 의료비 비중의 단변량 기울기 +11.98 [9.27, 14.70]은 통제 후 +1.64 [−0.99, 4.26]로 줄고, 12개 결과 중 8개의 조정 구간이 0을 벗어납니다(양 5·음 3).</span><span class="t-en"><strong>Cross-country associations, per 1 SD of old-age dependency (10.67 points) [A: observational].</strong> Adjusted for income, urbanisation and population: health spending +1.88 pp [1.43, 2.32] (N=186), government health spending +1.32 [0.96, 1.69], real GDP growth −1.63 [−3.05, −0.21] (N=199), tax revenue +3.46 [2.08, 4.85] (N=154), IMF government revenue +6.34 [3.42, 9.27] (N=149), gross debt +8.91 [−1.24, 19.06] (N=188; region FE 20.03, population-weighted 30.14). The bivariate public-share gradient (+11.98 [9.27, 14.70]) shrinks to +1.64 [−0.99, 4.26]; 8 of 12 adjusted intervals exclude zero (5 positive, 3 negative).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">+17.70 · −2.21 · +0.12</span>
+          <span class="stat-note"><span class="t-ko"><strong>패널 양방향 고정효과, 2000–2023(5,208개 국가-연도, 217개국; pooled SD 1단위당) [A: 관찰 연관].</strong> 정부 총부채 +17.70%p [4.08, 31.32], 조세수입 −2.21%p [−4.02, −0.40], 의료비 +0.12%p [−0.64, 0.88](국가 고정효과만 쓰면 +1.37 [0.99, 1.75]), 정부의료비 +0.55 [0.10, 1.00], 여성 노동참가율 +3.31 [0.43, 6.19]. 국가 내 SD 중위값은 0.98–1.10점(부채 모형 1.04점)으로 pooled SD 8.49–8.90점(부채 8.57점)의 약 10분의 1이라 국가 내 변화는 정밀도가 낮습니다.</span><span class="t-en"><strong>Panel two-way fixed effects, 2000–2023 (5,208 country-years, 217 economies; per 1 pooled SD) [A: observational].</strong> Gross debt +17.70 pp [4.08, 31.32], tax revenue −2.21 pp [−4.02, −0.40], health spending +0.12 pp [−0.64, 0.88] (country FE only +1.37 [0.99, 1.75]), government health spending +0.55 [0.10, 1.00], female participation +3.31 [0.43, 6.19]. Median within-country SD is 0.98–1.10 points (debt model 1.04) against a pooled SD of 8.49–8.90 (debt 8.57), so within-country changes are imprecisely estimated.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−4.88 · −1.79 · +1.32</span>
+          <span class="stat-note"><span class="t-ko"><strong>완충 레버(관찰; 시나리오는 인과 아님) [estimate].</strong> 노년부양비와의 표준화 조정 연관: 기대수명 0.42, 출산율 −0.31, 여성 노동참가율 +0.08(p=0.049). 시나리오: 기대수명 최상위→중위 −4.88점 [−6.70, −3.06](스플라인 −8.42, 무통제 −8.23); 출산율 최하위→중위 −1.79 [−2.67, −0.91](스플라인 −7.69); 여성참가 최하위→중위 +1.32 [0.004, 2.65](스플라인 2.24); 결측 지시변수 모형 +0.90 [0.03, 1.76].</span><span class="t-en"><strong>Cushion levers (observational; scenarios are not causal) [estimate].</strong> Standardised adjusted association with old-age dependency: life expectancy 0.42, fertility −0.31, female participation +0.08 (p=0.049). Scenarios: life expectancy top quartile to median −4.88 points [−6.70, −3.06] (spline −8.42, unadjusted −8.23); fertility lowest quartile to median −1.79 [−2.67, −0.91] (spline −7.69); female participation lowest quartile to median +1.32 [0.004, 2.65] (spline 2.24); missing-indicator model +0.90 [0.03, 1.76].</span></span>
+        </li>
+        <li>
+          <span class="stat-value">11.4 · 11.6</span>
+          <span class="stat-note"><span class="t-ko"><strong>비선형성 [A: 실측].</strong> 의료비는 거의 선형(분위 기울기 +0.16~+0.18%p/점). GDP 성장률은 노년부양비 매듭 11.4 위에서만 음수(−0.20 [−0.36, −0.05]); 정부수입은 매듭 11.6 위에서 상승(+0.78 [0.52, 1.04]); 정부의료비 기울기는 +0.05에서 +0.16으로 가팔라집니다.</span><span class="t-en"><strong>Nonlinearity [A: measured].</strong> Health spending is close to linear (quartile slopes +0.16 to +0.18 pp per point). GDP growth turns negative only above a dependency knot of 11.4 (−0.20 [−0.36, −0.05]); government revenue rises above a knot of 11.6 (+0.78 [0.52, 1.04]); the government health-spending slope steepens from +0.05 to +0.16.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">217 · 199 · 217 · 5,208</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본과 데이터.</strong> 횡단면 217개국(2023 기준 연도, 분석표본 199개국, 의료비 193개국), 패널 5,208개 국가-연도(217개국, 2000–2023), UN WPP 215개국 전환 궤적. 공개 원자료 32개 파일(World Bank WDI 23, IMF DataMapper 3, OWID/UN WPP 6)을 SHA-256 매니페스트로 고정했고 보간·대체는 하지 않았습니다. 공공연금·장기요양 지출(OECD SDMX HTTP 404, UN API HTTP 401)과 OWID 차트 2건(HTTP 404)은 수집하지 못했고, 수치상 불가능한 세계은행 기록 2건(소말리아)은 결측 처리했습니다.</span><span class="t-en"><strong>Sample and data.</strong> Cross-section 217 economies (2023 reference year; analysis sample 199; 193 with health spending), panel 5,208 country-years in 217 economies (2000–2023), UN WPP transition trajectories for 215 countries. The 32 public primary files (World Bank WDI 23, IMF DataMapper 3, OWID/UN WPP 6) are pinned by a SHA-256 manifest with no imputation. Public pension and long-term-care spending (OECD SDMX HTTP 404, UN API HTTP 401) and two OWID charts (HTTP 404) could not be collected; two numerically impossible World Bank records (Somalia) were set to missing.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">81 · 403 · 15 · 6 · 20</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증 게이트.</strong> 단위 테스트 <strong>81개 통과</strong>, 수치 감사 PASS(불일치 0; 매크로 403개·표 15개·그림 6개·20쪽 PDF·국문 요약 레코드 결속·인과 어휘 린트·방향 pin·원자료→가공 CSV 재유도·ZIP 동일성), 참고문헌 21개 실시간 대조, 정적 사전 게이트 G1–G4 발견 0건, 분석 재실행 바이트 동일(SHA-256 20b528b7…2610), Tectonic 20쪽·경고 0·본문 10.0 pt, ZIP 96개 항목(폴더와 96/96 바이트 동일, SHA-256 3cadf9c6…e676).</span><span class="t-en"><strong>Validation gates.</strong> <strong>81 unit tests passed</strong>, number audit PASS (0 mismatches; 403 macros, 15 tables, 6 figures, 20-page PDF, Korean summary record bindings, causal-language lint, direction pins, raw→processed re-derivation, ZIP identity), 21 live-verified references, static pre-gates G1–G4 0 findings, deterministic rerun byte-identical (SHA-256 20b528b7…2610), Tectonic 20 pages, 0 warnings, body 10.0 pt, 96-entry ZIP (96/96 byte-identical to the folder, SHA-256 3cadf9c6…e676).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">7.5 → 8.5 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 적대적 독립검증 2회.</strong> Round 1(2026-12-24, 별도 독립검증 에이전트, 격리 사본): <strong>7.5/10</strong>, 조건부 보류 — 치명 0·중대 4(M1–M4)·경미 14(m1–m14), 미탐지 변조 5종 → 결함 전건 수정(<code>audit_response.md</code> §1–5). Round 2 재감사(2026-12-24, 수정에 관여하지 않은 별도 독립검증 에이전트, 격리 사본): <strong>8.5/10</strong>, <strong>공개 가능</strong> — 치명 0·중대 0, 기존 경미 14/14 해소, 미탐지 변조 5/5 탐지 전환(19/19), 연구 코드를 쓰지 않은 독립 재계산 불일치 0, 신규 경미 n-m1–n-m3를 마감본에서 종결(<code>audit_response.md</code> §7). 신규 적대적 탐침 5종은 게이트 미탐지(0/5, 비차단 권고). 마감본 3차 재감사·인간 동료심사·연금 자료 미수행.</span><span class="t-en"><strong>Two third-party adversarial independent verifications.</strong> Round 1 (2026-12-24, separate independent verification agent, isolated copy): <strong>7.5/10</strong>, conditional hold — 0 critical, 4 major (M1–M4), 14 minor (m1–m14), 5 undetected tampering classes → all defects fixed (<code>audit_response.md</code> §1–5). Round 2 re-audit (2026-12-24, separate independent agent that took no part in the fixes, isolated copy): <strong>8.5/10</strong>, <strong>publishable</strong> — 0 critical, 0 major, 14/14 earlier minor defects resolved, 5/5 previously undetected tampers now detected (19/19), independent recomputation without the study code 0 mismatches, 3 new minor items n-m1–n-m3 closed in this closing revision (<code>audit_response.md</code> §7). Five new adversarial probes went undetected (0/5, non-blocking). A third re-audit of the closing revision, human peer review and pension data were not run.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig1-transition.png">
+          <img src="../assets/figures/aging-fig1-transition.png" width="1110" height="540" loading="lazy"
+             alt="(a) 한국·일본·독일·중국·인도·미국·세계의 65세 이상 비중 1950–2050년 궤적; (b) 소득군별 7%→14% 전환 연수 분포 / (a) 65+ population share 1950–2050 for Korea, Japan, Germany, China, India, the United States and the world; (b) years taken to move from 7% to 14% by income group">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 인구 전환 궤적(표 4·5). (a) 65세 이상 인구 비중 1950–2050년: 실선은 2023년까지 UN WPP 2024 추정, 점선은 중위 전망. 가로선은 7%·14%·20% 문턱. (b) 2023년까지 7%→14%를 마친 66개국의 전환 연수 분포(소득군별, 한국 표시).</span><span class="t-en"><strong>Figure 1.</strong> Demographic transition trajectories (Tables 4–5). (a) 65+ population share 1950–2050: solid lines are UN WPP 2024 estimates to 2023 and dashed lines the medium-variant projection; horizontal lines mark the 7%, 14% and 20% thresholds. (b) Years taken to move from 7% to 14% among the 66 economies that completed the transition by 2023, by income group, with Korea marked.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig2-blind-spots.png">
+          <img src="../assets/figures/aging-fig2-blind-spots.png" width="1110" height="540" loading="lazy"
+             alt="(a) 소득군별 재정·의료·노동 시리즈 보유율; (b) 네 가지 핵심 시리즈 중 하나라도 빠진 인구 비율 / (a) share of economies with each series by income group; (b) share of the group's population in an economy missing at least one of the four headline series">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 재정·의료·노동 데이터의 사각지대(표 6·7). (a) 2023년 횡단면에서 시리즈별 값이 있는 경제의 비율(소득군별). (b) 네 가지 핵심 시리즈(의료비·IMF 부채·IMF 수입·여성 노동참가율) 중 하나라도 빠진 경제에 사는 인구 비율.</span><span class="t-en"><strong>Figure 2.</strong> Blind spots in fiscal, health and labour data (Tables 6–7). (a) Share of economies with each series in the 2023 cross-section, by income group. (b) Share of the group's population living in an economy missing at least one of the four headline series (health spending, IMF debt, IMF revenue, female labour force participation).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig3-associations.png">
+          <img src="../assets/figures/aging-fig3-associations.png" width="1110" height="690" loading="lazy"
+             alt="열두 결과에 대한 노년부양비 1 SD당 단변량·조정 표준화 연관과 95% 신뢰구간 / Bivariate and adjusted standardised associations of old-age dependency with twelve outcomes, per 1 SD, with 95% intervals">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 국가 간 표준화 연관(표 8). 노년부양비 1 SD당 결과별 계수(점)와 95% HC1 신뢰구간(선): 단변량과 조정 모형(소득·도시화·인구 통제). 관찰 연관입니다.</span><span class="t-en"><strong>Figure 3.</strong> Standardised cross-country associations (Table 8). Coefficients per 1 SD of old-age dependency (points) with 95% HC1 confidence intervals (lines): bivariate and adjusted (controls: log GDP per capita, urbanisation, log population). Observational associations.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig4-nonlinear.png">
+          <img src="../assets/figures/aging-fig4-nonlinear.png" width="1110" height="840" loading="lazy"
+             alt="노년부양비에 대한 네 결과의 제한 3차 스플라인 곡선과 95% 신뢰 띠, 모든 관측 경제 / Restricted cubic spline curves with 95% confidence bands for four outcomes against old-age dependency, every observed economy plotted">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> 비선형성(표 12·13). 노년부양비에 대한 네 결과(의료비·정부의료비·성장률·정부수입)의 제한 3차 스플라인 곡선(통제변수는 표본 평균, 95% 신뢰 띠)과 모든 관측 경제 점입니다.</span><span class="t-en"><strong>Figure 4.</strong> Nonlinearity (Tables 12–13). Restricted cubic splines of the old-age dependency ratio against four outcomes (controls at sample means, 95% confidence band), with every observed economy plotted.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig5-levers.png">
+          <img src="../assets/figures/aging-fig5-levers.png" width="1110" height="540" loading="lazy"
+             alt="(a) 완충 레버 세 가지의 노년부양비 관찰 시나리오; (b) 정부 총부채 관찰 시나리오 / (a) observational scenarios for the three cushion levers on old-age dependency; (b) on government gross debt">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 5.</strong> 완충 레버 관찰 시나리오(표 14, 인과 아님). 세 레버(여성 노동참가율·출산율·기대수명)의 조정 선형·조정 스플라인·무통제 주변 연관과 95% 신뢰구간. (a) 노년부양비(점; 음수는 비율이 작아짐), (b) 정부 총부채(% GDP; 음수는 부채 감소).</span><span class="t-en"><strong>Figure 5.</strong> Observational scenarios for the three levers (Table 14, not causal): adjusted linear, adjusted spline and unadjusted marginal associations with 95% confidence intervals. (a) Old-age dependency ratio (points; negative values indicate a smaller ratio). (b) Government gross debt (% of GDP; negative values indicate lower debt).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/aging-fig6-panel-fe.png">
+          <img src="../assets/figures/aging-fig6-panel-fe.png" width="1110" height="690" loading="lazy"
+             alt="2000–2023년 패널 고정효과 추정치(결과 SD 단위, pooled SD 1단위당): 양방향 고정효과(원)와 국가 고정효과만(사각형) / Panel fixed-effects estimates in standardised units: two-way fixed effects (circles) and country-only fixed effects (squares)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 6.</strong> 패널 고정효과 표준화 추정치(표 15). 결과 SD 단위(pooled SD 1단위당 계수를 결과 SD로 나눈 값), 2000–2023년, 국가 군집 95% 신뢰구간. 원은 양방향(국가+연도) 고정효과, 사각형은 국가 고정효과만 쓴 모형입니다.</span><span class="t-en"><strong>Figure 6.</strong> Panel fixed-effects estimates in standardised units (Table 15): the per-pooled-SD coefficient divided by the outcome SD, 2000–2023, with 95% confidence intervals clustered by country. Circles are two-way (country + year) fixed effects and squares the country-fixed-effects-only model.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">데이터 수집·매니페스트</span><span class="t-en">data retrieval and manifest</span></td><td><span class="t-ko">실측. World Bank WDI 23개(인구 8·거시·의료·노동·조세 13), IMF DataMapper 3개, OWID/UN WPP 6개 파일을 HTTP 상태·바이트·SHA-256 매니페스트로 고정(비용 0원, 인증 없음). 보간·대체·합성 행 없음. 차단 출처(UN 인구국 API HTTP 401, OECD SDMX HTTP 404, OWID 차트 2건 HTTP 404)와 수치상 불가능한 세계은행 기록 2건(소말리아)을 인벤토리와 표 1에 기록.</span><span class="t-en">Measured. 23 World Bank WDI files (8 demographic, 13 macro, health, labour and tax), 3 IMF DataMapper files and 6 OWID/UN WPP files pinned by an HTTP-status, byte and SHA-256 manifest (zero cost, no authentication). No imputation, interpolation or fabricated rows. Blocked sources (UN Population Division API HTTP 401, OECD SDMX HTTP 404, two OWID charts HTTP 404) and two numerically impossible World Bank records (Somalia) are recorded in the inventory and Table 1.</span></td></tr>
+          <tr><td><span class="t-ko">분석 파이프라인</span><span class="t-en">analysis pipeline</span></td><td><span class="t-ko">실측(결정적). <code>python3 src/analysis.py</code> 재실행 시 <code>results/analysis_results.json</code> 바이트 동일(SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610, 398,393 B). HC1 샌드위치, VIF, 스플라인 사분위 기울기, 매듭 위 총기울기(좌표 합), 패널 TWFE를 <code>tests/test_analysis.py</code>에서 손으로 독립 재계산.</span><span class="t-en">Measured (deterministic). <code>python3 src/analysis.py</code> reproduces <code>results/analysis_results.json</code> byte for byte (SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610, 398,393 B). HC1 sandwich, VIF, spline quartile slopes, the total slope above the knot (sum of hinge coordinates) and panel TWFE are recomputed independently by hand in <code>tests/test_analysis.py</code>.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">실측. <code>python3 -m pytest -q tests</code> → <strong>81개 통과</strong>(Round 1 회귀와 Round 2 마감 pin n-m1–n-m3 포함).</span><span class="t-en">Measured. <code>python3 -m pytest -q tests</code> → <strong>81 passed</strong> (including the Round 1 regressions and the Round 2 closing pin n-m1–n-m3).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 정적 사전 게이트 G1–G4</span><span class="t-en">number audit · static pre-gates G1–G4</span></td><td><span class="t-ko">실측. <code>python3 src/check_numbers.py --json</code> → PASS(불일치 0). 매크로 403 · 표 15 · 그림 6 · 20쪽 PDF · 본문 10.0 pt. 국문 요약 소수 토큰 게이트 0, 레코드 결속 0, 인과 어휘 린트 0, 전망 한정어·매크로 문맥·산문 리터럴 pin 0, 원자료→가공 CSV 재유도 불일치 0, ZIP 바이트 동일성 0, G1–G4 발견 0건.</span><span class="t-en">Measured. <code>python3 src/check_numbers.py --json</code> → PASS (0 mismatches). 403 macros, 15 tables, 6 figures, 20-page PDF, body 10.0 pt. Korean summary decimal gate 0, record bindings 0, causal-language lint 0, projection-qualifier / macro-context / prose-literal pins 0, raw→processed re-derivation mismatches 0, ZIP byte-identity 0, G1–G4 findings 0.</span></td></tr>
+          <tr><td><span class="t-ko">참고문헌(Crossref 실시간)</span><span class="t-en">bibliography (live Crossref)</span></td><td><span class="t-ko">실측. <code>python3 src/verify_bib.py</code> live → PASS, 21/21 대조·인용, 오류 0, 기록에 생성 날짜 없음. <code>results/bib_verification.json</code>을 <code>refs.bib</code>·<code>main.tex</code> 해시에 결속.</span><span class="t-en">Measured. <code>python3 src/verify_bib.py</code> live → PASS, 21/21 matched and cited, 0 errors; the record carries no generation date. <code>results/bib_verification.json</code> is bound to the <code>refs.bib</code> and <code>main.tex</code> hashes.</span></td></tr>
+          <tr><td><span class="t-ko">Tectonic PDF 빌드</span><span class="t-en">Tectonic PDF build</span></td><td><span class="t-ko">실측. <code>tectonic -X compile paper/main.tex</code> → 20쪽, 경고 0, Overfull·Underfull·정의 안 된 참조 0, 주 폰트 10.0 pt(36,458자), 9 pt 미만 지배 쪽 0. <code>paper/main.pdf</code> SHA-256 f09256f4…9ccc1.</span><span class="t-en">Measured. <code>tectonic -X compile paper/main.tex</code> → 20 pages, 0 warnings, 0 overfull or underfull boxes, 0 undefined references, dominant font 10.0 pt (36,458 characters), no page dominated below 9 pt. <code>paper/main.pdf</code> SHA-256 f09256f4…9ccc1.</span></td></tr>
+          <tr><td><span class="t-ko">제3자 AI 적대적 감사 1차</span><span class="t-en">first third-party AI adversarial audit</span></td><td><span class="t-ko">2026-12-24 <strong>7.5/10</strong>, 조건부 보류 — 치명 0·중대 4(M1: 그림 6 표준화 계수 pooled SD배 과대, M2: 조세 2년 초과 지연 44→26개국, M3: 생마르탱 전환 연수 15→4년, M4: 세계 65+ 비중 문장의 연도 자리에 비중 인쇄)·경미 14(m1–m14), 미탐지 변조 5종. 전건 수정(<code>audit_response.md</code> §1–5); 격리 사본 재현 80테스트·403매크로·20쪽·ZIP 96항목.</span><span class="t-en">2026-12-24, <strong>7.5/10</strong>, conditional hold — 0 critical, 4 major (M1: Figure 6 standardised coefficients inflated by the pooled SD, M2: tax lag above two years 44 → 26 economies, M3: St Martin transition 15 → 4 years, M4: world 65+ share printed in the year slot) and 14 minor (m1–m14) plus 5 undetected tampering classes. All fixed (<code>audit_response.md</code> §1–5); isolated-copy rerun: 80 tests, 403 macros, 20 pages, 96-entry ZIP.</span></td></tr>
+          <tr><td><span class="t-ko">2차 독립 재감사(Round 2)</span><span class="t-en">second-round independent re-audit (Round 2)</span></td><td><span class="t-ko">2026-12-24 <strong>8.5/10</strong>, <strong>공개 가능</strong> — 치명 0·중대 0, 기존 경미 14/14 해소 확인, 격리 사본 전 게이트 PASS, 연구 코드를 쓰지 않은 독립 재계산 불일치 0(168개 횡단면 회귀·48개 패널 모형·비선형 9개·시나리오·전환·사각지대), 미탐지 변조 5/5 탐지 전환(19/19), 신규 적대적 탐침 5종은 게이트 미탐지(0/5, 비차단). 신규 경미 n-m1(국문 “총 4개국”)·n-m2(인과 린트 부정 예외를 동사 앞으로 한정, 문장 수정)·n-m3(표 1 outcome availability 라벨)를 마감본에서 종결(<code>audit_response.md</code> §7; 81테스트, 20쪽, ZIP 96항목). 보고서 원문은 <code>independent_verification_report.md</code>에 무수정 보존.</span><span class="t-en">2026-12-24, <strong>8.5/10</strong>, <strong>publishable</strong> — 0 critical, 0 major; 14/14 earlier minor defects confirmed resolved; all gates PASS in an isolated copy; independent recomputation without the study code found 0 mismatches (168 cross-section regressions, 48 panel models, 9 nonlinear fits, scenarios, transitions, blind spots); 5/5 previously undetected tampers now detected (19/19); five new adversarial probes went undetected (0/5, non-blocking). Three new minor items — n-m1 (Korean “total 4 countries”), n-m2 (English causal-lint negation scoped before the verb, sentence rephrased), n-m3 (Table 1 outcome-availability labels) — are closed in this closing revision (<code>audit_response.md</code> §7; 81 tests, 20 pages, 96-entry ZIP). The report text is kept unmodified in <code>independent_verification_report.md</code>.</span></td></tr>
+          <tr><td><span class="t-ko">3차 재감사 · 인간 동료심사 · 연금 자료</span><span class="t-en">third re-audit · human peer review · pension data</span></td><td><span class="t-ko"><strong>미수행.</strong> 마감본에 대한 추가 독립 재감사, 인간 동료심사, 공공연금·장기요양 지출 자료(OECD SDMX HTTP 404, UN API HTTP 401)가 없습니다. 2024년 이후 UN WPP 값과 도달 연도는 중위 전망입니다.</span><span class="t-en"><strong>Not run.</strong> No further independent re-audit of the closing revision, no human peer review, and no public pension / long-term-care spending series (OECD SDMX HTTP 404, UN API HTTP 401). UN WPP values and crossing years after 2023 are medium-variant projections.</span></td></tr>
+          <tr><td><span class="t-ko">인과효과</span><span class="t-en">causal effects</span></td><td><span class="t-ko">설계상 <strong>식별 불가</strong>. 모든 추정치는 조건부 연관이며 시나리오는 관찰 기반입니다.</span><span class="t-en"><strong>Not identified</strong> by design. All estimates are associations conditional on the model, and scenarios are observational.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 World Bank WDI·IMF WEO DataMapper·OWID/UN WPP 2024의 국가 수준 실측·전망 자료에 조건화된 관찰 연관이며 인과효과가 아닙니다. 공공연금·장기요양 지출 자료는 출처 차단(HTTP 404/401)으로 분석하지 못했습니다.</span><span class="t-en">Scope warning: every number is an observational association conditional on national data from World Bank WDI, IMF WEO DataMapper and OWID/UN WPP 2024, not a causal effect. Public pension and long-term-care spending could not be analysed because the providers blocked access (HTTP 404/401).</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">1차 감사(7.5/10)와 Round 2 재감사(8.5/10)에서 찾아 고친 것</span><span class="t-en">What the first audit (7.5/10) and the Round 2 re-audit (8.5/10) found and we fixed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-24 격리 사본에서 초기 판본을 감사해 <strong>7.5/10</strong>, 조건부 보류(치명 0·중대 4·경미 14)로 판정했습니다. 중대 4건은 (M1) 그림 6이 표준화 패널 계수를 pooled SD(약 8.5)배 과대하게 그린 것, (M2) 조세수입 “2년 초과 지연” 국가 수가 26이 아니라 44로 적힌 것, (M3) 생마르탱 7%→14% 전환 연수가 4년이 아니라 15년으로 적힌 것, (M4) 세계 65+ 비중 문장이 연도 자리에 비중(6.83)을 인쇄한 것이었습니다. 경미 14건(m1–m14)과 적대적 변조 미탐지 5종(원자료→가공 CSV 재유도, 인과 린트 확장, 전망 한정어, 매크로 문맥, 산문 리터럴 pin)도 보강했습니다. Round 2 재감사(2026-12-24, 수정에 관여하지 않은 별도 독립검증 에이전트, 격리 사본)는 <strong>8.5/10</strong>, <strong>공개 가능</strong>으로 판정했습니다: 치명 0·중대 0, 기존 경미 14/14 해소, 연구 코드를 쓰지 않은 독립 구현으로 168개 횡단면 회귀·48개 패널 모형·비선형 9개·시나리오·전환·사각지대를 다시 계산해 불일치 0, Round 1에서 뚫렸던 변조 5종 5/5 탐지(19/19). 마감본에서는 남은 경미 3건 — n-m1(국문 요약 “총 4개 소규모 지역” → “총 4개국”), n-m2(인과 린트 부정 예외가 다른 술어의 `cannot capture`에 우연 면제 → 문장을 “are followed, with a lag of decades, by higher dependency”로 수정하고 영어 부정 예외를 동사구 끝 이전으로 한정), n-m3(표 1 “model sample … complete cases” → “Outcome availability … (adjusted model N=186/188/149/154)”와 각주·캡션) — 을 처리하고 표·PDF·문헌 기록·ZIP을 재빌드했습니다(<code>audit_response.md</code> §7; 81테스트, 20쪽 PDF, ZIP 96항목).</span><span class="t-en">A separate third-party AI verification agent audited the earlier version in an isolated copy on 2026-12-24 and scored it <strong>7.5/10</strong>, conditional hold (0 critical, 4 major, 14 minor). The four majors were (M1) Figure 6 drawing standardised panel coefficients about 8.5 times too large (multiplied by the pooled SD), (M2) the number of economies with a tax-revenue lag of more than two years printed as 44 instead of 26, (M3) St Martin's 7%→14% transition printed as 15 years instead of 4, and (M4) the world 65+ share printed in the year slot. The 14 minor items (m1–m14) and the 5 undetected tampering classes (raw→processed re-derivation, expanded causal lint, projection qualifiers, macro context, prose-literal pins) were also closed. The Round 2 re-audit (2026-12-24, separate independent agent that took no part in the fixes, isolated copy) scored <strong>8.5/10</strong>, <strong>publishable</strong>: 0 critical, 0 major, 14/14 earlier minor defects resolved, an independent implementation without the study code reproducing 168 cross-section regressions, 48 panel models, 9 nonlinear fits, scenarios, transitions and blind spots with 0 mismatches, and 5/5 previously undetected tampers now detected (19/19). In this closing revision the remaining three minor items were closed — n-m1 (Korean summary “total 4 small regions” → “total 4 countries”), n-m2 (the causal-lint negation exception was accidentally exempted by an unrelated `cannot capture` → the sentence now reads “are followed, with a lag of decades, by higher dependency” and the English negation exception is scoped before the end of the verb phrase), n-m3 (Table 1 “model sample … complete cases” → “Outcome availability … (adjusted model N=186/188/149/154)” with note and caption) — and the tables, PDF, bibliography record and ZIP were rebuilt (<code>audit_response.md</code> §7; 81 tests, 20-page PDF, 96-entry ZIP).</span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">확인한 것은 데이터 출처·재현성·산술·내부 정합성·패키지 위생입니다: 원자료 32개 파일 SHA-256, 분석 재실행 바이트 동일, 81개 테스트, 403개 매크로 수치 감사 0불일치, 서지 21/21, ZIP 96개 항목 바이트 동일, 격리 사본의 독립 재계산 불일치 0. 확인하지 못한 것은 마감본에 대한 3차 독립 재감사, 인간 동료심사, 공공연금·장기요양 지출 자료(출처 차단 HTTP 404/401)와 관찰 연구의 인과 식별입니다. 역인과, 누락 변수(의료체계 설계, 조세 구조, 연금 관대성, 민간저축, 이민, 경기 순환), 결과 12개에 걸친 다중검정 미보정은 배제하지 못합니다. Round 2의 잔여 권고(매크로–역할 결속 pin, 인과 린트 면제 범위, 전망 한정어, manifest 자기해시 한계)는 비차단으로 남아 있습니다.</span><span class="t-en">What is observed is data provenance, reproducibility, arithmetic, internal consistency and package hygiene: SHA-256 of the 32 raw files, a byte-identical analysis rerun, 81 tests, a 403-macro number audit with 0 mismatches, 21/21 bibliography matches, 96 ZIP entries byte-identical to the folder and 0 mismatches in the isolated-copy independent recomputation. What is not observed is a third-round independent re-audit of the closing revision, human peer review, public pension and long-term-care spending (sources blocked, HTTP 404/401) and causal identification in an observational design. Reverse causality, omitted variables (health-system design, tax structure, pension generosity, private saving, migration, the business cycle) and the lack of a multiple-testing correction across twelve outcomes cannot be excluded. The non-blocking Round 2 recommendations (macro–role binding pins, causal-lint exemption scope, projection qualifiers, limits of manifest self-hashing) remain open.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 고령화와 재정을 논하는 정책 대화는 흔히 전망치와 모형 가정 위에서 이뤄지지만, 각 나라가 실제로 가진 재정·의료 자료의 구멍과 인구 전환의 속도는 측정 가능합니다. 이 연구는 공개 1차 자료만으로 (i) 각국이 65세 이상 비중 7%·14%·20% 문턱을 얼마나 빨리 지나는지와 한국의 위치, (ii) 어느 나라·소득군·지역에 재정·의료·노동 자료가 없고 그 인구가 얼마나 되는지, (iii) 소득을 통제한 국가 간·국가 내 연관과 세 가지 완충 레버의 관찰 연관 크기를 함께 제시합니다.</span><span class="t-en"><strong>Mechanism.</strong> Policy talk about ageing and public finance usually rests on projections and model assumptions, yet the gaps in each country's actual fiscal and health data and the speed of its demographic transition can be measured. Using public primary data only, this study shows (i) how fast economies cross the 65+ thresholds of 7%, 14% and 20% and where Korea sits, (ii) where fiscal, health and labour data are missing by economy, income group and region and how many people that is, and (iii) cross-country and within-country associations after income is controlled, with the observational magnitudes of three cushion levers.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 재정·보건 부처의 예산·정책 분석가, 연금·노동 계획 담당자, 재정 자료 사각지대에 있는 통계청, 그리고 초고령 전환을 지나는 한국의 정책 독자입니다.</span><span class="t-en"><strong>Who benefits.</strong> Budget and policy analysts in finance and health ministries, pension and labour planners, statistics offices in the fiscal-data blind spot, and policy readers following Korea's super-aged transition.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정한 연관 조건부).</strong> (i) 고령화 속도를 판단할 때 7% 문턱보다 14%→20% 구간이 더 짧다는 사실(30개국 중 23개국)과 한국의 18년·7년 전망을 기준으로 대비 시점을 잡습니다. (ii) 자료가 없는 78개국(6억 2,340만 명)을 회귀로 채우지 않고, 어느 지역·소득군의 통계를 먼저 채워야 하는지 인구 가중 공백으로 정합니다. (iii) 의료비의 양의 연관은 국가 간 수준 차이이고 국가 내에서는 0 근처라는 점을 구분해, 연도 공통 추세와 국가 간 차이를 혼동하지 않습니다. (iv) 완충 레버를 인과 정책 예측으로 쓰지 않도록 관찰 시나리오로 명시합니다.</span><span class="t-en"><strong>What decision changes (conditional on the measured associations).</strong> (i) Time preparations by the fact that the 14%→20% leg is shorter than 7%→14% in 23 of 30 economies, and by Korea's 18 years and 7 projected years. (ii) Do not fill the 78 missing economies (623.4 million people) by regression; set data-collection priorities by population-weighted gaps across regions and income groups. (iii) Separate the positive health-spending association across countries from its near zero within countries so that common year trends are not confused with level gaps. (iv) Keep the cushion levers labelled as observational scenarios, not causal policy forecasts.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 공공연금·장기요양 지출 자료(출처 차단 HTTP 404/401), 인과 식별을 위한 연금 개혁·은퇴 연령 변화 같은 자연실험이나 국가 내 설계, 2000–2023년보다 긴 패널, 인간 동료심사, 마감본 3차 재감사입니다.</span><span class="t-en"><strong>What this does not yet do.</strong> Public pension and long-term-care spending (sources blocked, HTTP 404/401), within-country or natural-experiment designs (pension reforms, retirement-age changes) for causal identification, panels longer than 2000–2023, human peer review and a third-round re-audit of the closing revision.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">관찰 연구다: 역인과와 누락 변수(의료체계 설계, 조세 구조, 연금 관대성, 민간저축, 이민, 경기 순환)를 배제할 수 없고 모든 추정치는 연관이다.</span><span class="t-en">Observational design: reverse causality and omitted variables (health-system design, tax structure, pension generosity, private saving, migration, the business cycle) cannot be excluded; all estimates are associations.</span></li>
+        <li><span class="t-ko">횡단면은 2023년 단일 기준 연도이며 각 변수는 2023년 이전 최신값이다. 조세수입은 26개국에서 2년 초과 지연(지연&gt;0인 나라 44개국, 최대 16년)이다.</span><span class="t-en">Single reference year (2023) with latest-on-or-before values; tax revenue lags exceed two years for 26 economies (44 economies have any lag above zero; up to 16 years).</span></li>
+        <li><span class="t-ko">출처마다 결과 정의가 다르다(WHO GHED, 국민계정, ILO 모델 추정, IMF 일반정부 자료 대 세계은행 중앙정부 부채).</span><span class="t-en">Outcome definitions differ across sources (WHO GHED, national accounts, ILO modelled estimates, IMF general government data vs World Bank central government debt).</span></li>
+        <li><span class="t-ko">패널 계수는 pooled SD 기준이고 국가 내 SD 중위값은 그 10분의 1 정도라 작은 국가 내 변화는 정밀도가 낮다.</span><span class="t-en">Panel coefficients are per pooled SD while the median within-country SD is about a tenth of it, so small within-country changes are imprecisely estimated.</span></li>
+        <li><span class="t-ko">결과 12개와 민감도 모형을 다중검정 보정 없이 보고했다. 경계선 구간의 유의성은 약한 근거다.</span><span class="t-en">Twelve outcomes and several sensitivity models were reported without a multiple-testing correction; borderline intervals are weak evidence.</span></li>
+        <li><span class="t-ko">공공연금·장기요양 지출은 수집하지 못해 모형에 없고, 2024년 이후 UN WPP 값과 도달 연도는 중위 전망이다. 소수의 미소국·초저출산 관측이 스플라인 양끝을 좌우한다.</span><span class="t-en">Public pension and long-term-care spending could not be collected and are not modelled; UN WPP values and crossing years after 2023 are medium-variant projections. A few micro-state and very-low-fertility observations shape the spline edges.</span></li>
+        <li><span class="t-ko">제3자 적대적 독립검증 2회(1차 7.5/10 조건부 보류: M1–M4·m1–m14 전건 수정; Round 2 재감사 8.5/10 공개 가능: 치명 0·중대 0, 경미 n-m1–n-m3 마감)를 받았으나, 마감본 3차 재감사·인간 동료심사·연금 자료는 받지 않았거나 수집하지 못했다.</span><span class="t-en">The study received two third-party adversarial independent verifications (Round 1 7.5/10, conditional hold: M1–M4 and m1–m14 all fixed; Round 2 re-audit 8.5/10, publishable: 0 critical, 0 major, minor n-m1–n-m3 closed), but no third re-audit of the closing revision, no human peer review and no pension data.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies.</em> Independent Researcher, 24 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies.</em> Independent Researcher, 24 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 데이터 수집, 구현, 분석, 그림, 표, 원고 초안 작성, 수치 검증을 수행했고 저자가 결과와 한계를 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed data retrieval, implementation, analysis, figures, tables, drafting and number verification under the author’s direction; the author reviewed the results and limitations and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·공개 데이터 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, open-data only</span></p>
+  </div>
+</footer>
+</body>
+</html>

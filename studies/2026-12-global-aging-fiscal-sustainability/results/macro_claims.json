@@ -1,0 +1,4761 @@
+{
+ "claims": {
+  "AgAfgPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    2,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgAnyCov": {
+   "fmt": "int",
+   "path": [
+    "blind_spots",
+    "global",
+    "n_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgAnyMiss": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "n_countries - n_has_any_fiscal_health_labour",
+   "inputs": {
+    "covered": 139,
+    "n": 217
+   },
+   "value": 78.0
+  },
+  "AgAnyMissPct": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "100 * (n_countries - covered) / n_countries",
+   "inputs": {
+    "covered": 139,
+    "n": 217
+   },
+   "value": 35.944700460829495
+  },
+  "AgBaseN": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "n_analysis_base"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgChnSpeedFourteenTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "CHN",
+    "speed_14_20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgChnSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "CHN",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgChnYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "CHN",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgChnYearTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "CHN",
+    "year20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCmPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    5,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCorrOldFlfp": {
+   "fmt": "f3",
+   "path": [
+    "correlations",
+    "old_dep__flfp",
+    "r"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCorrOldGdp": {
+   "fmt": "f3",
+   "path": [
+    "correlations",
+    "old_dep__gdp_pc",
+    "r"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCorrOldUrban": {
+   "fmt": "f3",
+   "path": [
+    "correlations",
+    "old_dep__urban_pct",
+    "r"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCrossN": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "n_cross_section"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCrossedFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "crossed14_by_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCrossedSeven": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "crossed7_by_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgCrossedTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "crossed20_by_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbAdjN": {
+   "fmt": "int",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbNooutHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_noout",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbNooutLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_noout",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbStd": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "adj",
+    "std_estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDbUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_debt_gdp",
+    "old_dep",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDebtCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_debt_imf"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDebtN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "n_imf_debt"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDebtWbCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_debt_wb"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDeuSpeedFourteenTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "DEU",
+    "speed_14_20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDeuSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "DEU",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDeuYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "DEU",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgDeuYearTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "DEU",
+    "year20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgEapAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "East Asia & Pacific"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgEcaAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "Europe & Central Asia"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgEconomies": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "n_economies"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgEgyptPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    0,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgErAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "emp_ratio",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgErAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "emp_ratio",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgErAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "emp_ratio",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgExAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_exp_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgExAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_exp_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgExAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_exp_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFeStd": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "flfp",
+    "old_dep",
+    "adj",
+    "std_estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFlfpCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_flfp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFullCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_full_fiscal"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgFullPopMissPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_population_missing_full_fiscal"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGeFourteenFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "ge14_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGeTwentyFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "ge20_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGeTwentyNow": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "ge20_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGhUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_health_gdp",
+    "old_dep",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrAdjN": {
+   "fmt": "int",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrNooutHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_noout",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrNooutLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_noout",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "old_dep",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgGrowthN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "outcome_complete_n",
+    "gdp_growth"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeAdjN": {
+   "fmt": "int",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHePopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHePopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHePopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHeUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "old_dep",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHealthCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_health"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHealthN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "outcome_complete_n",
+    "health_exp_gdp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiGeTwentyFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "High income"
+    },
+    "n_ge20_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiGeTwentyNow": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "High income"
+    },
+    "n_ge20_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiHealthCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_has_health"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiRevCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_has_rev_imf"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgHiShareNowPopw": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "High income"
+    },
+    "share65_pop_weighted"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgIraqPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    1,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnShareFc": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "share65_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnShareNow": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "share65_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnSpeedFourteenTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "speed_14_20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgJpnYearTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "JPN",
+    "year20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorFertility": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "korea_wb_2023",
+    "fertility"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorLifeExp": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "korea_wb_2023",
+    "life_exp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorOldDep": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "korea_wb_2023",
+    "old_dep"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorShareNow": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "share65_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorShareStart": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "share65_2000"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorSpeedFourteenTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "speed_14_20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorYearSeven": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "year7"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgKorYearTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "KOR",
+    "year20"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLacAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "Latin America & Caribbean"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtDbAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtDbAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtDbAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtHeAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "health_exp_gdp",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtHeAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "health_exp_gdp",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtHeAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "health_exp_gdp",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdGroupMean": {
+   "fmt": "f1",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdScAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdScAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdScAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdScMarg": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdScSpl": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevFrtOdTarget": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "fertility",
+    "scenario",
+    "old_dep",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpGrAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "gdp_growth",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdAdjLo": {
+   "fmt": "f3",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdAdjP": {
+   "fmt": "pv",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "old_dep",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdDelta": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdGroupMean": {
+   "fmt": "f1",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdMi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "missing_indicator",
+    "old_dep",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdMiHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "missing_indicator",
+    "old_dep",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdMiLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "missing_indicator",
+    "old_dep",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdMiN": {
+   "fmt": "int",
+   "path": [
+    "levers",
+    "flfp",
+    "missing_indicator",
+    "old_dep",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdScAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdScAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdScAdjLo": {
+   "fmt": "f3",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdScMarg": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdScSpl": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpOdTarget": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "scenario",
+    "old_dep",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTdAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "total_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTdAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "total_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTdAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "total_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTxAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "tax_gdp",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTxAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "tax_gdp",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLfpTxAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "flfp",
+    "associations",
+    "tax_gdp",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifDbAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifDbAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifDbAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "gov_debt_gdp",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifHeAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "health_exp_gdp",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifHeAdjP": {
+   "fmt": "pv",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "health_exp_gdp",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "associations",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdDelta": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdGroupMean": {
+   "fmt": "f1",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdRev": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "reverse",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScAdj": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScMarg": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScPopw": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "linear_adjusted_pop_weighted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdScSpl": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevLifOdTarget": {
+   "fmt": "f2",
+   "path": [
+    "levers",
+    "life_exp",
+    "scenario",
+    "old_dep",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevStdFrt": {
+   "fmt": "f2",
+   "path": [
+    "lever_compare",
+    {
+     "lever": "fertility"
+    },
+    "std_estimate_old_dep"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevStdLfp": {
+   "fmt": "f2",
+   "path": [
+    "lever_compare",
+    {
+     "lever": "flfp"
+    },
+    "std_estimate_old_dep"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLevStdLif": {
+   "fmt": "f2",
+   "path": [
+    "lever_compare",
+    {
+     "lever": "life_exp"
+    },
+    "std_estimate_old_dep"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLfAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "lfp_total",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLfAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "lfp_total",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLfAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "lfp_total",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowGeTwentyFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Low income"
+    },
+    "n_ge20_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowMidGeTwentyFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Lower middle income"
+    },
+    "n_ge20_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowMidShareNowPopw": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Lower middle income"
+    },
+    "share65_pop_weighted"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowPopMissPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_population_missing_any"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowRevCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_has_rev_imf"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgLowShareNowPopw": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Low income"
+    },
+    "share65_pop_weighted"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgMenapPopMissPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "Middle East, North Africa, Afghanistan & Pakistan"
+    },
+    "pct_population_missing_any"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNepalPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    4,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNeverFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "never_reach14_by_2100"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNeverTwenty": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "never_reach20_by_2100"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlDbQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_debt_gdp",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlDbQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_debt_gdp",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQFourHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    3,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQFourLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    3,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQOneHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    0,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlFeQOneLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "flfp",
+    "quartile_slopes",
+    0,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhAboveHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "hinge",
+    "slope_above_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhAboveLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "hinge",
+    "slope_above_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhQFourHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhQFourLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGhQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_health_gdp",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrAboveHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_above_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrAboveLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_above_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrBelow": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_below"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrBelowHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_below_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrBelowLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "hinge",
+    "slope_below_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQFourHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    3,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQFourLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    3,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQThree": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    2,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQThreeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    2,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQThreeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    2,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlGrQTwo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gdp_growth",
+    "quartile_slopes",
+    1,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeBelow": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "hinge",
+    "slope_below"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeKnot": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQFourHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQFourLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQOneHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    0,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlHeQOneLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "health_exp_gdp",
+    "quartile_slopes",
+    0,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevFrtAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "fertility",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevFrtBelow": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "fertility",
+    "hinge",
+    "slope_below"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevFrtKnot": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "fertility",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLfpAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "flfp",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLfpBelow": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "flfp",
+    "hinge",
+    "slope_below"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLfpKnot": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "flfp",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLifAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "life_exp",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLifBelow": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "life_exp",
+    "hinge",
+    "slope_below"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlLevLifKnot": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear_levers",
+    "life_exp",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvAbove": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "hinge",
+    "slope_above"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvAboveHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "hinge",
+    "slope_above_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvAboveLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "hinge",
+    "slope_above_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQFour": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    3,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQFourHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQFourLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    3,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQOne": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    0,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQThree": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    2,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQThreeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    2,
+    "slope_ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQThreeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    2,
+    "slope_ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgNlRvQTwo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "gov_rev_gdp",
+    "quartile_slopes",
+    1,
+    "slope"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgOoAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "oop_health_pct",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgOoBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "oop_health_pct",
+    "old_dep",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPGrAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "pop_65plus",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPGrAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "pop_65plus",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPGrAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gdp_growth",
+    "pop_65plus",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPHeAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "pop_65plus",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPHeAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "pop_65plus",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPHeAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "health_exp_gdp",
+    "pop_65plus",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanDb": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "pop_65plus",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanDbHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "pop_65plus",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanDbLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "pop_65plus",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanHe": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "pop_65plus",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanTx": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "pop_65plus",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanTxHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "pop_65plus",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPPanTxLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "pop_65plus",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanDb": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanDbCfe": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "country_fe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanDbHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanDbLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanDbP": {
+   "fmt": "pv",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "twfe",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanEr": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "emp_ratio",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanErHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "emp_ratio",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanErLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "emp_ratio",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanEx": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_exp_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanExHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_exp_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanExLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_exp_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanFe": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "flfp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanFeHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "flfp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanFeLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "flfp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGh": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_health_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGhHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_health_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGhLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_health_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGhP": {
+   "fmt": "pv",
+   "path": [
+    "panel_fe",
+    "gov_health_gdp",
+    "old_dep",
+    "twfe",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGr": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gdp_growth",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGrHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gdp_growth",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanGrLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gdp_growth",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHe": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeCfe": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "country_fe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeCfeHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "country_fe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeCfeLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "country_fe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeG": {
+   "fmt": "int",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeN": {
+   "fmt": "int",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanHeP": {
+   "fmt": "pv",
+   "path": [
+    "panel_fe",
+    "health_exp_gdp",
+    "old_dep",
+    "twfe",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanOo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "oop_health_pct",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanPooledMax": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "max pooled_sd over outcomes",
+   "inputs": {
+    "emp_ratio": 8.687,
+    "flfp": 8.687,
+    "gdp_growth": 8.504,
+    "gov_debt_gdp": 8.566,
+    "gov_exp_gdp": 8.714,
+    "gov_health_gdp": 8.493,
+    "gov_rev_gdp": 8.714,
+    "health_exp_gdp": 8.493,
+    "lfp_total": 8.687,
+    "oop_health_pct": 8.493,
+    "pub_health_share": 8.493,
+    "tax_gdp": 8.899
+   },
+   "value": 8.899
+  },
+  "AgPanPooledMin": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "min pooled_sd over outcomes",
+   "inputs": {
+    "emp_ratio": 8.687,
+    "flfp": 8.687,
+    "gdp_growth": 8.504,
+    "gov_debt_gdp": 8.566,
+    "gov_exp_gdp": 8.714,
+    "gov_health_gdp": 8.493,
+    "gov_rev_gdp": 8.714,
+    "health_exp_gdp": 8.493,
+    "lfp_total": 8.687,
+    "oop_health_pct": 8.493,
+    "pub_health_share": 8.493,
+    "tax_gdp": 8.899
+   },
+   "value": 8.493
+  },
+  "AgPanPooledSd": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "pooled_sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanPs": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "pub_health_share",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanRv": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_rev_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanRvHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_rev_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanRvLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_rev_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanTx": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "old_dep",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanTxHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "old_dep",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanTxLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "old_dep",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanTxP": {
+   "fmt": "pv",
+   "path": [
+    "panel_fe",
+    "tax_gdp",
+    "old_dep",
+    "twfe",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanWithinMax": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "max within_sd_median over outcomes",
+   "inputs": {
+    "emp_ratio": 1.01,
+    "flfp": 1.01,
+    "gdp_growth": 1.096,
+    "gov_debt_gdp": 1.042,
+    "gov_exp_gdp": 1.096,
+    "gov_health_gdp": 1.002,
+    "gov_rev_gdp": 1.096,
+    "health_exp_gdp": 1.002,
+    "lfp_total": 1.01,
+    "oop_health_pct": 1.002,
+    "pub_health_share": 1.002,
+    "tax_gdp": 0.976
+   },
+   "value": 1.096
+  },
+  "AgPanWithinMedian": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "gov_debt_gdp",
+    "old_dep",
+    "within_sd_median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanWithinMin": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "min within_sd_median over outcomes",
+   "inputs": {
+    "emp_ratio": 1.01,
+    "flfp": 1.01,
+    "gdp_growth": 1.096,
+    "gov_debt_gdp": 1.042,
+    "gov_exp_gdp": 1.096,
+    "gov_health_gdp": 1.002,
+    "gov_rev_gdp": 1.096,
+    "health_exp_gdp": 1.002,
+    "lfp_total": 1.01,
+    "oop_health_pct": 1.002,
+    "pub_health_share": 1.002,
+    "tax_gdp": 0.976
+   },
+   "value": 0.976
+  },
+  "AgPanelCountries": {
+   "fmt": "int",
+   "path": [
+    "panel_summary",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPanelN": {
+   "fmt": "int",
+   "path": [
+    "panel_summary",
+    "n_country_years"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPopAnyMiss": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "global",
+    "population_missing_any"
+   ],
+   "scale": 1e-06,
+   "source": "results"
+  },
+  "AgPopAnyMissPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_population_missing_any"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPopShareSeven": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "population_share_ge7_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPopShareTwenty": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "population_share_ge20_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPrkPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    7,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgPsBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "pub_health_share",
+    "old_dep",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRefYear": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "reference_year"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRevCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_rev_imf"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRevN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "n_imf_revenue"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvAdjN": {
+   "fmt": "int",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgRvRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "gov_rev_gdp",
+    "old_dep",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSdOldDep": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "old_dep",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSecondLegN": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_14_20",
+    "n_observed"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSecondLegShorter": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_14_20",
+    "n_shorter_than_first_leg"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedBigN": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "n_pop_ge_1m"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedBih": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "fastest",
+    {
+     "iso3": "BIH"
+    },
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedFourteenTwentyMedian": {
+   "fmt": "f1",
+   "path": [
+    "transition",
+    "speed_14_20",
+    "median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedKorea": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "korea_speed"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedKoreaRank": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "korea_rank"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedKoreaRankBig": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "korea_rank_pop_ge_1m"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedMaf": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "fastest",
+    {
+     "iso3": "MAF"
+    },
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedMedian": {
+   "fmt": "f1",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedN": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "n_observed"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedQOne": {
+   "fmt": "f1",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "q25"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSpeedQThree": {
+   "fmt": "f1",
+   "path": [
+    "transition",
+    "speed_7_14",
+    "q75"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSsaAnyCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "Sub-Saharan Africa"
+    },
+    "pct_has_any_fiscal_health_labour"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgSsaPopMissPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "by_region",
+    {
+     "group": "Sub-Saharan Africa"
+    },
+    "pct_population_missing_any"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTaxCovPct": {
+   "fmt": "f2",
+   "path": [
+    "blind_spots",
+    "global",
+    "pct_has_tax"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTaxLagGtTwo": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "cross_section",
+    "n_with_lag_gt_2",
+    "tax_gdp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTaxLagMax": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "cross_section",
+    "max_lag_years",
+    "tax_gdp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTaxN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "n_tax"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxAdjN": {
+   "fmt": "int",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgTxUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "tax_gdp",
+    "old_dep",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUnCountries": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "threshold_counts",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUnWppMad": {
+   "fmt": "f3",
+   "path": [
+    "data_inventory_summary",
+    "cross_checks",
+    "un_wpp_vs_wb_share65_2023",
+    "mean_abs_diff_pp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUnWppOverlap": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "cross_checks",
+    "un_wpp_vs_wb_share65_2023",
+    "n_overlap"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUpMidGeTwentyFc": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Upper middle income"
+    },
+    "n_ge20_2050_proj"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUpMidGeTwentyNow": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Upper middle income"
+    },
+    "n_ge20_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUpMidShareNowPopw": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "by_income_2023",
+    {
+     "group": "Upper middle income"
+    },
+    "share65_pop_weighted"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUsaSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "USA",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgUsaYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "USA",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVenPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    6,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVifGdp": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "old_dep",
+    "log_gdp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVifOld": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "old_dep",
+    "old_dep"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVifP65": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "pop_65plus",
+    "pop_65plus"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVifPop": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "old_dep",
+    "log_pop"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgVifUrban": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "old_dep",
+    "urban_pct"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgWorldShareNow": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "WORLD",
+    "share65_2023"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgWorldShareStart": {
+   "fmt": "f2",
+   "path": [
+    "transition",
+    "headline_countries",
+    "WORLD",
+    "share65_2000"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgWorldSpeedSevenFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "WORLD",
+    "speed_7_14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgWorldYearFourteen": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "WORLD",
+    "year14"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgWorldYearSeven": {
+   "fmt": "int",
+   "path": [
+    "transition",
+    "headline_countries",
+    "WORLD",
+    "year7"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AgYemenPop": {
+   "fmt": "f1",
+   "path": [
+    "blind_spots",
+    "top_missing_countries",
+    3,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  }
+ },
+ "figures": [
+  "fig1_transition.png",
+  "fig2_blind_spots.png",
+  "fig3_associations.png",
+  "fig4_nonlinear.png",
+  "fig5_levers.png",
+  "fig6_panel_fe.png"
+ ],
+ "n_macros": 403,
+ "n_tables": 15
+}

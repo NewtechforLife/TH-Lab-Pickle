@@ -1,0 +1,664 @@
+{
+ "analysis_population": {
+  "description": "World Bank economies with region and income group (excluding aggregates)",
+  "income_groups": {
+   "High income": 86,
+   "Low income": 25,
+   "Lower middle income": 47,
+   "Upper middle income": 59
+  },
+  "n_economies": 217,
+  "regions": {
+   "East Asia & Pacific": 37,
+   "Europe & Central Asia": 58,
+   "Latin America & Caribbean": 42,
+   "Middle East, North Africa, Afghanistan & Pakistan": 23,
+   "North America": 3,
+   "South Asia": 6,
+   "Sub-Saharan Africa": 48
+  }
+ },
+ "blocked_sources": [
+  {
+   "http_status": 401,
+   "id": "un:dataportalapi_wpp2024",
+   "note": "The machine-readable UN Population Division API refused the unauthenticated request (HTTP 401); the study therefore uses the OWID mirror of UN WPP 2024 (population by age group, median age, fertility) for the 1950-2100 series and the World Bank WDI copies of UN WPP for 2000-2024. No value is imputed from the API.",
+   "title": "UN Population Division Data Portal API (World Population Prospects 2024)",
+   "url": "https://population.un.org/dataportalapi/api/v1/data/indicators/49/locations/410/start/2024/end/2024"
+  },
+  {
+   "http_status": 404,
+   "id": "oecd:sdmx_socx_pensions",
+   "note": "The probed OECD SDMX endpoint returned HTTP 404 (invalid dataflow key); no OECD pension-spending series is therefore used. Public pension spending by age is not analysed in any regression.",
+   "title": "OECD SDMX API: social expenditure (SOCX) / old-age pension spending",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_SOCX_AGGREGATE@DF_SOCX_AGG,1.1/.?startPeriod=2020&format=csvfilewithlabels"
+  },
+  {
+   "http_status": 404,
+   "id": "owid:old-age-dependency-ratio",
+   "note": "Chart slug not available (HTTP 404). Old-age dependency is taken from World Bank WDI SP.POP.DPND.OL instead.",
+   "title": "OWID grapher CSV: old-age dependency ratio",
+   "url": "https://ourworldindata.org/grapher/old-age-dependency-ratio.csv?csvType=full"
+  },
+  {
+   "http_status": 404,
+   "id": "owid:life-expectancy-at-age-65",
+   "note": "Chart slug not available (HTTP 404). Life expectancy at birth (WDI SP.DYN.LE00.IN) is the life-expectancy variable used.",
+   "title": "OWID grapher CSV: life expectancy at age 65",
+   "url": "https://ourworldindata.org/grapher/life-expectancy-at-age-65.csv?csvType=full"
+  }
+ ],
+ "coverage": {
+  "coverage_flags_2023": {
+   "has_any_fiscal_health_labour": 139,
+   "has_debt_imf": 191,
+   "has_debt_wb": 86,
+   "has_emp": 187,
+   "has_fertility": 217,
+   "has_flfp": 187,
+   "has_full_fiscal": 122,
+   "has_gdp": 199,
+   "has_gov_health": 193,
+   "has_growth": 214,
+   "has_health": 193,
+   "has_life_exp": 217,
+   "has_pub_share": 193,
+   "has_rev_imf": 151,
+   "has_tax": 154
+  },
+  "cross_section": {
+   "lag_definition": "lag = reference year (2023) minus the year of the source value used (cross-section: latest observation on or before 2023, so lag >= 0)",
+   "max_lag_years": {
+    "emp_ratio": 2,
+    "fertility": 0,
+    "flfp": 2,
+    "gdp_growth": 14,
+    "gdp_pc": 1,
+    "gov_debt_gdp": 13,
+    "gov_debt_wb": 23,
+    "gov_exp_gdp": 0,
+    "gov_health_gdp": 2,
+    "gov_rev_gdp": 0,
+    "health_exp_gdp": 2,
+    "health_exp_pc": 3,
+    "lfp_total": 2,
+    "life_exp": 0,
+    "mlfp": 2,
+    "old_dep": 0,
+    "oop_health_pct": 2,
+    "pop_1564": 0,
+    "pop_65plus": 0,
+    "population": 0,
+    "tax_gdp": 16,
+    "total_dep": 0,
+    "unemployment": 2,
+    "urban_pct": 0
+   },
+   "n_economies": 217,
+   "n_with_lag_gt_0": {
+    "emp_ratio": 3,
+    "fertility": 0,
+    "flfp": 3,
+    "gdp_growth": 10,
+    "gdp_pc": 2,
+    "gov_debt_gdp": 2,
+    "gov_debt_wb": 46,
+    "gov_exp_gdp": 0,
+    "gov_health_gdp": 1,
+    "gov_rev_gdp": 0,
+    "health_exp_gdp": 1,
+    "health_exp_pc": 2,
+    "lfp_total": 3,
+    "life_exp": 0,
+    "mlfp": 3,
+    "old_dep": 0,
+    "oop_health_pct": 1,
+    "pop_1564": 0,
+    "pop_65plus": 0,
+    "population": 0,
+    "tax_gdp": 44,
+    "total_dep": 0,
+    "unemployment": 3,
+    "urban_pct": 0
+   },
+   "n_with_lag_gt_2": {
+    "emp_ratio": 0,
+    "fertility": 0,
+    "flfp": 0,
+    "gdp_growth": 4,
+    "gdp_pc": 0,
+    "gov_debt_gdp": 2,
+    "gov_debt_wb": 39,
+    "gov_exp_gdp": 0,
+    "gov_health_gdp": 0,
+    "gov_rev_gdp": 0,
+    "health_exp_gdp": 0,
+    "health_exp_pc": 1,
+    "lfp_total": 0,
+    "life_exp": 0,
+    "mlfp": 0,
+    "old_dep": 0,
+    "oop_health_pct": 0,
+    "pop_1564": 0,
+    "pop_65plus": 0,
+    "population": 0,
+    "tax_gdp": 26,
+    "total_dep": 0,
+    "unemployment": 0,
+    "urban_pct": 0
+   },
+   "variable_missingness": {
+    "emp_ratio": {
+     "missing_pct": 13.8,
+     "n_missing": 30,
+     "n_present": 187
+    },
+    "fertility": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 217
+    },
+    "flfp": {
+     "missing_pct": 13.8,
+     "n_missing": 30,
+     "n_present": 187
+    },
+    "gdp_growth": {
+     "missing_pct": 1.4,
+     "n_missing": 3,
+     "n_present": 214
+    },
+    "gdp_pc": {
+     "missing_pct": 8.3,
+     "n_missing": 18,
+     "n_present": 199
+    },
+    "gov_debt_gdp": {
+     "missing_pct": 12.0,
+     "n_missing": 26,
+     "n_present": 191
+    },
+    "gov_debt_wb": {
+     "missing_pct": 60.4,
+     "n_missing": 131,
+     "n_present": 86
+    },
+    "gov_exp_gdp": {
+     "missing_pct": 30.4,
+     "n_missing": 66,
+     "n_present": 151
+    },
+    "gov_health_gdp": {
+     "missing_pct": 11.1,
+     "n_missing": 24,
+     "n_present": 193
+    },
+    "gov_rev_gdp": {
+     "missing_pct": 30.4,
+     "n_missing": 66,
+     "n_present": 151
+    },
+    "health_exp_gdp": {
+     "missing_pct": 11.1,
+     "n_missing": 24,
+     "n_present": 193
+    },
+    "lfp_total": {
+     "missing_pct": 13.8,
+     "n_missing": 30,
+     "n_present": 187
+    },
+    "life_exp": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 217
+    },
+    "old_dep": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 217
+    },
+    "oop_health_pct": {
+     "missing_pct": 11.1,
+     "n_missing": 24,
+     "n_present": 193
+    },
+    "pop_65plus": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 217
+    },
+    "pub_health_share": {
+     "missing_pct": 11.1,
+     "n_missing": 24,
+     "n_present": 193
+    },
+    "tax_gdp": {
+     "missing_pct": 29.0,
+     "n_missing": 63,
+     "n_present": 154
+    },
+    "total_dep": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 217
+    },
+    "unemployment": {
+     "missing_pct": 13.8,
+     "n_missing": 30,
+     "n_present": 187
+    }
+   }
+  },
+  "panel": {
+   "missingness": {
+    "emp_ratio": {
+     "missing_pct": 13.9,
+     "n_missing": 724,
+     "n_present": 4484
+    },
+    "fertility": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 5208
+    },
+    "flfp": {
+     "missing_pct": 13.9,
+     "n_missing": 724,
+     "n_present": 4484
+    },
+    "gdp_growth": {
+     "missing_pct": 4.6,
+     "n_missing": 240,
+     "n_present": 4968
+    },
+    "gdp_pc": {
+     "missing_pct": 9.4,
+     "n_missing": 487,
+     "n_present": 4721
+    },
+    "gov_debt_gdp": {
+     "missing_pct": 14.5,
+     "n_missing": 756,
+     "n_present": 4452
+    },
+    "gov_debt_wb": {
+     "missing_pct": 78.7,
+     "n_missing": 4101,
+     "n_present": 1107
+    },
+    "gov_exp_gdp": {
+     "missing_pct": 30.4,
+     "n_missing": 1584,
+     "n_present": 3624
+    },
+    "gov_health_gdp": {
+     "missing_pct": 12.8,
+     "n_missing": 668,
+     "n_present": 4540
+    },
+    "gov_rev_gdp": {
+     "missing_pct": 30.4,
+     "n_missing": 1584,
+     "n_present": 3624
+    },
+    "health_exp_gdp": {
+     "missing_pct": 12.8,
+     "n_missing": 668,
+     "n_present": 4540
+    },
+    "lfp_total": {
+     "missing_pct": 13.9,
+     "n_missing": 724,
+     "n_present": 4484
+    },
+    "life_exp": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 5208
+    },
+    "old_dep": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 5208
+    },
+    "oop_health_pct": {
+     "missing_pct": 12.8,
+     "n_missing": 668,
+     "n_present": 4540
+    },
+    "pop_65plus": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 5208
+    },
+    "pub_health_share": {
+     "missing_pct": 12.8,
+     "n_missing": 668,
+     "n_present": 4540
+    },
+    "tax_gdp": {
+     "missing_pct": 43.9,
+     "n_missing": 2287,
+     "n_present": 2921
+    },
+    "total_dep": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 5208
+    },
+    "unemployment": {
+     "missing_pct": 13.9,
+     "n_missing": 724,
+     "n_present": 4484
+    }
+   },
+   "n_countries": 217,
+   "n_country_years": 5208,
+   "years": [
+    2000,
+    2023
+   ]
+  },
+  "un_wpp_countries": {
+   "n_countries_with_share65_rows": 215,
+   "n_in_world_bank_economies": 215,
+   "n_iso3_countries": 236,
+   "year_range_estimates": "1950-2023",
+   "year_range_projection": "2024-2100 (medium variant)"
+  }
+ },
+ "cross_checks": {
+  "imf_debt_vs_wb_central_debt_2023": {
+   "n_overlap": 86,
+   "note": "IMF general government gross debt vs World Bank central government debt; definitions differ (general vs central government).",
+   "pearson_r": 0.649
+  },
+  "un_wpp_vs_wb_share65_2023": {
+   "max_abs_diff_pp": 0.9792,
+   "mean_abs_diff_pp": 0.0139,
+   "n_overlap": 215,
+   "n_within_0_05pp": 208
+  }
+ },
+ "data_quality_flag_counts": {
+  "cross_section": 2,
+  "note": "data_quality_flags lists each excluded source record once (iso3, variable, source year); the cross-section uses 2 of them (SOM tax 2023 and SOM central debt 2022, the latest observation on or before 2023) and the 2000-2023 panel uses 12",
+  "panel": 12,
+  "unique_source_records": 12
+ },
+ "data_quality_flags": [
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "cross-section",
+    "panel"
+   ],
+   "value": 54485.722132,
+   "variable": "tax_gdp",
+   "year": 2023
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 300 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "cross-section",
+    "panel"
+   ],
+   "value": 1152868.429931,
+   "variable": "gov_debt_wb",
+   "year": 2022
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 43399.925953,
+   "variable": "tax_gdp",
+   "year": 2017
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 54660.526655,
+   "variable": "tax_gdp",
+   "year": 2018
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 49782.041048,
+   "variable": "tax_gdp",
+   "year": 2019
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 41304.301182,
+   "variable": "tax_gdp",
+   "year": 2020
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 44287.266421,
+   "variable": "tax_gdp",
+   "year": 2021
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 300 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 1220628.250169,
+   "variable": "gov_debt_wb",
+   "year": 2021
+  },
+  {
+   "iso3": "SOM",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 47327.929225,
+   "variable": "tax_gdp",
+   "year": 2022
+  },
+  {
+   "iso3": "TLS",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 110.172588,
+   "variable": "tax_gdp",
+   "year": 2010
+  },
+  {
+   "iso3": "TLS",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 135.484451,
+   "variable": "tax_gdp",
+   "year": 2011
+  },
+  {
+   "iso3": "TLS",
+   "rule": "value > 100 (numerically implausible % of GDP); set to missing",
+   "scopes": [
+    "panel"
+   ],
+   "value": 147.640196,
+   "variable": "tax_gdp",
+   "year": 2012
+  }
+ ],
+ "imputation": "none (complete-case analysis; missing values are never imputed or interpolated)",
+ "manifest_verified": true,
+ "reference_year": 2023,
+ "retrieved_via": "src/fetch_data.py (public, unauthenticated, zero-cost APIs)",
+ "sources_extracted": {
+  "imf_datamapper": [
+   "GGXWDG_NGDP",
+   "rev",
+   "exp"
+  ],
+  "owid_charts": [
+   "children-per-woman",
+   "median-age",
+   "population-by-age-group-with-projections"
+  ],
+  "world_bank_indicators": [
+   "SP.POP.65UP.TO.ZS",
+   "SP.POP.1564.TO.ZS",
+   "SP.POP.DPND.OL",
+   "SP.POP.DPND",
+   "SP.DYN.TFRT.IN",
+   "SP.DYN.LE00.IN",
+   "SP.POP.TOTL",
+   "SP.URB.TOTL.IN.ZS",
+   "NY.GDP.PCAP.PP.KD",
+   "NY.GDP.MKTP.KD.ZG",
+   "SH.XPD.CHEX.GD.ZS",
+   "SH.XPD.GHED.GD.ZS",
+   "SH.XPD.CHEX.PC.CD",
+   "SH.XPD.OOPC.CH.ZS",
+   "SL.TLF.CACT.FE.ZS",
+   "SL.TLF.CACT.ZS",
+   "SL.TLF.CACT.MA.ZS",
+   "SL.EMP.TOTL.SP.ZS",
+   "SL.UEM.TOTL.ZS",
+   "GC.TAX.TOTL.GD.ZS",
+   "GC.DOD.TOTL.GD.ZS"
+  ]
+ },
+ "study": "S29 global-aging-fiscal-sustainability",
+ "variables": {
+  "emp_ratio": {
+   "evidence_type": "employment-to-population ratio, 15+ (%)",
+   "source": "World Bank WDI SL.EMP.TOTL.SP.ZS (ILO modelled estimate)"
+  },
+  "fertility": {
+   "evidence_type": "total fertility rate (births per woman)",
+   "source": "World Bank WDI SP.DYN.TFRT.IN (UN Population Division WPP 2024)"
+  },
+  "flfp": {
+   "evidence_type": "female labour force participation (% of female population 15+)",
+   "source": "World Bank WDI SL.TLF.CACT.FE.ZS (ILO modelled estimate)"
+  },
+  "gdp_growth": {
+   "evidence_type": "real GDP growth (annual %)",
+   "source": "World Bank WDI NY.GDP.MKTP.KD.ZG"
+  },
+  "gdp_pc": {
+   "evidence_type": "GDP per capita, PPP (constant 2021 international $)",
+   "source": "World Bank WDI NY.GDP.PCAP.PP.KD"
+  },
+  "gov_debt_gdp": {
+   "evidence_type": "general government gross debt (% of GDP); WEO historical/estimate years only",
+   "source": "IMF DataMapper GGXWDG_NGDP (World Economic Outlook database)"
+  },
+  "gov_debt_wb": {
+   "evidence_type": "central government debt, total (% of GDP); sparse, 86 of 217 economies have a latest value on or before 2023 (40 in 2023 exactly)",
+   "source": "World Bank WDI GC.DOD.TOTL.GD.ZS"
+  },
+  "gov_exp_gdp": {
+   "evidence_type": "general government expenditure (% of GDP); 151 economies",
+   "source": "IMF DataMapper exp (World Economic Outlook database)"
+  },
+  "gov_health_gdp": {
+   "evidence_type": "domestic general government health expenditure (% of GDP)",
+   "source": "World Bank WDI SH.XPD.GHED.GD.ZS (WHO GHED)"
+  },
+  "gov_rev_gdp": {
+   "evidence_type": "general government revenue (% of GDP); 151 economies",
+   "source": "IMF DataMapper rev (World Economic Outlook database)"
+  },
+  "health_exp_gdp": {
+   "evidence_type": "current health expenditure (% of GDP), national health accounts estimate",
+   "source": "World Bank WDI SH.XPD.CHEX.GD.ZS (WHO GHED)"
+  },
+  "health_exp_pc": {
+   "evidence_type": "current health expenditure per capita (current US$)",
+   "source": "World Bank WDI SH.XPD.CHEX.PC.CD (WHO GHED)"
+  },
+  "lfp_total": {
+   "evidence_type": "total labour force participation (% of population 15+)",
+   "source": "World Bank WDI SL.TLF.CACT.ZS (ILO modelled estimate)"
+  },
+  "life_exp": {
+   "evidence_type": "life expectancy at birth (years)",
+   "source": "World Bank WDI SP.DYN.LE00.IN (UN Population Division WPP 2024)"
+  },
+  "median_age_un": {
+   "evidence_type": "median age (years), UN WPP 2024 estimates and medium-variant projection",
+   "source": "Our World in Data mirror of UN World Population Prospects 2024 (median-age)"
+  },
+  "mlfp": {
+   "evidence_type": "male labour force participation (% of male population 15+)",
+   "source": "World Bank WDI SL.TLF.CACT.MA.ZS (ILO modelled estimate)"
+  },
+  "old_dep": {
+   "evidence_type": "age dependency ratio, old (population 65+ per 100 population 15-64)",
+   "source": "World Bank WDI SP.POP.DPND.OL (UN Population Division WPP 2024)"
+  },
+  "oop_health_pct": {
+   "evidence_type": "out-of-pocket share of current health expenditure (%)",
+   "source": "World Bank WDI SH.XPD.OOPC.CH.ZS (WHO GHED)"
+  },
+  "pop_1564": {
+   "evidence_type": "national population estimate (% of total population)",
+   "source": "World Bank WDI SP.POP.1564.TO.ZS (UN Population Division WPP 2024)"
+  },
+  "pop_65plus": {
+   "evidence_type": "national population estimate (% of total population)",
+   "source": "World Bank WDI SP.POP.65UP.TO.ZS (UN Population Division WPP 2024)"
+  },
+  "population": {
+   "evidence_type": "total population (persons)",
+   "source": "World Bank WDI SP.POP.TOTL"
+  },
+  "pub_health_share": {
+   "evidence_type": "domestic general government share of current health expenditure (%)",
+   "source": "derived: 100 * SH.XPD.GHED.GD.ZS / SH.XPD.CHEX.GD.ZS (WHO GHED)"
+  },
+  "tax_gdp": {
+   "evidence_type": "tax revenue (% of GDP), central or general government as reported",
+   "source": "World Bank WDI GC.TAX.TOTL.GD.ZS (IMF/World Bank)"
+  },
+  "total_dep": {
+   "evidence_type": "age dependency ratio (population <15 or 65+ per 100 population 15-64)",
+   "source": "World Bank WDI SP.POP.DPND (UN Population Division WPP 2024)"
+  },
+  "un_wpp_share65": {
+   "evidence_type": "65+ share of total population, UN WPP 2024 (estimates 1950-2023, medium-variant projection 2024-2100)",
+   "source": "Our World in Data mirror of UN World Population Prospects 2024 (population-by-age-group-with-projections)"
+  },
+  "unemployment": {
+   "evidence_type": "unemployment rate (% of labour force)",
+   "source": "World Bank WDI SL.UEM.TOTL.ZS (ILO modelled estimate)"
+  },
+  "urban_pct": {
+   "evidence_type": "urban population share (%)",
+   "source": "World Bank WDI SP.URB.TOTL.IN.ZS (UN Population Division)"
+  }
+ }
+}

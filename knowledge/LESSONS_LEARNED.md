@@ -2797,3 +2797,48 @@ the proof so the reader need not re-derive them.
 - **Symptom.** Study 28 Round 2 (R2-N4/N5, T09/T10): "raises resistance by", "brings down resistance", "curbs antimicrobial resistance" and reversed direction sentences such as "large and negative for WASH … positive for consumption" passed because the lint listed specific phrases and the direction pins covered only nine fixed phrases.
 - **Root cause.** Enumerated lexicons only guard the wording seen when they were written, and pinning a few sentences does not cover the sign claims in the Abstract, the sections and the Conclusion.
 - **Defence rule.** Lint a general verb + outcome pattern (raise/increase/drive/curb/bring down/reduce … resistance|AMR) in both the manuscript and the summary, keep the sentence-level negation exception, and add a word-swap pin plus a stored-sign assertion for every prose sentence that states a direction (Abstract findings, section openings, conclusion).
+
+### L-214 · In a piecewise-linear hinge model `[x - k, max(x - k, 0)]` the slope above the knot is b1 + b2 (with a delta-method CI), not the coefficient on the hinge term (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** A hinge table printed the coefficient on `max(x - k, 0)` as the "slope above the knot". For health spending on old-age dependency the true slope above the median was +0.18 while the printed value was -0.00 (the *change* in slope), flatly contradicting the spline quartile slopes (+0.18 in the top quartile) in the same table.
+- **Root cause.** With the design `[1, x - k, max(x - k, 0), controls]`, the derivative above the knot is b1 + b2; b2 alone is the change in slope at the knot. Because both tables and macros regenerate from the same stored field, self-consistency gates cannot see it.
+- **Defence rule.** Store `slope_below = b1`, `slope_change = b2` and `slope_above = b1 + b2` (CI by linear combination `c = e1 + e2`), name the three fields unambiguously in the emitted table note, and in tests recompute all three by hand from the processed CSV and assert `slope_above == slope_below + slope_change` with a negative control that the change differs from the total.
+
+### L-215 · Pick the cross-section reference year from the vintage that is actually populated across sources; a sparse latest year silently shrinks every complete-case model (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** At download the World Bank health-spending series had a 2024 value for only 22 of 217 economies but 2023 values for 193. A 2024-referenced cross-section would have thrown away most of the health, public-share and out-of-pocket sample while the demographic series looked complete.
+- **Root cause.** "Latest available year" differs by series and by data vintage; fixing the reference year as the calendar maximum of the panel is a convenience that hides source-specific publication lags.
+- **Defence rule.** Before fixing the cross-section year, tabulate per-series coverage for the candidate years and choose the latest year in which the headline series are broadly populated; state the year and the excluded sparse vintage in the Data section, keep the panel on the full grid, and add a data test that pins the chosen year's complete-case counts (n per outcome) so a silent re-download that changes coverage fails loudly.
+
+### L-216 · A figure's derived quantity must carry the units of the stored coefficient: standardise by the outcome SD only, and pin the plot coordinates (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Round 1 M1: Figure 6 drew panel estimates as `estimate * pooled_sd / y_sd`, about 8.5 times too large (government debt +3.52 instead of +0.41 SD of outcome per 1 pooled SD of dependency) while the axis label and caption said "per 1 pooled SD". Tables and prose carried the right values, so every numeric gate passed.
+- **Root cause.** The stored `panel_fe` estimate is already per 1 pooled SD of the predictor; the plotting code applied a second scaling as if it were a per-point coefficient. Gates compared text with results, not figure coordinates with results.
+- **Defence rule.** Export the plot-coordinate transform as a helper and test it against the stored value (`estimate / y_sd`) with a negative control that the pre-fix `estimate * pooled_sd / y_sd` differs; make the axis label and caption state the unit, and reopen the regenerated PNG.
+
+### L-217 · Hash and rerun gates cannot see a coherently regenerated processed table: re-derive it from raw inside the audit gate (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Adversarial C3 changed one cell of `cross_section.csv` (Korea health spending +1.0) and regenerated analysis, tables, PDF and ZIP; manifest hashes, regeneration byte-identity, pytest and the number audit all passed.
+- **Root cause.** Provenance checks compared raw files with their manifest and checked row counts; nothing compared the processed CSVs with the raw values they were derived from.
+- **Defence rule.** Implement raw-to-processed re-derivation (documented rules only, without importing the build script) as an audit gate and a test, with negative controls on a tampered processed cell and a tampered raw cell.
+
+### L-218 · "Every macro is used and present in the PDF" does not bind a macro to its sentence: add macro-context and prose-literal context pins (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Adversarial C8 swapped `\AgHeAdj` (1.88) for `\AgGhAdj` (1.32) with its confidence-interval macros in one sentence, and C10 changed "p-value just below 0.05" to 0.10 (a value that exists elsewhere in the results); usage, PDF-presence and value-pool gates all passed.
+- **Root cause.** Numeric gates checked membership and existence, not which number belongs to which claim; a wrong macro that is still used elsewhere passes the unused-macro check.
+- **Defence rule.** Map macro families to required outcome keywords, require the first-occurrence order of macro families to equal the keyword order in multi-outcome sentences (with swap negative controls), require lever-by-outcome macros to name both lever and outcome, and pin prose literals by phrase.
+
+### L-219 · Threshold counts must be computed with the same threshold as the claim: "more than two years old for N economies" is not n_with_lag_gt_0 (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Round 1 M2 printed 44 economies with a tax-revenue lag "more than two years" (44 is the count with lag > 0; lag > 2 is 26).
+- **Root cause.** The macro was bound to the nearest headline count and no test recomputed the count under the threshold the sentence states.
+- **Defence rule.** Store counts per threshold in the inventory, bind the claim to the field with the matching threshold, and recompute the count from the processed CSV in a test with the neighbouring count as a negative control.
+
+### L-220 · Projection qualifiers are claim content: post-reference years and projected values must say "projected" in the same sentence, and table notes are checked too (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Adversarial C7 turned "is projected to pass 20% in 2025" into "passed 20% in 2025" and every gate still passed.
+- **Root cause.** The forecast status of a printed number lived only in prose words that no test inspected.
+- **Defence rule.** Lint prose sentences (after stripping citations and float bodies, keeping captions) for years after the reference year or projection-bearing macros without "project/projection", pin the qualifier phrases with word-swap negative controls, and check the transition-table notes and `$^{p}$` markers.
+
+### L-221 · Causal-language lints must allow modifiers between verb and outcome and scope negation to the same clause (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Adversarial C4 inserted "Higher old-age dependency raises current health spending by 1.88 pp": the verb pattern skipped the adjective "current", and an "associations" in another clause of the same sentence exempted the verb.
+- **Root cause.** The pattern enumerated a few filler words and the negation exception searched the whole sentence.
+- **Defence rule.** Allow up to four modifier words between verb and outcome (excluding prepositional continuations and "pp lower"/"indicate lower" magnitude and caption prose), split clauses at sentence ends, semicolons and contrastive conjunctions before applying the negation exception, and test both miss cases as negative controls.
+
+### L-222 · A causal-language negation exception must prefix-scope to the matched verb phrase: an unrelated "cannot" later in the clause still exempts the verb (global-aging-fiscal-sustainability, 2026-12-24)
+- **Symptom.** Round 2 n-m2: "fewer births today raise dependency with a lag of decades that a cross-section cannot capture" passed the clause-scoped lint because the negation "cannot" (attached to "capture") sat in the same clause as "raise".
+- **Root cause.** The exception searched the whole clause in both directions, so any negation or qualifier anywhere in the clause — even one belonging to a different predicate — exempted the causal verb.
+- **Defence rule.** For English, search for the negation/qualification only in the clause text up to the end of the matched verb phrase (prefix scope); keep clause scope only where the language places the qualifier after the verb (Korean 주장·연관). Rephrase the sentence to a non-causal verb as well, and pin the pre-fix sentence as a positive control in the regression test while checking that qualified sentences still pass.

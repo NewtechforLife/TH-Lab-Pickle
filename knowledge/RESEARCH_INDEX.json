@@ -4534,7 +4534,7 @@
      "Bibliography: 20/20 entries matched live against Crossref/Europe PMC (2 collaboration-author entries), no checked-date field; results/bib_verification.json bound to refs.bib and main.tex by SHA-256",
      "Static pre-audit gates G1-G4: 0 findings",
      "LaTeX: Tectonic compile with zero warnings; 18-page PDF; dominant body font 10 pt",
-   "Independent adversarial verification Round 1 (separate independent agent, isolated copy): 7.0/10, conditional hold; M1-M4 and m1-m14 fixed, A02/A03/A05 closed with gates and tests (audit_response.md); tamper detection 17/20 before fixes",
+     "Independent adversarial verification Round 1 (separate independent agent, isolated copy): 7.0/10, conditional hold; M1-M4 and m1-m14 fixed, A02/A03/A05 closed with gates and tests (audit_response.md); tamper detection 17/20 before fixes",
      "Independent adversarial re-audit Round 2 (separate independent verification agent that took no part in the fixes, isolated copy, 2026-12-24): 8.6/10, publishable - 0 critical, 0 major, 18/18 earlier defects resolved, 5 new minor R2-N1-R2-N5 (fig3 legend wording; Korean §4.4 sign-flip pin; §4.2/§4.3/§4.5 record bindings; causal-lint verb coverage; direction pins), reconciled-tamper detection 8/12, all gates re-run PASS in the isolated copy; report appended to independent_verification_report.md (unmodified)",
      "Round 2 closing revision (R2-N1-R2-N5 closed, audit_response.md section 6): fig3 legend \"rug at axis bottom\" (fig3 SHA-256 ab6ec3852be65e4634464250baf61151a8aa83080dc52be78eb351e8b88a9bf4, four other figures byte-unchanged); test_r2n2_korean_sign_reversal_sentence_pinned; test_r2n3_korean_sections_bound_to_stored_records (same-pool swaps +9.08->+9.86, +2.22->+2.60, 48.51->48.47 rejected although check_manuscript_kr_numbers alone still passes); expanded CAUSAL_LINT_PATTERNS/KR_CAUSAL_LINT_PATTERNS; test_r2n5_direction_pins_expanded_and_agree_with_estimates; Tectonic 18 pages 0 warnings, body 10.0 pt; PDF SHA-256 e8f0918134bc4943c0b0bb2c4bc94904c86c472398651f8da96acb8891ea8a36; ZIP 83 entries 2,432,554 B SHA-256 a847dc854b486ba446715f6549acde1f3e0473871520a55ca73b0e2345929591 byte-identical rebuild; 78 tests; verify_bib live 20/20 (record 88b4d3f8 unchanged); results/analysis_results.json SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1 unchanged"
     ],
@@ -4582,6 +4582,115 @@
    ],
    "updated": "2026-12-24",
    "study_type": "empirical (public primary data: WHO GLASS, World Bank WDI, OWID)"
+  },
+  {
+   "id": "S29",
+   "study_group": "2026-12-global-aging-fiscal-sustainability",
+   "title": "Ageing, dependency and the public purse: demographic transition speed, fiscal and health-spending associations, and observational cushion scenarios across 217 economies",
+   "title_ko": "고령화, 부양 부담, 그리고 국가 재정: 인구 전환 속도·재정·의료 연관과 관찰 기반 완충 시나리오 (Study 29, S29)",
+   "folder": "studies/2026-12-global-aging-fiscal-sustainability/",
+   "landing_page": "studies/2026-12-global-aging-fiscal-sustainability/README.md",
+   "pdf": "studies/2026-12-global-aging-fiscal-sustainability/paper/main.pdf",
+   "package": "studies/2026-12-global-aging-fiscal-sustainability/aging_fiscal_package.zip",
+   "question": "How fast are economies moving through the 65+ thresholds of 7%, 14% and 20%, where are the fiscal, health and labour data blind spots, how strongly is old-age dependency associated with health spending, growth, tax revenue, government revenue and debt across countries and within countries over time, and how large are the observational associations implied by three cushion levers (female labour force participation, fertility, life expectancy)?",
+   "method": "Empirical analysis of public primary data (zero cost): World Bank WDI 21 indicators for 217 economies 2000-2024 (8 demographic, 13 macro/health/labour/tax); IMF WEO DataMapper general government gross debt, revenue and expenditure 2000-2023; OWID mirror of UN WPP 2024 population by age group, median age and fertility 1950-2100 (215 countries in the World Bank set). 2023 cross-section of 217 economies (analysis sample 199; health model 186), panel of 5,208 country-years in 217 economies (2000-2023), and UN WPP transition trajectories. OLS with HC1 robust SE (bivariate, adjusted for log GDP pc PPP, urbanisation and log population, region FE, population weights, outlier removal, income strata, 65+ share alternative); VIF; restricted cubic spline (3 knots) quartile slopes and median-knot hinge; observational association scenarios (linear/spline/marginal/population-weighted, fixed-seed simulation CI) and missing-indicator models for three levers; two-way FE panel with country-cluster-robust SE. Deterministic pipeline results/analysis_results.json SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610; 403 macros, 15 tables, 6 figures, 20-page PDF; 21 live-verified references; static pre-gates G1-G4 0 findings; Korean summary decimal gate, record-level bindings, causal-language lint and CI-partition pins 0 findings. Round 1 audit hardening: raw-to-processed re-derivation check, projection-qualifier pin, macro-context pin, prose-literal context pin, clause-scoped causal-language lint.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 패키지. Round 1 독립 적대적 검증 완료(7.5/10, 조건부 보류): 중대 4건(M1–M4)과 경미 14건(m1–m14)을 수정하고 적대적 변조 미탐지 5종(원자료→가공 CSV 재유도, 인과 린트 확장, 전망 한정어 pin, 매크로 문맥 pin, 영문 산문 리터럴 pin)을 보강했으며 항목별 대응은 audit_response.md에 기록했다. 2023년 횡단면 217개국(분석표본 199개국, 의료비 모형 186개국), 패널 5,208개 국가-연도(217개국, 2000-2023), UN WPP 215개국 전환 궤적. 전환 속도: 2023년 20% 이상 30개국(세계 인구 6.51%), 한국 7.09%(2000)→18.32%(2023)→39.48%(2050 전망), 7%→14% 18년(66개국 중위 42.0년, 공동 5위; 인구 100만 이상 49개국 중 2위). 사각지대: 네 가지 핵심 시리즈가 모두 있는 나라 139개국(64.06%), 결측 78개국(35.94%)에 623.4백만 명(7.75%). 횡단면(노년부양비 1SD=10.67점): 의료비 +1.88%p[1.43,2.32], 성장 -1.63%p[-3.05,-0.21], 조세 +3.46%p[2.08,4.85], 정부수입 +6.34%p[3.42,9.27], 부채 +8.91%p[-1.24,19.06]. 패널 양방향 FE: 부채 +17.70%p[4.08,31.32], 조세 -2.21%p[-4.02,-0.40], 의료비 +0.12%p[-0.64,0.88]. 레버 표준화 연관: 기대수명 0.42, 출산율 -0.31, 여성 노동참가율 0.08; 시나리오 -4.88[-6.70,-3.06], -1.79[-2.67,-0.91], +1.32[0.004,2.65]. 수치 감사 PASS(불일치 0; 매크로 403개·표 15개·그림 6개·PDF 20쪽), 참고문헌 21개 실시간 대조 통과, 정적 게이트 G1-G4 0건, 분석 재실행 바이트 동일(SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610). 수집 실패: UN 인구국 API HTTP 401, OECD SDMX HTTP 404, OWID 차트 2건 HTTP 404(회귀 미사용). 수치상 불가능한 세계은행 기록 2건(소말리아, 횡단면 기준; 패널 포함 원자료 12건)은 결측 처리·기록. Round 2 독립 재감사(2026-12-24, 수정에 관여하지 않은 별도 독립검증 에이전트, 격리 사본) 8.5/10, 공개 가능: 치명 0·중대 0, Round 1 경미 14건 전건 해소, 미탐지 변조 5종 5/5 탐지 전환(19/19), 신규 경미 3건(n-m1 국문 \"총 4개국\" 표기, n-m2 인과 린트 부정 예외를 동사구 끝 이전으로 한정·문장 수정, n-m3 표 1 outcome availability 라벨)을 마감본에서 종결, 신규 적대적 탐침 5종은 게이트 미탐지(0/5, 비차단 권고). 마감본 게이트: 테스트 81개 통과, 수치 감사 PASS(불일치 0; 매크로 403개·표 15개·그림 6개·PDF 20쪽), 참고문헌 21/21 실시간 Crossref 대조, Tectonic 20쪽·경고 0, ZIP 96개 항목 5,678,500 B 재빌드 바이트 동일, 분석 재실행 바이트 동일. 마감본 3차 재감사·인간 동료심사·공공연금/장기요양 지출 자료는 미수행.",
+   "key_numbers": [
+    {
+     "label": "Transition speed (UN WPP 2024, 215 countries)",
+     "value": "30 countries at 65+ share >=20% in 2023 (6.51% of world population), 118 at >=7% (52.41%), 66 crossed 14%, 30 crossed 20%; Korea 7.09% (2000) -> 18.32% (2023) -> 39.48% (2050 projected), 7%->14% in 18 years vs median 42.0 (IQR 27.2-54.0, n=66; joint 5th fastest, 2nd of 49 economies >=1m), 14%->20% 7 years projected, 14%->20% shorter than 7%->14% in 23 of 30 completed economies; 94 countries projected >=20% by 2050",
+     "grade": "A"
+    },
+    {
+     "label": "Data blind spots (2023 cross-section, 217 economies)",
+     "value": "Health spending, IMF debt, IMF revenue and female labour force participation all present for 139 of 217 economies (64.06%); 78 economies (35.94%) missing at least one hold 623.4 million people (7.75% of world population); coverage health 88.94%, IMF debt 88.02%, IMF revenue 69.59%, female LFP 86.18%, tax 70.97%, World Bank central debt 39.63%; low-income population missing 31.04%; all four present for 45.95% of East Asia & Pacific economies; Egypt (114.5m), Iraq (45.1m), Afghanistan (41.5m) missing revenue",
+     "grade": "A"
+    },
+    {
+     "label": "Cross-country associations, per 1 SD old-age dependency (10.67 points), adjusted for log GDP pc, urbanisation, log population",
+     "value": "Health spending +1.88 pp [1.43, 2.32] (n=186); government health spending +1.32 [0.96, 1.69]; real GDP growth -1.63 [-3.05, -0.21] (n=199); tax revenue +3.46 [2.08, 4.85] (n=154); IMF government revenue +6.34 [3.42, 9.27] (n=149); gross debt +8.91 [-1.24, 19.06] (n=188; region FE 20.03, population-weighted 30.14); public share bivariate +11.98 [9.27, 14.70] shrinks to +1.64 [-0.99, 4.26]; 8 of 12 adjusted intervals exclude zero (5 positive, 3 negative)",
+     "grade": "A"
+    },
+    {
+     "label": "Panel two-way fixed effects, 2000-2023 (5,208 country-years, 217 economies; per 1 pooled SD)",
+     "value": "Gross debt +17.70 pp [4.08, 31.32]; tax revenue -2.21 [-4.02, -0.40]; health spending +0.12 [-0.64, 0.88] (country FE only +1.37 [0.99, 1.75]); government health spending +0.55 [0.10, 1.00]; female LFP +3.31 [0.43, 6.19]; median within-country SD about 1.0-1.10 points vs pooled SD 8.57",
+     "grade": "A"
+    },
+    {
+     "label": "Cushion levers (observational; scenarios are not causal)",
+     "value": "Standardised adjusted association with old-age dependency: life expectancy 0.42, fertility -0.31, female labour force participation +0.08 (p=0.049). Scenarios: life expectancy top quartile -> median -4.88 points [-6.70, -3.06] (spline -8.42, marginal -8.23); fertility lowest quartile -> median -1.79 [-2.67, -0.91] (spline -7.69); female participation lowest quartile -> median +1.32 [0.00, 2.65] (spline 2.24); missing-indicator female participation +0.90 [0.03, 1.76]",
+     "grade": "estimate"
+    },
+    {
+     "label": "Nonlinearity (spline and median-knot hinge)",
+     "value": "Health spending near-linear (quartile slopes +0.16 to +0.18 pp per point); GDP growth negative only above knot 11.4 (above -0.20 [-0.36, -0.05]); government revenue rises above knot 11.6 (+0.78 [0.52, 1.04]); government health spending steepens from +0.05 to +0.16 per point",
+     "grade": "A"
+    },
+    {
+     "label": "Validation gates",
+     "value": "check_numbers PASS (0 mismatches; 403 macros, 15 tables, 6 figures, 20-page PDF, prose numbers, Korean summary decimal gate and record bindings, causal-language lint, CI-partition pins, raw-to-processed re-derivation, projection-qualifier / macro-context / prose-literal pins, ZIP identity); 21/21 live Crossref references; static pre-gates G1-G4 0 findings; analysis rerun byte-identical (SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610); Round 1 independent verification completed (7.5/10, conditional hold) and answered in audit_response.md; Round 2 independent re-audit completed (8.5/10, publishable; 0 critical, 0 major; 14/14 minor defects resolved; 5/5 previously undetected tampers now detected; n-m1-n-m3 closed; 81 tests, 403 macros, 15 tables, 6 figures, 20-page PDF, 21/21 live references, 96-entry ZIP byte-identical); third-round re-audit of the closing revision not run",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "Observational design: reverse causality and omitted variables (health-system design, tax structure, pension generosity, private saving, migration, business cycle) cannot be excluded; scenarios are associations, not causal effects.",
+    "Single reference year (2023) with latest-on-or-before values; tax revenue lags exceed two years for 26 economies (44 economies have any lag above zero; up to 16 years).",
+    "Outcome definitions differ across sources: WHO GHED health spending, national accounts, ILO modelled labour estimates, IMF general government debt/revenue versus World Bank central government debt.",
+    "Panel coefficients are per pooled SD while median within-country SD is about a tenth of it, so small within-country changes are imprecisely estimated; two-way fixed effects absorb the common year trend that carries the health-spending gradient.",
+    "Twelve outcomes and several sensitivity models were reported without a multiple-testing correction; borderline intervals are weak evidence.",
+    "Public pension and long-term-care spending could not be collected (OECD SDMX HTTP 404, UN API HTTP 401) and are not modelled; UN WPP values after 2023 are medium-variant projections.",
+    "A few micro-state and very-low-fertility observations shape the spline edges; those ranges are flagged."
+   ],
+   "validation": {
+    "measured": [
+     "32 raw public files (World Bank WDI 23, IMF DataMapper 3, OWID/UN WPP 6) fixed by SHA-256 in data/manifest.json; 4 blocked sources and 2 implausible Somalia records recorded in data_inventory.json; no imputation",
+     "Deterministic analysis pipeline: results/analysis_results.json SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610, rerun byte-identical",
+     "check_numbers.py PASS (0 mismatches): 403 macros, 15 tables, 6 figures, 20-page PDF at 10 pt dominant, Korean summary decimal gate and record-level bindings, causal-language lint, CI-partition pins, raw-to-processed re-derivation, projection-qualifier / macro-context / prose-literal pins, ZIP byte-identity",
+     "pytest suite: 81 passed - independent recomputation, table cell checks, semantic pins with mutation controls, and the Round 2 minor-item pin (n-m1-n-m3: Korean 4개국 wording, prefix-scoped causal negation, Table 1 outcome-availability labels)",
+     "Bibliography: 21/21 entries matched live against Crossref (no checked-date field; results/bib_verification.json SHA-256 82069c4322cd1fd31fbb6a362928eb50c0e589db275fb64a6d4011975adf8436 bound to main.tex SHA-256 ca651d883f8b191f6884e73f6a61fe3547cfc85b1e0cda196445d540c228f184)",
+     "Static pre-audit gates G1-G4: 0 findings",
+     "platform/audit_repo.py --skip-tests: AUDIT PASS, privacy/path scan 0 hits",
+     "Independent adversarial verification Round 1 (separate independent agent, isolated copy, 2026-12-24): 7.5/10, conditional hold - 4 major (M1-M4) and 14 minor (m1-m14) defects, 5 undetected tampering classes; all fixed and answered in audit_response.md sections 1-5",
+     "Independent adversarial re-audit Round 2 (separate independent verification agent that took no part in the fixes, isolated copy, 2026-12-24): 8.5/10, publishable - 0 critical, 0 major, 14/14 earlier minor defects resolved, 5/5 previously undetected tampers now detected (19/19), 3 new minor n-m1-n-m3 closed in the closing revision (audit_response.md section 7), 5 new adversarial probes detected 0/5 (non-blocking); report appended to independent_verification_report.md (unmodified, SHA-256 e5f004bbe1f27fb8afbd1d85e1fc6981a7615b334db83c3fa23cb6555d30e07a)",
+     "Round 2 closing revision (n-m1-n-m3 closed): Korean \"총 4개국\" wording; main.tex sentence rephrased without the causal verb and English causal-lint negation scoped to the clause prefix before the verb phrase (regression test); Table 1 rows relabelled \"Outcome availability ... (adjusted model N=186 / 188 / 149 / 154)\" with note and caption; 80 -> 81 tests; Tectonic 20 pages 0 warnings, PDF SHA-256 f09256f48f16d128f4fd49a33e9901cc810bfb1176768f491586d8862919ccc1; ZIP 96 entries 5,678,500 B SHA-256 3cadf9c643d7e7fadfa049fa49e1d7dd43e3d07009c8444db7848e3a07b6e676 byte-identical rebuild, testzip() None; results/analysis_results.json SHA-256 20b528b7ae1140320976d0d842c9b15111abec5a33615c83d14fea06c55e2610, src/analysis.py and independent_verification_report.md unchanged"
+    ],
+    "not_run": [
+     "Third-round independent re-audit of the closing revision (Round 1 2026-12-24: 7.5/10 conditional hold, all defects fixed; Round 2 2026-12-24: 8.5/10 publishable; the author agent did not self-verify)",
+     "Human peer review",
+     "Public pension / social expenditure series (OECD SDMX HTTP 404; UN Population Division API HTTP 401)",
+     "Causal identification (no causal effect is estimated by design)"
+    ],
+    "estimate": [
+     "All observational scenarios (life expectancy, fertility, female participation to the median) are association-based interpretations, not policy forecasts",
+     "UN WPP 2050 shares and crossing years after 2023 are medium-variant projections"
+    ]
+   },
+   "open_gaps": [
+    "Pension and long-term-care spending by age is missing; an OECD/UN source that responds without a key would allow a pension-channel model.",
+    "Within-country variation in old-age dependency is small over 2000-2023; longer panels and subnational data would sharpen the panel estimates.",
+    "Causal designs (pension reforms, retirement-age changes, natural experiments) are needed to move from associations to effects of the cushion levers.",
+    "The fiscal blind spot in North Africa, the Middle East and low-income economies needs primary data collection rather than imputation."
+   ],
+   "artefacts": [
+    "studies/2026-12-global-aging-fiscal-sustainability/README.md",
+    "studies/2026-12-global-aging-fiscal-sustainability/README.ko.md",
+    "studies/2026-12-global-aging-fiscal-sustainability/AUDIT_CHECKLIST.md",
+    "studies/2026-12-global-aging-fiscal-sustainability/manuscript_kr.md",
+    "studies/2026-12-global-aging-fiscal-sustainability/paper/main.pdf",
+    "studies/2026-12-global-aging-fiscal-sustainability/paper/main.tex",
+    "studies/2026-12-global-aging-fiscal-sustainability/paper/refs.bib",
+    "studies/2026-12-global-aging-fiscal-sustainability/results/analysis_results.json",
+    "studies/2026-12-global-aging-fiscal-sustainability/data/manifest.json",
+    "studies/2026-12-global-aging-fiscal-sustainability/data/data_inventory.json",
+    "studies/2026-12-global-aging-fiscal-sustainability/src/analysis.py",
+    "studies/2026-12-global-aging-fiscal-sustainability/src/check_numbers.py",
+    "studies/2026-12-global-aging-fiscal-sustainability/tests/test_semantic_pins.py",
+    "studies/2026-12-global-aging-fiscal-sustainability/aging_fiscal_package.zip",
+    "studies/2026-12-global-aging-fiscal-sustainability/audit_response.md",
+    "studies/2026-12-global-aging-fiscal-sustainability/independent_verification_report.md"
+   ],
+   "updated": "2026-12-24"
   }
  ]
 }

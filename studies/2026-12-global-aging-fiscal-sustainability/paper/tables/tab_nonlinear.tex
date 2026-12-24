@@ -1,0 +1,42 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Outcome & Range of old-age dependency & $N$ & Slope per 1 point [95\% CI] \\
+\midrule
+Health exp.\ (\% GDP) & Q1: 1.9--6.2 & 186 & 0.16 [0.01, 0.32] \\
+ & Q2: 6.2--10.3 & 186 & 0.17 [0.03, 0.31] \\
+ & Q3: 10.3--23.6 & 186 & 0.18 [0.13, 0.23] \\
+ & Q4: 23.6--50.3 & 186 & 0.18 [0.12, 0.25] \\
+ & Hinge below 10.3 & 186 & 0.18 [-0.08, 0.45] \\
+ & Hinge above 10.3 & 186 & 0.18 [0.13, 0.22] \\
+\midrule
+Gov.\ health (\% GDP) & Q1: 1.9--6.2 & 186 & 0.05 [-0.08, 0.18] \\
+ & Q2: 6.2--10.3 & 186 & 0.06 [-0.06, 0.17] \\
+ & Q3: 10.3--23.6 & 186 & 0.12 [0.07, 0.16] \\
+ & Q4: 23.6--50.3 & 186 & 0.16 [0.11, 0.21] \\
+ & Hinge below 10.3 & 186 & 0.10 [-0.11, 0.32] \\
+ & Hinge above 10.3 & 186 & 0.13 [0.09, 0.16] \\
+\midrule
+GDP growth (\%) & Q1: 1.9--6.6 & 199 & 0.10 [-0.16, 0.37] \\
+ & Q2: 6.6--11.4 & 199 & 0.07 [-0.16, 0.29] \\
+ & Q3: 11.4--24.2 & 199 & -0.13 [-0.25, -0.01] \\
+ & Q4: 24.2--50.3 & 199 & -0.28 [-0.51, -0.04] \\
+ & Hinge below 11.4 & 199 & 0.13 [-0.13, 0.40] \\
+ & Hinge above 11.4 & 199 & -0.20 [-0.36, -0.05] \\
+\midrule
+Gov.\ revenue (\% GDP) & Q1: 1.9--6.6 & 149 & -0.26 [-1.08, 0.56] \\
+ & Q2: 6.6--11.6 & 149 & -0.13 [-0.85, 0.59] \\
+ & Q3: 11.6--24.5 & 149 & 0.53 [0.24, 0.81] \\
+ & Q4: 24.5--50.3 & 149 & 1.01 [0.60, 1.43] \\
+ & Hinge below 11.6 & 149 & -0.39 [-1.37, 0.59] \\
+ & Hinge above 11.6 & 149 & 0.78 [0.52, 1.04] \\
+\midrule
+Gov.\ debt (\% GDP) & Q1: 1.9--6.5 & 188 & 0.72 [-1.89, 3.33] \\
+ & Q2: 6.5--10.7 & 188 & 0.74 [-1.51, 2.98] \\
+ & Q3: 10.7--24.2 & 188 & 0.82 [-0.03, 1.68] \\
+ & Q4: 24.2--50.3 & 188 & 0.89 [-1.11, 2.89] \\
+ & Hinge below 10.7 & 188 & 0.76 [-2.11, 3.63] \\
+ & Hinge above 10.7 & 188 & 0.85 [-0.32, 2.01] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Restricted cubic spline (knots at the 10th, 50th and 90th percentiles) with the three controls held at their sample means; quartile slopes are the average slope over each quartile range of the old-age dependency ratio. Hinge rows come from a piecewise-linear model with a knot at the sample median; ``above'' is the total slope above the knot. Estimates are observational associations.\end{minipage}
