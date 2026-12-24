@@ -1,0 +1,6 @@
+{
+ "AMR_INFECT_ECOLI": "Proportion of bloodstream infection due to Escherichia coli resistant to third-generation cephalosporins (%)",
+ "AMR_INFECT_MRSA": "Proportion of bloodstream infection due to methicillin-resistant Staphylococcus aureus (MRSA) (%)",
+ "GLASSAMC_AWARE": "Pattern of antibiotic consumption at national level (relative use by AWaRe classification)",
+ "GLASSAMC_TC": "Total use of antibacterials expressed as DDD per 1000 inhabitants per day"
+}

@@ -1,0 +1,218 @@
+iso3,country,region,income_group,population_2024,latest_ecoli_year,latest_mrsa_year,n_amr_years,has_ecoli,has_mrsa,has_amr,has_amc,has_aware,has_water,has_sanitation,has_dtp3,glass_enrolment_2024,national_amr_system_2024
+ABW,Aruba,Latin America & Caribbean,High income,108016.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,42647492.0,,2024,1,0,1,1,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+AGO,Angola,Sub-Saharan Africa,Lower middle income,37885849.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+ALB,Albania,Europe & Central Asia,Upper middle income,2377128.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+AND,Andorra,Europe & Central Asia,High income,81938.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,10986400.0,2024,2024,8,1,1,1,0,0,1,1,1,Both,National collation of AMR data for common bacterial infections
+ARG,Argentina,Latin America & Caribbean,Upper middle income,45696159.0,2024,2024,8,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+ARM,Armenia,Europe & Central Asia,Upper middle income,3033700.0,,,0,0,0,0,1,1,1,1,1,AMC only,Local collation of AMR data for common bacterial infections
+ASM,American Samoa,East Asia & Pacific,High income,46765.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,93772.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+AUS,Australia,East Asia & Pacific,High income,27194286.0,2024,2024,6,1,1,1,0,0,1,1,1,AMR only,National AMR surveillance system linked with antimicrobial consumption data
+AUT,Austria,Europe & Central Asia,High income,9177982.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,10202830.0,,,0,0,0,0,1,1,1,1,1,Neither,National collation of AMR data for common bacterial infections
+BDI,Burundi,Sub-Saharan Africa,Low income,14047786.0,,,0,0,0,0,0,0,1,1,1,Both,Standardized national AMR surveillance system
+BEL,Belgium,Europe & Central Asia,High income,11850296.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+BEN,Benin,Sub-Saharan Africa,Lower middle income,14462724.0,2024,2024,3,1,1,1,1,1,1,1,1,Both,Local collation of AMR data for common bacterial infections
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,23548781.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+BGD,Bangladesh,South Asia,Lower middle income,173562364.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+BGR,Bulgaria,Europe & Central Asia,High income,6441421.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,1588670.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+BHS,"Bahamas, The",Latin America & Caribbean,High income,401283.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,3164253.0,2024,2024,9,1,1,1,1,1,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+BLR,Belarus,Europe & Central Asia,Upper middle income,9132629.0,,,0,0,0,0,1,1,1,1,1,AMC only,Standardized national AMR surveillance system
+BLZ,Belize,Latin America & Caribbean,Upper middle income,417072.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+BMU,Bermuda,North America,High income,64636.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,12413315.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+BRA,Brazil,Latin America & Caribbean,Upper middle income,211998573.0,2024,2024,7,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+BRB,Barbados,Latin America & Caribbean,High income,282467.0,,,0,0,0,0,1,1,1,1,1,Neither,Standardized national AMR surveillance system
+BRN,Brunei Darussalam,East Asia & Pacific,High income,462721.0,2024,2024,6,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+BTN,Bhutan,South Asia,Lower middle income,791524.0,2024,2024,4,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,2521139.0,,,0,0,0,0,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+CAF,Central African Republic,Sub-Saharan Africa,Low income,5330690.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+CAN,Canada,North America,High income,41262329.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+CHE,Switzerland,Europe & Central Asia,High income,9006644.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+CHI,Channel Islands,Europe & Central Asia,High income,168126.0,,,0,0,0,0,0,0,0,0,0,Not listed,Not listed
+CHL,Chile,Latin America & Caribbean,High income,19764771.0,,,0,0,0,0,1,1,1,1,1,Neither,Standardized national AMR surveillance system
+CHN,China,East Asia & Pacific,Upper middle income,1408975000.0,,,0,0,0,0,0,0,1,1,1,Neither,National AMR surveillance system linked with antimicrobial consumption data
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,31934230.0,2023,2024,3,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,29123744.0,2024,2024,4,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,109276265.0,2024,2023,4,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,6332961.0,,,0,0,0,0,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+COL,Colombia,Latin America & Caribbean,Upper middle income,52886363.0,2023,2023,3,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+COM,Comoros,Sub-Saharan Africa,Lower middle income,866628.0,,,0,0,0,0,0,0,1,1,1,Neither,No capacity for generating data on antibiotic resistance
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,524877.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+CRI,Costa Rica,Latin America & Caribbean,High income,5129910.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+CUB,Cuba,Latin America & Caribbean,Upper middle income,10979783.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+CUW,Curacao,Latin America & Caribbean,High income,155967.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+CYM,Cayman Islands,Latin America & Caribbean,High income,74457.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+CYP,Cyprus,Europe & Central Asia,High income,1358282.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+CZE,Czechia,Europe & Central Asia,High income,10905028.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+DEU,Germany,Europe & Central Asia,High income,83516593.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,1168722.0,,2020,1,0,1,1,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+DMA,Dominica,Latin America & Caribbean,Upper middle income,66205.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+DNK,Denmark,Europe & Central Asia,High income,5976992.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,11427557.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,46814308.0,2024,2024,2,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,18135478.0,,,0,0,0,0,0,0,1,1,1,Both,National collation of AMR data for common bacterial infections
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,116538258.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+ERI,Eritrea,Sub-Saharan Africa,Low income,3535603.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+ESP,Spain,Europe & Central Asia,High income,48873996.0,,,0,0,0,0,1,1,1,1,1,AMC only,Standardized national AMR surveillance system
+EST,Estonia,Europe & Central Asia,High income,1372341.0,2024,2024,4,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+ETH,Ethiopia,Sub-Saharan Africa,Low income,132059767.0,2024,2024,6,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+FIN,Finland,Europe & Central Asia,High income,5619911.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+FJI,Fiji,East Asia & Pacific,Upper middle income,928784.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+FRA,France,Europe & Central Asia,High income,68775952.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+FRO,Faroe Islands,Europe & Central Asia,High income,54623.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,113160.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,2538952.0,2018,2018,1,1,1,1,1,1,1,1,1,Both,Local collation of AMR data for common bacterial infections
+GBR,United Kingdom,Europe & Central Asia,High income,69281000.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+GEO,Georgia,Europe & Central Asia,Upper middle income,3912672.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,34427414.0,2024,2024,5,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+GIB,Gibraltar,Europe & Central Asia,High income,39329.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,14754785.0,,2024,1,0,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,2759988.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,2201352.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,1892516.0,,,0,0,0,0,0,0,1,1,1,Neither,No capacity for generating data on antibiotic resistance
+GRC,Greece,Europe & Central Asia,High income,10374050.0,2024,2024,8,1,1,1,0,0,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+GRD,Grenada,Latin America & Caribbean,Upper middle income,117207.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+GRL,Greenland,Europe & Central Asia,High income,56836.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,18406359.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+GUM,Guam,East Asia & Pacific,High income,167777.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+GUY,Guyana,Latin America & Caribbean,High income,831087.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,7524100.0,2024,2024,9,1,1,1,1,1,1,1,0,Both,Not listed
+HND,Honduras,Latin America & Caribbean,Lower middle income,10825703.0,,,0,0,0,0,1,1,1,1,1,AMC only,National collation of AMR data for common bacterial infections
+HRV,Croatia,Europe & Central Asia,High income,3866233.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+HTI,Haiti,Latin America & Caribbean,Lower middle income,11772557.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+HUN,Hungary,Europe & Central Asia,High income,9562065.0,,,0,0,0,0,1,1,1,1,1,AMC only,National collation of AMR data for common bacterial infections
+IDN,Indonesia,East Asia & Pacific,Upper middle income,283487931.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+IMN,Isle of Man,Europe & Central Asia,High income,84160.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+IND,India,South Asia,Lower middle income,1450935791.0,2024,2024,8,1,1,1,0,0,1,1,1,Both,Standardized national AMR surveillance system
+IRL,Ireland,Europe & Central Asia,High income,5395980.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,91567738.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,46042015.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+ISL,Iceland,Europe & Central Asia,High income,386506.0,2024,2024,3,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,10002200.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+ITA,Italy,Europe & Central Asia,High income,58957347.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,2839175.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,11552876.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+JPN,Japan,East Asia & Pacific,High income,123975371.0,2024,2024,9,1,1,1,1,1,1,1,1,AMR only,National AMR surveillance system linked with antimicrobial consumption data
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,20592571.0,,,0,0,0,0,1,1,1,1,1,Neither,National collation of AMR data for common bacterial infections
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,56432944.0,2024,2024,4,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,7221868.0,,,0,0,0,0,1,1,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+KHM,Cambodia,East Asia & Pacific,Lower middle income,17638801.0,2024,2024,6,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+KIR,Kiribati,East Asia & Pacific,Lower middle income,134518.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,46843.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+KOR,"Korea, Rep.",East Asia & Pacific,High income,51751065.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,4897263.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,7769819.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,5805962.0,2024,2024,9,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+LBR,Liberia,Sub-Saharan Africa,Low income,5612817.0,2020,2021,2,1,1,1,0,0,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,7381023.0,2024,2024,3,1,1,1,0,0,1,1,1,Both,No capacity for generating data on antibiotic resistance
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,179744.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+LIE,Liechtenstein,Europe & Central Asia,High income,40451.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+LKA,Sri Lanka,South Asia,Upper middle income,21916000.0,2024,2024,7,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,2337423.0,,,0,0,0,0,0,0,1,1,1,Both,No capacity for generating data on antibiotic resistance
+LTU,Lithuania,Europe & Central Asia,High income,2888278.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+LUX,Luxembourg,Europe & Central Asia,High income,677012.0,2024,2024,8,1,1,1,1,1,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+LVA,Latvia,Europe & Central Asia,High income,1869570.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+MAC,"Macao SAR, China",East Asia & Pacific,High income,687000.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+MAF,St. Martin (French part),Latin America & Caribbean,High income,26129.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,38081173.0,2024,2024,4,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+MCO,Monaco,Europe & Central Asia,High income,38631.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+MDA,Moldova,Europe & Central Asia,Upper middle income,2402060.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+MDG,Madagascar,Sub-Saharan Africa,Low income,31964956.0,2024,2023,6,1,1,1,0,0,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+MDV,Maldives,South Asia,Upper middle income,527799.0,2024,2024,3,1,1,1,1,1,1,1,1,Both,Local collation of AMR data for common bacterial infections
+MEX,Mexico,Latin America & Caribbean,Upper middle income,130861007.0,,,0,0,0,0,1,1,1,1,1,Neither,National collation of AMR data for common bacterial infections
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,37548.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,1824359.0,2024,2024,9,1,1,1,1,1,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+MLI,Mali,Sub-Saharan Africa,Low income,24478595.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,568847.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+MMR,Myanmar,East Asia & Pacific,Lower middle income,54500091.0,2024,2024,5,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+MNE,Montenegro,Europe & Central Asia,Upper middle income,623525.0,,,0,0,0,0,1,1,1,1,1,AMC only,Standardized national AMR surveillance system
+MNG,Mongolia,East Asia & Pacific,Upper middle income,3534503.0,,,0,0,0,0,1,1,1,1,1,AMC only,National collation of AMR data for common bacterial infections
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,44278.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+MOZ,Mozambique,Sub-Saharan Africa,Low income,34631766.0,2023,2023,6,1,1,1,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,5169395.0,,,0,0,0,0,0,0,1,1,1,AMR only,No capacity for generating data on antibiotic resistance
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,1245779.0,2024,2024,5,1,1,1,1,1,1,1,1,AMR only,Standardized national AMR surveillance system
+MWI,Malawi,Sub-Saharan Africa,Low income,21655286.0,2024,2024,7,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+MYS,Malaysia,East Asia & Pacific,Upper middle income,35557673.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,3030131.0,2024,2024,3,1,1,1,0,0,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+NCL,New Caledonia,East Asia & Pacific,High income,292639.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+NER,Niger,Sub-Saharan Africa,Low income,27032412.0,,,0,0,0,0,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,232679478.0,2023,2024,7,1,1,1,0,0,1,1,1,Both,Standardized national AMR surveillance system
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,6916140.0,,,0,0,0,0,0,0,0,0,1,Neither,National AMR surveillance system linked with antimicrobial consumption data
+NLD,Netherlands,Europe & Central Asia,High income,17993485.0,2024,2024,8,1,1,1,1,1,1,1,1,AMR only,National AMR surveillance system linked with antimicrobial consumption data
+NOR,Norway,Europe & Central Asia,High income,5572272.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+NPL,Nepal,South Asia,Lower middle income,29651054.0,2024,2024,7,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+NRU,Naoero,East Asia & Pacific,High income,11947.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+NZL,New Zealand,East Asia & Pacific,High income,5290000.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,5281538.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,251269164.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+PAN,Panama,Latin America & Caribbean,High income,4515577.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+PER,Peru,Latin America & Caribbean,Upper middle income,34217848.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+PHL,Philippines,East Asia & Pacific,Upper middle income,115843670.0,2024,2024,9,1,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+PLW,Palau,East Asia & Pacific,High income,17695.0,,,0,0,0,0,0,0,1,1,1,Neither,No capacity for generating data on antibiotic resistance
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,10576502.0,2024,2024,3,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+POL,Poland,Europe & Central Asia,High income,36559233.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,3202521.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,26498823.0,,,0,0,0,0,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+PRT,Portugal,Europe & Central Asia,High income,11295785.0,,,0,0,0,0,1,1,1,1,1,AMC only,National AMR surveillance system linked with antimicrobial consumption data
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,6929153.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,5289152.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Not listed
+PYF,French Polynesia,East Asia & Pacific,High income,281807.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,3143491.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+ROU,Romania,Europe & Central Asia,High income,19055364.0,,,0,0,0,0,1,1,1,1,1,AMC only,National collation of AMR data for common bacterial infections
+RUS,Russian Federation,Europe & Central Asia,High income,143669648.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+RWA,Rwanda,Sub-Saharan Africa,Low income,14256567.0,2024,2024,2,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,35300280.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+SDN,Sudan,Sub-Saharan Africa,Low income,50448963.0,2018,2021,3,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,18501984.0,2024,,1,1,0,1,1,1,1,1,1,Both,Local collation of AMR data for common bacterial infections
+SGP,Singapore,East Asia & Pacific,High income,6036860.0,2024,2024,6,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,819198.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,8642022.0,2024,,1,1,0,1,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,6338193.0,,,0,0,0,0,0,0,1,1,1,Neither,National AMR surveillance system linked with antimicrobial consumption data
+SMR,San Marino,Europe & Central Asia,High income,33977.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,19009151.0,,2020,1,0,1,1,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+SRB,Serbia,Europe & Central Asia,Upper middle income,6586476.0,,,0,0,0,0,1,1,1,1,1,Neither,National AMR surveillance system linked with antimicrobial consumption data
+SSD,South Sudan,Sub-Saharan Africa,Low income,11943408.0,,,0,0,0,0,0,0,1,1,1,AMC only,No capacity for generating data on antibiotic resistance
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,235536.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+SUR,Suriname,Latin America & Caribbean,Upper middle income,634431.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+SVK,Slovak Republic,Europe & Central Asia,High income,5422069.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+SVN,Slovenia,Europe & Central Asia,High income,2127400.0,,,0,0,0,0,1,1,1,1,1,AMC only,National collation of AMR data for common bacterial infections
+SWE,Sweden,Europe & Central Asia,High income,10569709.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,National AMR surveillance system linked with antimicrobial consumption data
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,1242822.0,,2024,3,0,1,1,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,43350.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+SYC,Seychelles,Sub-Saharan Africa,High income,121354.0,,,0,0,0,0,0,0,1,1,1,AMR only,Local collation of AMR data for common bacterial infections
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,24637063.0,2024,2024,2,1,1,1,0,0,1,1,1,Both,Local collation of AMR data for common bacterial infections
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,46535.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+TCD,Chad,Sub-Saharan Africa,Low income,20299123.0,,,0,0,0,0,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+TGO,Togo,Sub-Saharan Africa,Lower middle income,8406558.0,,,0,0,0,0,0,0,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+THA,Thailand,East Asia & Pacific,Upper middle income,71668011.0,2024,2024,9,1,1,1,1,1,1,1,1,AMR only,Standardized national AMR surveillance system
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,10590927.0,,,0,0,0,0,1,1,1,1,1,Both,Local collation of AMR data for common bacterial infections
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,7494498.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,1400638.0,2023,2023,4,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+TON,Tonga,East Asia & Pacific,Upper middle income,104175.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,1368333.0,2024,,3,1,0,1,1,1,1,1,1,AMR only,National collation of AMR data for common bacterial infections
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,12277109.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+TUR,Turkiye,Europe & Central Asia,Upper middle income,85518661.0,2024,2024,4,1,1,1,1,1,1,1,1,AMR only,Standardized national AMR surveillance system
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,9646.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,68560157.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+UGA,Uganda,Sub-Saharan Africa,Low income,50015092.0,2023,2020,6,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+UKR,Ukraine,Europe & Central Asia,Upper middle income,37860221.0,2024,2024,5,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+URY,Uruguay,Latin America & Caribbean,High income,3386588.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+USA,United States,North America,High income,340003797.0,,,0,0,0,0,0,0,1,1,1,AMR only,Standardized national AMR surveillance system
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,36361859.0,,,0,0,0,0,0,0,1,1,1,Neither,National collation of AMR data for common bacterial infections
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,100616.0,,,0,0,0,0,0,0,1,1,1,Neither,Standardized national AMR surveillance system
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,28405543.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+VGB,British Virgin Islands,Latin America & Caribbean,High income,39471.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,104377.0,,,0,0,0,0,0,0,1,1,0,Not listed,Not listed
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,100987686.0,2024,2024,4,1,1,1,0,0,1,1,1,Both,Standardized national AMR surveillance system
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,327777.0,,,0,0,0,0,0,0,1,1,1,Neither,Local collation of AMR data for common bacterial infections
+WSM,Samoa,East Asia & Pacific,Upper middle income,218019.0,,,0,0,0,0,0,0,1,1,1,Neither,Not listed
+XKX,Kosovo,Europe & Central Asia,Upper middle income,1594353.0,2024,2024,7,1,1,1,1,1,0,0,0,Not listed,Not listed
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,40583164.0,2024,2024,3,1,1,1,1,1,1,1,1,Both,National collation of AMR data for common bacterial infections
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,64007187.0,2024,2024,9,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,21314956.0,2024,2024,8,1,1,1,1,1,1,1,1,Both,Standardized national AMR surveillance system
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,16634373.0,2024,2024,1,1,1,1,1,1,1,1,1,AMR only,National collation of AMR data for common bacterial infections

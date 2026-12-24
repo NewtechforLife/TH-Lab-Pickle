@@ -1,0 +1,292 @@
+{
+ "license_note": "World Bank WDI: CC BY 4.0. WHO GHO: public WHO data. Our World in Data: CC BY unless stated otherwise.",
+ "sources": [
+  {
+   "bytes": 348368,
+   "category": "WHO GHO",
+   "file": "data/raw/gho/AMR_INFECT_ECOLI.json",
+   "http_status": 200,
+   "id": "gho:AMR_INFECT_ECOLI",
+   "note": "Proportion of bloodstream infection due to Escherichia coli resistant to third-generation cephalosporins (%)",
+   "records": 617,
+   "sha256": "c44bb79ccda67d7c43949bd1a9c82f83e94b5d48468df3d32f484a30ff27aba1",
+   "url": "https://ghoapi.azureedge.net/api/AMR_INFECT_ECOLI"
+  },
+  {
+   "bytes": 345890,
+   "category": "WHO GHO",
+   "file": "data/raw/gho/AMR_INFECT_MRSA.json",
+   "http_status": 200,
+   "id": "gho:AMR_INFECT_MRSA",
+   "note": "Proportion of bloodstream infection due to methicillin-resistant Staphylococcus aureus (MRSA) (%)",
+   "records": 614,
+   "sha256": "21b67c7b0ab811f4ef3bda900a8a9fa113dbb6b0ddfe5302186999b6c0ce4cb3",
+   "url": "https://ghoapi.azureedge.net/api/AMR_INFECT_MRSA"
+  },
+  {
+   "bytes": 1526178,
+   "category": "WHO GHO",
+   "file": "data/raw/gho/GLASSAMC_AWARE.json",
+   "http_status": 200,
+   "id": "gho:GLASSAMC_AWARE",
+   "note": "Pattern of antibiotic consumption at national level (relative use by AWaRe classification)",
+   "records": 2400,
+   "sha256": "bacf42a71a3aaf54d660574b1484ddc07d53348bba7faf381b790510276afc94",
+   "url": "https://ghoapi.azureedge.net/api/GLASSAMC_AWARE"
+  },
+  {
+   "bytes": 337346,
+   "category": "WHO GHO",
+   "file": "data/raw/gho/GLASSAMC_TC.json",
+   "http_status": 200,
+   "id": "gho:GLASSAMC_TC",
+   "note": "Total use of antibacterials expressed as DDD per 1000 inhabitants per day",
+   "records": 600,
+   "sha256": "13f58b9ae6d24e10215e8987f7603c35774313c6f8891885c24a3dcdd1488591",
+   "url": "https://ghoapi.azureedge.net/api/GLASSAMC_TC"
+  },
+  {
+   "bytes": 462,
+   "category": "WHO GHO",
+   "file": "data/raw/gho/indicator_labels.json",
+   "http_status": 200,
+   "id": "gho:indicator_labels",
+   "note": "GHO indicator name labels for the 4 extracted codes",
+   "records": 4,
+   "sha256": "9a88bdea375942e6284e8556eefedc8b052535d5b86f8fc5a0aaf49c7fc8dac8",
+   "url": "https://ghoapi.azureedge.net/api/Indicator"
+  },
+  {
+   "bytes": 11305,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/antibiotic-consumption-rate.csv",
+   "http_status": 200,
+   "id": "owid:antibiotic-consumption-rate",
+   "note": "OWID grapher CSV (see data/raw/owid/metadata/ for the chart source notes)",
+   "records": 414,
+   "sha256": "98c24018ebaa63fac9ebe876aa7abfc6ca6d0c4c5a477dea83e7aee69c5cd5dc",
+   "url": "https://ourworldindata.org/grapher/antibiotic-consumption-rate.csv?csvType=full"
+  },
+  {
+   "bytes": 2745,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/metadata/antibiotic-consumption-rate.json",
+   "http_status": 200,
+   "id": "owid:antibiotic-consumption-rate:metadata",
+   "note": "OWID chart metadata (title, source, column notes)",
+   "records": 1,
+   "sha256": "2b41b87cefa421e87ce00160fa5c449212f58a3ead0f06c124ef3ca16e27402f",
+   "url": "https://ourworldindata.org/grapher/antibiotic-consumption-rate.metadata.json"
+  },
+  {
+   "bytes": 5136,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance.csv",
+   "http_status": 200,
+   "id": "owid:countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance",
+   "note": "OWID grapher CSV (see data/raw/owid/metadata/ for the chart source notes)",
+   "records": 197,
+   "sha256": "c0743f09ee081d142fc6ec55e9f7f99447ed91c01cfbfac129dca8960600c89d",
+   "url": "https://ourworldindata.org/grapher/countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance.csv?csvType=full"
+  },
+  {
+   "bytes": 1637,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/metadata/countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance.json",
+   "http_status": 200,
+   "id": "owid:countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance:metadata",
+   "note": "OWID chart metadata (title, source, column notes)",
+   "records": 1,
+   "sha256": "f47f82ccb8b952aa4c078ac92a8971c285e945916663d21a455926f7a83867a3",
+   "url": "https://ourworldindata.org/grapher/countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance.metadata.json"
+  },
+  {
+   "bytes": 14079,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans.csv",
+   "http_status": 200,
+   "id": "owid:national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans",
+   "note": "OWID grapher CSV (see data/raw/owid/metadata/ for the chart source notes)",
+   "records": 186,
+   "sha256": "950a8d8d7f265bdce0d5154b9cbc8a511cdbe2f7c80dfaaa91cea5bad3389527",
+   "url": "https://ourworldindata.org/grapher/national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans.csv?csvType=full"
+  },
+  {
+   "bytes": 1747,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/metadata/national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans.json",
+   "http_status": 200,
+   "id": "owid:national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans:metadata",
+   "note": "OWID chart metadata (title, source, column notes)",
+   "records": 1,
+   "sha256": "1bc1cfb7137bd5cc2ff7a3e7f5039bc760897e5e8d837092985710d654cb6bf0",
+   "url": "https://ourworldindata.org/grapher/national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans.metadata.json"
+  },
+  {
+   "bytes": 14196,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria.csv",
+   "http_status": 200,
+   "id": "owid:share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria",
+   "note": "OWID grapher CSV (see data/raw/owid/metadata/ for the chart source notes)",
+   "records": 505,
+   "sha256": "10b187ccf5cab3b3f467f550a2353963af1c00245e6ed7fe4579e0be21888577",
+   "url": "https://ourworldindata.org/grapher/share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria.csv?csvType=full"
+  },
+  {
+   "bytes": 2220,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/metadata/share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria.json",
+   "http_status": 200,
+   "id": "owid:share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria:metadata",
+   "note": "OWID chart metadata (title, source, column notes)",
+   "records": 1,
+   "sha256": "37d464be722abd34377df015008860b0573658d40d81eacb2e7413f85cf15178",
+   "url": "https://ourworldindata.org/grapher/share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria.metadata.json"
+  },
+  {
+   "bytes": 13756,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics.csv",
+   "http_status": 200,
+   "id": "owid:share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics",
+   "note": "OWID grapher CSV (see data/raw/owid/metadata/ for the chart source notes)",
+   "records": 496,
+   "sha256": "87656199603814f5e2deb5ca60735aec31a9946e5faffb15883350cf3e5db83c",
+   "url": "https://ourworldindata.org/grapher/share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics.csv?csvType=full"
+  },
+  {
+   "bytes": 2061,
+   "category": "Our World in Data",
+   "file": "data/raw/owid/metadata/share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics.json",
+   "http_status": 200,
+   "id": "owid:share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics:metadata",
+   "note": "OWID chart metadata (title, source, column notes)",
+   "records": 1,
+   "sha256": "1235d314c982c07ce455bf61237685fb3ecb313504072d55b23212fd580c7322",
+   "url": "https://ourworldindata.org/grapher/share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics.metadata.json"
+  },
+  {
+   "bytes": 1613474,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NY.GDP.PCAP.PP.CD.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.PCAP.PP.CD",
+   "note": "GDP per capita, PPP (current international $)",
+   "records": 6650,
+   "sha256": "0dea4a25838f6bf006e3e17298ddec308d8ad6c79407273783a4c601e70b6832",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1749201,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.H2O.BASW.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.H2O.BASW.ZS",
+   "note": "People using at least basic drinking water services (% of population)",
+   "records": 6650,
+   "sha256": "625b9e683f5b4fa62f09d883fc066947e12829f1fd3f78a317fe107cc37ffcd3",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.H2O.BASW.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1545229,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.IMM.IDPT.json",
+   "http_status": 200,
+   "id": "wb:SH.IMM.IDPT",
+   "note": "Immunization, DPT (% of children ages 12-23 months)",
+   "records": 6650,
+   "sha256": "22a28a16b1c600346cab516d0828d9862522849b30aaf6bebfdd6eaec0fdc592",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.IMM.IDPT?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1571761,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.IMM.MEAS.json",
+   "http_status": 200,
+   "id": "wb:SH.IMM.MEAS",
+   "note": "Immunization, measles (% of children ages 12-23 months)",
+   "records": 6650,
+   "sha256": "175a38c83b1bbc1b5940da549d57ed0b542c0d7aed6de0e7c8086e418d0a705e",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.IMM.MEAS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1725294,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.STA.BASS.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.STA.BASS.ZS",
+   "note": "People using at least basic sanitation services (% of population)",
+   "records": 6650,
+   "sha256": "75f2841023405bf18faa7dff297b30122ddcb92f9a8d1d9a3cefd94b46a7bb61",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BASS.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1798400,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.STA.HYGN.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.STA.HYGN.ZS",
+   "note": "People with basic handwashing facilities including soap and water (% of population)",
+   "records": 6650,
+   "sha256": "2f3f86afbec7801be6865222e0c6739c8c4d000331f85b50ad9c52deb62871bf",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.HYGN.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1629684,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SH.XPD.CHEX.PC.CD.json",
+   "http_status": 200,
+   "id": "wb:SH.XPD.CHEX.PC.CD",
+   "note": "Current health expenditure per capita (current US$)",
+   "records": 6650,
+   "sha256": "7ecbd8142560dc8f5228aefa92eea3147f989aa5d7c5d9b42e595fb737a9b619",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.PC.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1337501,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 6650,
+   "sha256": "1c044be3b06a93e0d54aef96f1e1a2e03e9b59ec3353a214615b2251882c2273",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1582329,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.URB.TOTL.IN.ZS.json",
+   "http_status": 200,
+   "id": "wb:SP.URB.TOTL.IN.ZS",
+   "note": "Urban population (% of total population)",
+   "records": 6650,
+   "sha256": "7dc3dc5666e43e54f7a5dc04a853ccc55f6b8758ca41c468bd315504eabda8c6",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 113954,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/country_metadata.json",
+   "http_status": 200,
+   "id": "wb:country_metadata",
+   "note": "country, region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  },
+  {
+   "bytes": 7244,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/indicator_definitions.json",
+   "http_status": 200,
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 9,
+   "sha256": "fe4f188f9613ea56cc2f267ac434d6d52bae5ef4b36df0482df9a564fec3fde9",
+   "url": "https://api.worldbank.org/v2/indicator/{id}?format=json"
+  }
+ ],
+ "study": "S28 global-amr-intervention-empirical"
+}

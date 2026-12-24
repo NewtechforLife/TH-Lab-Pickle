@@ -1,0 +1,28 @@
+{
+ "murray2022": {
+  "doi": "10.1016/S0140-6736(21)02724-0",
+  "attributable_2019_millions": 1.27,
+  "associated_2019_millions": 4.95,
+  "quote": "there were an estimated 4.95 million (3.62-6.57) deaths associated with bacterial AMR in 2019, including 1.27 million (95% UI 0.911-1.71) deaths attributable to bacterial AMR"
+ },
+ "naghavi2024": {
+  "doi": "10.1016/S0140-6736(24)01867-1",
+  "attributable_2021_millions": 1.14,
+  "associated_2021_millions": 4.71,
+  "attributable_2050_millions": 1.91,
+  "associated_2050_millions": 8.22,
+  "quote": "In 2021, we estimated 4.71 million (95% UI 4.23-5.19) deaths were associated with bacterial AMR, including 1.14 million (1.00-1.28) deaths attributable to bacterial AMR"
+ },
+ "klein2018": {
+  "doi": "10.1073/pnas.1717295115",
+  "rate_increase_pct_2000_2015": 39,
+  "ddd_2015_billions": 34.8,
+  "countries": 76,
+  "quote": "the antibiotic consumption rate increased 39% (11.3-15.7 DDDs per 1,000 inhabitants per day)"
+ },
+ "browne2021": {
+  "doi": "10.1016/S2542-5196(21)00280-1",
+  "countries": 204,
+  "quote": "uses geostatistical modelling techniques to estimate antibiotic consumption for 204 countries from 2000 to 2018"
+ }
+}

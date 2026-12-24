@@ -1,0 +1,315 @@
+{
+ "analysis_population": {
+  "description": "World Bank economies with region and income group (excluding aggregates)",
+  "income_groups": {
+   "High income": 86,
+   "Low income": 25,
+   "Lower middle income": 47,
+   "Upper middle income": 59
+  },
+  "n_economies": 217,
+  "regions": {
+   "East Asia & Pacific": 37,
+   "Europe & Central Asia": 58,
+   "Latin America & Caribbean": 42,
+   "Middle East, North Africa, Afghanistan & Pakistan": 23,
+   "North America": 3,
+   "South Asia": 6,
+   "Sub-Saharan Africa": 48
+  }
+ },
+ "blocked_sources": [
+  {
+   "http_status": 403,
+   "id": "ihme:ghdx_gbd2019_amr",
+   "note": "GHDx refused the request (HTTP 403) from this environment; country-level IHME/GRAM mortality estimates are therefore NOT used in any regression. Only the published global headline estimates are cited in the text and are labelled explicitly as model-based estimates.",
+   "title": "IHME GBD 2019 bacterial AMR burden estimates (country CSV, 20.9 MB public file)",
+   "url": "https://ghdx.healthdata.org/record/ihme-data/global-bacterial-antimicrobial-resistance-burden-estimates-2019"
+  },
+  {
+   "http_status": 403,
+   "id": "owid:grapher_global_amr_deaths",
+   "note": "OWID refused CSV export: the chart contains non-redistributable IHME data. Global model estimates are therefore quoted from the primary publication only.",
+   "title": "Our World in Data grapher CSV: global deaths attributable to / associated with AMR (IHME; University of Oxford, 2024)",
+   "url": "https://ourworldindata.org/grapher/global-deaths-from-infections-attributable-to-antimicrobial-resistance.csv"
+  }
+ ],
+ "coverage": {
+  "cross_section": {
+   "n_countries": 102,
+   "outcome_year_counts": {
+    "2018": 2,
+    "2020": 2,
+    "2023": 7,
+    "2024": 91
+   },
+   "predictor_missingness": {
+    "amc_ddd": {
+     "missing_pct": 26.5,
+     "n_missing": 27,
+     "n_present": 75
+    },
+    "amr_mean": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "aware_access": {
+     "missing_pct": 26.5,
+     "n_missing": 27,
+     "n_present": 75
+    },
+    "dtp3": {
+     "missing_pct": 2.0,
+     "n_missing": 2,
+     "n_present": 100
+    },
+    "ecoli_3gc": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "gdp_pc_ppp": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "handwashing": {
+     "missing_pct": 44.1,
+     "n_missing": 45,
+     "n_present": 57
+    },
+    "health_exp_pc": {
+     "missing_pct": 2.0,
+     "n_missing": 2,
+     "n_present": 100
+    },
+    "measles": {
+     "missing_pct": 2.0,
+     "n_missing": 2,
+     "n_present": 100
+    },
+    "mrsa": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "population": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "sanitation_basic": {
+     "missing_pct": 1.0,
+     "n_missing": 1,
+     "n_present": 101
+    },
+    "urban_pct": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 102
+    },
+    "wash_all3": {
+     "missing_pct": 44.1,
+     "n_missing": 45,
+     "n_present": 57
+    },
+    "wash_ws": {
+     "missing_pct": 1.0,
+     "n_missing": 1,
+     "n_present": 101
+    },
+    "water_basic": {
+     "missing_pct": 1.0,
+     "n_missing": 1,
+     "n_present": 101
+    }
+   }
+  },
+  "panel": {
+   "missingness": {
+    "amc_ddd": {
+     "missing_pct": 39.8,
+     "n_missing": 234,
+     "n_present": 354
+    },
+    "aware_access": {
+     "missing_pct": 39.8,
+     "n_missing": 234,
+     "n_present": 354
+    },
+    "dtp3": {
+     "missing_pct": 2.7,
+     "n_missing": 16,
+     "n_present": 572
+    },
+    "ecoli_3gc": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 588
+    },
+    "gdp_pc_ppp": {
+     "missing_pct": 0.7,
+     "n_missing": 4,
+     "n_present": 584
+    },
+    "handwashing": {
+     "missing_pct": 59.4,
+     "n_missing": 349,
+     "n_present": 239
+    },
+    "health_exp_pc": {
+     "missing_pct": 15.3,
+     "n_missing": 90,
+     "n_present": 498
+    },
+    "measles": {
+     "missing_pct": 2.7,
+     "n_missing": 16,
+     "n_present": 572
+    },
+    "mrsa": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 588
+    },
+    "population": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 588
+    },
+    "sanitation_basic": {
+     "missing_pct": 4.1,
+     "n_missing": 24,
+     "n_present": 564
+    },
+    "urban_pct": {
+     "missing_pct": 0.0,
+     "n_missing": 0,
+     "n_present": 588
+    },
+    "water_basic": {
+     "missing_pct": 2.6,
+     "n_missing": 15,
+     "n_present": 573
+    }
+   },
+   "n_countries": 102,
+   "n_country_years": 588
+  },
+  "who_glass_amc_countries_any_year": {
+   "amc_ddd": 98,
+   "aware": 98,
+   "observations_amc": 600,
+   "observations_aware_country_years": 600
+  },
+  "who_glass_amr_countries_any_year": {
+   "ecoli_3gc": 105,
+   "either": 110,
+   "mrsa": 107,
+   "observations_ecoli": 617,
+   "observations_mrsa": 614,
+   "year_range": "2016-2024"
+  }
+ },
+ "cross_checks": {
+  "owid_mirror_of_ecoli_vs_gho": {
+   "agree_within_0_05": 340,
+   "overlapping_country_years": 403,
+   "owid_slug": "share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria"
+  },
+  "owid_mirror_of_mrsa_vs_gho": {
+   "agree_within_0_05": 368,
+   "overlapping_country_years": 395,
+   "owid_slug": "share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics"
+  }
+ },
+ "imputation": "none (complete-case analysis; missing values are never imputed or interpolated)",
+ "manifest_verified": true,
+ "retrieved_via": "src/fetch_data.py (public, unauthenticated, zero-cost APIs)",
+ "sources_extracted": {
+  "owid_charts": [
+   "antibiotic-consumption-rate",
+   "countries-enrolled-in-glass-surveillance-of-antimicrobial-consumption-and-resistance",
+   "national-system-to-monitor-spread-of-antimicrobial-resistance-in-humans",
+   "share-of-e-coli-bloodstream-infections-due-to-antimicrobial-resistant-bacteria",
+   "share-of-s-aureus-bloodstream-infections-that-are-resistant-to-antibiotics"
+  ],
+  "who_gho_indicators": [
+   "AMR_INFECT_ECOLI",
+   "AMR_INFECT_MRSA",
+   "GLASSAMC_TC",
+   "GLASSAMC_AWARE"
+  ],
+  "world_bank_indicators": [
+   "SH.H2O.BASW.ZS",
+   "SH.STA.BASS.ZS",
+   "SH.STA.HYGN.ZS",
+   "SH.IMM.IDPT",
+   "SH.IMM.MEAS",
+   "SH.XPD.CHEX.PC.CD",
+   "NY.GDP.PCAP.PP.CD",
+   "SP.URB.TOTL.IN.ZS",
+   "SP.POP.TOTL"
+  ]
+ },
+ "study": "S28 global-amr-intervention-empirical",
+ "variables": {
+  "amc_ddd": {
+   "evidence_type": "reported national antibiotic consumption (DDD per 1,000 inhabitants per day)",
+   "source": "WHO GLASS-AMC via WHO GHO GLASSAMC_TC"
+  },
+  "aware_access": {
+   "evidence_type": "reported share of national antibiotic consumption in the AWaRe Access group (%)",
+   "source": "WHO GLASS-AMC via WHO GHO GLASSAMC_AWARE (AWaRe group A)"
+  },
+  "aware_watch": {
+   "evidence_type": "reported share of national antibiotic consumption in the AWaRe Watch group (%)",
+   "source": "WHO GLASS-AMC via WHO GHO GLASSAMC_AWARE (AWaRe group W)"
+  },
+  "dtp3": {
+   "evidence_type": "WUENIC estimate of infants immunised with DPT3 (%)",
+   "source": "World Bank WDI SH.IMM.IDPT (WHO/UNICEF WUENIC)"
+  },
+  "ecoli_3gc": {
+   "evidence_type": "measured surveillance observation (national reporting to GLASS; reporting and testing bias possible)",
+   "source": "WHO GLASS via WHO GHO AMR_INFECT_ECOLI"
+  },
+  "gdp_pc_ppp": {
+   "evidence_type": "GDP per capita, PPP (current international $)",
+   "source": "World Bank WDI NY.GDP.PCAP.PP.CD"
+  },
+  "handwashing": {
+   "evidence_type": "JMP modelled estimate of the population with basic handwashing facilities (%)",
+   "source": "World Bank WDI SH.STA.HYGN.ZS (WHO/UNICEF JMP)"
+  },
+  "health_exp_pc": {
+   "evidence_type": "current health expenditure per capita, current US$ (national health accounts estimate)",
+   "source": "World Bank WDI SH.XPD.CHEX.PC.CD (WHO GHED)"
+  },
+  "measles": {
+   "evidence_type": "WUENIC estimate of infants immunised with a measles-containing vaccine (%)",
+   "source": "World Bank WDI SH.IMM.MEAS (WHO/UNICEF WUENIC)"
+  },
+  "mrsa": {
+   "evidence_type": "measured surveillance observation (national reporting to GLASS; reporting and testing bias possible)",
+   "source": "WHO GLASS via WHO GHO AMR_INFECT_MRSA"
+  },
+  "population": {
+   "evidence_type": "total population (persons)",
+   "source": "World Bank WDI SP.POP.TOTL"
+  },
+  "sanitation_basic": {
+   "evidence_type": "JMP modelled estimate of the population using at least basic sanitation (%)",
+   "source": "World Bank WDI SH.STA.BASS.ZS (WHO/UNICEF JMP)"
+  },
+  "urban_pct": {
+   "evidence_type": "urban population share (%)",
+   "source": "World Bank WDI SP.URB.TOTL.IN.ZS"
+  },
+  "water_basic": {
+   "evidence_type": "JMP modelled estimate of the population using at least basic drinking water (%)",
+   "source": "World Bank WDI SH.H2O.BASW.ZS (WHO/UNICEF JMP)"
+  }
+ }
+}

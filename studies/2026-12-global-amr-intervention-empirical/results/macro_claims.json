@@ -1,0 +1,6483 @@
+{
+ "claims": {
+  "AmAmcCountries": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amc_countries_any_year",
+    "amc_ddd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmAmcEuN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "n_amc_regions",
+    "Europe & Central Asia"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmAmcEuPct": {
+   "derived": true,
+   "fmt": "f2",
+   "formula": "100 * n_amc_regions['Europe & Central Asia'] / n_amc_subsample",
+   "inputs": {
+    "n_eu": 29,
+    "n_total": 73
+   },
+   "value": 39.726027397260275
+  },
+  "AmAmcN": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "n_amc_subsample"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmAmcObs": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amc_countries_any_year",
+    "observations_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmAmrCountries": {
+   "fmt": "int",
+   "path": [
+    "surveillance",
+    "global",
+    "n_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmAwareObs": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amc_countries_any_year",
+    "observations_aware_country_years"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmBaseN": {
+   "fmt": "int",
+   "path": [
+    "meta",
+    "n_analysis_base"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmChinaPopM": {
+   "fmt": "f1",
+   "path": [
+    "surveillance",
+    "top_uncovered_countries",
+    0,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAmcAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "amc_ddd",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAmcAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "amc_ddd",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAmcAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "amc_ddd",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAwrAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "aware_access",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAwrAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "aware_access",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmAwrAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "aware_access",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmDtpAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "dtp3",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmDtpAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "dtp3",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmDtpAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "dtp3",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmWashAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "wash_ws",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmWashAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "wash_ws",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCmWashAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "amr_mean",
+    "wash_ws",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmCrossN": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "n_cross_section"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEapPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "East Asia & Pacific"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcAdjP": {
+   "fmt": "pv",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcGdpo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_gdp_only",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcGdpoHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_gdp_only",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcGdpoLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_gdp_only",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcNooutHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_noout",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcNooutLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_noout",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcY24": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_2024",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcY24Hi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_2024",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAmcY24Lo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "amc_ddd",
+    "adj_2024",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrAdjP": {
+   "fmt": "pv",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrGdpo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_gdp_only",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrGdpoHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_gdp_only",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrGdpoLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_gdp_only",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrNooutHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_noout",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrNooutLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_noout",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrY24": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_2024",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrY24Hi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_2024",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwrY24Lo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_access",
+    "adj_2024",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwwAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_watch",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwwAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_watch",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcAwwAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "aware_watch",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpAdjP": {
+   "fmt": "pv",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpGdpo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_gdp_only",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpGdpoHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_gdp_only",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpGdpoLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_gdp_only",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpY24": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_2024",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpY24Hi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_2024",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcDtpY24Lo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "dtp3",
+    "adj_2024",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcHwAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "handwashing",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcHwAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "handwashing",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcHwAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "handwashing",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaAdjP": {
+   "fmt": "pv",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcMeaBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "measles",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcSanBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcW3Adj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_all3",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcW3AdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_all3",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcW3AdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_all3",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashAdjP": {
+   "fmt": "pv",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashGdpo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_gdp_only",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashGdpoHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_gdp_only",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashGdpoLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_gdp_only",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashNoout": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_noout",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashNooutHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_noout",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashNooutLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_noout",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashY24": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_2024",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashY24Hi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_2024",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWashY24Lo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "wash_ws",
+    "adj_2024",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcWatBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "ecoli_3gc",
+    "water_basic",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcaAmcPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Europe & Central Asia"
+    },
+    "pct_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcoliCountries": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amr_countries_any_year",
+    "ecoli_3gc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEcoliObs": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amr_countries_any_year",
+    "observations_ecoli"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEconomies": {
+   "fmt": "int",
+   "path": [
+    "surveillance",
+    "global",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEnrolledAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "pct_enrolled_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmEnrolledBothPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "pct_enrolled_both"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmHighAmcPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmHighAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmHighPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmHighStdPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "High income"
+    },
+    "pct_standardized_system"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmHwN": {
+   "fmt": "int",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "handwashing",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmItalWashG": {
+   "fmt": "int",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmItalWashN": {
+   "fmt": "int",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLacAmcPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Latin America & Caribbean"
+    },
+    "pct_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLacAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Latin America & Caribbean"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLacN": {
+   "fmt": "int",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Latin America & Caribbean"
+    },
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLagHwGtTwo": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "count(outcome_year - handwashing_yr > 2)",
+   "inputs": {
+    "n_handwashing": 57
+   },
+   "value": 7.0
+  },
+  "AmLagMaxAmc": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "max(outcome_year - amc/aware year)",
+   "inputs": {
+    "n_amc": 150
+   },
+   "value": 4.0
+  },
+  "AmLagMaxGdp": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "max(outcome_year - gdp_pc_ppp_yr)",
+   "inputs": {
+    "n_gdp": 102
+   },
+   "value": 11.0
+  },
+  "AmLagMaxHealth": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "max(outcome_year - health_exp_pc_yr)",
+   "inputs": {
+    "n_health": 100
+   },
+   "value": 3.0
+  },
+  "AmLagMaxWash": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "max(outcome_year - WASH component year)",
+   "inputs": {
+    "n_wash": 259
+   },
+   "value": 8.0
+  },
+  "AmLagSanGtTwo": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "count(outcome_year - sanitation_basic_yr > 2)",
+   "inputs": {
+    "n_sanitation": 101
+   },
+   "value": 3.0
+  },
+  "AmLagWatGtTwo": {
+   "derived": true,
+   "fmt": "int",
+   "formula": "count(outcome_year - water_basic_yr > 2)",
+   "inputs": {
+    "n_water": 101
+   },
+   "value": 1.0
+  },
+  "AmLitBrowneCountries": {
+   "fmt": "int",
+   "path": [
+    "browne2021",
+    "countries"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitKleinCountries": {
+   "fmt": "int",
+   "path": [
+    "klein2018",
+    "countries"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitKleinDdd": {
+   "fmt": "f1",
+   "path": [
+    "klein2018",
+    "ddd_2015_billions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitKleinRate": {
+   "fmt": "int",
+   "path": [
+    "klein2018",
+    "rate_increase_pct_2000_2015"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitMurrayAssoc": {
+   "fmt": "f2",
+   "path": [
+    "murray2022",
+    "associated_2019_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitMurrayAttr": {
+   "fmt": "f2",
+   "path": [
+    "murray2022",
+    "attributable_2019_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitNaghaviAssoc": {
+   "fmt": "f2",
+   "path": [
+    "naghavi2024",
+    "associated_2021_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitNaghaviAttr": {
+   "fmt": "f2",
+   "path": [
+    "naghavi2024",
+    "attributable_2021_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitNaghaviFcAssoc": {
+   "fmt": "f2",
+   "path": [
+    "naghavi2024",
+    "associated_2050_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLitNaghaviFcAttr": {
+   "fmt": "f2",
+   "path": [
+    "naghavi2024",
+    "attributable_2050_millions"
+   ],
+   "scale": 1.0,
+   "source": "lit"
+  },
+  "AmLowAmcPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLowAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLowMidAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Lower middle income"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLowMidPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Lower middle income"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLowPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmLowStdPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Low income"
+    },
+    "pct_standardized_system"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanAmc": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "amc_ddd",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanAwr": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "aware_access",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanDtp": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "dtp3",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanEcoli": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "ecoli_3gc",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanHw": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "handwashing",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanMea": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "measles",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanMrsa": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "mrsa",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanSan": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "sanitation_basic",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanWash": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "wash_ws",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMeanWat": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "water_basic",
+    "mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMenapAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Middle East, North Africa, Afghanistan & Pakistan"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMexicoPopM": {
+   "fmt": "f1",
+   "path": [
+    "surveillance",
+    "top_uncovered_countries",
+    2,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcHw": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "handwashing",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcHwHi": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "handwashing",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcHwLo": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "handwashing",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcHwN": {
+   "fmt": "int",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "handwashing",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcW3": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "wash_all3",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcW3Hi": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "wash_all3",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissEcW3Lo": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "ecoli_3gc",
+    "wash_all3",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrHw": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "handwashing",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrHwHi": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "handwashing",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrHwLo": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "handwashing",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrW3": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "wash_all3",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrW3Hi": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "wash_all3",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMissMrW3Lo": {
+   "fmt": "f2",
+   "path": [
+    "missing_indicator_sensitivity",
+    "mrsa",
+    "wash_all3",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcGdpo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj_gdp_only",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcGdpoHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj_gdp_only",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAmcGdpoLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "amc_ddd",
+    "adj_gdp_only",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrPopw": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_popw",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_popw",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_popw",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwrUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_access",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwwAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_watch",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwwAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_watch",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrAwwAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "aware_watch",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrDtpUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "dtp3",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrHwAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "handwashing",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrMeaAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "measles",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrMeaAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "measles",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrMeaAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "measles",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrSanAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "sanitation_basic",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrSanAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "sanitation_basic",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrSanAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "sanitation_basic",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrW3Adj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_all3",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashBiv": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "bivar",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashBivHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "bivar",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashBivLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "bivar",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashLm": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "low_mid",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashLmHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "low_mid",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashLmLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "low_mid",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashUh": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "up_high",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashUhHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "up_high",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWashUhLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "wash_ws",
+    "up_high",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatAdj": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatReg": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj_region",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatRegHi": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj_region",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrWatRegLo": {
+   "fmt": "f2",
+   "path": [
+    "associations",
+    "mrsa",
+    "water_basic",
+    "adj_region",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrsaCountries": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amr_countries_any_year",
+    "mrsa"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmMrsaObs": {
+   "fmt": "int",
+   "path": [
+    "data_inventory_summary",
+    "coverage",
+    "who_glass_amr_countries_any_year",
+    "observations_mrsa"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNamPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "North America"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpHingeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "hinge",
+    "slope_above_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpHingeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "hinge",
+    "slope_below_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpKnot": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ1": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ1Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ1HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_bounds",
+    1
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ1Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ1LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_bounds",
+    0
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ2": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ2Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ2Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ3": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ3Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ3Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ4": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ4Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ4HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_bounds",
+    4
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ4Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcDtpQ4LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "dtp3",
+    "quartile_bounds",
+    3
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashHingeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "hinge",
+    "slope_above_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashHingeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "hinge",
+    "slope_below_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashKnot": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashKnotNinety": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "knots",
+    2
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashKnotTen": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "knots",
+    0
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ1": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ1Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ1HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_bounds",
+    1
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ1Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ1LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_bounds",
+    0
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ4": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ4Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ4HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_bounds",
+    4
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ4Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQ4LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "ecoli_3gc",
+    "wash_ws",
+    "quartile_bounds",
+    3
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlEcWashQFourWidth": {
+   "derived": true,
+   "fmt": "f1",
+   "formula": "quartile_bounds[4] - quartile_bounds[3]",
+   "inputs": {
+    "hi": 100.0,
+    "lo": 99.27
+   },
+   "value": 0.730000000000004
+  },
+  "AmNlEcWashQThreeWidth": {
+   "derived": true,
+   "fmt": "f1",
+   "formula": "quartile_bounds[3] - quartile_bounds[2]",
+   "inputs": {
+    "hi": 99.27,
+    "lo": 95.695
+   },
+   "value": 3.575000000000003
+  },
+  "AmNlMrDtpHingeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "hinge",
+    "slope_above_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpHingeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "hinge",
+    "slope_below_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpKnot": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ1": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ1Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ1Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    0,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ2": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ2Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ2Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    1,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ3": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ3Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ3Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    2,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ4": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ4Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrDtpQ4Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "dtp3",
+    "quartile_slopes",
+    3,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashHingeHi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "hinge",
+    "slope_above_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashHingeLo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "hinge",
+    "slope_below_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashKnot": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "hinge",
+    "knot"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ1": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ1Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ1HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_bounds",
+    1
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ1Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    0,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ1LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_bounds",
+    0
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ4": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "slope_per10"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ4Hi": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ4HiX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_bounds",
+    4
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ4Lo": {
+   "fmt": "f2",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_slopes",
+    3,
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNlMrWashQ4LoX": {
+   "fmt": "f1",
+   "path": [
+    "nonlinear",
+    "mrsa",
+    "wash_ws",
+    "quartile_bounds",
+    3
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmNoCapN": {
+   "fmt": "int",
+   "path": [
+    "surveillance",
+    "global",
+    "n_no_capacity"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAmc": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "amc_ddd",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAmcHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "amc_ddd",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAmcLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "amc_ddd",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAwr": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "aware_access",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAwrHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "aware_access",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcAwrLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "aware_access",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcDtp": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "dtp3",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcDtpHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "dtp3",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcDtpLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "dtp3",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcMea": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "measles",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcMeaHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "measles",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcMeaLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "measles",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcSan": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcSanHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcSanLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "sanitation_basic",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWash": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWashHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWashLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWat": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "water_basic",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWatHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "water_basic",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanEcWatLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "water_basic",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAmc": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "amc_ddd",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAmcHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "amc_ddd",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAmcLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "amc_ddd",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAwr": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "aware_access",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAwrHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "aware_access",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAwrLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "aware_access",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrAwrP": {
+   "fmt": "pv",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "aware_access",
+    "twfe",
+    "p"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrDtp": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "dtp3",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrDtpHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "dtp3",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrDtpLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "dtp3",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrMea": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "measles",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrMeaHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "measles",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrMeaLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "measles",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWash": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "wash_ws",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWashHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "wash_ws",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWashLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "wash_ws",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWat": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "water_basic",
+    "twfe",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWatHi": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "water_basic",
+    "twfe",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanMrWatLo": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "mrsa",
+    "water_basic",
+    "twfe",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanelCountries": {
+   "fmt": "int",
+   "path": [
+    "panel_summary",
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPanelN": {
+   "fmt": "int",
+   "path": [
+    "panel_summary",
+    "n_country_years"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPctAmrCountries": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPctPopNoAmc": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "pct_population_no_amc"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPctPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmPopNoAmrBn": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "global",
+    "population_no_amr"
+   ],
+   "scale": 1e-09,
+   "source": "results"
+  },
+  "AmSarAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "South Asia"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopDX": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopMean": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopMed": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopN": {
+   "fmt": "int",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopPopw": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted_pop_weighted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopPopwHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted_pop_weighted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAmcEcTopPopwLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "amc_ddd",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted_pop_weighted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcLowMean": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "low_group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcLowN": {
+   "fmt": "int",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "low_group_n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedDX": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedSpl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedSplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedSplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcMedVal": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75Adj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75AdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75AdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75Marg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75MargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75MargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75Spl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75SplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcP75SplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcTopAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcTopAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcTopAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcTopMean": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrEcTopN": {
+   "fmt": "int",
+   "path": [
+    "scenario",
+    "aware_access",
+    "ecoli_3gc",
+    "top_group_to_median",
+    "n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedSpl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedSplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrMedSplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrP75Adj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrP75AdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrP75AdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrTopAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "top_group_to_median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrTopAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScAwrMrTopAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "aware_access",
+    "mrsa",
+    "top_group_to_median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcLowMean": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "low_group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcLowN": {
+   "fmt": "int",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "low_group_n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedDX": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedSpl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedSplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedSplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcMedVal": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcP75Spl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcP75SplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpEcP75SplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedSpl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedSplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScDtpMrMedSplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "dtp3",
+    "mrsa",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcLowMean": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "low_group_x_mean"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcLowN": {
+   "fmt": "int",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "low_group_n"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcLowPopM": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "low_group_population"
+   ],
+   "scale": 1e-06,
+   "source": "results"
+  },
+  "AmScWashEcMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedDX": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "mean_delta_x"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedSpl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedSplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedSplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcMedVal": {
+   "fmt": "f1",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "median",
+    "target_value"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75Adj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75AdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75AdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75Spl": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75SplHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashEcP75SplLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "ecoli_3gc",
+    "targets",
+    "p75",
+    "spline_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedAdj": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedAdjHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedAdjLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_adjusted",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedMarg": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "estimate"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedMargHi": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_high"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmScWashMrMedMargLo": {
+   "fmt": "f2",
+   "path": [
+    "scenario",
+    "wash_ws",
+    "mrsa",
+    "targets",
+    "median",
+    "linear_marginal",
+    "ci_low"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdAmc": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "amc_ddd",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdAwr": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "aware_access",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdDtp": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "dtp3",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdEcoli": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "ecoli_3gc",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdHw": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "handwashing",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdMea": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "measles",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdMrsa": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "mrsa",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdSan": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "sanitation_basic",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdWash": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "wash_ws",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSdWat": {
+   "fmt": "f2",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "water_basic",
+    "sd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSsaAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Sub-Saharan Africa"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmSsaN": {
+   "fmt": "int",
+   "path": [
+    "surveillance",
+    "by_region",
+    {
+     "group": "Sub-Saharan Africa"
+    },
+    "n_countries"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmUpMidAmrPct": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Upper middle income"
+    },
+    "pct_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmUpMidPopNoAmr": {
+   "fmt": "f2",
+   "path": [
+    "surveillance",
+    "by_income",
+    {
+     "group": "Upper middle income"
+    },
+    "pct_population_no_amr"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmUsaPopM": {
+   "fmt": "f1",
+   "path": [
+    "surveillance",
+    "top_uncovered_countries",
+    1,
+    "population_millions"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifAmc": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "amc_ddd",
+    "amc_ddd"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifAwr": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "aware_access",
+    "aware_access"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifDtp": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "dtp3",
+    "dtp3"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifGdp": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "wash_ws",
+    "log_gdp"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifHealth": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "wash_ws",
+    "log_health"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmVifWash": {
+   "fmt": "f2",
+   "path": [
+    "vif",
+    "wash_ws",
+    "wash_ws"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmWashMed": {
+   "fmt": "f1",
+   "path": [
+    "descriptives",
+    "analysis_sample",
+    "wash_ws",
+    "median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmWithinAwr": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "aware_access",
+    "within_sd_median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmWithinDtp": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "dtp3",
+    "within_sd_median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmWithinWash": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "wash_ws",
+    "within_sd_median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmWithinWat": {
+   "fmt": "f2",
+   "path": [
+    "panel_fe",
+    "ecoli_3gc",
+    "water_basic",
+    "within_sd_median"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  },
+  "AmY2024N": {
+   "fmt": "int",
+   "path": [
+    "sample",
+    "outcome_year_counts",
+    "2024"
+   ],
+   "scale": 1.0,
+   "source": "results"
+  }
+ },
+ "figures": [
+  "fig1_surveillance_gap.png",
+  "fig2_associations.png",
+  "fig3_nonlinear.png",
+  "fig4_scenarios.png",
+  "fig5_consumption.png"
+ ],
+ "n_macros": 534,
+ "n_tables": 12
+}

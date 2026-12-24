@@ -4453,6 +4453,135 @@
     "studies/2026-12-dp-budget-minority-protection/tests/pins/table_rows.json"
    ],
    "updated": "2026-12-24"
+  },
+  {
+   "id": "S28",
+   "study_group": "2026-12-global-amr-intervention-empirical",
+   "title": "Where surveillance is blind and what moves resistance: a cross-country and panel analysis of WHO GLASS, water and sanitation, vaccination and antibiotic use",
+   "title_ko": "감시의 사각지대는 어디이며 무엇이 내성을 움직이는가: WHO GLASS·상하수도·예방접종·항생제 사용의 횡단면·패널 실증 분석",
+   "folder": "studies/2026-12-global-amr-intervention-empirical/",
+   "landing_page": "studies/2026-12-global-amr-intervention-empirical/README.md",
+   "pdf": "studies/2026-12-global-amr-intervention-empirical/paper/main.pdf",
+   "package": "studies/2026-12-global-amr-intervention-empirical/amr_empirical_package.zip",
+   "question": "Across countries, how strongly are water and sanitation coverage, childhood vaccination, health spending and antibiotic use associated with measured bloodstream antimicrobial resistance, where are the surveillance blind spots, and what resistance change would be implied by closing coverage gaps under an observational association scenario?",
+   "method": "Empirical analysis of public primary data (zero cost): WHO GHO GLASS AMR (AMR_INFECT_ECOLI 617 country-years/105 countries; AMR_INFECT_MRSA 614/107) and GLASS-AMC (GLASSAMC_TC 600/98; GLASSAMC_AWARE 2400 rows/98) 2016-2024; World Bank WDI 9 indicators for 217 economies 2000-2024; OWID surveillance-status mirrors. Cross-section of 102 countries (analysis sample 100; consumption subsample 73) and panel 588 country-years/102 countries. OLS with HC1 robust SE (bivariate and adjusted for log GDP pc PPP, log health spending pc, urban share, log population), region FE, population weights, 2024-only, outlier-trimmed, income strata, missing-indicator models, VIF; restricted cubic spline (3 knots) quartile slopes and median-knot hinge; observational association scenarios (linear/spline, delta-method CIs, fixed-seed simulation); two-way FE panel with country-cluster-robust SE. Deterministic pipeline results/analysis_results.json SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1; 534 macros, 12 tables, 5 figures, 18-page PDF; 78 pytest tests (incl. Round 2 closing pins R2-N1 to R2-N5); 20 live-verified references; static pre-gates G1-G4 0 findings; Korean summary decimal gate and §4.2/§4.3/§4.5 record bindings, causal-language lint (expanded verb patterns) and direction pins 0 findings.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 패키지 완성. Round 1 독립 적대적 검증(종합 7.0/10, 조건부 보류; 중대 4건·경미 14건) → 결함 18건 일괄 수정·정합 변조 미탐지 3종(A02/A03/A05) 보강 → 별도 독립검증 에이전트의 Round 2 재감사 8.6/10, 공개 가능(치명 0·중대 0, 기존 결함 18/18 해소, 신규 경미 R2-N1–R2-N5) → R2-N1–R2-N5 마감·전 문서 동기화·Study 28로 배포 완료. 횡단면 102개국·분석표본 100개국·소비 표본 73개국·패널 588개 국가-연도. 단위 테스트 78개 통과, 수치 감사 PASS(불일치 0; 매크로 534개·표 12개·그림 5개·PDF 18쪽), 참고문헌 20개 실시간 대조 통과, 정적 게이트 G1-G4 0건, 분석 재실행 바이트 동일(SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1). IHME GHDx·OWID 사망률 자료는 HTTP 403으로 수집 실패(회귀 미사용). 마감본 3차 재감사·인간 동료심사 미수행. (Round 1 independent verification 7.0/10 conditional hold: 4 major M1-M4, 14 minor m1-m14, 17/20 tamper detection; all 18 fixed in audit_response.md. Round 2 independent re-audit by a separate agent that took no part in the fixes: 8.6/10 publishable, 0 critical, 0 major, 18/18 earlier defects resolved, 5 new minor R2-N1-R2-N5 closed in the closing revision (audit_response.md section 6); 78 tests, number audit 0 mismatches (534 macros, 12 tables, 5 figures, 18-page PDF), 20/20 live references, reconciled tamper detection 8/12. A third-round re-audit of this closing revision, human peer review and the blocked IHME/GRAM country mortality source (HTTP 403) remain unperformed.)",
+   "key_numbers": [
+    {
+     "label": "Surveillance coverage (WHO GLASS AMR any year 2016-2024)",
+     "value": "110 of 217 economies (50.69%); 30.62% of world population (2.49 billion) in non-reporting economies; Latin America & Caribbean 11.90% of 42 economies; GLASS-AMC reporting concentrated in Europe & Central Asia (74.14%)",
+     "grade": "A"
+    },
+    {
+     "label": "Cross-section and panel",
+     "value": "102 countries (91 with 2024 outcome), analysis sample 100, consumption subsample 73 (29 in Europe & Central Asia, 39.73%), panel 588 country-years / 102 countries",
+     "grade": "A"
+    },
+    {
+     "label": "E. coli 3GC resistance, WASH composite per 1 SD (pp)",
+     "value": "bivariate -12.70 [-16.71, -8.70]; adjusted +2.22 [-3.26, 7.71]; region FE -0.60; population-weighted -0.49; upper-middle+high +4.66 [0.40, 8.92]",
+     "grade": "A"
+    },
+    {
+     "label": "E. coli 3GC resistance, DTP3 per 1 SD (pp)",
+     "value": "bivariate -6.18 [-10.52, -1.84]; adjusted +3.93 [-0.46, 8.32]; upper-middle+high +7.08 [3.91, 10.25]",
+     "grade": "A"
+    },
+    {
+     "label": "E. coli 3GC resistance, antibiotic consumption per 1 SD (pp)",
+     "value": "bivariate +6.37 [2.34, 10.41]; adjusted +4.42 [1.14, 7.69]; without health spending +5.36 [2.26, 8.45]",
+     "grade": "A"
+    },
+    {
+     "label": "E. coli 3GC resistance, AWaRe Access share per 1 SD (pp)",
+     "value": "bivariate -9.02 [-14.86, -3.17]; adjusted -4.44 [-7.82, -1.06]; upper-middle+high -5.54 [-9.67, -1.42]; composite outcome -4.01 [-8.00, -0.03]",
+     "grade": "A"
+    },
+    {
+     "label": "MRSA panel two-way FE, AWaRe Access share",
+     "value": "-7.22 pp [-13.55, -0.90] (p=0.026); WASH composite +32.00 [3.42, 60.58] fragile (within-country SD 0.16 pp for water)",
+     "grade": "A"
+    },
+    {
+     "label": "Observational scenarios (not causal)",
+     "value": "AWaRe Access low quartile->median: -6.32 pp [-11.14, -1.50] (E. coli); AMC top quartile->median: -6.25 [-10.88, -1.61]; WASH low quartile->median: adjusted +4.68 [-6.87, 16.23], marginal -26.68 [-35.17, -18.19]; DTP3 adjusted +7.08 [-0.82, 14.98], marginal -11.13 [-18.95, -3.31]",
+     "grade": "estimate"
+    },
+    {
+     "label": "Validation gates",
+     "value": "78 pytest tests passed; check_numbers PASS (0 mismatches; 534 macros, 12 tables, 5 figures; Korean summary decimal gate and §4.2/§4.3/§4.5 record bindings, causal-language lint and direction pins 0 findings); 20/20 references verified live; static pre-gates G1-G4 0 findings; results JSON SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1; PDF 18 pages; Round 1 audit 7.0/10 (18 defects fixed), Round 2 re-audit 8.6/10 publishable (R2-N1-R2-N5 closed)",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "Observational design: reverse causality and omitted variables (hospital infection control, diagnostic capacity, private antibiotic sales, livestock use, within-country inequality) cannot be excluded; all estimates are associations.",
+    "Outcomes are routine national surveillance reports (blood cultures taken and tested); testing and reporting intensity differ by country and correlate with income and region; the 102-country cross-section is a selected sample of reporting countries.",
+    "GDP per capita and health spending are strongly collinear (r=0.93; VIF 9.78 and 8.13), so the control coefficients are not individually interpretable and the WASH sign reversal is partly a suppression effect.",
+    "The GLASS-AMC subsample is dominated by Europe and Central Asia (29 of 73 countries).",
+    "Within-country variation in WASH coverage is tiny (median within-country SD 0.16 pp for drinking water), so the panel cannot test WASH credibly.",
+    "No country-level AMR mortality outcome is analysed: IHME GHDx and OWID global AMR-death charts refused access (HTTP 403); cited global figures are model estimates from abstracts.",
+    "Scenarios assume the association would hold for a within-country change and that the linear/spline form is correct; they are not causal or policy forecasts.",
+    "Multiple testing across nine predictors and several outcomes was not corrected.",
+    "Independent adversarial verification: Round 1 by a separate independent agent scored the earlier version 7.0/10 (conditional hold: 0 critical, 4 major M1-M4, 14 minor m1-m14); all 18 defects are fixed in audit_response.md. Round 2 re-audit by a separate independent agent that took no part in the fixes scored 8.6/10 (publishable: 0 critical, 0 major; 18/18 earlier defects resolved; 5 new minor R2-N1-R2-N5, closed in the closing revision, audit_response.md section 6; reconciled-tamper detection 8/12). A third-round re-audit of the closing revision and human peer review have not been performed."
+   ],
+   "validation": {
+    "measured": [
+     "Data: 26 raw public files (WHO GHO, World Bank WDI, OWID) with SHA-256 manifest verified; no imputation; blocked sources (HTTP 403) recorded in data_inventory.json",
+     "Analysis: results/analysis_results.json deterministic (byte-identical on rerun; SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1); independent recomputation in tests/test_analysis.py (HC1 sandwich, VIF via inverse correlation, spline slopes, panel TWFE)",
+     "Unit tests: 78 tests passed (pytest; 74 + Round 2 closing pins R2-N2..R2-N5)",
+     "Number audit: check_numbers.py PASS (0 mismatches; 534 macros, 12 tables, 5 figures, PDF text, prose numbers, Korean summary decimal gate and §4.2/§4.3/§4.5 record bindings, causal-language lint with expanded verb patterns, direction pins, page count 18, font sizes, braces, ZIP byte-identity)",
+     "Bibliography: 20/20 entries matched live against Crossref/Europe PMC (2 collaboration-author entries), no checked-date field; results/bib_verification.json bound to refs.bib and main.tex by SHA-256",
+     "Static pre-audit gates G1-G4: 0 findings",
+     "LaTeX: Tectonic compile with zero warnings; 18-page PDF; dominant body font 10 pt",
+   "Independent adversarial verification Round 1 (separate independent agent, isolated copy): 7.0/10, conditional hold; M1-M4 and m1-m14 fixed, A02/A03/A05 closed with gates and tests (audit_response.md); tamper detection 17/20 before fixes",
+     "Independent adversarial re-audit Round 2 (separate independent verification agent that took no part in the fixes, isolated copy, 2026-12-24): 8.6/10, publishable - 0 critical, 0 major, 18/18 earlier defects resolved, 5 new minor R2-N1-R2-N5 (fig3 legend wording; Korean §4.4 sign-flip pin; §4.2/§4.3/§4.5 record bindings; causal-lint verb coverage; direction pins), reconciled-tamper detection 8/12, all gates re-run PASS in the isolated copy; report appended to independent_verification_report.md (unmodified)",
+     "Round 2 closing revision (R2-N1-R2-N5 closed, audit_response.md section 6): fig3 legend \"rug at axis bottom\" (fig3 SHA-256 ab6ec3852be65e4634464250baf61151a8aa83080dc52be78eb351e8b88a9bf4, four other figures byte-unchanged); test_r2n2_korean_sign_reversal_sentence_pinned; test_r2n3_korean_sections_bound_to_stored_records (same-pool swaps +9.08->+9.86, +2.22->+2.60, 48.51->48.47 rejected although check_manuscript_kr_numbers alone still passes); expanded CAUSAL_LINT_PATTERNS/KR_CAUSAL_LINT_PATTERNS; test_r2n5_direction_pins_expanded_and_agree_with_estimates; Tectonic 18 pages 0 warnings, body 10.0 pt; PDF SHA-256 e8f0918134bc4943c0b0bb2c4bc94904c86c472398651f8da96acb8891ea8a36; ZIP 83 entries 2,432,554 B SHA-256 a847dc854b486ba446715f6549acde1f3e0473871520a55ca73b0e2345929591 byte-identical rebuild; 78 tests; verify_bib live 20/20 (record 88b4d3f8 unchanged); results/analysis_results.json SHA-256 e2b88a5ccffb418416d83a846c1b6b22663726e5b68faaafd0508bc6f22694b1 unchanged"
+    ],
+    "not_run": [
+     "Third-round independent re-audit of the closing revision (separate independent agent, isolated copy) - not run; Round 1 (7.0/10, conditional hold, 4 major + 14 minor defects, tamper detection 17/20) and Round 2 (8.6/10, publishable, 0 critical, 0 major, R2-N1-R2-N5 closed) were completed on 2026-12-24",
+     "Country-level AMR mortality outcome (IHME/GRAM country estimates) — source blocked, HTTP 403",
+     "Human peer review"
+    ],
+    "estimate": [
+     "All adjusted coefficients and observational association scenarios are associations conditional on the regression model, not causal effects",
+     "Cited global AMR mortality figures (Murray 2022, Naghavi 2024) are published model-based estimates from the abstracts, not data used in regressions"
+    ]
+   },
+   "open_gaps": [
+    "Country-level AMR mortality data (IHME/GRAM) were unavailable (HTTP 403); a mortality-outcome replication with those files is open.",
+    "Causal identification of WASH/vaccination effects needs within-country designs (natural experiments, programme evaluations, facility-level data).",
+    "Extending the surveillance-gap metrics to WHO GLASS AMR/AMC sub-indicators, testing capacity and laboratory quality indicators.",
+    "Analysing non-European consumption data as GLASS-AMC expands to low- and middle-income countries."
+   ],
+   "artefacts": [
+    "studies/2026-12-global-amr-intervention-empirical/README.md",
+    "studies/2026-12-global-amr-intervention-empirical/README.ko.md",
+    "studies/2026-12-global-amr-intervention-empirical/manuscript_kr.md",
+    "studies/2026-12-global-amr-intervention-empirical/AUDIT_CHECKLIST.md",
+    "studies/2026-12-global-amr-intervention-empirical/paper/main.pdf",
+    "studies/2026-12-global-amr-intervention-empirical/paper/main.tex",
+    "studies/2026-12-global-amr-intervention-empirical/paper/macros.tex",
+    "studies/2026-12-global-amr-intervention-empirical/paper/refs.bib",
+    "studies/2026-12-global-amr-intervention-empirical/amr_empirical_package.zip",
+    "studies/2026-12-global-amr-intervention-empirical/results/analysis_results.json",
+    "studies/2026-12-global-amr-intervention-empirical/results/macro_claims.json",
+    "studies/2026-12-global-amr-intervention-empirical/results/bib_verification.json",
+    "studies/2026-12-global-amr-intervention-empirical/data/manifest.json",
+    "studies/2026-12-global-amr-intervention-empirical/data/data_inventory.json",
+    "studies/2026-12-global-amr-intervention-empirical/data/processed/cross_section.csv",
+    "studies/2026-12-global-amr-intervention-empirical/data/processed/panel.csv",
+    "studies/2026-12-global-amr-intervention-empirical/data/processed/country_coverage.csv",
+    "studies/2026-12-global-amr-intervention-empirical/figures/fig1_surveillance_gap.png",
+    "studies/2026-12-global-amr-intervention-empirical/figures/fig2_associations.png",
+    "studies/2026-12-global-amr-intervention-empirical/figures/fig3_nonlinear.png",
+    "studies/2026-12-global-amr-intervention-empirical/figures/fig4_scenarios.png",
+    "studies/2026-12-global-amr-intervention-empirical/figures/fig5_consumption.png",
+    "studies/2026-12-global-amr-intervention-empirical/src/check_numbers.py",
+    "studies/2026-12-global-amr-intervention-empirical/src/analysis.py"
+   ],
+   "updated": "2026-12-24",
+   "study_type": "empirical (public primary data: WHO GLASS, World Bank WDI, OWID)"
   }
  ]
 }

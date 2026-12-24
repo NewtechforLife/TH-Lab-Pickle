@@ -1,0 +1,855 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Where surveillance is blind and what moves resistance: a cross-country and panel analysis of WHO GLASS, water and sanitation, vaccination and antibiotic use\\[2pt]
+\large An empirical study of 102 countries and 588 country-years of measured bloodstream resistance}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Antimicrobial resistance (AMR) is one of the largest threats to global health: model-based
+estimates attribute \AmLitMurrayAttr{} million deaths to bacterial AMR in 2019 and
+\AmLitNaghaviAttr{} million in 2021 \citep{murray2022global,naghavi2024global}. Country
+priorities, however, should rest on measured surveillance data and on how much of the
+cross-country gradient is simply income. We assembled WHO Global Health Observatory data
+from the Global Antimicrobial Resistance and Use Surveillance System (GLASS) for
+bloodstream infections (third-generation-cephalosporin-resistant \textit{Escherichia
+coli} and MRSA) and for national antibiotic consumption, together with World Bank World
+Development Indicators for \AmEconomies{} economies, and analysed a cross-section of
+\AmCrossN{} countries (analysis sample \AmBaseN{}; \AmAmcN{} with consumption data) and a
+panel of \AmPanelN{} country-years in \AmPanelCountries{} countries.
+
+Three findings stand out. First, the surveillance map is incomplete and does not simply
+follow income: \AmAmrCountries{} of \AmEconomies{} economies (\AmPctAmrCountries\%)
+report any GLASS AMR data, and \AmPctPopNoAmr\% of the world population
+(\AmPopNoAmrBn{} billion people, including China, the United States and Mexico) lives in
+countries that do not; only \AmLacAmrPct\% of Latin American and Caribbean economies
+report. Second, the steep unadjusted gradient of resistance with water and sanitation
+(WASH) and with childhood vaccination largely disappears once income, health spending,
+urbanisation and population are controlled. For \textit{E. coli} 3GC resistance one SD of
+the WASH composite is associated with \AmEcWashBiv{} percentage points (pp)
+[\AmEcWashBivLo, \AmEcWashBivHi] without controls but \AmEcWashAdj{} pp
+[\AmEcWashAdjLo, \AmEcWashAdjHi] after adjustment, and DTP3 immunisation moves from
+\AmEcDtpBiv{} to \AmEcDtpAdj{} pp. Third, total antibiotic use and its composition remain
+associated with resistance: one SD of consumption corresponds to \AmEcAmcAdj{} pp
+[\AmEcAmcAdjLo, \AmEcAmcAdjHi] and one SD of the AWaRe Access share to \AmEcAwrAdj{} pp
+[\AmEcAwrAdjLo, \AmEcAwrAdjHi] of \textit{E. coli} 3GC resistance; the panel confirms the
+Access-share association for MRSA (\AmPanMrAwr{} pp [\AmPanMrAwrLo, \AmPanMrAwrHi]).
+Observational scenarios illustrate magnitudes, not causes: moving the lowest quartile of
+AWaRe Access to the median is associated with \AmScAwrEcMedAdj{} pp
+[\AmScAwrEcMedAdjLo, \AmScAwrEcMedAdjHi] of \textit{E. coli} resistance, whereas the
+adjusted WASH scenario is near zero and the unadjusted scenario is large and negative.
+Expanding GLASS reporting to the large non-reporting countries and improving
+antibiotic-use composition are the best-supported priorities; these data do not identify
+WASH or vaccination as independent levers once income is held fixed.
+\end{abstract}
+
+\section{Introduction}
+
+Bacterial antimicrobial resistance (AMR) kills more people than many diseases that
+receive far more attention. Predictive statistical models that combine surveillance
+systems, hospital records, literature reviews and covariate information estimated
+\AmLitMurrayAssoc{} million deaths associated with and \AmLitMurrayAttr{} million deaths
+attributable to bacterial AMR in 2019 \citep{murray2022global}, and \AmLitNaghaviAssoc{}
+million associated and \AmLitNaghaviAttr{} million attributable deaths in 2021, with
+\AmLitNaghaviFcAttr{} million attributable and \AmLitNaghaviFcAssoc{} million associated
+deaths forecast for 2050 \citep{naghavi2024global}. These figures are model outputs
+fitted partly to locations without data, so they cannot by themselves tell a country
+whether its own prevention and stewardship choices are working, and widely quoted
+headline projections have been criticised for their assumptions
+\citep{dekraker2016will}.
+
+Antibiotic consumption has risen quickly. Across \AmLitKleinCountries{} countries the
+consumption rate rose \AmLitKleinRate\% between 2000 and 2015, reaching
+\AmLitKleinDdd{} billion defined daily doses \citep{klein2018global}, extending an
+earlier sales-based series \citep{vanboeckel2014global}; later
+spatial-modelling work extended the picture to \AmLitBrowneCountries{} countries \citep{browne2021global}.
+Earlier cross-country analyses linked resistance to income, governance, sanitation and
+antibiotic use \citep{collignon2015antimicrobial,collignon2018anthropological}. Water,
+sanitation and hygiene (WASH) and vaccination are attractive policy levers because they
+act on the upstream drivers of infection and on the demand for antibiotics
+\citep{wash2020agenda,wash2021national,wash2019plos}, and the WHO AWaRe classification
+provides a concrete target for the composition of antibiotic use
+\citep{aware2022book}. Yet the empirical evidence on whether these factors are
+independently associated with measured resistance across countries, and where it is
+steepest, remains thin, and country surveillance is itself uneven
+\citep{glass2024relationship,leapfrog2020}.
+
+This study asks three questions with public primary data and a fixed, reproducible
+pipeline. First, where are the surveillance blind spots: which economies, income groups
+and regions lack GLASS resistance and consumption data, measured both by country count
+and by the population that lives there? Second, once income, health spending,
+urbanisation and population are held fixed, how strongly are WASH coverage, childhood
+vaccination, total antibiotic consumption and the AWaRe Access share associated with
+measured bloodstream resistance, and how do those associations change under
+alternative specifications, nonlinearity and within-country variation? Third, what do
+the estimated associations imply, purely observationally, for the lowest-quartile
+countries if they reached the median or the upper quartile of coverage?
+
+The contribution is empirical rather than theoretical. The outcomes are national
+surveillance reports to WHO GLASS rather than modelled estimates, the predictor set
+separates the income gradient from the residual conditional association, the analysis
+is reported with its failures as well as its successes (sign changes after adjustment,
+a fragile panel estimate, wide intervals), and every number can be regenerated from
+the raw public downloads by the code described in the appendix.
+
+\section{Data}
+
+\subsection{Measured resistance outcomes and antibiotic consumption (WHO GLASS)}
+
+The WHO Global Health Observatory (GHO) OData API provides two GLASS resistance
+indicators: the proportion of bloodstream infections due to \textit{Escherichia coli}
+resistant to third-generation cephalosporins (\texttt{AMR\_INFECT\_ECOLI}) and the
+proportion due to methicillin-resistant \textit{Staphylococcus aureus}
+(\texttt{AMR\_INFECT\_MRSA}). These are national surveillance observations: blood
+samples are taken and tested among patients seeking care, aggregated by WHO. Across
+2016--2024 the GHO series contains \AmEcoliObs{} country-year observations for
+\textit{E. coli} in \AmEcoliCountries{} countries and \AmMrsaObs{} for MRSA in
+\AmMrsaCountries{} countries (Table~\ref{tab:sources}).
+
+Antibiotic consumption comes from GLASS-AMC. Total use of antibacterials
+(\texttt{GLASSAMC\_TC}, defined daily doses per thousand inhabitants per day) covers
+\AmAmcObs{} country-years in \AmAmcCountries{} countries. The AWaRe composition series
+(\texttt{GLASSAMC\_AWARE}) gives the percentage of national consumption in four groups
+(Access, Watch, Reserve and a residual group coded ``O'' in the GHO extract; the series
+contains \AmAwareObs{} country-year rows). We use the Access share as the policy-facing
+composition variable and the Watch share as its natural counterpart.
+
+\subsection{Water, sanitation, vaccination and macro covariates (World Bank WDI)}
+
+From the World Bank Indicators API we took nine annual indicators for \AmEconomies{}
+economies (2000--2024): people using at least basic drinking water services
+(\texttt{SH.H2O.BASW.ZS}), at least basic sanitation services
+(\texttt{SH.STA.BASS.ZS}) and basic handwashing facilities (\texttt{SH.STA.HYGN.ZS});
+infant immunisation with DTP3 (\texttt{SH.IMM.IDPT}) and a measles-containing vaccine
+(\texttt{SH.IMM.MEAS}); current health expenditure per capita
+(\texttt{SH.XPD.CHEX.PC.CD}); GDP per capita at purchasing power parity
+(\texttt{NY.GDP.PCAP.PP.CD}); the urban population share (\texttt{SP.URB.TOTL.IN.ZS});
+and total population (\texttt{SP.POP.TOTL}). Water, sanitation and handwashing values
+are WHO/UNICEF Joint Monitoring Programme modelled estimates, immunisation values are
+WHO/UNICEF WUENIC estimates, health spending comes from national health accounts
+(WHO GHED) and the macro variables are compiled from national statistics. All are
+estimates at the country level, not household observations, and we label them as such.
+
+We define a WASH composite as the mean of basic drinking water and basic sanitation
+coverage (available for almost all countries); a three-component composite including
+handwashing is used as a sensitivity because handwashing is reported for only
+\AmHwN{} of the \AmBaseN{} analysis countries. The World Bank country metadata supply
+the region and income group of each economy; we keep the \AmEconomies{} economies that
+have a region and an income group (aggregates excluded).
+
+\subsection{Surveillance-status indicators (Our World in Data mirrors)}
+
+Our World in Data republishes two WHO surveillance-status indicators used only for the
+gap analysis: whether a country is enrolled in GLASS AMR and/or AMC surveillance in 2024
+and the type of national AMR surveillance system in humans, for the economies
+listed in the OWID files (Table~\ref{tab:sources}). These reflect self-reported status. As a consistency check, the OWID mirror
+of the \textit{E. coli} and MRSA series agrees with the WHO GHO record to within a
+small rounding tolerance for most overlapping country-years; we use the GHO series
+because it is longer and is the primary source.
+
+\subsection{Analysis samples, missingness and unavailable sources}
+
+The cross-section keeps each country's latest year with both GLASS outcomes
+($N=\AmCrossN$; \AmYTwoZeroTwoFourN{} countries have 2024 as the outcome year). Predictors are
+the latest available value on or before the outcome year; no value is interpolated or
+imputed. Most predictor years equal the outcome year, but there is no maximum-lag rule:
+the largest gaps are \AmLagMaxGdp{} years for GDP per capita (one country), up to
+\AmLagMaxWash{} years for a WASH component (\AmLagWatGtTwo{} country for drinking water,
+\AmLagSanGtTwo{} for sanitation and \AmLagHwGtTwo{} for handwashing), \AmLagMaxHealth{}
+years for health spending and \AmLagMaxAmc{} years for consumption and AWaRe composition.
+Complete cases on the four controls leave \AmBaseN{} countries; the
+antibiotic-consumption models use the \AmAmcN{} countries with consumption data. The
+panel matches exact-year World Bank values to GLASS outcomes and yields \AmPanelN{}
+country-years in \AmPanelCountries{} countries (Table~\ref{tab:sources}). Missingness of
+each predictor in the cross-section is shown in Table~\ref{tab:missing}; handwashing
+(missing for about two-fifths of countries) and antibiotic consumption are the two
+substantively incomplete variables, and we report a missing-indicator sensitivity
+instead of imputing values.
+
+Two candidate sources could not be collected and are recorded in the data inventory:
+the IHME GHDx country file of GBD 2019 AMR burden estimates and the OWID charts of the
+IHME/Oxford global AMR mortality estimates both refused the request (HTTP $403$; the
+OWID charts contain non-redistributable data). No country-level mortality estimate is
+therefore used in any model; the published global model estimates are cited in the
+introduction and clearly labelled as model-based.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Primary data sources, coverage and evidence type. ``Measured surveillance
+reports'' are national observations aggregated by WHO; JMP, WUENIC and GHED values are
+modelled or administrative country estimates.}
+\label{tab:sources}
+\input{tables/tab_data_sources}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Missingness of outcomes and predictors in the \AmCrossN-country cross-section.
+Missing values are never imputed; complete-case estimates vary with the variable
+(Table~\ref{tab:main}).}
+\label{tab:missing}
+\input{tables/tab_missingness}
+\end{table}
+
+\section{Methods}
+
+\subsection{Surveillance-gap metrics}
+
+For each of the \AmEconomies{} economies we record whether any numeric GLASS
+\textit{E. coli} or MRSA observation exists in 2016--2024, whether any GLASS-AMC
+consumption value exists, whether WHO lists the country as enrolled in GLASS AMR or as
+having a standardised national AMR surveillance system, and the 2024 population. We
+aggregate by income group and World Bank region and report both the share of countries
+and the share of population living in countries without any GLASS AMR observation. The
+country count and the population share answer different questions: small states can
+move the first, large non-reporting countries move the second.
+
+\subsection{Cross-country association models}
+
+For outcome $Y_i$ (\textit{E. coli} 3GC resistance, MRSA, or their mean) and predictor
+$X_i$ we estimate
+\begin{equation}
+Y_i = \beta_0 + \beta_1 Z_{X_i} + \gamma' Z_{C_i} + \varepsilon_i ,
+\label{eq:ols}
+\end{equation}
+where $Z$ denotes standardisation to sample mean zero and unit sample standard deviation
+(SD). Thus $\beta_1$ is the difference in resistance in percentage points (pp)
+associated with one SD of the predictor. The control vector $C_i$ contains log GDP per
+capita at PPP, log current health expenditure per capita, the urban population share
+and log population. Uncertainty uses the heteroskedasticity-consistent HC1 covariance
+matrix \citep{mackinnon1985some,long2000using} and a $t$ distribution with $n-k$ degrees
+of freedom; we report $\hat\beta$ with its $95\%$ confidence interval (CI).
+
+We estimate the unadjusted (bivariate) slope and the adjusted slope of
+Equation~\eqref{eq:ols} for nine predictors: the WASH composite, its components
+(drinking water, sanitation, handwashing), the three-component composite, DTP3 and
+measles immunisation, total antibiotic consumption and the AWaRe Access share (plus the
+Watch share). Because GDP per capita and health spending are strongly correlated
+($r=0.93$ in the analysis sample), we report variance inflation factors
+\citep{obrien2007caution} and re-estimate the models without health spending; the
+variance inflation factor of the focal predictor itself remains moderate
+(\AmVifWash{} for the WASH composite, \AmVifDtp{} for DTP3, \AmVifAmc{} for consumption
+and \AmVifAwr{} for the Access share), while the two macro controls reach
+\AmVifGdp{} and \AmVifHealth{}.
+
+\subsection{Sensitivity analyses}
+
+Each headline predictor is re-estimated under: (i) region fixed effects added to
+Equation~\eqref{eq:ols}; (ii) controls without health spending (GDP, urbanisation,
+population); (iii) population-weighted least squares; (iv) outcome year 2024 only;
+(v) removal of outliers (observations with an absolute studentised residual above three
+or Cook's distance above $4/n$ in the main adjusted model); (vi) separate samples of
+low plus lower-middle-income countries and of upper-middle plus high-income countries
+(with the same four controls); and (vii) a missing-indicator model for the two
+predictors with structural missingness, which sets the standardised value to zero for
+missing countries and adds an indicator so that the slope is identified by the
+observed countries while all countries contribute to the controls. Constants are
+computed from the data without imputation.
+
+\subsection{Nonlinearity}
+
+To ask whether the association is concentrated at low coverage, we fit a restricted
+cubic spline \citep{harrell2015regression} with three knots at the $10$th, $50$th and $90$th
+percentiles of the predictor, adjusted for the same four controls. We report (a) the
+average slope over each quartile of the predictor, computed as the difference in the
+fitted curve at the quartile boundaries divided by the boundary width, with delta-method
+$95\%$ CIs; and (b) a piecewise-linear hinge model with a knot at the sample median.
+The knots of the WASH composite sit at \AmNlEcWashKnotTen{} ($10$th percentile),
+\AmNlEcWashKnot{} (median) and \AmNlEcWashKnotNinety{} ($90$th percentile), so the lowest
+decile lies below the first knot while the two upper quartiles span only
+\AmNlEcWashQThreeWidth{} and \AmNlEcWashQFourWidth{} percentage points; this is visible
+in Figure~\ref{fig:nonlinear} and limits what the low-end and high-end slopes can say.
+
+\subsection{Observational association scenarios}
+
+For countries in the bottom quartile of a predictor we compute the average change in
+resistance implied by moving to the sample median or the upper quartile: the mean of
+$\hat\beta_1 (x_{\text{target}}-x_i)/\text{SD}_x$ over the low-quartile countries with
+its delta-method CI, and the population-weighted version. Because the adjusted linear
+slope may hide curvature, we repeat the calculation with the spline model, averaging
+the fitted difference over the same countries (delta-method CI and a fixed-seed
+simulation interval from the multivariate-normal coefficient distribution). For
+contrast we also compute the same scenario with the unadjusted bivariate slope. These
+numbers are \emph{observational association scenarios}: they assume that the estimated
+association would apply to a within-country change and that the model form is correct.
+They are not causal estimates and are labelled as scenarios throughout.
+
+\subsection{Panel fixed-effects models}
+
+The 2016--2024 panel is used in a two-way fixed-effects model with country and year
+fixed effects, the standardised predictor and the four controls, with standard errors
+clustered by country \citep{cameron2015practitioner}. Because within-country variation
+in coverage is small (median within-country SD \AmWithinWash{} pp for the WASH
+composite, \AmWithinWat{} pp for drinking water, \AmWithinDtp{} pp for DTP3 and
+\AmWithinAwr{} pp for the Access share), the panel is a test of whether changing
+coverage within a country tracks changing resistance, not a strong test of the level
+association.
+
+\subsection{Reporting and inference}
+
+We report every estimate we computed in the tables or appendix. With nine predictors
+and several outcomes we did not apply a multiplicity correction; therefore borderline
+intervals are described as weak evidence, and we emphasise only associations that are
+consistent across specifications. $P$ values are interpreted as measures of
+incompatibility between the data and a null model, not as probabilities that a
+hypothesis is true \citep{greenland2016statistical}.
+
+\section{Results}
+
+\subsection{The surveillance gap is large, population-weighted and not simply a matter
+of income}
+
+Of the \AmEconomies{} economies, \AmAmrCountries{} (\AmPctAmrCountries\%) report any
+GLASS AMR observation to the GHO in 2016--2024. Table~\ref{tab:surv-inc} and
+Figure~\ref{fig:gap} break this down. Coverage does not increase monotonically with
+income: \AmHighAmrPct\% of high-income, \AmUpMidAmrPct\% of upper-middle,
+\AmLowMidAmrPct\% of lower-middle and \AmLowAmrPct\% of low-income economies report
+any AMR observation, and \AmHighAmcPct\% of high-income against \AmLowAmcPct\% of
+low-income economies report consumption. The population-weighted view is starker:
+\AmHighPopNoAmr\% of the high-income and \AmUpMidPopNoAmr\% of the upper-middle-income
+population lives in countries without GLASS AMR data, against \AmLowMidPopNoAmr\% in
+lower-middle-income and \AmLowPopNoAmr\% in low-income countries. Worldwide,
+\AmPctPopNoAmr\% of the population (\AmPopNoAmrBn{} billion people) lives in an economy
+without any GLASS AMR observation, and \AmPctPopNoAmc\% lives in one without GLASS
+consumption data. The largest non-reporting countries are China (\AmChinaPopM{}
+million), the United States (\AmUsaPopM{} million) and Mexico (\AmMexicoPopM{}
+million); the United States is enrolled in GLASS AMR but reports to none of the GHO
+series used here.
+
+Regionally (Table~\ref{tab:surv-reg}), reporting is lowest in Latin America and the
+Caribbean (\AmLacAmrPct\% of \AmLacN{} economies; consumption \AmLacAmcPct\%), and
+the population-weighted gap is largest in North America (\AmNamPopNoAmr\% of the
+population without GLASS AMR data, driven by the United States) and East Asia and the
+Pacific (\AmEapPopNoAmr\%, driven by China). By contrast, \AmMenapAmrPct\% of
+economies in the Middle East, North Africa, Afghanistan and Pakistan region and
+\AmSarAmrPct\% in South Asia report AMR data, and \AmSsaAmrPct\% of the \AmSsaN{}
+sub-Saharan African economies do. Consumption reporting is concentrated in Europe and
+Central Asia (\AmEcaAmcPct\% of economies). Although \AmLowStdPct\% of low-income
+economies report a standardised national AMR surveillance system against
+\AmHighStdPct\% of high-income economies, \AmNoCapN{} economies report having no
+capacity to generate antibiotic-resistance data.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Surveillance coverage by World Bank income group. GLASS AMR: any \textit{E.
+coli} or MRSA report 2016--2024; GLASS AMC: any consumption report; population without
+AMR data is the 2024 population of non-reporting economies in the group; standardised
+AMR system and GLASS AMR enrolment are WHO-reported status for 2024.}
+\label{tab:surv-inc}
+\input{tables/tab_surveillance_income}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Surveillance coverage by World Bank region.}
+\label{tab:surv-reg}
+\input{tables/tab_surveillance_region}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_surveillance_gap.png}
+\caption{(a) Share of economies with any WHO GLASS AMR or AMC report in 2016--2024 by
+World Bank income group, with the number of economies in the group. (b) Share of the
+2024 population living in economies without any GLASS AMR observation, by World Bank
+region. Legends are placed outside the axes.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Descriptive statistics}
+
+In the \AmBaseN-country analysis sample, mean \textit{E. coli} 3GC resistance is
+\AmMeanEcoli\% (SD \AmSdEcoli) and mean MRSA prevalence is \AmMeanMrsa\% (SD
+\AmSdMrsa). Mean WASH composite coverage is \AmMeanWash\% (SD \AmSdWash; basic drinking
+water \AmMeanWat\%, SD \AmSdWat; basic sanitation \AmMeanSan\%, SD \AmSdSan), mean DTP3
+immunisation \AmMeanDtp\% (SD \AmSdDtp), mean measles immunisation \AmMeanMea\% (SD
+\AmSdMea), mean antibiotic consumption \AmMeanAmc{} defined daily doses per thousand
+inhabitants per day (SD \AmSdAmc) and mean AWaRe Access share \AmMeanAwr\% (SD
+\AmSdAwr). Basic handwashing is available for \AmHwN{} countries with mean
+\AmMeanHw\% (SD \AmSdHw). The median WASH composite is \AmWashMed\%, reflecting a
+ceiling: more than half of the reporting countries have almost universal basic water
+and sanitation (Table~\ref{tab:desc}), which is also why the low-coverage quartile of
+the WASH composite is small and spans a wide range.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Descriptive statistics of the analysis sample ($N=\AmBaseN$ countries; fewer
+for variables with missing values). Outcomes and predictors are in their original
+units.}
+\label{tab:desc}
+\input{tables/tab_descriptives}
+\end{table}
+
+\subsection{Unadjusted gradients are steep; adjusted associations with WASH and
+vaccination are not}
+
+Table~\ref{tab:main} and Figure~\ref{fig:assoc} report the bivariate and adjusted
+associations. Without controls the associations are large and negative for WASH and
+vaccination and positive for consumption. For \textit{E. coli} 3GC resistance, one SD
+of the WASH composite is associated with \AmEcWashBiv{} pp [\AmEcWashBivLo,
+\AmEcWashBivHi], drinking water \AmEcWatBiv{} pp [\AmEcWatBivLo, \AmEcWatBivHi],
+sanitation \AmEcSanBiv{} pp [\AmEcSanBivLo, \AmEcSanBivHi], DTP3 \AmEcDtpBiv{} pp
+[\AmEcDtpBivLo, \AmEcDtpBivHi], measles \AmEcMeaBiv{} pp [\AmEcMeaBivLo,
+\AmEcMeaBivHi], total antibiotic consumption \AmEcAmcBiv{} pp [\AmEcAmcBivLo,
+\AmEcAmcBivHi] and AWaRe Access share \AmEcAwrBiv{} pp [\AmEcAwrBivLo, \AmEcAwrBivHi].
+MRSA shows the same bivariate pattern for WASH (\AmMrWashBiv{} pp [\AmMrWashBivLo,
+\AmMrWashBivHi]), DTP3 (\AmMrDtpBiv{} pp [\AmMrDtpBivLo, \AmMrDtpBivHi]) and AWaRe
+Access (\AmMrAwrBiv{} pp [\AmMrAwrBivLo, \AmMrAwrBivHi]).
+
+After adjustment for GDP per capita, health spending, urbanisation and population
+(Equation~\eqref{eq:ols}), the WASH and vaccination associations shrink to small values
+whose intervals include zero, and several change sign. For \textit{E. coli} 3GC
+resistance the adjusted WASH composite coefficient is \AmEcWashAdj{} pp
+[\AmEcWashAdjLo, \AmEcWashAdjHi] ($P=\AmEcWashAdjP$), drinking water \AmEcWatAdj{} pp
+[\AmEcWatAdjLo, \AmEcWatAdjHi], sanitation \AmEcSanAdj{} pp [\AmEcSanAdjLo,
+\AmEcSanAdjHi], handwashing \AmEcHwAdj{} pp [\AmEcHwAdjLo, \AmEcHwAdjHi] and the
+three-component composite \AmEcWThreeAdj{} pp [\AmEcWThreeAdjLo, \AmEcWThreeAdjHi]. DTP3 is
+\AmEcDtpAdj{} pp [\AmEcDtpAdjLo, \AmEcDtpAdjHi] ($P=\AmEcDtpAdjP$) and measles
+\AmEcMeaAdj{} pp [\AmEcMeaAdjLo, \AmEcMeaAdjHi] ($P=\AmEcMeaAdjP$): the conditional
+association is positive, not protective. For MRSA the adjusted WASH composite is
+\AmMrWashAdj{} pp [\AmMrWashAdjLo, \AmMrWashAdjHi], drinking water \AmMrWatAdj{} pp
+[\AmMrWatAdjLo, \AmMrWatAdjHi], sanitation \AmMrSanAdj{} pp [\AmMrSanAdjLo,
+\AmMrSanAdjHi], DTP3 \AmMrDtpAdj{} pp [\AmMrDtpAdjLo, \AmMrDtpAdjHi] and measles
+\AmMrMeaAdj{} pp [\AmMrMeaAdjLo, \AmMrMeaAdjHi].
+
+The consumption variables behave differently. Each SD of total antibiotic consumption
+is associated with \AmEcAmcAdj{} pp [\AmEcAmcAdjLo, \AmEcAmcAdjHi] ($P=\AmEcAmcAdjP$)
+of \textit{E. coli} 3GC resistance and each SD of the AWaRe Access share with
+\AmEcAwrAdj{} pp [\AmEcAwrAdjLo, \AmEcAwrAdjHi] ($P=\AmEcAwrAdjP$); the Watch share, the
+mirror image of Access, is positive (\AmEcAwwAdj{} pp [\AmEcAwwAdjLo, \AmEcAwwAdjHi]).
+For MRSA the same signs appear but the intervals are wider (consumption
+\AmMrAmcAdj{} pp [\AmMrAmcAdjLo, \AmMrAmcAdjHi]; Access share \AmMrAwrAdj{} pp
+[\AmMrAwrAdjLo, \AmMrAwrAdjHi]; Watch share \AmMrAwwAdj{} pp [\AmMrAwwAdjLo,
+\AmMrAwwAdjHi]). On the composite outcome (mean of the two resistance proportions) the
+adjusted Access-share coefficient is \AmCmAwrAdj{} pp [\AmCmAwrAdjLo, \AmCmAwrAdjHi],
+consumption \AmCmAmcAdj{} pp [\AmCmAmcAdjLo, \AmCmAmcAdjHi], WASH composite
+\AmCmWashAdj{} pp [\AmCmWashAdjLo, \AmCmWashAdjHi] and DTP3 \AmCmDtpAdj{} pp
+[\AmCmDtpAdjLo, \AmCmDtpAdjHi].
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Bivariate and adjusted cross-country associations of resistance with each
+predictor (percentage points per 1 SD, HC1 robust $95\%$ CI). The adjusted model
+controls for log GDP per capita (PPP), log health expenditure per capita, the urban
+population share and log population.}
+\label{tab:main}
+\input{tables/tab_main_associations}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_associations.png}
+\caption{Bivariate (open markers) and adjusted (filled markers) associations of each
+predictor with \textit{E. coli} 3GC resistance and MRSA, in percentage points per 1 SD
+with $95\%$ CIs. Adjusted models control for GDP per capita, health spending,
+urbanisation and population.}
+\label{fig:assoc}
+\end{figure}
+
+\subsection{Sensitivity analyses confirm the pattern, with instructive exceptions}
+
+Tables~\ref{tab:sens-ec} and \ref{tab:sens-mr} report the full sensitivity grid and
+Table~\ref{tab:vif} the variance inflation factors. For \textit{E. coli} 3GC
+resistance, the adjusted WASH composite coefficient hardly moves across
+specifications: region fixed effects \AmEcWashReg{} pp [\AmEcWashRegLo,
+\AmEcWashRegHi], controls without health spending \AmEcWashGdpo{} pp [\AmEcWashGdpoLo,
+\AmEcWashGdpoHi], population weights \AmEcWashPopw{} pp [\AmEcWashPopwLo,
+\AmEcWashPopwHi], 2024 outcome only \AmEcWashYTwoFour{} pp [\AmEcWashYTwoFourLo, \AmEcWashYTwoFourHi],
+outliers removed \AmEcWashNoout{} pp [\AmEcWashNooutLo, \AmEcWashNooutHi], low and
+lower-middle income \AmEcWashLm{} pp [\AmEcWashLmLo, \AmEcWashLmHi] and
+upper-middle and high income \AmEcWashUh{} pp [\AmEcWashUhLo, \AmEcWashUhHi]. Among the
+seven adjusted sensitivity specifications, only the upper-middle and high-income stratum
+has an interval excluding zero, and it is positive; the unadjusted bivariate row in the
+same table is negative and also excludes zero. DTP3 shows the
+same: without health spending \AmEcDtpGdpo{} pp [\AmEcDtpGdpoLo, \AmEcDtpGdpoHi], 2024
+only \AmEcDtpYTwoFour{} pp [\AmEcDtpYTwoFourLo, \AmEcDtpYTwoFourHi], low and lower-middle income
+\AmEcDtpLm{} pp [\AmEcDtpLmLo, \AmEcDtpLmHi], upper-middle and high income \AmEcDtpUh{}
+pp [\AmEcDtpUhLo, \AmEcDtpUhHi].
+
+The consumption and Access-share associations are the ones that survive most
+specifications for \textit{E. coli}. Consumption: region fixed effects \AmEcAmcReg{} pp
+[\AmEcAmcRegLo, \AmEcAmcRegHi], without health spending \AmEcAmcGdpo{} pp
+[\AmEcAmcGdpoLo, \AmEcAmcGdpoHi], population weights \AmEcAmcPopw{} pp [\AmEcAmcPopwLo,
+\AmEcAmcPopwHi], 2024 only \AmEcAmcYTwoFour{} pp [\AmEcAmcYTwoFourLo, \AmEcAmcYTwoFourHi], outliers
+removed \AmEcAmcNoout{} pp [\AmEcAmcNooutLo, \AmEcAmcNooutHi], low and lower-middle
+income \AmEcAmcLm{} pp [\AmEcAmcLmLo, \AmEcAmcLmHi], upper-middle and high income
+\AmEcAmcUh{} pp [\AmEcAmcUhLo, \AmEcAmcUhHi]. AWaRe Access share: region fixed effects
+\AmEcAwrReg{} pp [\AmEcAwrRegLo, \AmEcAwrRegHi], without health spending \AmEcAwrGdpo{}
+pp [\AmEcAwrGdpoLo, \AmEcAwrGdpoHi], population weights \AmEcAwrPopw{} pp
+[\AmEcAwrPopwLo, \AmEcAwrPopwHi], 2024 only \AmEcAwrYTwoFour{} pp [\AmEcAwrYTwoFourLo,
+\AmEcAwrYTwoFourHi], outliers removed \AmEcAwrNoout{} pp [\AmEcAwrNooutLo,
+\AmEcAwrNooutHi], low and lower-middle income \AmEcAwrLm{} pp [\AmEcAwrLmLo,
+\AmEcAwrLmHi], upper-middle and high income \AmEcAwrUh{} pp [\AmEcAwrUhLo,
+\AmEcAwrUhHi]. In the low and lower-middle stratum the Access-share estimate has the
+opposite sign and is very imprecise (only the consumption-reporting countries of that
+stratum, mostly in Africa and Asia, contribute).
+
+For MRSA the sensitivity grid (Table~\ref{tab:sens-mr}) shows a few associations
+outside zero. Of the eleven estimates listed here for completeness, six have $95\%$
+intervals that exclude zero: four in the negative direction (drinking water with region
+fixed effects \AmMrWatReg{} pp [\AmMrWatRegLo, \AmMrWatRegHi], DTP3 in the low and
+lower-middle income stratum \AmMrDtpLm{} pp [\AmMrDtpLmLo, \AmMrDtpLmHi], the
+population-weighted Access share \AmMrAwrPopw{} pp [\AmMrAwrPopwLo, \AmMrAwrPopwHi] and
+the Access share in the upper-middle and high income stratum \AmMrAwrUh{} pp
+[\AmMrAwrUhLo, \AmMrAwrUhHi]) and two in the positive direction (DTP3 in the
+upper-middle and high income stratum \AmMrDtpUh{} pp [\AmMrDtpUhLo, \AmMrDtpUhHi] and
+the Access share in the low and lower-middle income stratum \AmMrAwrLm{} pp
+[\AmMrAwrLmLo, \AmMrAwrLmHi]). The other five estimates listed include zero: the adjusted
+WASH composite with region fixed effects \AmMrWashReg{} pp [\AmMrWashRegLo,
+\AmMrWashRegHi], in the low and lower-middle income stratum \AmMrWashLm{} pp
+[\AmMrWashLmLo, \AmMrWashLmHi] and in the upper-middle and high income stratum
+\AmMrWashUh{} pp [\AmMrWashUhLo, \AmMrWashUhHi]; consumption without health spending
+\AmMrAmcGdpo{} pp [\AmMrAmcGdpoLo, \AmMrAmcGdpoHi]; and the Access share with region
+fixed effects \AmMrAwrReg{} pp [\AmMrAwrRegLo, \AmMrAwrRegHi]. The low and
+lower-middle-income Access-share coefficient is positive and large (\AmMrAwrLm{}),
+driven by a handful of countries and not robust in the other specifications; the
+upper-middle and high-income coefficient is negative (\AmMrAwrUh{}).
+
+The missing-indicator models do not change the conclusion, but they do not restore the
+complete-case sign for every predictor. For \textit{E. coli} handwashing keeps its
+positive sign (\AmMissEcHw{} pp [\AmMissEcHwLo, \AmMissEcHwHi] with $N=\AmMissEcHwN$,
+against \AmEcHwAdj{} pp in the complete case) and the three-component WASH composite
+keeps the complete-case sign in both outcomes (\AmMissEcWThree{} pp [\AmMissEcWThreeLo,
+\AmMissEcWThreeHi] against \AmEcWThreeAdj{} pp for \textit{E. coli}; \AmMissMrWThree{} pp
+[\AmMissMrWThreeLo, \AmMissMrWThreeHi] against \AmMrWThreeAdj{} pp for MRSA). For MRSA
+handwashing the sign flips from negative (\AmMrHwAdj{} pp, complete case) to positive
+(\AmMissMrHw{} pp [\AmMissMrHwLo, \AmMissMrHwHi]), with both intervals including zero.
+Adding the missing countries through the indicator therefore does not change the
+conclusion.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the four headline predictors for \textit{E. coli} 3GC
+resistance (percentage points per 1 SD, HC1 robust $95\%$ CI). All rows are linear
+models; see the Methods for definitions.}
+\label{tab:sens-ec}
+\input{tables/tab_sensitivity_ecoli}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of the four headline predictors for MRSA (percentage points per
+1 SD, HC1 robust $95\%$ CI).}
+\label{tab:sens-mr}
+\input{tables/tab_sensitivity_mrsa}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Variance inflation factors of the adjusted model (focal predictor plus the
+four controls) for each focal predictor. GDP per capita and health spending are highly
+collinear; the focal predictors are not.}
+\label{tab:vif}
+\input{tables/tab_vif}
+\end{table}
+
+\subsection{No low-coverage threshold in the adjusted spline}
+
+Figure~\ref{fig:nonlinear} and Table~\ref{tab:nonlinear} show the adjusted spline
+predictions and quartile-average slopes. For \textit{E. coli} 3GC resistance the WASH
+composite slope is \AmNlEcWashQOne{} pp per $10$ percentage points [\AmNlEcWashQOneLo,
+\AmNlEcWashQOneHi] in the lowest quartile (\AmNlEcWashQOneLoX--\AmNlEcWashQOneHiX\%) and
+\AmNlEcWashQFour{} pp [\AmNlEcWashQFourLo, \AmNlEcWashQFourHi] in the highest quartile
+(\AmNlEcWashQFourLoX--\AmNlEcWashQFourHiX\%); the median-knot hinge gives \AmNlEcWashHingeLo{}
+pp below and \AmNlEcWashHingeHi{} pp above the knot at \AmNlEcWashKnot. None of these
+slopes excludes zero. For DTP3 the adjusted curve is flat at low coverage: the lowest
+quartile slope is \AmNlEcDtpQOne{} pp [\AmNlEcDtpQOneLo, \AmNlEcDtpQOneHi] across
+\AmNlEcDtpQOneLoX--\AmNlEcDtpQOneHiX\%, and it rises through the middle and upper
+quartiles
+(\AmNlEcDtpQTwo{} pp [\AmNlEcDtpQTwoLo, \AmNlEcDtpQTwoHi]; \AmNlEcDtpQThree{} pp
+[\AmNlEcDtpQThreeLo, \AmNlEcDtpQThreeHi]; \AmNlEcDtpQFour{} pp [\AmNlEcDtpQFourLo, \AmNlEcDtpQFourHi]);
+the hinge at \AmNlEcDtpKnot\% has slopes \AmNlEcDtpHingeLo{} pp below and
+\AmNlEcDtpHingeHi{} pp above the knot. For MRSA the adjusted WASH slope is
+\AmNlMrWashQOne{} pp [\AmNlMrWashQOneLo, \AmNlMrWashQOneHi] in the lowest quartile and
+\AmNlMrWashQFour{} pp [\AmNlMrWashQFourLo, \AmNlMrWashQFourHi] in the highest; the MRSA
+hinge is \AmNlMrWashHingeLo{} pp below and \AmNlMrWashHingeHi{} pp above the knot at
+\AmNlMrWashKnot\%, although both intervals are wide. For MRSA the DTP3 slope is
+negative in the lowest quartile (\AmNlMrDtpQOne{} pp [\AmNlMrDtpQOneLo,
+\AmNlMrDtpQOneHi]) and turns positive thereafter
+(\AmNlMrDtpQTwo{} pp [\AmNlMrDtpQTwoLo, \AmNlMrDtpQTwoHi]; \AmNlMrDtpQThree{} pp
+[\AmNlMrDtpQThreeLo, \AmNlMrDtpQThreeHi]; \AmNlMrDtpQFour{} pp [\AmNlMrDtpQFourLo, \AmNlMrDtpQFourHi]),
+with a hinge at \AmNlMrDtpKnot\% of \AmNlMrDtpHingeLo{} pp below and \AmNlMrDtpHingeHi{}
+pp above. For completeness the lowest and highest quartile boundaries are
+\AmNlMrWashQOneLoX--\AmNlMrWashQOneHiX\% and \AmNlMrWashQFourLoX--\AmNlMrWashQFourHiX\% for the
+WASH composite, and \AmNlEcDtpQOneLoX--\AmNlEcDtpQOneHiX\% and
+\AmNlEcDtpQFourLoX--\AmNlEcDtpQFourHiX\% for DTP3; the upper WASH knots sit close
+together (\AmNlEcWashKnot{} and \AmNlEcWashKnotNinety{}) and the two upper quartiles
+span only \AmNlEcWashQThreeWidth{} and \AmNlEcWashQFourWidth{} pp, so the high-coverage
+slopes rest on very narrow bands.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_nonlinear.png}
+\caption{Adjusted restricted cubic spline (three knots at the $10$th, $50$th and $90$th
+percentiles) for the WASH composite and DTP3 immunisation against \textit{E. coli} 3GC
+resistance and MRSA, with $95\%$ confidence bands. Points are countries; the rug marks
+observed predictor values. Adjustments as in Equation~\eqref{eq:ols}.}
+\label{fig:nonlinear}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Average slope of the adjusted spline over each quartile of the predictor and
+below/above the median-knot hinge, in percentage points per 10 percentage points of
+the predictor, with $95\%$ CIs.}
+\label{tab:nonlinear}
+\input{tables/tab_nonlinear}
+\end{table}
+
+\subsection{Within-country panel: the Access-share association for MRSA survives, WASH
+does not}
+
+The two-way fixed-effects panel (Table~\ref{tab:panel}) uses \AmPanelN{}
+country-years (\AmPanelCountries{} countries). For \textit{E. coli} 3GC resistance no
+predictor is distinguishable from zero: the WASH composite \AmPanEcWash{} pp
+[\AmPanEcWashLo, \AmPanEcWashHi], drinking water \AmPanEcWat{} pp [\AmPanEcWatLo,
+\AmPanEcWatHi], sanitation \AmPanEcSan{} pp [\AmPanEcSanLo, \AmPanEcSanHi], DTP3
+\AmPanEcDtp{} pp [\AmPanEcDtpLo, \AmPanEcDtpHi], measles \AmPanEcMea{} pp
+[\AmPanEcMeaLo, \AmPanEcMeaHi], consumption \AmPanEcAmc{} pp [\AmPanEcAmcLo,
+\AmPanEcAmcHi] and Access share \AmPanEcAwr{} pp [\AmPanEcAwrLo, \AmPanEcAwrHi]. For
+MRSA, the Access share is negative, \AmPanMrAwr{} pp [\AmPanMrAwrLo, \AmPanMrAwrHi]
+($P=\AmPanMrAwrP$), while DTP3 (\AmPanMrDtp{} pp [\AmPanMrDtpLo, \AmPanMrDtpHi]),
+measles (\AmPanMrMea{} pp [\AmPanMrMeaLo, \AmPanMrMeaHi]) and consumption
+(\AmPanMrAmc{} pp [\AmPanMrAmcLo, \AmPanMrAmcHi]) are near zero. The WASH composite
+(\AmPanMrWash{} pp [\AmPanMrWashLo, \AmPanMrWashHi]) and drinking water
+(\AmPanMrWat{} pp [\AmPanMrWatLo, \AmPanMrWatHi]) show a positive within-country
+association for MRSA; given the tiny within-country variation in water coverage
+(median within-country SD \AmWithinWat{} pp) and the absence of the same sign in the
+cross-section, we treat this estimate as fragile and do not interpret it as protective
+or harmful. The panel covers \AmItalWashN{} country-years in \AmItalWashG{} countries
+for the WASH composite.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Two-way fixed-effects panel models (country and year fixed effects,
+standard errors clustered by country), 2016--2024. Coefficients are percentage points
+per pooled SD of each predictor and adjust for the four controls.}
+\label{tab:panel}
+\input{tables/tab_panel_fe}
+\end{table}
+
+\subsection{Observational scenarios: a large unadjusted WASH gradient, a near-zero
+adjusted one, and a consistent Access-share scenario}
+
+Table~\ref{tab:scenarios} and Figure~\ref{fig:scen} present the scenarios. The lowest
+quartile of the WASH composite (\AmScWashEcLowN{} countries, mean coverage
+\AmScWashEcLowMean\%, population \AmScWashEcLowPopM{} million) moving to the median
+(\AmScWashEcMedVal\%, a mean change of \AmScWashEcMedDX{} pp) is associated with
+\AmScWashEcMedAdj{} pp [\AmScWashEcMedAdjLo, \AmScWashEcMedAdjHi] of \textit{E. coli}
+resistance in the adjusted linear model, \AmScWashEcMedSpl{} pp [\AmScWashEcMedSplLo,
+\AmScWashEcMedSplHi] in the adjusted spline model, and \AmScWashEcMedMarg{} pp
+[\AmScWashEcMedMargLo, \AmScWashEcMedMargHi] in the unadjusted model; reaching the upper
+quartile gives \AmScWashEcPSevenFiveAdj{} pp [\AmScWashEcPSevenFiveAdjLo, \AmScWashEcPSevenFiveAdjHi] in
+the adjusted linear model (spline \AmScWashEcPSevenFiveSpl{} pp [\AmScWashEcPSevenFiveSplLo,
+\AmScWashEcPSevenFiveSplHi]). For MRSA the corresponding adjusted median scenario is
+\AmScWashMrMedAdj{} pp [\AmScWashMrMedAdjLo, \AmScWashMrMedAdjHi] (unadjusted
+\AmScWashMrMedMarg{} pp [\AmScWashMrMedMargLo, \AmScWashMrMedMargHi]). Thus the large
+negative unadjusted WASH scenario is driven by the income gradient, and the conditional
+scenario is small and uncertain in sign.
+
+DTP3 shows the same pattern: the lowest quartile (\AmScDtpEcLowN{} countries, mean
+\AmScDtpEcLowMean\%, moving \AmScDtpEcMedDX{} pp to the median \AmScDtpEcMedVal\%) is
+associated with \AmScDtpEcMedAdj{} pp [\AmScDtpEcMedAdjLo, \AmScDtpEcMedAdjHi] in the
+adjusted linear model (spline \AmScDtpEcMedSpl{} pp [\AmScDtpEcMedSplLo,
+\AmScDtpEcMedSplHi]) versus \AmScDtpEcMedMarg{} pp [\AmScDtpEcMedMargLo,
+\AmScDtpEcMedMargHi] unadjusted for \textit{E. coli}; reaching the upper quartile
+(\AmScDtpEcPSevenFiveSpl{} pp [\AmScDtpEcPSevenFiveSplLo, \AmScDtpEcPSevenFiveSplHi], spline) is positive.
+For MRSA the adjusted median scenario is \AmScDtpMrMedAdj{} pp [\AmScDtpMrMedAdjLo,
+\AmScDtpMrMedAdjHi] (spline \AmScDtpMrMedSpl{} pp [\AmScDtpMrMedSplLo,
+\AmScDtpMrMedSplHi]; unadjusted \AmScDtpMrMedMarg{} pp [\AmScDtpMrMedMargLo,
+\AmScDtpMrMedMargHi]).
+
+In contrast, the AWaRe Access share scenario is negative for \textit{E. coli} in every
+model: the lowest quartile (\AmScAwrEcLowN{} countries, mean \AmScAwrEcLowMean\%,
+\AmScAwrEcMedDX{} pp to the median \AmScAwrEcMedVal\%) gives \AmScAwrEcMedAdj{} pp
+[\AmScAwrEcMedAdjLo, \AmScAwrEcMedAdjHi] adjusted linear, \AmScAwrEcMedSpl{} pp
+[\AmScAwrEcMedSplLo, \AmScAwrEcMedSplHi] spline and \AmScAwrEcMedMarg{} pp
+[\AmScAwrEcMedMargLo, \AmScAwrEcMedMargHi] marginal; the upper quartile gives
+\AmScAwrEcPSevenFiveAdj{} pp [\AmScAwrEcPSevenFiveAdjLo, \AmScAwrEcPSevenFiveAdjHi] (spline
+\AmScAwrEcPSevenFiveSpl{} pp [\AmScAwrEcPSevenFiveSplLo, \AmScAwrEcPSevenFiveSplHi]; marginal
+\AmScAwrEcPSevenFiveMarg{} pp [\AmScAwrEcPSevenFiveMargLo, \AmScAwrEcPSevenFiveMargHi]). For MRSA the
+median scenario is \AmScAwrMrMedAdj{} pp [\AmScAwrMrMedAdjLo, \AmScAwrMrMedAdjHi]
+(spline \AmScAwrMrMedSpl{} pp [\AmScAwrMrMedSplLo, \AmScAwrMrMedSplHi]; upper quartile
+\AmScAwrMrPSevenFiveAdj{} pp [\AmScAwrMrPSevenFiveAdjLo, \AmScAwrMrPSevenFiveAdjHi]; marginal
+\AmScAwrMrMedMarg{} pp [\AmScAwrMrMedMargLo, \AmScAwrMrMedMargHi]). Going the other
+way, the top quartile of Access (\AmScAwrEcTopN{} countries, mean \AmScAwrEcTopMean\%)
+moving to the median is associated with \AmScAwrEcTopAdj{} pp [\AmScAwrEcTopAdjLo,
+\AmScAwrEcTopAdjHi] for \textit{E. coli} and \AmScAwrMrTopAdj{} pp
+[\AmScAwrMrTopAdjLo, \AmScAwrMrTopAdjHi] for MRSA.
+
+Reducing the top quartile of total consumption (\AmScAmcEcTopN{} countries, mean
+\AmScAmcEcTopMean{} DDD per thousand per day, change \AmScAmcEcTopDX{} pp to the median
+\AmScAmcEcTopMed) is associated with \AmScAmcEcTopAdj{} pp [\AmScAmcEcTopAdjLo,
+\AmScAmcEcTopAdjHi] of \textit{E. coli} resistance (population-weighted
+\AmScAmcEcTopPopw{} pp [\AmScAmcEcTopPopwLo, \AmScAmcEcTopPopwHi]); the bottom quartile
+moving to the median shows the mirror image (\AmScAmcEcMedAdj{} pp
+[\AmScAmcEcMedAdjLo, \AmScAmcEcMedAdjHi]). All of these numbers are
+association scenarios conditional on the model, not predicted effects of policy.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Observational association scenarios: change in resistance (percentage points,
+$95\%$ CI) when the lowest quartile of a predictor reaches the median or the upper
+quartile, or when the top quartile of consumption or Access share falls to the
+median. Adjusted models control for the four covariates; marginal models do not.
+Scenarios are associations, not causal effects.}
+\label{tab:scenarios}
+\input{tables/tab_scenarios}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_scenarios.png}
+\caption{Observational association scenarios for \textit{E. coli} 3GC resistance and
+MRSA: adjusted linear, adjusted spline and marginal (unadjusted) estimates with $95\%$
+CIs for moving the lowest quartile to the median or the upper quartile of each
+predictor.}
+\label{fig:scen}
+\end{figure}
+
+\subsection{The consumption subsample}
+
+The antibiotic-consumption models rest on \AmAmcN{} countries, of which \AmAmcEuN{}
+(\AmAmcEuPct\%) are in Europe and Central Asia (Table~\ref{tab:main} and
+Figure~\ref{fig:cons}). This is itself an expression of the surveillance gap: GLASS-AMC
+reporting is concentrated in Europe. Within this subsample, higher total consumption and
+a lower Access share track higher \textit{E. coli} 3GC resistance; the scatter plots
+show the same positive and negative slopes as the regression coefficients. The
+association of consumption with MRSA is positive in sign but imprecise.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_consumption.png}
+\caption{Antibiotic consumption and AWaRe Access share against \textit{E. coli} 3GC
+resistance in the \AmAmcN-country consumption subsample. Lines are the adjusted linear
+fit with covariates at their sample means and $95\%$ confidence bands; selected
+countries are labelled by ISO code.}
+\label{fig:cons}
+\end{figure}
+
+\section{Discussion}
+
+Three findings matter for policy and for how the evidence base is used. First, the
+surveillance gap is not only a low-income problem. Enrolment in GLASS is broad
+(\AmEnrolledAmrPct\% of economies are enrolled in AMR surveillance and
+\AmEnrolledBothPct\% in both AMR and AMC), but enrolment is not reporting, and the
+population-weighted gap is dominated by large upper-middle and high-income economies
+that do not report to GLASS (China, the United States, Mexico). Regional reporting is
+lowest in Latin America and the Caribbean. The implication is practical: a global AMR
+burden estimate cannot be verified against measured data for roughly one-third of the
+world's population, and national policy comparisons are made on a selected sample of
+reporting countries whose income and testing capacity differ from non-reporters
+differently by region.
+
+Second, the cross-country income gradient carries almost all of the marginal
+association of WASH and vaccination with resistance. Once GDP per capita, health
+spending, urbanisation and population are held fixed, the conditional associations are
+smaller than the intervals around them, and for 	extit{E. coli} they are positive in
+the upper-income stratum. This is a cautionary result, not evidence that water,
+sanitation and vaccination are irrelevant to AMR: the cross-section cannot separate the
+part of income that is expressed through WASH and health systems from the part that
+works through other channels, and the adjusted coefficient asks a narrow question -
+among countries with the same income and health spending, does more coverage track
+lower resistance? The answer in these data is no, or not detectably. Within-country
+variation in coverage is also too small for the panel to test WASH credibly (median
+within-country SD of drinking water coverage is a fraction of a percentage point).
+
+Third, the composition and volume of antibiotic use remain associated with measured
+resistance, across most specifications and, for the AWaRe Access share and MRSA, within
+countries over time. The scenario magnitudes are modest per country but large in
+population terms, and they point at a concrete, measurable target already used by WHO:
+increasing the Access share and reducing unnecessary consumption in the highest-use
+countries. The low-income Access-share estimates are unstable and should not be read
+against this conclusion; in that subsample consumption data exist for only a small
+number of countries.
+
+\section{Limitations}
+
+The study is observational. All estimates are associations, and reverse causality or
+omitted variables (for example hospital infection control, diagnostic capacity, private
+antibiotic sales, livestock use and within-country inequality) could produce any of
+the patterns reported here. The cross-section has \AmCrossN{} countries and the
+adjusted sample \AmBaseN{}; with nine predictors and several outcomes, single-coefficient
+intervals should not be read as confirmatory tests. The outcomes come from routine
+surveillance and depend on which patients have blood cultures taken and tested, so
+measured resistance is a proxy whose measurement error may correlate with income,
+testing capacity and year. GDP per capita and health spending are strongly collinear,
+so the individual coefficients of the controls are not interpretable. The GLASS-AMC
+subsample is dominated by Europe and Central Asia, and the AWaRe results generalise
+most safely to that group. The panel covers 2016--2024 with small within-country
+changes; its cluster-robust intervals rest on $63$--$97$ country clusters. Two candidate
+sources of country-level AMR mortality estimates were blocked by the providers
+(HTTP $403$), so no mortality outcome is analysed; the global model-based estimates cited
+in the introduction are not used as data. Finally, the scenarios assume that the
+estimated cross-country association would hold for a within-country change and that the
+linear or spline functional form is correct; they are not policy forecasts.
+
+\section{Conclusion}
+
+Measured surveillance data show where resistance is visible and where it is not: half of
+the world's economies report bloodstream resistance to WHO GLASS and roughly three in
+ten people live in countries that do not. Across the countries that do report, cleaner
+water, sanitation and childhood vaccination go together with lower resistance, but that
+pattern is largely the income gradient: countries with the same income, health spending,
+urbanisation and population do not show a detectable independent association in these
+data. Antibiotic volume and composition are the factors that keep their association
+with resistance after adjustment, and the AWaRe Access share also tracks resistance
+within countries over time for MRSA. In plain terms: the most defensible priorities
+from this evidence are to close the surveillance blind spots - above all the large
+countries that do not report - and to shift antibiotic use toward the Access group,
+while treating claims that water, sanitation or vaccination alone will lower
+resistance as untested in cross-country data.
+
+\section*{Data and code availability}
+
+All data are public: WHO Global Health Observatory OData API, World Bank Indicators API
+and Our World in Data grapher CSV exports. The study folder contains the fetch script,
+the raw downloads with a SHA-$256$ manifest, the processed cross-section and panel, the
+analysis code, tests, the number audit and the compiled manuscript. No personal data,
+paid service or external CDN is used.
+
+\section*{AI use disclosure}
+
+This study was carried out under the author's direction with the assistance of an AI
+agent (data retrieval, analysis, figures, tables, drafting and number verification).
+The author reviewed the results and limitations and takes full responsibility for the
+content.
+
+\bibliography{refs}
+
+\end{document}
