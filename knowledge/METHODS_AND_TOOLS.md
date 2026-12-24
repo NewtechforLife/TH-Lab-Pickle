@@ -128,6 +128,26 @@ def both_sides(boundary_side, eps=1e-3):
 Example: `check_param_signs(f, x0, ["alpha", "beta", "p"], {"alpha": -1, "beta": -1, "p": 1})`
 and `for _, x in both_sides(lambda d: [v + d, kappa, ...]): ...`.
 
+### Semantic pins shipped by default in the skeleton (2026-12-24, Study 26-27 audits)
+
+`platform/new_study.py` writes `tests/test_semantic_pins.py` and the hook functions into
+the new study; replace the synthetic TODO examples with the study's own values:
+
+1. **P1 derived-only macros** — `check_derived_macros(emitted, recomputed)` in
+   `src/check_numbers.py`: recompute every macro with no condition field behind it from
+   the raw records by plain arithmetic (never by calling `derived()` again; LESSONS L-181)
+   and compare with the emitted macro string (negative control: edit one emitted value).
+2. **P2 direction phrases and inequalities** — in `src/verify_theory.py`:
+   `check_direction_phrase(f, x0, names, parsed)` compares the direction map read off a
+   printed sentence with central finite differences (an omitted parameter is a FAIL);
+   `negative_control_directions(...)` flips one direction and requires a FAIL;
+   `pin_literal_with_negative_control(text, phrase, old, new)` pins a full sentence or an
+   inequality literal as a unique string (`'rises'->'falls'`, `'<'->'>'`).
+3. **P3 document tokens** — `check_required_document_tokens(texts, required)` and
+   `REQUIRED_DOC_TOKENS` in `src/check_numbers.py`: every required headline numeric token
+   must appear in `README.md` / `manuscript_kr.md` (digit/dot boundary match, so a token
+   cannot hide inside another number; negative control: substitute one token).
+
 ---
 
 ## 5. LaTeX with Tectonic

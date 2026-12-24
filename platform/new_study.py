@@ -7,8 +7,9 @@ Usage:
 
 The folder is studies/<YYYY-MM>-<slug>/ and contains the standard skeleton:
     README.md, README.ko.md, AUDIT_CHECKLIST.md, src/check_numbers.py,
-    src/verify_theory.py (comparative-statics / boundary helpers),
+    src/verify_theory.py (comparative-statics / boundary helpers + semantic-pin P2 hooks),
     src/code_hash.py (AST-normalized code hash for code_sha256), tests/
+    (tests/test_semantic_pins.py: default semantic pins P1-P3 with negative controls)
 """
 
 from __future__ import annotations
@@ -39,9 +40,10 @@ def _readme_en(month: str, slug: str, title: str, question: str, today: str) -> 
 
 | Path | Role |
 |---|---|
-| `src/check_numbers.py` | number audit (stub — implement JSON → LaTeX → PDF checks before release) |
+| `src/check_numbers.py` | number audit (stub — implement JSON → LaTeX → PDF checks before release); ships the P1 derived-macro and P3 document-token hooks |
 | `src/code_hash.py` | AST-normalized code hash (docstrings/comments ignored) for `code_sha256` provenance |
-| `tests/` | pytest tests (start with `tests/test_skeleton.py`) |
+| `tests/test_semantic_pins.py` | default semantic pins: derived-only macro recompute (P1), direction/inequality finite-difference pin with negative control (P2), required document tokens (P3) |
+| `tests/` | pytest tests (start with `tests/test_skeleton.py`; keep `tests/test_semantic_pins.py`) |
 | `results/` | regenerable results (merged JSON + one part file per condition) |
 | `latex/` (or `paper/`) | manuscript source, generated macros/tables, compiled PDF |
 | `manuscript_kr.md` | Korean summary of the manuscript |
@@ -97,9 +99,10 @@ def _readme_ko(month: str, slug: str, title: str, question: str, today: str) -> 
 
 | 경로 | 역할 |
 |---|---|
-| `src/check_numbers.py` | 수치 감사(스텁 — 배포 전에 JSON → LaTeX → PDF 검사를 구현) |
+| `src/check_numbers.py` | 수치 감사(스텁 — 배포 전에 JSON → LaTeX → PDF 검사를 구현); P1 파생 매크로·P3 문서 토큰 점검 훅 포함 |
 | `src/code_hash.py` | AST 정규화 코드 해시(주석·docstring 제외) — `code_sha256` 출처 기록용 |
-| `tests/` | pytest 테스트(`tests/test_skeleton.py`에서 시작) |
+| `tests/test_semantic_pins.py` | 기본 의미 pin: 파생 전용 매크로 독립 재계산(P1), 방향 어구·부등호 유한차분 대조와 음성 대조(P2), 문서 필수 토큰(P3) |
+| `tests/` | pytest 테스트(`tests/test_skeleton.py`에서 시작, `tests/test_semantic_pins.py` 유지) |
 | `results/` | 재생성 가능한 결과(병합 JSON + 조건별 part 파일) |
 | `latex/`(또는 `paper/`) | 원고 원본, 생성 매크로·표, 컴파일된 PDF |
 | `manuscript_kr.md` | 원고의 국문 요약 |
@@ -158,6 +161,15 @@ not import another study or the platform):
 
 It must exit 0 and print a JSON verdict "PASS (0 mismatches)" only when every check passes.
 Until then this stub exits 1 on purpose so it cannot be mistaken for a passing audit.
+
+Semantic-pin hooks included by default (2026-12-24, from the Study 26-27 audits):
+  P1. check_derived_macros — every derived-only macro (no condition field behind it)
+      recomputed independently by plain arithmetic from raw records, not by calling the
+      producing derived() again;
+  P3. check_required_document_tokens — the required headline numeric tokens must be
+      present in README.md / manuscript_kr.md (boundary-matched, no token inside another
+      number). Fill REQUIRED_DOC_TOKENS and wire both hooks into main() before release.
+  Both hooks are exercised with negative controls in the default tests/test_semantic_pins.py.
 """
 
 from __future__ import annotations
@@ -368,6 +380,54 @@ def check_privacy() -> list[str]:
     return hits
 
 
+def check_derived_macros(emitted, recomputed, tol=1e-9):
+    """P1: derived-only macros (no condition field behind them) — independent recompute.
+
+    emitted: {macro name: emitted string}; recomputed: {macro name: number} computed
+    from the stored records/constants by an INDEPENDENT code path (plain arithmetic,
+    never by calling the producing derived() again — a pin that calls the code under
+    test is self-referential; LESSONS L-181). Returns a list of error strings.
+    """
+    errors = []
+    for name, want in recomputed.items():
+        got = emitted.get(name)
+        if got is None:
+            errors.append(f"{name}: emitted macro missing")
+            continue
+        try:
+            diff = abs(float(str(got).replace(",", "")) - float(want))
+        except ValueError:
+            errors.append(f"{name}: non-numeric emitted value {got!r}")
+            continue
+        if diff > tol * max(1.0, abs(float(want))):
+            errors.append(f"{name}: emitted {got} != independent recomputation {want}")
+    return errors
+
+
+# P3: headline numeric tokens that MUST appear in each summary document. Fill in after the
+# first audit round, e.g. {"README.md": ["0.1684", "1.2737"], "manuscript_kr.md": ["0.1684"]}.
+REQUIRED_DOC_TOKENS: dict[str, list[str]] = {}
+
+
+def check_required_document_tokens(texts, required=None):
+    """P3: required headline numeric tokens in README.md / manuscript_kr.md.
+
+    texts: {document name: text}; required: {document name: [token, ...]} (defaults to
+    REQUIRED_DOC_TOKENS). A token cannot hide inside another number (digit/dot boundary
+    look-arounds). Documents absent from `texts` are skipped. Returns error strings.
+    """
+    required = REQUIRED_DOC_TOKENS if required is None else required
+    errors = []
+    for name in ("README.md", "manuscript_kr.md"):
+        text = texts.get(name)
+        if text is None:
+            continue
+        for tok in required.get(name, []):
+            if re.search(r"(?<![\d.])" + re.escape(tok) + r"(?![\d.])", text) is None:
+                errors.append(f"{name}: required token {tok} missing from the document")
+    return errors
+
+
 def static_pregate() -> dict:
     return {
         "G1_vacuous_tests": check_vacuous_tests(),
@@ -407,6 +467,12 @@ from Study 20 (M1, M2) and apply to every proposition:
      h < v).  Sampling only h > v*kappa missed an increasing branch.  Use `both_sides`.
 
 This stub prints NOT IMPLEMENTED and exits 1 until replaced by the real checks.
+
+Semantic pin (P2, default 2026-12-24, from the Study 26-27 audits): print every
+comparative-statics sentence as a direction map and check it against finite differences
+with `check_direction_phrase`; prove the pin is not vacuous with
+`negative_control_directions` (flip one direction -> must fail); pin every printed
+direction phrase or inequality literal with `pin_literal_with_negative_control`.
 """
 
 from __future__ import annotations
@@ -455,6 +521,61 @@ def both_sides(boundary_side, eps=1e-3):
     Returns [(+eps, point_plus), (-eps, point_minus)] so the test covers both regimes.
     """
     return [(+eps, boundary_side(+eps)), (-eps, boundary_side(-eps))]
+
+
+def check_direction_phrase(f, x0, names, parsed, rel=1e-6):
+    """Semantic pin P2: compare a printed direction phrase with finite differences.
+
+    parsed is the map read off the prose, e.g. "f rises in a and falls in b" ->
+    {"a": +1, "b": -1}. EVERY parameter of the sentence must appear in `names`/`parsed`
+    (an omitted parameter is a FAIL), and each sign must equal the central
+    finite-difference sign of f at x0. Returns the finite-difference map.
+    """
+    missing = [n for n in names if n not in parsed]
+    extra = [n for n in parsed if n not in names]
+    if missing or extra:
+        raise AssertionError(f"direction phrase parameter mismatch: missing={missing} extra={extra}")
+    fd = {name: sign(central_diff(f, x0, i, rel=rel)) for i, name in enumerate(names)}
+    bad = {n: (parsed[n], fd[n]) for n in names if parsed[n] != fd[n]}
+    if bad:
+        raise AssertionError(f"direction phrase disagrees with finite differences (prose, fd): {bad}")
+    return fd
+
+
+def negative_control_directions(f, x0, names, parsed, rel=1e-6):
+    """Semantic pin P2 negative control: flipping ONE direction must FAIL the check.
+
+    A pin that still passes after the flip is vacuous (every semantic pin ships with a
+    mutation negative control). Returns True when the flipped map is rejected.
+    """
+    if not names:
+        raise AssertionError("direction phrase negative control needs at least one parameter")
+    mutated = dict(parsed)
+    mutated[names[0]] = -mutated[names[0]]
+    try:
+        check_direction_phrase(f, x0, names, mutated, rel=rel)
+    except AssertionError:
+        return True
+    raise AssertionError("direction phrase negative control passed — the pin is vacuous")
+
+
+def pin_literal_with_negative_control(text, phrase, old, new):
+    """Semantic pin P2 for a prose direction phrase or a printed inequality literal.
+
+    `phrase` must occur exactly once in the whitespace-normalized text, and swapping
+    `old` -> `new` (e.g. 'rises' -> 'falls', '<' -> '>') must remove it. Use this on
+    main.tex / README to pin full-sentence direction phrases and inequalities.
+    """
+    norm = " ".join(str(text).split())
+    if norm.count(phrase) != 1:
+        raise AssertionError(f"pinned phrase must occur exactly once: {phrase!r} (found {norm.count(phrase)})")
+    mutated_phrase = phrase.replace(old, new)
+    if mutated_phrase == phrase:
+        raise AssertionError(f"negative control did not change the phrase: {phrase!r}")
+    mutated = norm.replace(phrase, mutated_phrase)
+    if mutated.count(phrase) != 0 or mutated.count(mutated_phrase) != 1:
+        raise AssertionError(f"negative control did not swap the pinned phrase: {phrase!r}")
+    return True
 
 
 def main() -> int:
@@ -648,6 +769,81 @@ def test_file_hash_ignores_docstring_and_comment_noise(tmp_path: Path) -> None:
     assert code_hash.normalized_file_sha256(p) == h1
 '''
 
+TEST_SEMANTIC_PINS = r'''"""Default semantic pins (skeleton created 2026-12-24; keep and adapt).
+
+Three checks repeated in the Study 26-27 independent audits; each is a MUTATION PIN:
+  P1  derived-only macros (no condition field behind them) recomputed independently
+      from raw records by plain arithmetic (never by calling derived() again);
+  P2  prose direction phrases and inequalities compared with central finite
+      differences, with a wrong-direction negative control;
+  P3  required headline numeric tokens present in README.md / manuscript_kr.md,
+      with a substitution negative control.
+The examples run on tiny synthetic inputs so the skeleton passes from day one:
+replace the TODO values with this study's own records, pins and documents.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+STUDY = Path(__file__).resolve().parent.parent
+SRC = STUDY / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+import check_numbers as cn  # noqa: E402
+import verify_theory as vt  # noqa: E402
+
+SKELETON_MONTH = "__MONTH__"
+
+
+def test_p1_derived_only_macro_recomputed_independently() -> None:
+    # TODO: replace with this study's derived-only macro (no condition field behind it)
+    raw = {"a": 2.0, "b": 3.0}
+    emitted = {"DemoGain": "%.4f" % 7.0}
+    independent = {"DemoGain": 2.0 * raw["a"] + raw["b"]}  # plain arithmetic, not derived()
+    assert cn.check_derived_macros(emitted, independent) == []
+    mutated = dict(emitted)
+    mutated["DemoGain"] = "%.4f" % 7.5
+    assert cn.check_derived_macros(mutated, independent) != []
+
+
+def test_p2_direction_phrase_matches_finite_differences() -> None:
+    # TODO: replace with this study's printed direction sentence and closed form
+    f = lambda x: x[0] * x[1] ** 2  # rises in a and in b
+    x0 = [2.0, 3.0]
+    names = ["a", "b"]
+    assert vt.check_direction_phrase(f, x0, names, {"a": 1, "b": 1}) == {"a": 1, "b": 1}
+    # negative control: a flipped direction must fail
+    assert vt.negative_control_directions(f, x0, names, {"a": 1, "b": 1}) is True
+
+
+def test_p2_prose_and_inequality_literals_are_pinned() -> None:
+    # TODO: pin the full sentence / inequality literal in main.tex (exactly once)
+    text = "the gain rises in p and the bound is $x < y$"
+    assert vt.pin_literal_with_negative_control(text, "the gain rises in p", "rises", "falls")
+    assert vt.pin_literal_with_negative_control(text, "$x < y$", "<", ">")
+
+
+def test_p3_required_document_tokens_present() -> None:
+    # TODO: replace SKELETON_MONTH with this study's headline numeric tokens for both
+    # README.md and manuscript_kr.md (e.g. the values corrected in the last audit round)
+    required = {"README.md": [SKELETON_MONTH], "manuscript_kr.md": []}
+    docs = {name: (STUDY / name).read_text(encoding="utf-8")
+            for name in ("README.md", "manuscript_kr.md") if (STUDY / name).is_file()}
+    assert cn.check_required_document_tokens(docs, required) == []
+    mutated = dict(docs)
+    mutated["README.md"] = docs["README.md"].replace(SKELETON_MONTH, "1999-99")
+    assert cn.check_required_document_tokens(mutated, required) != []
+    # a token cannot hide inside another number: 7.25% is not matched by 17.25%
+    assert cn.check_required_document_tokens({"manuscript_kr.md": "감소율 17.25%"},
+                                             {"manuscript_kr.md": ["7.25%"]}) != []
+    assert cn.check_required_document_tokens({"manuscript_kr.md": "감소율 7.25%"},
+                                             {"manuscript_kr.md": ["7.25%"]}) == []
+'''
+
+
 AUDIT_CHECKLIST = """# AUDIT_CHECKLIST.md — release checklist for this study
 
 Tick every item or write the reason for the waiver. The same rules are in `AGENTS.md`
@@ -668,6 +864,7 @@ Tick every item or write the reason for the waiver. The same rules are in `AGENT
 - [ ] Prose definitions match the implementation (metrics, exception cell lists, counts)
 - [ ] Comparative statics: EVERY parameter appearing in a proposition has a finite-difference sign check (`check_param_signs` in `src/verify_theory.py`; an omitted parameter is a FAIL)
 - [ ] Interior optimum: sample BOTH sides of the boundary condition (e.g. `h >= v` AND `h < v`, `both_sides` in `src/verify_theory.py`) — never only the baseline side
+- [ ] Semantic pins (default `tests/test_semantic_pins.py`, 2026-12-24): derived-only macros independently recomputed (`check_derived_macros`), direction phrases/inequalities matched to finite differences and pinned as literals (`check_direction_phrase`, `negative_control_directions`, `pin_literal_with_negative_control`), required document tokens present (`check_required_document_tokens`, `REQUIRED_DOC_TOKENS`) — each with a mutation negative control
 
 ## Number audit and build
 - [ ] `python3 src/check_numbers.py --json` → PASS, 0 mismatches (regeneration, claims, PDF text, macro-digit typos)
@@ -728,6 +925,8 @@ def create_study(root: Path, slug: str, title: str, question: str = "",
     (dest / "src" / "code_hash.py").write_text(CODE_HASH_HELPER, encoding="utf-8")
     (dest / "src" / "code_hash.py").chmod(0o755)
     (dest / "tests" / "test_skeleton.py").write_text(TEST_SKELETON, encoding="utf-8")
+    (dest / "tests" / "test_semantic_pins.py").write_text(
+        TEST_SEMANTIC_PINS.replace("__MONTH__", month), encoding="utf-8")
     (dest / "tests" / "test_code_hash.py").write_text(CODE_HASH_TEST, encoding="utf-8")
     (dest / "figures" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "results" / ".gitkeep").write_text("", encoding="utf-8")

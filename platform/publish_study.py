@@ -434,9 +434,12 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
     <p class="lede"> is a short fixed lab overview; neither is edited here (2026-12-24:
     both used to accumulate one clause or sentence per study and grew into a wall of
     text). Derived fields (study/strand counts in the axes heading, the study-list
-    status sentence and the byline last-updated date) are always recomputed from the
-    index, so they stay in step with it. ``topic_ko`` is accepted for CLI/API
-    compatibility and ignored.
+    status sentence and the byline last-updated date) are recomputed from the index.
+    The byline date takes the newest ``updated`` among studies whose docs/ paper page
+    is actually published (``published``), so a draft entry added to
+    RESEARCH_INDEX.json before its paper page exists cannot move the live hub date;
+    once the study is published the same entry moves it as before. ``topic_ko`` is
+    accepted for CLI/API compatibility and ignored.
     """
     changes: list[dict] = []
     drafts: list[str] = []
@@ -549,8 +552,12 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
                 changes.append({"kind": "hub_study_list",
                                 "detail": "update the English study-list status sentence from RESEARCH_INDEX"})
 
-    # ---- byline last-updated date (max updated in the index)
-    dates = [str(st.get("updated") or "") for st in entries]
+    # ---- byline last-updated date (max updated among PUBLISHED studies only).
+    # A draft entry in RESEARCH_INDEX.json with no docs/ paper page yet has not been
+    # released: it must not move the live hub date (2026-12-24: Study 27 draft broke
+    # the up-to-date publish plan of every published study). Publishing the paper page
+    # puts the entry back into `published`, so the date moves on release as before.
+    dates = [str(st.get("updated") or "") for st in published]
     max_date = max((d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)), default="")
     if max_date:
         m = _HUB_BYLINE_KO_RE.search(text)
