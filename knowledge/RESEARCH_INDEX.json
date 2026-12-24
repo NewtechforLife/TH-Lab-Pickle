@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "repository": "https://github.com/NewtechforLife/TH-Lab-Pickle",
  "site": "https://newtechforlife.github.io/TH-Lab-Pickle/",
  "author": "TechforHuman (@NewtechforLife) · Independent Researcher",
@@ -4342,6 +4342,117 @@
     "studies/2026-12-clinical-triage-fairness/tests/pins/math_literals.json"
    ],
    "updated": "2026-12-23"
+  },
+  {
+   "id": "S27",
+   "study_group": "2026-12-dp-budget-minority-protection",
+   "title": "Differential privacy budget depletion and minority-group protection boundaries: closed-form thresholds for composition, group-adaptive allocation, protection ladders, water-filling and noisy audit",
+   "title_ko": "차분프라이버시 예산 고갈과 소수 집단 보호 경계",
+   "folder": "studies/2026-12-dp-budget-minority-protection/",
+   "landing_page": "studies/2026-12-dp-budget-minority-protection/README.md",
+   "pdf": "studies/2026-12-dp-budget-minority-protection/paper/main.pdf",
+   "package": "studies/2026-12-dp-budget-minority-protection/dp_budget_package.zip",
+   "question": "When does a differential-privacy budget that looks safe in aggregate exhaust or expose a minority group first, and what closed-form thresholds govern composition, group-adaptive allocation, protection ladders, water-filling and noisy audit?",
+   "method": "Closed-form theory (Propositions P1-P5: zCDP composition eps(n)=n rho+2 sqrt(n rho c), capacity n_max and naive n_simple, strictly concave utility-risk welfare W(eps) with interior eps*, funded queries n*, exact Gaussian privacy-loss tail; two-group Laplace errors with equal-split ratio (1-pi)/pi, error-optimal split eps_V*=eps_tot/(1+(pi/(1-pi))^(2/3)), membership posterior ceiling eps_safe, critical total budget eps_tot^crit and group size N_V^crit, accuracy floor and minimal budget share 1-pi, floor/ceiling adaptive split; four-instrument protection ladder with exact max-min envelope conditions max(r01,0)<min(r12,r13,1), max(r12,r02,0)<min(r23,1), max(r03,r13,r23,0)<1 and two counterexamples to the adjacent-order condition; capped KKT water-filling across five release classes with product-form water level and feasible equal-level benchmark; noisy audit with shutdown boundary delta_max=(pL-k)/((1-p)W), optimal frequency f*, frequency boundary delta_sw, optimal depth q*, collapse h_col and overconfidence band), two CPU environments (PCG64 mechanism simulation for P1/P3/P4, MT19937 discrete-event simulation for P2/P5), 104 conditions x 30 seeds with SEED_STRIDE=1000, 5 verification groups (312 checks: 297 independent-route checks + 15 definitional identities counted separately), 25 statement-level formula claims, 465 macros, 9 generated tables, 4 figures, 27 live-verified references (arXiv 19, DOI 8); AST-normalized code_sha256.",
+   "status": "measured",
+   "status_note": "1차 독립검증 7.0/10(조건부 보류: 치명 0, 중대 M1–M4, 경미 m1–m14, 정합 변조 미탐지 10종) → 결함 18건 수정 → 별도 독립검증 에이전트의 Round 2 재감사 8.7/10(공개 가능: 치명 0·중대 0, 경미 R2-N1–R2-N6, 잔여 한계 R2-N7) → R2-N1–R2-N6 마감·전 문서 동기화·Study 27로 배포 완료. 실측 게이트: 이론 검증 312개 검사(정의상 항등식 15, 독립 경로 297), 실패 0, 최대 잔차 2.51e-07; 조건 104개×시드 30개 병합 JSON SHA-256 60c42003…; 수치 감사 0 불일치(매크로 465, 수식 주장 25, 18쪽); 테스트 74개 통과. 마감본 3차 재감사·인간 동료심사·실제 의료·인구 데이터·LLM 실험·사람 대상 실험 미수행. (Round 1 independent verification 7.0/10 conditional hold: 0 critical, M1–M4 major, m1–m14 minor, 10 undetected reconciled tampers; all 18 defects fixed in audit_response.md; Round 2 independent re-audit 8.7/10 publishable: 0 critical, 0 major, minor R2-N1..R2-N6 closed in the closing revision, residual limit R2-N7 documented; third-round re-audit of the closing revision, human peer review, real medical or population data, language-model experiment and human subjects not run; all local gates pass — theory verification 312 checks 0 failures, 104 conditions x 30 seeds merged JSON SHA-256 60c42003..., number audit 0 mismatches (465 macros, 25 formula claims, 18-page PDF), 74 tests passed.)",
+   "key_numbers": [
+    {
+     "label": "P1 composition and depletion (rho=0.001, delta=1e-3, eps_tot=4, u=10, alpha=0.5, w=1)",
+     "value": "n_max=454 vs n_simple=23 (factor 19.74); eps*=1.0730 (cap slack), n*=38, eps(n*)=1.0627, Gaussian tail 3.27e-05 <= delta, var 0.0760, MSE 13.1579, W(eps*)=2.2279; examples eps_tot=1 -> eps_o=1.0, n*=33; rho=0.02 -> n_max=22; delta=1e-4 -> n_max=359; u=1.8 -> eps*=0, n*=0; 18 conditions, max sim deviation 0.35811",
+     "grade": "A"
+    },
+    {
+     "label": "P2 majority-minority equity (N=100000, pi=0.005, eps_tot=4, R*=0.01, tau=0.02)",
+     "value": "equal-split error ratio 199.0, gap 9.95e-04; error-optimal eps_V*=3.8860, eps_M*=0.1140; eps_safe_V=1.6175, eps_safe_pop=6.9178; eps_tot^crit=1.6649, N_V^crit=4823.8; risk at eps_V* is 0.0889 > R* while population risk is 5.46e-04; floor eps_V^floor=0.1000, eps_min=0.1005, share 0.995; adaptive eps_V^ad=1.6175 (ceiling binds); 22 conditions, max sim deviation 0.00006",
+     "grade": "A"
+    },
+    {
+     "label": "P3 protection ladder (L=100, a=(8,22,40), s=(0.30,0.65,0.90))",
+     "value": "rho=(26.67,40,72); r01=0.2667, r12=0.4000, r23=0.7200; shares (0.2667,0.1333,0.3200,0.2800); C_pop=34.6533; boundaries a1*=10.1538, a3*=32, gate corner 47; counterexample 1 rho2=25.45<rho3=32 yet instrument 2 skipped (r02=0.3385>r23=0.32); counterexample 2 rho1=50<rho2=70 yet instrument 1 skipped (r13=0.375<r01=0.5); 22 conditions, max sim deviation 0.03138",
+     "grade": "A"
+    },
+    {
+     "label": "P4 capped water-filling (L=1000, gamma=0.5, B=20, caps (8,8,8,8,4.5))",
+     "value": "H=(10000,15000,7200,14400,24000), total 70600; x=(5000,7500,3600,7200,12000); mu=804.40; 4 active, 1 capped (class 5 at 4.5); residual 8964.77, prevented share 0.8730; R_eq=9554.67, R_prop=9489.10, R_prio=46601.09; reduction vs feasible equal-level 0.0617 (relative), vs uncapped proportional 0.0553, vs uncapped risk-first 0.8076; the proportional and risk-first rules ignore the per-class ceilings and violate one in 13 of 17 and 16 of 17 P4 conditions, and in 4 conditions the infeasible proportional residual falls below the feasible water-filling residual; uncapped mu=880.60, residual 8806.04; 17 conditions, max sim deviation 1316.67567",
+     "grade": "A"
+    },
+    {
+     "label": "P5 noisy privacy audit (p=0.08, L=200, W=60, k=4, ell=20, delta=0.15, kappa=0.5, h=5, rho=0.5)",
+     "value": "delta_max=0.2174 (single audit worthwhile at baseline: cost 12.28, benefit 3.72 vs no-audit 16); f*=0.3610, J_min=8.87; delta_sw=0.6522 (ratio 3.00); q*=3.4168, H_min=31.08, J_effort=14.10; h_col=8.0754 (q*(h_col)=2.4580); overconfident believed boundary 0.0694, band width 0.1479; overconfident audit loss 4.22; 25 conditions, max sim deviation 0.09293",
+     "grade": "A"
+    },
+    {
+     "label": "Verification and simulation gates",
+     "value": "312 checks = 15 definitional identities + 297 independent-route checks, 0 failures, worst residual 2.51e-07; 104 conditions (18 P1, 22 P2, 22 P3, 17 P4, 25 P5) x 30 seeds, 2000 bootstrap resamples; merged JSON sha256 60c420030911b6279d3e6d94b682284893efd0a2cdb3287fa071f76b09d28af4; theory record sha256 3159f7d1ef1c04d874e9e323ce5c199bee192f8f8a1e454675dba41fcd51f490; 25 formula claims; 465 macros; 9 tables; 4 figures; 27 references (19 arXiv, 8 DOI); 18-page PDF; 74 tests; Round 1 independent verification 7.0/10 conditional hold (M1–M4, m1–m14, 10 undetected reconciled tampers), all fixed in audit_response.md; Round 2 independent re-audit 8.7/10 publishable (0 critical, 0 major, minor R2-N1..R2-N6 closed in the closing revision, residual limit R2-N7 documented)",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "The models are deliberate reductions: a sensitivity-one Gaussian mechanism for composition (P1); a two-group Laplace release with a single membership posterior bound (P2); four affine-cost protection instruments with a uniform exposure mix (P3); five release classes with exponential residual harm and per-class ceilings (P4); and a capped linear ROC audit with geometric detection delay (P5). In P4, the proportional and risk-first rules are uncapped reference rules that ignore the per-class ceilings (ceiling violation in 13 of 17 and 16 of 17 conditions; in 4 conditions the infeasible proportional residual is below the feasible water-filling residual); only the capped equal-level split is a feasible benchmark.",
+    "All parameters are illustrative settings, not estimates of any real system; the two CPU environments check the implementation, not the assumptions, and their agreement is not independent evidence about the assumptions.",
+    "First-round third-party independent adversarial verification of an isolated copy scored the earlier version 7.0/10 (conditional hold: 0 critical, 4 major defects M1–M4, 14 minor defects m1–m14, 10 undetected reconciled-tamper layers); all 18 defects are fixed in audit_response.md. A second-round independent re-audit scored 8.7/10 (publishable: 0 critical, 0 major, 6 minor R2-N1–R2-N6, residual limit R2-N7), and R2-N1–R2-N6 are closed in the closing revision. R2-N7 is a documented residual limit: the part-replay test samples one condition per proposition (5 of 104) and the full --force byte comparison remains the integrity gate. A third-round re-audit of this closing revision, human peer review, real medical/population data, a language-model experiment and human subjects were not used.",
+    "Round 1 and Round 2 independent verification were performed by separate independent verification agents on isolated copies (rule 5); the closing revision awaits a third-round re-audit by a separate agent. The author-side log is author_checks.md and the fix record is audit_response.md (closing revision in section 7).",
+    "The study page is published at docs/papers/dp-budget-minority-protection.html (18-page PDF and 153-entry package under docs/assets/); all parameters remain illustrative model values."
+   ],
+   "validation": {
+    "measured": [
+     "closed-form theory (Propositions P1-P5, proofs in Appendix A) re-derived by 5 verification groups: 312 checks (297 independent-route checks + 15 definitional identities counted separately), 0 failures, worst residual 2.51e-07 (bounded numerical minimisation, bisection roots, central finite differences for every printed comparative-statics parameter including eps_tot_crit(N,pi,R*) and its zero derivative in eps_tot, brute-force envelope scan over 2000 random ladders, independent dual bisection for capped and uncapped water-filling, scipy quadrature, 60-digit mpmath cross-check; both-sides checks at eps=1e-6/1e-4/1e-2); two identical runs, record sha256 3159f7d1ef1c04d874e9e323ce5c199bee192f8f8a1e454675dba41fcd51f490",
+     "two CPU environments: 104 conditions (18 P1, 22 P2, 22 P3, 17 P4, 25 P5) x 30 seeds (environment A PCG64 for P1/P3/P4, environment B MT19937 for P2/P5; 2000 bootstrap resamples), max absolute deviation 0.00006 (P2) to 1316.67567 (P4)",
+     "deterministic merge: --force twice after the final code change, merged JSON byte-identical, sha256 60c420030911b6279d3e6d94b682284893efd0a2cdb3287fa071f76b09d28af4; provenance problems 0; AST-normalized code_sha256 unchanged by the Round 1 fixes (only verify_theory.py, build_tables.py, make_figures.py, check_numbers.py, build_package.py and tests changed), so no forced re-run was needed",
+     "number audit: 0 mismatches; 25 display-formula claims; semantic pins (50 math literals (266 uses), 465 macro bindings (79 condition-field + 356 derived + 30 param), document numbers and labeled label=value phrases, 14 sentence pins, prose and inequality sentence pins with mutation controls); static pre-gates G1-G4 0 findings; 465 macros; 17-page PDF",
+     "bibliography: 27 entries, 27 matched live against arXiv (19) and Crossref (8), 27 cited, no checked-date field",
+     "Tectonic compile 18 pages, 0 warnings (R2-N1: 17→18 after closing the {\\\\small} group and the parenthesis; body text 9.96 pt); package ZIP 153 entries byte-identical rebuild (152 + tests/pins/table_rows.json added in the closing revision); study pytest suite 74 tests PASS; platform audit_repo.py --skip-tests PASS; docs/validate_site.py --strict PASS",
+     "Round 1 third-party independent adversarial verification by a separate agent on an isolated copy: 7.0/10, conditional hold (0 critical, M1–M4 major, m1–m14 minor, 10 undetected reconciled-tamper layers); all 18 defects fixed and recorded in audit_response.md; semantic pins strengthened for C01/C04/C05/C09/C15/C16/C17/C27/C28/C29; closing revision closed R2-N1–R2-N6 (audit_response.md section 7)",
+     "Round 2 independent re-audit (rule 5, separate independent verification agent that took no part in the fixes, isolated copies, 2026-12-24): 8.7/10, publishable — 0 critical, 0 major, 6 minor (R2-N1 typesetting group/parenthesis defect that shrank pp. 12–17 to 8.97 pt, R2-N2 fig2(a) legend still overlapping two minority curves and the overstated m9 record, R2-N3 non-base table cells unpinned, R2-N4 P4 caption limiting sentence unpinned, R2-N5 P4 per-row star marks only checked on base/nocap rows, R2-N6 P1–P4 example literals unbound) and residual limit R2-N7 (part replay samples 5/104 conditions); independent re-derivation of all 104 condition theory blocks (2,984 fields, 3,554 values) 0 mismatches (max relative difference 1.07e-13); all gates re-run PASS (68 tests at re-audit stage, 312 checks, live bib 27/27, Tectonic 17 pages at re-audit stage, ZIP 152 entries byte-identical at re-audit stage, audit_repo AUDIT PASS); 9 of 10 previously undetected reconciled tampers detected; R2-N1–R2-N6 closed in the closing revision (audit_response.md section 7): main.tex group and parenthesis closed (Tectonic 18 pages, body 9.96 pt), fig2 legend moved below the axes with a measured clearance test (0 curve points inside), all 104 rows of the five P tables recomputed from dp_results.json with a row-digest pin (tests/pins/table_rows.json), P4 caption limiting sentence pinned, all 17 P4 rows' star marks matched to the JSON violation sets, 48 P1–P4 example phrases bound to condition ids/fields/hyper values/macros; 74 tests; independent_verification_report.md (read-only, Round 2 appended)"
+    ],
+    "not_run": [
+     "third-round independent re-audit of this closing revision (rule 5) — not performed",
+     "human peer review",
+     "real medical or population data, language-model experiments, human subjects"
+    ],
+    "estimate": [
+     "all baseline parameters are illustrative choices, not estimates of any real deployment"
+    ]
+   },
+   "open_gaps": [
+    "Empirical calibration of rho, delta, group shares and harm weights from a real DP deployment has not been done.",
+    "Composition beyond zCDP (Renyi DP, Gaussian DP exact accounting, subsampling amplification) under group-adaptive budgets is open.",
+    "More than two groups with intersectional release and group-specific sensitivities is open.",
+    "Sequential/adaptive query systems where queries depend on earlier noisy answers (privacy odometers, interaction with the utility-risk cap) are not modelled.",
+    "A field evaluation of audit frequency, depth and shutdown thresholds with a real DP pipeline and a real auditor is left for a follow-up."
+   ],
+   "artefacts": [
+    "studies/2026-12-dp-budget-minority-protection/README.md",
+    "studies/2026-12-dp-budget-minority-protection/README.ko.md",
+    "studies/2026-12-dp-budget-minority-protection/manuscript_kr.md",
+    "studies/2026-12-dp-budget-minority-protection/AUDIT_CHECKLIST.md",
+    "studies/2026-12-dp-budget-minority-protection/author_checks.md",
+    "studies/2026-12-dp-budget-minority-protection/paper/main.tex",
+    "studies/2026-12-dp-budget-minority-protection/paper/main.pdf",
+    "studies/2026-12-dp-budget-minority-protection/paper/refs.bib",
+    "studies/2026-12-dp-budget-minority-protection/src/theory.py",
+    "studies/2026-12-dp-budget-minority-protection/src/env_dp.py",
+    "studies/2026-12-dp-budget-minority-protection/src/env_audit.py",
+    "studies/2026-12-dp-budget-minority-protection/src/experiments.py",
+    "studies/2026-12-dp-budget-minority-protection/src/verify_theory.py",
+    "studies/2026-12-dp-budget-minority-protection/src/verify_bib.py",
+    "studies/2026-12-dp-budget-minority-protection/src/formula_claims.py",
+    "studies/2026-12-dp-budget-minority-protection/src/build_tables.py",
+    "studies/2026-12-dp-budget-minority-protection/src/make_figures.py",
+    "studies/2026-12-dp-budget-minority-protection/src/check_numbers.py",
+    "studies/2026-12-dp-budget-minority-protection/src/build_package.py",
+    "studies/2026-12-dp-budget-minority-protection/src/code_hash.py",
+    "studies/2026-12-dp-budget-minority-protection/tests/test_dp_budget.py",
+    "studies/2026-12-dp-budget-minority-protection/results/dp_results.json",
+    "studies/2026-12-dp-budget-minority-protection/results/theory_verification.json",
+    "studies/2026-12-dp-budget-minority-protection/results/bib_verification.json",
+    "studies/2026-12-dp-budget-minority-protection/dp_budget_package.zip",
+    "studies/2026-12-dp-budget-minority-protection/audit_response.md",
+    "studies/2026-12-dp-budget-minority-protection/independent_verification_report.md",
+    "studies/2026-12-dp-budget-minority-protection/tests/pins/table_rows.json"
+   ],
+   "updated": "2026-12-24"
   }
  ]
 }

@@ -1,0 +1,2406 @@
+{
+ "DpAOne": {
+  "fmt": "f1",
+  "key": "AOne",
+  "source": "derived"
+ },
+ "DpAOneStar": {
+  "fmt": "f4",
+  "key": "AOneStar",
+  "source": "derived"
+ },
+ "DpAThree": {
+  "fmt": "f1",
+  "key": "AThree",
+  "source": "derived"
+ },
+ "DpAThreeStar": {
+  "fmt": "f2",
+  "key": "AThreeStar",
+  "source": "derived"
+ },
+ "DpATwo": {
+  "fmt": "f1",
+  "key": "ATwo",
+  "source": "derived"
+ },
+ "DpBboot": {
+  "fmt": "raw",
+  "key": "Bboot",
+  "source": "derived"
+ },
+ "DpBenefitSingle": {
+  "fmt": "f2",
+  "key": "BenefitSingle",
+  "source": "derived"
+ },
+ "DpBiasWidth": {
+  "cond": "p5_base",
+  "field": "bias_width",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpCapFive": {
+  "fmt": "f1",
+  "key": "CapFive",
+  "source": "derived"
+ },
+ "DpCapSum": {
+  "fmt": "f1",
+  "key": "CapSum",
+  "source": "derived"
+ },
+ "DpCone": {
+  "fmt": "f4",
+  "key": "Cone",
+  "source": "derived"
+ },
+ "DpCostPolicy": {
+  "fmt": "f2",
+  "key": "CostPolicy",
+  "source": "derived"
+ },
+ "DpDMax": {
+  "cond": "p5_base",
+  "field": "delta_max",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpDMaxBel": {
+  "cond": "p5_base",
+  "field": "delta_max_bel",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpDSw": {
+  "cond": "p5_base",
+  "field": "delta_sw",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpDeltaFive": {
+  "fmt": "f2",
+  "key": "DeltaFive",
+  "source": "derived"
+ },
+ "DpDeltaSwRatio": {
+  "cond": "p5_base",
+  "field": "ratio_dsw_dmax",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpDevPfive": {
+  "fmt": "f5",
+  "key": "DevP5",
+  "source": "derived"
+ },
+ "DpDevPfour": {
+  "fmt": "f5",
+  "key": "DevP4",
+  "source": "derived"
+ },
+ "DpDevPone": {
+  "fmt": "f5",
+  "key": "DevP1",
+  "source": "derived"
+ },
+ "DpDevPthree": {
+  "fmt": "f5",
+  "key": "DevP3",
+  "source": "derived"
+ },
+ "DpDevPtwo": {
+  "fmt": "f5",
+  "key": "DevP2",
+  "source": "derived"
+ },
+ "DpELeadMin": {
+  "cond": "p4_base",
+  "field": "e_leader_min",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEllCrit": {
+  "fmt": "f1",
+  "key": "EllCrit",
+  "source": "derived"
+ },
+ "DpEpsFive": {
+  "fmt": "f4",
+  "key": "EpsFive",
+  "source": "derived"
+ },
+ "DpEpsFloorM": {
+  "cond": "p2_base",
+  "field": "eps_floor_M",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpEpsFloorV": {
+  "cond": "p2_base",
+  "field": "eps_floor_V",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsFour": {
+  "fmt": "f4",
+  "key": "EpsFour",
+  "source": "derived"
+ },
+ "DpEpsMAdapt": {
+  "cond": "p2_base",
+  "field": "epsM_adapt",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsMStar": {
+  "cond": "p2_base",
+  "field": "epsM_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsMin": {
+  "cond": "p2_base",
+  "field": "eps_min",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsOne": {
+  "fmt": "f4",
+  "key": "EpsOne",
+  "source": "derived"
+ },
+ "DpEpsOpt": {
+  "cond": "p1_base",
+  "field": "eps_opt",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsQuery": {
+  "fmt": "f4",
+  "key": "EpsQuery",
+  "source": "derived"
+ },
+ "DpEpsSafeM": {
+  "cond": "p2_base",
+  "field": "eps_safe_M",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsSafePop": {
+  "cond": "p2_base",
+  "field": "eps_safe_pop",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsSafeV": {
+  "cond": "p2_base",
+  "field": "eps_safe_V",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsStar": {
+  "cond": "p1_base",
+  "field": "eps_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsThree": {
+  "fmt": "f4",
+  "key": "EpsThree",
+  "source": "derived"
+ },
+ "DpEpsTotCrit": {
+  "cond": "p2_base",
+  "field": "eps_tot_crit",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsTotTwo": {
+  "fmt": "f1",
+  "key": "EpsTotTwo",
+  "source": "derived"
+ },
+ "DpEpsTwo": {
+  "fmt": "f4",
+  "key": "EpsTwo",
+  "source": "derived"
+ },
+ "DpEpsUsed": {
+  "cond": "p1_base",
+  "field": "eps_used",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsVAdapt": {
+  "cond": "p2_base",
+  "field": "epsV_adapt",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpEpsVStar": {
+  "cond": "p2_base",
+  "field": "epsV_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpErrCommonM": {
+  "cond": "p2_base",
+  "field": "err_common_M",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpErrCommonV": {
+  "cond": "p2_base",
+  "field": "err_common_V",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpErrMAdapt": {
+  "cond": "p2_base",
+  "field": "errM_adapt",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpErrMStar": {
+  "cond": "p2_base",
+  "field": "errM_star",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpErrVAdapt": {
+  "cond": "p2_base",
+  "field": "errV_adapt",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpErrVStar": {
+  "cond": "p2_base",
+  "field": "errV_star",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpFCost": {
+  "fmt": "f2",
+  "key": "FCost",
+  "source": "derived"
+ },
+ "DpFStar": {
+  "cond": "p5_base",
+  "field": "f_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpGainEq": {
+  "cond": "p4_base",
+  "field": "gain_eq_base",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpGapCommon": {
+  "cond": "p2_base",
+  "field": "gap_common",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpHCol": {
+  "cond": "p5_base",
+  "field": "h_col",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpHFive": {
+  "fmt": "f0",
+  "key": "HFive",
+  "source": "derived"
+ },
+ "DpHFour": {
+  "fmt": "f0",
+  "key": "HFour",
+  "source": "derived"
+ },
+ "DpHMin": {
+  "cond": "p5_base",
+  "field": "H_min",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpHOne": {
+  "fmt": "f0",
+  "key": "HOne",
+  "source": "derived"
+ },
+ "DpHThree": {
+  "fmt": "f0",
+  "key": "HThree",
+  "source": "derived"
+ },
+ "DpHTot": {
+  "fmt": "f0",
+  "key": "HTot",
+  "source": "derived"
+ },
+ "DpHTwo": {
+  "fmt": "f0",
+  "key": "HTwo",
+  "source": "derived"
+ },
+ "DpJEffort": {
+  "cond": "p5_base",
+  "field": "J_effort",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpJMin": {
+  "cond": "p5_base",
+  "field": "J_min",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpKappaRatio": {
+  "fmt": "f4",
+  "key": "KappaRatio",
+  "source": "derived"
+ },
+ "DpLGateCorner": {
+  "fmt": "f1",
+  "key": "LGateCorner",
+  "source": "derived"
+ },
+ "DpLThree": {
+  "fmt": "f0",
+  "key": "LThree",
+  "source": "derived"
+ },
+ "DpLeader": {
+  "fmt": "f0",
+  "key": "Leader",
+  "source": "derived"
+ },
+ "DpLossNoAudit": {
+  "fmt": "f0",
+  "key": "LossNoAudit",
+  "source": "derived"
+ },
+ "DpMarginalN": {
+  "cond": "p1_base",
+  "field": "marginal",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpMeanStar": {
+  "cond": "p1_base",
+  "field": "mean_nstar",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpMseStar": {
+  "cond": "p1_base",
+  "field": "mse",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpMu": {
+  "cond": "p4_base",
+  "field": "mu",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpMuNoCap": {
+  "fmt": "f2",
+  "key": "MuNoCap",
+  "source": "derived"
+ },
+ "DpNActiveFour": {
+  "fmt": "f0",
+  "key": "NActiveFour",
+  "source": "derived"
+ },
+ "DpNActiveThree": {
+  "cond": "p3_base",
+  "field": "n_active",
+  "fmt": "f0",
+  "source": "cond"
+ },
+ "DpNBib": {
+  "fmt": "f0",
+  "key": "NBib",
+  "source": "derived"
+ },
+ "DpNBibArxiv": {
+  "fmt": "f0",
+  "key": "NBibArxiv",
+  "source": "derived"
+ },
+ "DpNBibCited": {
+  "fmt": "f0",
+  "key": "NBibCited",
+  "source": "derived"
+ },
+ "DpNBibDoi": {
+  "fmt": "f0",
+  "key": "NBibDoi",
+  "source": "derived"
+ },
+ "DpNBibMatched": {
+  "fmt": "f0",
+  "key": "NBibMatched",
+  "source": "derived"
+ },
+ "DpNCapViolPrio": {
+  "fmt": "f0",
+  "key": "NCapViolPrio",
+  "source": "derived"
+ },
+ "DpNCapViolProp": {
+  "fmt": "f0",
+  "key": "NCapViolProp",
+  "source": "derived"
+ },
+ "DpNCappedFour": {
+  "fmt": "f0",
+  "key": "NCappedFour",
+  "source": "derived"
+ },
+ "DpNCond": {
+  "fmt": "f0",
+  "key": "NCond",
+  "source": "derived"
+ },
+ "DpNFigs": {
+  "fmt": "f0",
+  "key": "NFigs",
+  "source": "derived"
+ },
+ "DpNM": {
+  "fmt": "f0",
+  "key": "NM",
+  "source": "derived"
+ },
+ "DpNMax": {
+  "cond": "p1_base",
+  "field": "n_max",
+  "fmt": "f0",
+  "source": "cond"
+ },
+ "DpNPop": {
+  "fmt": "raw",
+  "key": "NPop",
+  "source": "derived"
+ },
+ "DpNPropBeats": {
+  "fmt": "f0",
+  "key": "NPropBeats",
+  "source": "derived"
+ },
+ "DpNSeeds": {
+  "fmt": "f0",
+  "key": "NSeeds",
+  "source": "derived"
+ },
+ "DpNSimple": {
+  "cond": "p1_base",
+  "field": "n_simple",
+  "fmt": "f0",
+  "source": "cond"
+ },
+ "DpNStar": {
+  "cond": "p1_base",
+  "field": "n_star",
+  "fmt": "f0",
+  "source": "cond"
+ },
+ "DpNTables": {
+  "fmt": "f0",
+  "key": "NTables",
+  "source": "derived"
+ },
+ "DpNTests": {
+  "fmt": "f0",
+  "key": "NTests",
+  "source": "derived"
+ },
+ "DpNV": {
+  "fmt": "f0",
+  "key": "NV",
+  "source": "derived"
+ },
+ "DpNVCrit": {
+  "cond": "p2_base",
+  "field": "NV_crit",
+  "fmt": "f1",
+  "source": "cond"
+ },
+ "DpNcondPfive": {
+  "fmt": "f0",
+  "key": "NcondP5",
+  "source": "derived"
+ },
+ "DpNcondPfour": {
+  "fmt": "f0",
+  "key": "NcondP4",
+  "source": "derived"
+ },
+ "DpNcondPone": {
+  "fmt": "f0",
+  "key": "NcondP1",
+  "source": "derived"
+ },
+ "DpNcondPthree": {
+  "fmt": "f0",
+  "key": "NcondP3",
+  "source": "derived"
+ },
+ "DpNcondPtwo": {
+  "fmt": "f0",
+  "key": "NcondP2",
+  "source": "derived"
+ },
+ "DpNetStar": {
+  "cond": "p1_base",
+  "field": "net_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpNetTot": {
+  "cond": "p1_base",
+  "field": "net_tot",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpOverBenefit": {
+  "cond": "p5_overclaim",
+  "field": "over_benefit",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpOverCost": {
+  "cond": "p5_overclaim",
+  "field": "over_cost",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpOverLoss": {
+  "cond": "p5_overclaim",
+  "field": "over_loss",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpOverTheta": {
+  "cond": "p5_overclaim",
+  "field": "over_theta",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpParamAOne": {
+  "fmt": "f1",
+  "name": "a1_3",
+  "source": "param"
+ },
+ "DpParamAThree": {
+  "fmt": "f1",
+  "name": "a3_3",
+  "source": "param"
+ },
+ "DpParamATwo": {
+  "fmt": "f1",
+  "name": "a2_3",
+  "source": "param"
+ },
+ "DpParamAlpha": {
+  "fmt": "f2",
+  "name": "alpha1",
+  "source": "param"
+ },
+ "DpParamBFour": {
+  "fmt": "f1",
+  "name": "B4",
+  "source": "param"
+ },
+ "DpParamCapList": {
+  "fmt": "raw",
+  "key": "CapList",
+  "source": "derived"
+ },
+ "DpParamDelta": {
+  "fmt": "raw",
+  "name": "delta1",
+  "source": "param"
+ },
+ "DpParamDeltaFive": {
+  "fmt": "f2",
+  "name": "delta5",
+  "source": "param"
+ },
+ "DpParamEllFive": {
+  "fmt": "f0",
+  "name": "ell5",
+  "source": "param"
+ },
+ "DpParamEpsTot": {
+  "fmt": "f1",
+  "name": "epsTot1",
+  "source": "param"
+ },
+ "DpParamEpsTotTwo": {
+  "fmt": "f1",
+  "name": "epsTot2",
+  "source": "param"
+ },
+ "DpParamGamFour": {
+  "fmt": "f2",
+  "name": "gamma4",
+  "source": "param"
+ },
+ "DpParamHFive": {
+  "fmt": "f1",
+  "name": "h5",
+  "source": "param"
+ },
+ "DpParamKFive": {
+  "fmt": "f1",
+  "name": "k5",
+  "source": "param"
+ },
+ "DpParamKapFive": {
+  "fmt": "f2",
+  "name": "kappa5",
+  "source": "param"
+ },
+ "DpParamLFive": {
+  "fmt": "f0",
+  "name": "L5",
+  "source": "param"
+ },
+ "DpParamLFour": {
+  "fmt": "f0",
+  "name": "L4",
+  "source": "param"
+ },
+ "DpParamLThree": {
+  "fmt": "f0",
+  "name": "L3",
+  "source": "param"
+ },
+ "DpParamN": {
+  "fmt": "raw",
+  "name": "N2",
+  "source": "param"
+ },
+ "DpParamNList": {
+  "fmt": "raw",
+  "key": "NList",
+  "source": "derived"
+ },
+ "DpParamPFive": {
+  "fmt": "f2",
+  "name": "p5",
+  "source": "param"
+ },
+ "DpParamPList": {
+  "fmt": "raw",
+  "key": "PList",
+  "source": "derived"
+ },
+ "DpParamPi": {
+  "fmt": "raw",
+  "name": "piV2",
+  "source": "param"
+ },
+ "DpParamRStar": {
+  "fmt": "raw",
+  "name": "Rstar2",
+  "source": "param"
+ },
+ "DpParamRho": {
+  "fmt": "raw",
+  "name": "rho1",
+  "source": "param"
+ },
+ "DpParamRhoFive": {
+  "fmt": "f2",
+  "name": "rho5",
+  "source": "param"
+ },
+ "DpParamSOne": {
+  "fmt": "f2",
+  "name": "s1_3",
+  "source": "param"
+ },
+ "DpParamSThree": {
+  "fmt": "f2",
+  "name": "s3_3",
+  "source": "param"
+ },
+ "DpParamSTwo": {
+  "fmt": "f2",
+  "name": "s2_3",
+  "source": "param"
+ },
+ "DpParamTau": {
+  "fmt": "raw",
+  "name": "tau2",
+  "source": "param"
+ },
+ "DpParamU": {
+  "fmt": "f1",
+  "name": "u1",
+  "source": "param"
+ },
+ "DpParamVList": {
+  "fmt": "raw",
+  "key": "VList",
+  "source": "derived"
+ },
+ "DpParamW": {
+  "fmt": "f1",
+  "name": "w1",
+  "source": "param"
+ },
+ "DpParamWFive": {
+  "fmt": "f0",
+  "name": "W5",
+  "source": "param"
+ },
+ "DpPfiveDeltaFivePctCost": {
+  "fmt": "f2",
+  "key": "DeltaFivePctCost",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFivePctFStar": {
+  "fmt": "f4",
+  "key": "DeltaFivePctFStar",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFivePctJMin": {
+  "fmt": "f2",
+  "key": "DeltaFivePctJMin",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFivePctWorth": {
+  "fmt": "f0",
+  "key": "DeltaFivePctWorth",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFortyfiveCostFreq": {
+  "fmt": "f2",
+  "key": "DeltaFortyfiveCostFreq",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFortyfiveWorth": {
+  "fmt": "f0",
+  "key": "DeltaFortyfiveWorth",
+  "source": "derived"
+ },
+ "DpPfiveDeltaFortyfiveWorthFreq": {
+  "fmt": "f0",
+  "key": "DeltaFortyfiveWorthFreq",
+  "source": "derived"
+ },
+ "DpPfiveDeltaSeventyCostFreq": {
+  "fmt": "f2",
+  "key": "DeltaSeventyCostFreq",
+  "source": "derived"
+ },
+ "DpPfiveDeltaSeventyWorthFreq": {
+  "fmt": "f0",
+  "key": "DeltaSeventyWorthFreq",
+  "source": "derived"
+ },
+ "DpPfiveDeltaTwentyfiveCostFreq": {
+  "fmt": "f2",
+  "key": "DeltaTwentyfiveCostFreq",
+  "source": "derived"
+ },
+ "DpPfiveDeltaTwentyfiveFStar": {
+  "fmt": "f4",
+  "key": "DeltaTwentyfiveFStar",
+  "source": "derived"
+ },
+ "DpPfiveDeltaTwentyfiveWorth": {
+  "fmt": "f0",
+  "key": "DeltaTwentyfiveWorth",
+  "source": "derived"
+ },
+ "DpPfiveDeltaTwentyfiveWorthFreq": {
+  "fmt": "f0",
+  "key": "DeltaTwentyfiveWorthFreq",
+  "source": "derived"
+ },
+ "DpPfiveEllEightyDSw": {
+  "fmt": "f4",
+  "key": "EllEightyDSw",
+  "source": "derived"
+ },
+ "DpPfiveEllEightyWorthFreq": {
+  "fmt": "f0",
+  "key": "EllEightyWorthFreq",
+  "source": "derived"
+ },
+ "DpPfiveEllFiveDSw": {
+  "fmt": "f4",
+  "key": "EllFiveDSw",
+  "source": "derived"
+ },
+ "DpPfiveHEightHMin": {
+  "fmt": "f2",
+  "key": "HEightHMin",
+  "source": "derived"
+ },
+ "DpPfiveHEightJEffort": {
+  "fmt": "f2",
+  "key": "HEightJEffort",
+  "source": "derived"
+ },
+ "DpPfiveHEightQStar": {
+  "fmt": "f4",
+  "key": "HEightQStar",
+  "source": "derived"
+ },
+ "DpPfiveHNineJEffort": {
+  "fmt": "f2",
+  "key": "HNineJEffort",
+  "source": "derived"
+ },
+ "DpPfiveHNineQStar": {
+  "fmt": "f4",
+  "key": "HNineQStar",
+  "source": "derived"
+ },
+ "DpPfiveHNineWorthEffort": {
+  "fmt": "f0",
+  "key": "HNineWorthEffort",
+  "source": "derived"
+ },
+ "DpPfiveHTwelveJEffort": {
+  "fmt": "f2",
+  "key": "HTwelveJEffort",
+  "source": "derived"
+ },
+ "DpPfiveHTwelveWorthEffort": {
+  "fmt": "f0",
+  "key": "HTwelveWorthEffort",
+  "source": "derived"
+ },
+ "DpPfiveHTwoHMin": {
+  "fmt": "f2",
+  "key": "HTwoHMin",
+  "source": "derived"
+ },
+ "DpPfiveHTwoJEffort": {
+  "fmt": "f2",
+  "key": "HTwoJEffort",
+  "source": "derived"
+ },
+ "DpPfiveHTwoQStar": {
+  "fmt": "f4",
+  "key": "HTwoQStar",
+  "source": "derived"
+ },
+ "DpPfiveKOneDMax": {
+  "fmt": "f4",
+  "key": "KOneDMax",
+  "source": "derived"
+ },
+ "DpPfiveKTenDMax": {
+  "fmt": "f4",
+  "key": "KTenDMax",
+  "source": "derived"
+ },
+ "DpPfiveKTenWorth": {
+  "fmt": "f0",
+  "key": "KTenWorth",
+  "source": "derived"
+ },
+ "DpPfiveKapHighHMin": {
+  "fmt": "f2",
+  "key": "KapHighHMin",
+  "source": "derived"
+ },
+ "DpPfiveKapHighJEffort": {
+  "fmt": "f2",
+  "key": "KapHighJEffort",
+  "source": "derived"
+ },
+ "DpPfiveKapHighQStar": {
+  "fmt": "f4",
+  "key": "KapHighQStar",
+  "source": "derived"
+ },
+ "DpPfiveKapLowHMin": {
+  "fmt": "f2",
+  "key": "KapLowHMin",
+  "source": "derived"
+ },
+ "DpPfiveKapLowJEffort": {
+  "fmt": "f2",
+  "key": "KapLowJEffort",
+  "source": "derived"
+ },
+ "DpPfiveKapLowQStar": {
+  "fmt": "f4",
+  "key": "KapLowQStar",
+  "source": "derived"
+ },
+ "DpPfiveKapLowWorthEffort": {
+  "fmt": "f0",
+  "key": "KapLowWorthEffort",
+  "source": "derived"
+ },
+ "DpPfiveLFourHundredDMax": {
+  "fmt": "f4",
+  "key": "LFourHundredDMax",
+  "source": "derived"
+ },
+ "DpPfiveLHundredDMax": {
+  "fmt": "f4",
+  "key": "LHundredDMax",
+  "source": "derived"
+ },
+ "DpPfiveLHundredWorth": {
+  "fmt": "f0",
+  "key": "LHundredWorth",
+  "source": "derived"
+ },
+ "DpPfiveOverclaimOverBenefit": {
+  "fmt": "f2",
+  "key": "OverclaimOverBenefit",
+  "source": "derived"
+ },
+ "DpPfiveOverclaimOverCost": {
+  "fmt": "f2",
+  "key": "OverclaimOverCost",
+  "source": "derived"
+ },
+ "DpPfiveOverclaimOverLoss": {
+  "fmt": "f2",
+  "key": "OverclaimOverLoss",
+  "source": "derived"
+ },
+ "DpPfiveOverclaimOverTheta": {
+  "fmt": "f2",
+  "key": "OverclaimOverTheta",
+  "source": "derived"
+ },
+ "DpPfivePFifteenCost": {
+  "fmt": "f2",
+  "key": "PFifteenCost",
+  "source": "derived"
+ },
+ "DpPfivePFifteenDMax": {
+  "fmt": "f4",
+  "key": "PFifteenDMax",
+  "source": "derived"
+ },
+ "DpPfivePFourDMax": {
+  "fmt": "f4",
+  "key": "PFourDMax",
+  "source": "derived"
+ },
+ "DpPfivePFourWorth": {
+  "fmt": "f0",
+  "key": "PFourWorth",
+  "source": "derived"
+ },
+ "DpPfivePTwoDMax": {
+  "fmt": "f4",
+  "key": "PTwoDMax",
+  "source": "derived"
+ },
+ "DpPfivePTwoJMin": {
+  "fmt": "f2",
+  "key": "PTwoJMin",
+  "source": "derived"
+ },
+ "DpPfivePTwoWorth": {
+  "fmt": "f0",
+  "key": "PTwoWorth",
+  "source": "derived"
+ },
+ "DpPfivePTwoWorthFreq": {
+  "fmt": "f0",
+  "key": "PTwoWorthFreq",
+  "source": "derived"
+ },
+ "DpPfiveRhoHighBiasWidth": {
+  "fmt": "f4",
+  "key": "RhoHighBiasWidth",
+  "source": "derived"
+ },
+ "DpPfiveRhoHighDMaxBel": {
+  "fmt": "f4",
+  "key": "RhoHighDMaxBel",
+  "source": "derived"
+ },
+ "DpPfiveRhoLowBiasWidth": {
+  "fmt": "f4",
+  "key": "RhoLowBiasWidth",
+  "source": "derived"
+ },
+ "DpPfiveRhoLowDMaxBel": {
+  "fmt": "f4",
+  "key": "RhoLowDMaxBel",
+  "source": "derived"
+ },
+ "DpPfiveWOneTwentyDMax": {
+  "fmt": "f4",
+  "key": "WOneTwentyDMax",
+  "source": "derived"
+ },
+ "DpPfiveWOneTwentyWorth": {
+  "fmt": "f0",
+  "key": "WOneTwentyWorth",
+  "source": "derived"
+ },
+ "DpPfiveWThirtyCost": {
+  "fmt": "f2",
+  "key": "WThirtyCost",
+  "source": "derived"
+ },
+ "DpPfiveWThirtyDMax": {
+  "fmt": "f4",
+  "key": "WThirtyDMax",
+  "source": "derived"
+ },
+ "DpPfourBFiveMu": {
+  "fmt": "f2",
+  "key": "BFiveMu",
+  "source": "derived"
+ },
+ "DpPfourBFiveNActive": {
+  "fmt": "f0",
+  "key": "BFiveNActive",
+  "source": "derived"
+ },
+ "DpPfourBFivePrevShare": {
+  "fmt": "f4",
+  "key": "BFivePrevShare",
+  "source": "derived"
+ },
+ "DpPfourBFiveRedEq": {
+  "fmt": "f4",
+  "key": "BFiveRedEq",
+  "source": "derived"
+ },
+ "DpPfourBFiveResidual": {
+  "fmt": "f2",
+  "key": "BFiveResidual",
+  "source": "derived"
+ },
+ "DpPfourBTenMu": {
+  "fmt": "f2",
+  "key": "BTenMu",
+  "source": "derived"
+ },
+ "DpPfourBTenNActive": {
+  "fmt": "f0",
+  "key": "BTenNActive",
+  "source": "derived"
+ },
+ "DpPfourBTenPrevShare": {
+  "fmt": "f4",
+  "key": "BTenPrevShare",
+  "source": "derived"
+ },
+ "DpPfourBTenResidual": {
+  "fmt": "f2",
+  "key": "BTenResidual",
+  "source": "derived"
+ },
+ "DpPfourBThirtyNActive": {
+  "fmt": "f0",
+  "key": "BThirtyNActive",
+  "source": "derived"
+ },
+ "DpPfourBThirtyNCapped": {
+  "fmt": "f0",
+  "key": "BThirtyNCapped",
+  "source": "derived"
+ },
+ "DpPfourBThirtyPrevShare": {
+  "fmt": "f4",
+  "key": "BThirtyPrevShare",
+  "source": "derived"
+ },
+ "DpPfourBThirtyRedEq": {
+  "fmt": "f4",
+  "key": "BThirtyRedEq",
+  "source": "derived"
+ },
+ "DpPfourBThirtyResidual": {
+  "fmt": "f2",
+  "key": "BThirtyResidual",
+  "source": "derived"
+ },
+ "DpPfourBigNPrevShare": {
+  "fmt": "f4",
+  "key": "BigNPrevShare",
+  "source": "derived"
+ },
+ "DpPfourBigNResidual": {
+  "fmt": "f2",
+  "key": "BigNResidual",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoEpsFive": {
+  "fmt": "f4",
+  "key": "CapFiveTwoEpsFive",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoNActive": {
+  "fmt": "f0",
+  "key": "CapFiveTwoNActive",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoNCapped": {
+  "fmt": "f0",
+  "key": "CapFiveTwoNCapped",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoPrevShare": {
+  "fmt": "f4",
+  "key": "CapFiveTwoPrevShare",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoRedEq": {
+  "fmt": "f4",
+  "key": "CapFiveTwoRedEq",
+  "source": "derived"
+ },
+ "DpPfourCapFiveTwoResidual": {
+  "fmt": "f2",
+  "key": "CapFiveTwoResidual",
+  "source": "derived"
+ },
+ "DpPfourFlatNLeader": {
+  "fmt": "f0",
+  "key": "FlatNLeader",
+  "source": "derived"
+ },
+ "DpPfourFlatNPrevShare": {
+  "fmt": "f4",
+  "key": "FlatNPrevShare",
+  "source": "derived"
+ },
+ "DpPfourFlatNRedEq": {
+  "fmt": "f4",
+  "key": "FlatNRedEq",
+  "source": "derived"
+ },
+ "DpPfourGamHighMu": {
+  "fmt": "f2",
+  "key": "GamHighMu",
+  "source": "derived"
+ },
+ "DpPfourGamHighResidual": {
+  "fmt": "f2",
+  "key": "GamHighResidual",
+  "source": "derived"
+ },
+ "DpPfourGamLowMu": {
+  "fmt": "f2",
+  "key": "GamLowMu",
+  "source": "derived"
+ },
+ "DpPfourGamLowResidual": {
+  "fmt": "f2",
+  "key": "GamLowResidual",
+  "source": "derived"
+ },
+ "DpPfourHighRiskRedEq": {
+  "fmt": "f4",
+  "key": "HighRiskRedEq",
+  "source": "derived"
+ },
+ "DpPfourHighRiskResidual": {
+  "fmt": "f2",
+  "key": "HighRiskResidual",
+  "source": "derived"
+ },
+ "DpPfourLFiveThousandResidual": {
+  "fmt": "f2",
+  "key": "LFiveThousandResidual",
+  "source": "derived"
+ },
+ "DpPfourLTwoHundredResidual": {
+  "fmt": "f2",
+  "key": "LTwoHundredResidual",
+  "source": "derived"
+ },
+ "DpPfourLowRiskRedEq": {
+  "fmt": "f4",
+  "key": "LowRiskRedEq",
+  "source": "derived"
+ },
+ "DpPfourMixANActive": {
+  "fmt": "f0",
+  "key": "MixANActive",
+  "source": "derived"
+ },
+ "DpPfourMixAPrevShare": {
+  "fmt": "f4",
+  "key": "MixAPrevShare",
+  "source": "derived"
+ },
+ "DpPfourMixARedEq": {
+  "fmt": "f4",
+  "key": "MixARedEq",
+  "source": "derived"
+ },
+ "DpPfourMixAResidual": {
+  "fmt": "f2",
+  "key": "MixAResidual",
+  "source": "derived"
+ },
+ "DpPfourMixBLeader": {
+  "fmt": "f0",
+  "key": "MixBLeader",
+  "source": "derived"
+ },
+ "DpPfourMixBNActive": {
+  "fmt": "f0",
+  "key": "MixBNActive",
+  "source": "derived"
+ },
+ "DpPfourMixBRatioLeadMin": {
+  "fmt": "f4",
+  "key": "MixBRatioLeadMin",
+  "source": "derived"
+ },
+ "DpPfourMixBRedEq": {
+  "fmt": "f4",
+  "key": "MixBRedEq",
+  "source": "derived"
+ },
+ "DpPfourMixBResidual": {
+  "fmt": "f2",
+  "key": "MixBResidual",
+  "source": "derived"
+ },
+ "DpPfourNoCapMu": {
+  "fmt": "f2",
+  "key": "NoCapMu",
+  "source": "derived"
+ },
+ "DpPfourNoCapResidual": {
+  "fmt": "f2",
+  "key": "NoCapResidual",
+  "source": "derived"
+ },
+ "DpPfourVOneEpsFive": {
+  "fmt": "f4",
+  "key": "VOneEpsFive",
+  "source": "derived"
+ },
+ "DpPfourVOneLeader": {
+  "fmt": "f0",
+  "key": "VOneLeader",
+  "source": "derived"
+ },
+ "DpPfourVOneRatioLeadMin": {
+  "fmt": "f4",
+  "key": "VOneRatioLeadMin",
+  "source": "derived"
+ },
+ "DpPiV": {
+  "fmt": "raw",
+  "key": "PiV",
+  "source": "derived"
+ },
+ "DpPoneAlphaHighEpsStar": {
+  "fmt": "f4",
+  "key": "AlphaHighEpsStar",
+  "source": "derived"
+ },
+ "DpPoneAlphaHighNStar": {
+  "fmt": "f0",
+  "key": "AlphaHighNStar",
+  "source": "derived"
+ },
+ "DpPoneAlphaLowEpsStar": {
+  "fmt": "f4",
+  "key": "AlphaLowEpsStar",
+  "source": "derived"
+ },
+ "DpPoneAlphaLowNStar": {
+  "fmt": "f0",
+  "key": "AlphaLowNStar",
+  "source": "derived"
+ },
+ "DpPoneDelBigNMax": {
+  "fmt": "f0",
+  "key": "DelBigNMax",
+  "source": "derived"
+ },
+ "DpPoneDelBigTail": {
+  "fmt": "e2",
+  "key": "DelBigTail",
+  "source": "derived"
+ },
+ "DpPoneDelSmallNMax": {
+  "fmt": "f0",
+  "key": "DelSmallNMax",
+  "source": "derived"
+ },
+ "DpPoneDelSmallTail": {
+  "fmt": "e2",
+  "key": "DelSmallTail",
+  "source": "derived"
+ },
+ "DpPoneEpsTOneEpsOpt": {
+  "fmt": "f4",
+  "key": "EpsTOneEpsOpt",
+  "source": "derived"
+ },
+ "DpPoneEpsTOneNMax": {
+  "fmt": "f0",
+  "key": "EpsTOneNMax",
+  "source": "derived"
+ },
+ "DpPoneEpsTOneNStar": {
+  "fmt": "f0",
+  "key": "EpsTOneNStar",
+  "source": "derived"
+ },
+ "DpPoneMixAEpsStar": {
+  "fmt": "f4",
+  "key": "MixAEpsStar",
+  "source": "derived"
+ },
+ "DpPoneMixANStar": {
+  "fmt": "f0",
+  "key": "MixANStar",
+  "source": "derived"
+ },
+ "DpPoneMixBEpsStar": {
+  "fmt": "f4",
+  "key": "MixBEpsStar",
+  "source": "derived"
+ },
+ "DpPoneMixBNStar": {
+  "fmt": "f0",
+  "key": "MixBNStar",
+  "source": "derived"
+ },
+ "DpPoneRhoBigNMax": {
+  "fmt": "f0",
+  "key": "RhoBigNMax",
+  "source": "derived"
+ },
+ "DpPoneRhoMidNMax": {
+  "fmt": "f0",
+  "key": "RhoMidNMax",
+  "source": "derived"
+ },
+ "DpPoneRhoSmallNMax": {
+  "fmt": "f0",
+  "key": "RhoSmallNMax",
+  "source": "derived"
+ },
+ "DpPoneUCornerEpsStar": {
+  "fmt": "f4",
+  "key": "UCornerEpsStar",
+  "source": "derived"
+ },
+ "DpPoneUCornerNStar": {
+  "fmt": "f0",
+  "key": "UCornerNStar",
+  "source": "derived"
+ },
+ "DpPoneUFiveEpsStar": {
+  "fmt": "f4",
+  "key": "UFiveEpsStar",
+  "source": "derived"
+ },
+ "DpPoneUFiveNStar": {
+  "fmt": "f0",
+  "key": "UFiveNStar",
+  "source": "derived"
+ },
+ "DpPoneUTwentyEpsStar": {
+  "fmt": "f4",
+  "key": "UTwentyEpsStar",
+  "source": "derived"
+ },
+ "DpPoneWHighEpsStar": {
+  "fmt": "f4",
+  "key": "WHighEpsStar",
+  "source": "derived"
+ },
+ "DpPoneWLowEpsStar": {
+  "fmt": "f4",
+  "key": "WLowEpsStar",
+  "source": "derived"
+ },
+ "DpPopCost": {
+  "cond": "p3_base",
+  "field": "pop_cost",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpPrevShare": {
+  "cond": "p4_base",
+  "field": "prev_share",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpPrevented": {
+  "fmt": "f0",
+  "key": "Prevented",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourPopCost": {
+  "fmt": "f4",
+  "key": "AOneFourPopCost",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourROne": {
+  "fmt": "f4",
+  "key": "AOneFourROne",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourRTwo": {
+  "fmt": "f4",
+  "key": "AOneFourRTwo",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourteenNActive": {
+  "fmt": "f0",
+  "key": "AOneFourteenNActive",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourteenOnOne": {
+  "fmt": "f0",
+  "key": "AOneFourteenOnOne",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourteenPopCost": {
+  "fmt": "f4",
+  "key": "AOneFourteenPopCost",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourteenROne": {
+  "fmt": "f4",
+  "key": "AOneFourteenROne",
+  "source": "derived"
+ },
+ "DpPthreeAOneFourteenRTwo": {
+  "fmt": "f4",
+  "key": "AOneFourteenRTwo",
+  "source": "derived"
+ },
+ "DpPthreeAThreeFiftyOnThree": {
+  "fmt": "f0",
+  "key": "AThreeFiftyOnThree",
+  "source": "derived"
+ },
+ "DpPthreeAThreeFiftyPopCost": {
+  "fmt": "f4",
+  "key": "AThreeFiftyPopCost",
+  "source": "derived"
+ },
+ "DpPthreeAThreeFiftyRThree": {
+  "fmt": "f4",
+  "key": "AThreeFiftyRThree",
+  "source": "derived"
+ },
+ "DpPthreeAThreeFiftyShareTwo": {
+  "fmt": "f4",
+  "key": "AThreeFiftyShareTwo",
+  "source": "derived"
+ },
+ "DpPthreeAThreeThirtyfourPopCost": {
+  "fmt": "f4",
+  "key": "AThreeThirtyfourPopCost",
+  "source": "derived"
+ },
+ "DpPthreeAThreeThirtyfourRThree": {
+  "fmt": "f4",
+  "key": "AThreeThirtyfourRThree",
+  "source": "derived"
+ },
+ "DpPthreeAThreeThirtyfourShareThree": {
+  "fmt": "f4",
+  "key": "AThreeThirtyfourShareThree",
+  "source": "derived"
+ },
+ "DpPthreeAThreeThirtyfourShareTwo": {
+  "fmt": "f4",
+  "key": "AThreeThirtyfourShareTwo",
+  "source": "derived"
+ },
+ "DpPthreeAThreeTwentyeightOnTwo": {
+  "fmt": "f0",
+  "key": "AThreeTwentyeightOnTwo",
+  "source": "derived"
+ },
+ "DpPthreeAThreeTwentyeightPopCost": {
+  "fmt": "f4",
+  "key": "AThreeTwentyeightPopCost",
+  "source": "derived"
+ },
+ "DpPthreeAThreeTwentyeightRThree": {
+  "fmt": "f4",
+  "key": "AThreeTwentyeightRThree",
+  "source": "derived"
+ },
+ "DpPthreeATwoFourteenNActive": {
+  "fmt": "f0",
+  "key": "ATwoFourteenNActive",
+  "source": "derived"
+ },
+ "DpPthreeATwoFourteenPopCost": {
+  "fmt": "f4",
+  "key": "ATwoFourteenPopCost",
+  "source": "derived"
+ },
+ "DpPthreeATwoFourteenRThree": {
+  "fmt": "f4",
+  "key": "ATwoFourteenRThree",
+  "source": "derived"
+ },
+ "DpPthreeATwoFourteenRTwo": {
+  "fmt": "f4",
+  "key": "ATwoFourteenRTwo",
+  "source": "derived"
+ },
+ "DpPthreeATwoFourteenShareTwo": {
+  "fmt": "f4",
+  "key": "ATwoFourteenShareTwo",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyOnTwo": {
+  "fmt": "f0",
+  "key": "ATwoThirtyOnTwo",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyPopCost": {
+  "fmt": "f4",
+  "key": "ATwoThirtyPopCost",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyRThree": {
+  "fmt": "f4",
+  "key": "ATwoThirtyRThree",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyRTwo": {
+  "fmt": "f4",
+  "key": "ATwoThirtyRTwo",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyShareOne": {
+  "fmt": "f4",
+  "key": "ATwoThirtyShareOne",
+  "source": "derived"
+ },
+ "DpPthreeATwoThirtyShareThree": {
+  "fmt": "f4",
+  "key": "ATwoThirtyShareThree",
+  "source": "derived"
+ },
+ "DpPthreeCexOneNActive": {
+  "fmt": "f0",
+  "key": "CexOneNActive",
+  "source": "derived"
+ },
+ "DpPthreeCexOneOnTwo": {
+  "fmt": "f0",
+  "key": "CexOneOnTwo",
+  "source": "derived"
+ },
+ "DpPthreeCexOnePopCost": {
+  "fmt": "f4",
+  "key": "CexOnePopCost",
+  "source": "derived"
+ },
+ "DpPthreeCexOneRThree": {
+  "fmt": "f4",
+  "key": "CexOneRThree",
+  "source": "derived"
+ },
+ "DpPthreeCexOneRZeroTwo": {
+  "fmt": "f4",
+  "key": "CexOneRZeroTwo",
+  "source": "derived"
+ },
+ "DpPthreeCexOneRhoThree": {
+  "fmt": "f2",
+  "key": "CexOneRhoThree",
+  "source": "derived"
+ },
+ "DpPthreeCexOneRhoTwo": {
+  "fmt": "f2",
+  "key": "CexOneRhoTwo",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoNActive": {
+  "fmt": "f0",
+  "key": "CexTwoNActive",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoOnOne": {
+  "fmt": "f0",
+  "key": "CexTwoOnOne",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoOnTwo": {
+  "fmt": "f0",
+  "key": "CexTwoOnTwo",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoPopCost": {
+  "fmt": "f4",
+  "key": "CexTwoPopCost",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoROne": {
+  "fmt": "f4",
+  "key": "CexTwoROne",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoROneThree": {
+  "fmt": "f4",
+  "key": "CexTwoROneThree",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoRhoOne": {
+  "fmt": "f2",
+  "key": "CexTwoRhoOne",
+  "source": "derived"
+ },
+ "DpPthreeCexTwoRhoTwo": {
+  "fmt": "f2",
+  "key": "CexTwoRhoTwo",
+  "source": "derived"
+ },
+ "DpPthreeLFiftyOnThree": {
+  "fmt": "f0",
+  "key": "LFiftyOnThree",
+  "source": "derived"
+ },
+ "DpPthreeLFiftyPopCost": {
+  "fmt": "f4",
+  "key": "LFiftyPopCost",
+  "source": "derived"
+ },
+ "DpPthreeLFiftyROne": {
+  "fmt": "f4",
+  "key": "LFiftyROne",
+  "source": "derived"
+ },
+ "DpPthreeLFiftyRTwo": {
+  "fmt": "f4",
+  "key": "LFiftyRTwo",
+  "source": "derived"
+ },
+ "DpPthreeLFourHundredPopCost": {
+  "fmt": "f4",
+  "key": "LFourHundredPopCost",
+  "source": "derived"
+ },
+ "DpPthreeLFourHundredRThree": {
+  "fmt": "f4",
+  "key": "LFourHundredRThree",
+  "source": "derived"
+ },
+ "DpPthreeLOneThousandPopCost": {
+  "fmt": "f4",
+  "key": "LOneThousandPopCost",
+  "source": "derived"
+ },
+ "DpPthreeLOneThousandROne": {
+  "fmt": "f4",
+  "key": "LOneThousandROne",
+  "source": "derived"
+ },
+ "DpPthreeLTwoHundredPopCost": {
+  "fmt": "f4",
+  "key": "LTwoHundredPopCost",
+  "source": "derived"
+ },
+ "DpPthreeLTwoHundredROne": {
+  "fmt": "f4",
+  "key": "LTwoHundredROne",
+  "source": "derived"
+ },
+ "DpPthreeLTwoHundredRThree": {
+  "fmt": "f4",
+  "key": "LTwoHundredRThree",
+  "source": "derived"
+ },
+ "DpPthreeLTwoHundredRTwo": {
+  "fmt": "f4",
+  "key": "LTwoHundredRTwo",
+  "source": "derived"
+ },
+ "DpPthreeMixAPopCost": {
+  "fmt": "f4",
+  "key": "LadMixAPopCost",
+  "source": "derived"
+ },
+ "DpPthreeMixBNActive": {
+  "fmt": "f0",
+  "key": "LadMixBNActive",
+  "source": "derived"
+ },
+ "DpPthreeMixBPopCost": {
+  "fmt": "f4",
+  "key": "LadMixBPopCost",
+  "source": "derived"
+ },
+ "DpPthreeSOneHighROne": {
+  "fmt": "f4",
+  "key": "SOneHighROne",
+  "source": "derived"
+ },
+ "DpPthreeSOneHighRTwo": {
+  "fmt": "f4",
+  "key": "SOneHighRTwo",
+  "source": "derived"
+ },
+ "DpPthreeSOneHighShareThree": {
+  "fmt": "f4",
+  "key": "SOneHighShareThree",
+  "source": "derived"
+ },
+ "DpPthreeSOneHighShareTwo": {
+  "fmt": "f4",
+  "key": "SOneHighShareTwo",
+  "source": "derived"
+ },
+ "DpPthreeSOneLowNActive": {
+  "fmt": "f0",
+  "key": "SOneLowNActive",
+  "source": "derived"
+ },
+ "DpPthreeSOneLowOnOne": {
+  "fmt": "f0",
+  "key": "SOneLowOnOne",
+  "source": "derived"
+ },
+ "DpPthreeSOneLowROne": {
+  "fmt": "f4",
+  "key": "SOneLowROne",
+  "source": "derived"
+ },
+ "DpPthreeSOneLowRhoOne": {
+  "fmt": "f2",
+  "key": "SOneLowRhoOne",
+  "source": "derived"
+ },
+ "DpPthreeSThreeHighRThree": {
+  "fmt": "f4",
+  "key": "SThreeHighRThree",
+  "source": "derived"
+ },
+ "DpPthreeSThreeHighShareThree": {
+  "fmt": "f4",
+  "key": "SThreeHighShareThree",
+  "source": "derived"
+ },
+ "DpPthreeSThreeHighShareTwo": {
+  "fmt": "f4",
+  "key": "SThreeHighShareTwo",
+  "source": "derived"
+ },
+ "DpPthreeSThreeLowOnThree": {
+  "fmt": "f0",
+  "key": "SThreeLowOnThree",
+  "source": "derived"
+ },
+ "DpPthreeSThreeLowRThree": {
+  "fmt": "f4",
+  "key": "SThreeLowRThree",
+  "source": "derived"
+ },
+ "DpPthreeSTwoHighNActive": {
+  "fmt": "f0",
+  "key": "STwoHighNActive",
+  "source": "derived"
+ },
+ "DpPthreeSTwoHighOnThree": {
+  "fmt": "f0",
+  "key": "STwoHighOnThree",
+  "source": "derived"
+ },
+ "DpPthreeSTwoHighRThree": {
+  "fmt": "f4",
+  "key": "STwoHighRThree",
+  "source": "derived"
+ },
+ "DpPthreeSTwoHighRTwo": {
+  "fmt": "f4",
+  "key": "STwoHighRTwo",
+  "source": "derived"
+ },
+ "DpPthreeSTwoLowOnTwo": {
+  "fmt": "f0",
+  "key": "STwoLowOnTwo",
+  "source": "derived"
+ },
+ "DpPthreeSTwoLowPopCost": {
+  "fmt": "f4",
+  "key": "STwoLowPopCost",
+  "source": "derived"
+ },
+ "DpPthreeSTwoLowRThree": {
+  "fmt": "f4",
+  "key": "STwoLowRThree",
+  "source": "derived"
+ },
+ "DpPthreeSTwoLowRTwo": {
+  "fmt": "f4",
+  "key": "STwoLowRTwo",
+  "source": "derived"
+ },
+ "DpPthreeSTwoLowShareOne": {
+  "fmt": "f4",
+  "key": "STwoLowShareOne",
+  "source": "derived"
+ },
+ "DpPtwoEpsEightBreach": {
+  "fmt": "f0",
+  "key": "EpsEightBreach",
+  "source": "derived"
+ },
+ "DpPtwoEpsEightRiskPop": {
+  "fmt": "e2",
+  "key": "EpsEightRiskPop",
+  "source": "derived"
+ },
+ "DpPtwoEpsOneBreach": {
+  "fmt": "f0",
+  "key": "EpsOneBreach",
+  "source": "derived"
+ },
+ "DpPtwoEpsSixBreach": {
+  "fmt": "f0",
+  "key": "EpsSixBreach",
+  "source": "derived"
+ },
+ "DpPtwoEpsSixEpsSafePop": {
+  "fmt": "f4",
+  "key": "EpsSixEpsSafePop",
+  "source": "derived"
+ },
+ "DpPtwoEpsSixRiskPop": {
+  "fmt": "e2",
+  "key": "EpsSixRiskPop",
+  "source": "derived"
+ },
+ "DpPtwoEpsTwoExBreach": {
+  "fmt": "f0",
+  "key": "EpsTwoExBreach",
+  "source": "derived"
+ },
+ "DpPtwoMixAEpsSafeV": {
+  "fmt": "f4",
+  "key": "MixAEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoMixAEpsVAdapt": {
+  "fmt": "f4",
+  "key": "MixAEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoMixBEpsFloorV": {
+  "fmt": "f4",
+  "key": "MixBEpsFloorV",
+  "source": "derived"
+ },
+ "DpPtwoMixBEpsSafeV": {
+  "fmt": "f4",
+  "key": "MixBEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoMixBEpsVAdapt": {
+  "fmt": "f4",
+  "key": "MixBEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoMixBFeasible": {
+  "fmt": "f0",
+  "key": "MixBFeasible",
+  "source": "derived"
+ },
+ "DpPtwoMixCEpsTotCrit": {
+  "fmt": "f4",
+  "key": "MixCEpsTotCrit",
+  "source": "derived"
+ },
+ "DpPtwoMixCEpsVAdapt": {
+  "fmt": "f4",
+  "key": "MixCEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoNBigEpsSafeV": {
+  "fmt": "f4",
+  "key": "NBigEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoNBigNV": {
+  "fmt": "f0",
+  "key": "NBigNV",
+  "source": "derived"
+ },
+ "DpPtwoNSmallEpsSafeV": {
+  "fmt": "f4",
+  "key": "NSmallEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoNSmallEpsTotCrit": {
+  "fmt": "f4",
+  "key": "NSmallEpsTotCrit",
+  "source": "derived"
+ },
+ "DpPtwoPiOneEpsSafeV": {
+  "fmt": "f4",
+  "key": "PiOneEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoPiOneEpsVAdapt": {
+  "fmt": "f4",
+  "key": "PiOneEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoPiOneEpsVStar": {
+  "fmt": "f4",
+  "key": "PiOneEpsVStar",
+  "source": "derived"
+ },
+ "DpPtwoPiOneNV": {
+  "fmt": "f0",
+  "key": "PiOneNV",
+  "source": "derived"
+ },
+ "DpPtwoPiTenPctEpsSafeV": {
+  "fmt": "f4",
+  "key": "PiTenPctEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoPiTenPctEpsVAdapt": {
+  "fmt": "f4",
+  "key": "PiTenPctEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoPiTenPctNV": {
+  "fmt": "f0",
+  "key": "PiTenPctNV",
+  "source": "derived"
+ },
+ "DpPtwoPiThirtyPctEpsSafeV": {
+  "fmt": "f4",
+  "key": "PiThirtyPctEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoPiThirtyPctNV": {
+  "fmt": "f0",
+  "key": "PiThirtyPctNV",
+  "source": "derived"
+ },
+ "DpPtwoRFiveEpsSafeV": {
+  "fmt": "f4",
+  "key": "RFiveEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoRFiveEpsTotCrit": {
+  "fmt": "f4",
+  "key": "RFiveEpsTotCrit",
+  "source": "derived"
+ },
+ "DpPtwoRHalfPctEpsSafeV": {
+  "fmt": "f4",
+  "key": "RHalfPctEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoRTwoPctEpsSafeV": {
+  "fmt": "f4",
+  "key": "RTwoPctEpsSafeV",
+  "source": "derived"
+ },
+ "DpPtwoRTwoPctEpsVAdapt": {
+  "fmt": "f4",
+  "key": "RTwoPctEpsVAdapt",
+  "source": "derived"
+ },
+ "DpPtwoTauBigEpsFloorV": {
+  "fmt": "f4",
+  "key": "TauBigEpsFloorV",
+  "source": "derived"
+ },
+ "DpPtwoTauSmallEpsFloorV": {
+  "fmt": "f4",
+  "key": "TauSmallEpsFloorV",
+  "source": "derived"
+ },
+ "DpPtwoTauSmallEpsMin": {
+  "fmt": "f4",
+  "key": "TauSmallEpsMin",
+  "source": "derived"
+ },
+ "DpPtwoTauTinyEpsFloorV": {
+  "fmt": "f4",
+  "key": "TauTinyEpsFloorV",
+  "source": "derived"
+ },
+ "DpPtwoTauTinyFeasible": {
+  "fmt": "f0",
+  "key": "TauTinyFeasible",
+  "source": "derived"
+ },
+ "DpQNinetyFiveStar": {
+  "fmt": "f4",
+  "key": "Q95Star",
+  "source": "derived"
+ },
+ "DpQStar": {
+  "cond": "p5_base",
+  "field": "q_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpQStarCol": {
+  "fmt": "f4",
+  "key": "QStarCol",
+  "source": "derived"
+ },
+ "DpREq": {
+  "cond": "p4_base",
+  "field": "req_equal",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpROne": {
+  "cond": "p3_base",
+  "field": "r01",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpROneThree": {
+  "cond": "p3_base",
+  "field": "r13",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRPrio": {
+  "cond": "p4_base",
+  "field": "rprio",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRProp": {
+  "cond": "p4_base",
+  "field": "rprop",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRStar": {
+  "fmt": "raw",
+  "key": "RStar",
+  "source": "derived"
+ },
+ "DpRThree": {
+  "cond": "p3_base",
+  "field": "r23",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRTwo": {
+  "cond": "p3_base",
+  "field": "r12",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRZeroThree": {
+  "cond": "p3_base",
+  "field": "r03",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRZeroTwo": {
+  "cond": "p3_base",
+  "field": "r02",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRatioCommon": {
+  "cond": "p2_base",
+  "field": "ratio_common",
+  "fmt": "f1",
+  "source": "cond"
+ },
+ "DpRatioLeadMin": {
+  "cond": "p4_base",
+  "field": "ratio_leader_min",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRatioNmax": {
+  "fmt": "f2",
+  "key": "RatioNmax",
+  "source": "derived"
+ },
+ "DpRedEq": {
+  "cond": "p4_base",
+  "field": "red_eq",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRedPrio": {
+  "cond": "p4_base",
+  "field": "red_prio",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRedProp": {
+  "cond": "p4_base",
+  "field": "red_prop",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpResIFive": {
+  "fmt": "f2",
+  "key": "ResIFive",
+  "source": "derived"
+ },
+ "DpResIFour": {
+  "fmt": "f2",
+  "key": "ResIFour",
+  "source": "derived"
+ },
+ "DpResIOne": {
+  "fmt": "f2",
+  "key": "ResIOne",
+  "source": "derived"
+ },
+ "DpResIThree": {
+  "fmt": "f2",
+  "key": "ResIThree",
+  "source": "derived"
+ },
+ "DpResITwo": {
+  "fmt": "f2",
+  "key": "ResITwo",
+  "source": "derived"
+ },
+ "DpResNoCap": {
+  "fmt": "f2",
+  "key": "ResNoCap",
+  "source": "derived"
+ },
+ "DpResSha": {
+  "fmt": "raw",
+  "key": "ResSha",
+  "source": "derived"
+ },
+ "DpResShaFull": {
+  "fmt": "raw",
+  "key": "ResShaFull",
+  "source": "derived"
+ },
+ "DpResidual": {
+  "cond": "p4_base",
+  "field": "residual",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRhoMin": {
+  "cond": "p2_base",
+  "field": "rho_min",
+  "fmt": "f3",
+  "source": "cond"
+ },
+ "DpRhoOne": {
+  "cond": "p3_base",
+  "field": "rho1",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRhoThree": {
+  "cond": "p3_base",
+  "field": "rho3",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRhoTwo": {
+  "cond": "p3_base",
+  "field": "rho2",
+  "fmt": "f2",
+  "source": "cond"
+ },
+ "DpRiskPop": {
+  "cond": "p2_base",
+  "field": "risk_pop",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpRiskVAdapt": {
+  "cond": "p2_base",
+  "field": "riskV_adapt",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpRiskVStar": {
+  "cond": "p2_base",
+  "field": "riskV_star",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpSOne": {
+  "fmt": "f2",
+  "key": "SOne",
+  "source": "derived"
+ },
+ "DpSThree": {
+  "fmt": "f2",
+  "key": "SThree",
+  "source": "derived"
+ },
+ "DpSTwo": {
+  "fmt": "f2",
+  "key": "STwo",
+  "source": "derived"
+ },
+ "DpSeedStride": {
+  "fmt": "f0",
+  "key": "SeedStride",
+  "source": "derived"
+ },
+ "DpShabits": {
+  "fmt": "f0",
+  "key": "Shabits",
+  "source": "derived"
+ },
+ "DpShareOne": {
+  "cond": "p3_base",
+  "field": "band_share_1",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpShareThree": {
+  "cond": "p3_base",
+  "field": "band_share_3",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpShareTwo": {
+  "cond": "p3_base",
+  "field": "band_share_2",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpShareZero": {
+  "cond": "p3_base",
+  "field": "band_share_0",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpTSha": {
+  "fmt": "raw",
+  "key": "TSha",
+  "source": "derived"
+ },
+ "DpTShaFull": {
+  "fmt": "raw",
+  "key": "TShaFull",
+  "source": "derived"
+ },
+ "DpTailStar": {
+  "cond": "p1_base",
+  "field": "tail",
+  "fmt": "e2",
+  "source": "cond"
+ },
+ "DpTauAcc": {
+  "fmt": "raw",
+  "key": "TauAcc",
+  "source": "derived"
+ },
+ "DpVarStar": {
+  "cond": "p1_base",
+  "field": "var_nstar",
+  "fmt": "f4",
+  "source": "cond"
+ },
+ "DpVerifIdentities": {
+  "fmt": "f0",
+  "key": "VerifIdentities",
+  "source": "derived"
+ },
+ "DpVerifIndependent": {
+  "fmt": "f0",
+  "key": "VerifIndependent",
+  "source": "derived"
+ },
+ "DpVerifNChecks": {
+  "fmt": "f0",
+  "key": "VerifNChecks",
+  "source": "derived"
+ },
+ "DpVerifNFail": {
+  "fmt": "f0",
+  "key": "VerifNFail",
+  "source": "derived"
+ },
+ "DpVerifPfive": {
+  "fmt": "f0",
+  "key": "VerifP5",
+  "source": "derived"
+ },
+ "DpVerifPfour": {
+  "fmt": "f0",
+  "key": "VerifP4",
+  "source": "derived"
+ },
+ "DpVerifPone": {
+  "fmt": "f0",
+  "key": "VerifP1",
+  "source": "derived"
+ },
+ "DpVerifPthree": {
+  "fmt": "f0",
+  "key": "VerifP3",
+  "source": "derived"
+ },
+ "DpVerifPtwo": {
+  "fmt": "f0",
+  "key": "VerifP2",
+  "source": "derived"
+ },
+ "DpVerifWorst": {
+  "fmt": "g3",
+  "key": "VerifWorst",
+  "source": "derived"
+ },
+ "DpXFive": {
+  "fmt": "f0",
+  "key": "XFive",
+  "source": "derived"
+ },
+ "DpXFour": {
+  "fmt": "f0",
+  "key": "XFour",
+  "source": "derived"
+ },
+ "DpXOne": {
+  "fmt": "f0",
+  "key": "XOne",
+  "source": "derived"
+ },
+ "DpXThree": {
+  "fmt": "f0",
+  "key": "XThree",
+  "source": "derived"
+ },
+ "DpXTwo": {
+  "fmt": "f0",
+  "key": "XTwo",
+  "source": "derived"
+ },
+ "DpYtwo": {
+  "fmt": "f4",
+  "key": "Ytwo",
+  "source": "derived"
+ }
+}

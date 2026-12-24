@@ -167,7 +167,7 @@ def test_deployed_site_html_hygiene_is_clean() -> None:
 
 def test_site_header_nav_is_compact_on_all_pages() -> None:
     """Compact header (2026-12-23): study links sit in one Studies dropdown, and every
-    dropdown on every page carries the full study list (27 papers)."""
+    dropdown on every page carries the full study list (28 papers: R1, R3 and S2..S27)."""
     docs = ROOT / "docs"
     pages = sorted(docs.rglob("*.html"))
     checked = 0
@@ -178,9 +178,9 @@ def test_site_header_nav_is_compact_on_all_pages() -> None:
         text = page.read_text(encoding="utf-8")
         assert validate_site.nav_compact_findings(rel, text) == [], rel
         menu = re.search(r'<ul class="nav-menu-list">(.*?)</ul>', text, re.S).group(1)
-        assert len(re.findall(r"<li>\s*<a\b", menu)) == 27, rel
+        assert len(re.findall(r"<li>\s*<a\b", menu)) == 28, rel
         checked += 1
-    assert checked >= 29, checked
+    assert checked >= 30, checked
     # the gate catches the old packed-row nav
     flat = '<nav class="site-nav">' + '<a href="x.html">x</a>' * 25 + "</nav>"
     findings = validate_site.nav_compact_findings("papers/old.html", flat)
@@ -197,7 +197,8 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
     assert dest == (tmp_path / "studies" / "2027-01-demo-study")
     for rel in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md",
                 "src/check_numbers.py", "src/verify_theory.py", "src/code_hash.py",
-                "tests/test_skeleton.py", "tests/test_code_hash.py"):
+                "tests/test_skeleton.py", "tests/test_semantic_pins.py",
+                "tests/test_code_hash.py"):
         assert (dest / rel).is_file(), rel
     en = (dest / "README.md").read_text(encoding="utf-8")
     ko = (dest / "README.ko.md").read_text(encoding="utf-8")
@@ -227,6 +228,64 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                             cwd=str(dest), capture_output=True, text=True, timeout=60)
     assert ch_run.returncode == 0
     assert len(json.loads(ch_run.stdout)["code_sha256"]) == 64
+
+
+def test_skeleton_semantic_pin_hooks_ship_by_default(tmp_path: Path) -> None:
+    """Default semantic pins (2026-12-24): the scaffold carries the Study 26-27 pin
+    hooks (P1 derived-only recompute, P2 direction/inequality finite-difference pin
+    with a negative control, P3 required document tokens) and its own tests pass."""
+    dest = new_study.create_study(tmp_path, "pin-demo", "Pin demo", month="2027-06")
+    cn_src = (dest / "src" / "check_numbers.py").read_text(encoding="utf-8")
+    vt_src = (dest / "src" / "verify_theory.py").read_text(encoding="utf-8")
+    pin_src = (dest / "tests" / "test_semantic_pins.py").read_text(encoding="utf-8")
+    for needle in ("def check_derived_macros", "def check_required_document_tokens",
+                   "REQUIRED_DOC_TOKENS"):
+        assert needle in cn_src, needle
+    for needle in ("def check_direction_phrase", "def negative_control_directions",
+                   "def pin_literal_with_negative_control"):
+        assert needle in vt_src, needle
+    assert "SKELETON_MONTH = \"2027-06\"" in pin_src
+    assert "def test_p1_" in pin_src and "def test_p2_" in pin_src and "def test_p3_" in pin_src
+    checklist = (dest / "AUDIT_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "Semantic pins" in checklist and "check_derived_macros" in checklist
+    # hook behaviour, executed straight from the generated modules
+    ns: dict = {"__name__": "thlab_pin_hooks",
+                "__file__": str(dest / "src" / "check_numbers.py")}
+    exec(cn_src, ns)  # noqa: S102 - trusted in-repo template string
+    exec(vt_src, ns)
+    assert ns["check_derived_macros"]({"A": "7.0000"}, {"A": 7.0}) == []
+    assert ns["check_derived_macros"]({"A": "7.5000"}, {"A": 7.0}) != []
+    assert ns["check_derived_macros"]({}, {"A": 7.0}) != []
+    f = lambda x: x[0] * x[1] ** 2
+    assert ns["check_direction_phrase"](f, [2.0, 3.0], ["a", "b"], {"a": 1, "b": 1}) == {"a": 1, "b": 1}
+    try:  # a wrong direction must fail
+        ns["check_direction_phrase"](f, [2.0, 3.0], ["a", "b"], {"a": 1, "b": -1})
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("a wrong direction must fail the finite-difference pin")
+    try:  # an omitted parameter must fail (Study 20 M1)
+        ns["check_direction_phrase"](f, [2.0, 3.0], ["a", "b"], {"a": 1})
+    except AssertionError as exc:
+        assert "missing" in str(exc)
+    else:
+        raise AssertionError("an omitted direction parameter must fail")
+    assert ns["negative_control_directions"](f, [2.0, 3.0], ["a", "b"], {"a": 1, "b": 1}) is True
+    assert ns["pin_literal_with_negative_control"]("x rises in a", "x rises in a", "rises", "falls") is True
+    try:  # a phrase that occurs twice is not a pin
+        ns["pin_literal_with_negative_control"]("x < y and x < y", "x < y", "<", ">")
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("a duplicated pinned phrase must fail")
+    assert ns["check_required_document_tokens"]({"README.md": "값 0.1684"}, {"README.md": ["0.1684"]}) == []
+    assert ns["check_required_document_tokens"]({"README.md": "값 1.1684"}, {"README.md": ["0.1684"]}) != []
+    assert ns["check_required_document_tokens"]({"manuscript_kr.md": "값 없음"},
+                                                {"manuscript_kr.md": ["0.1684"]}) != []
+    # the generated skeleton (including tests/test_semantic_pins.py) passes pytest
+    proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=str(dest),
+                          capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
 
 
 def test_create_study_rejects_bad_input_and_overwrite(tmp_path: Path) -> None:
@@ -685,7 +744,7 @@ def test_hub_number_words_and_particles() -> None:
 
 
 def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
-    """Copy the live hub pages/index (read-only source) and register a synthetic Study 27."""
+    """Copy the live hub pages/index (read-only source, 27 studies) and register a synthetic Study 28."""
     docs = tmp_path / "docs"
     (docs / "papers").mkdir(parents=True)
     shutil.copy(ROOT / "docs" / "index.html", docs / "index.html")
@@ -697,7 +756,7 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
     (tmp_path / "knowledge").mkdir()
     data = json.loads((ROOT / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
     entry = {
-        "id": "S27", "study_group": "2026-12-demo-watermark",
+        "id": "S28", "study_group": "2026-12-demo-watermark",
         "title": "Demo watermark provenance: closed-form demo",
         "title_ko": "데모 워터마크 출처 추적",
         "folder": "studies/2026-12-demo-watermark/",
@@ -710,7 +769,7 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
         "limitations": ["demo"],
         "validation": {"measured": ["7 passed"], "not_run": [], "estimate": []},
         "open_gaps": ["demo"], "artefacts": ["studies/2026-12-demo-watermark/"],
-        "updated": "2026-12-24",
+        "updated": "2026-12-26",
     }
     data["studies"].append(entry)
     (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(
@@ -750,7 +809,7 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
     assert "hub_h1" not in kinds and "hub_lede" not in kinds, sorted(kinds)
-    assert any("hub prose for Study 27" in d for d in plan["drafts"]), plan["drafts"]
+    assert any("hub prose for Study 28" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
 
@@ -759,10 +818,10 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     og_title = re.search(r'<meta property="og:title" content="(.*?)">', hub, re.S).group(1)
     assert og_title.endswith(", and deepfake watermark provenance")
     desc = re.search(r'<meta name="description" content="(.*?)">', hub, re.S).group(1)
-    assert "a twenty-seventh study on deepfake watermark provenance" in desc
-    assert "(Study 27)." in desc
+    assert "a twenty-eighth study on deepfake watermark provenance" in desc
+    assert "(Study 28)." in desc
     og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
-    assert "(Study 27)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
+    assert "(Study 28)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
     # the hero <h1> is a short fixed lab title: a new study is never appended to it
     h1_after = h1_rx.search(hub).groups()
     assert h1_after == h1_before
@@ -771,14 +830,14 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     # the hero lede is a short fixed overview: a new study is never appended to it
     assert lede_rx.search(hub).group(0) == lede_before
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
-    assert "Study 27" not in lede.group(1) and "Study 27" not in lede.group(2)
+    assert "Study 28" not in lede.group(1) and "Study 28" not in lede.group(2)
     assert "딥페이크" not in lede.group(1) and "watermark" not in lede.group(2)
     assert len(lede.group(1)) < 600 and len(lede.group(2)) < 1200, (len(lede.group(1)), len(lede.group(2)))
-    assert "스물일곱 연구, 스물여덟 갈래 한눈에 보기" in hub
-    assert "Twenty-seven studies, twenty-eight strands at a glance" in hub
-    assert "Study 26·Study 27는 실측이 끝났고" in hub
-    assert "R1, R3, Study 2 to Study 27 are complete" in hub
-    assert "최신 갱신 2026-12-24" in hub and "last updated 24 Dec 2026" in hub
+    assert "스물여덟 연구, 스물아홉 갈래 한눈에 보기" in hub
+    assert "Twenty-eight studies, twenty-nine strands at a glance" in hub
+    assert "Study 27·Study 28는 실측이 끝났고" in hub
+    assert "R1, R3, Study 2 to Study 28 are complete" in hub
+    assert "최신 갱신 2026-12-26" in hub and "last updated 26 Dec 2026" in hub
     assert hub.count("t-ko") == hub.count("t-en")
     # idempotent: a second publish plans nothing
     plan2 = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
@@ -798,7 +857,7 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     data = json.loads(idx_path.read_text(encoding="utf-8"))
     entry2 = dict(entry)
     entry2.update({
-        "id": "S28", "study_group": "2026-12-demo-escrow",
+        "id": "S29", "study_group": "2026-12-demo-escrow",
         "title": "Demo escrow settlement: closed-form demo",
         "title_ko": "데모 에스크로 정산",
         "folder": "studies/2026-12-demo-escrow/",
@@ -834,44 +893,107 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     assert lede_rx.search(text).group(0) == lede_before
     assert len(lede_rx.search(text).group(0)) == len(lede_before)
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', text, re.S)
-    assert "Study 27" not in lede.group(1) and "Study 28" not in lede.group(1)
-    assert "Study 27" not in lede.group(2) and "Study 28" not in lede.group(2)
+    assert "Study 28" not in lede.group(1) and "Study 29" not in lede.group(1)
+    assert "Study 28" not in lede.group(2) and "Study 29" not in lede.group(2)
     # the two new studies are still absorbed by the title and meta descriptions
     assert "hub_title" in kinds and "hub_meta_description" in kinds, kinds
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
     assert "demo escrow settlement" in title.lower()
     desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S).group(1)
-    assert "(Study 27)." in desc and "(Study 28)." in desc
+    assert "(Study 28)." in desc and "(Study 29)." in desc
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
-    """Dropping the S27 entry again leaves counts/list/date at the live 26/27/2026-12-23 values."""
+    """Dropping the S28 entry again leaves counts/list at the live 27/28 values."""
     root, entry = _live_hub_copy(tmp_path)
     plan = publish_study.plan_publish(root, entry, hub_topic_en="deepfake watermark provenance")
     publish_study.apply_plan(root, plan)
     data = json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
-    data["studies"] = [st for st in data["studies"] if st["id"] != "S27"]
+    data["studies"] = [st for st in data["studies"] if st["id"] != "S28"]
     (root / "knowledge" / "RESEARCH_INDEX.json").write_text(
         json.dumps(data, ensure_ascii=False), encoding="utf-8")
     hub_path = root / "docs" / "index.html"
     text = hub_path.read_text(encoding="utf-8")
-    # Simulate the index dropping S27 while the hub still carries its count/list/date:
-    # the derived count, list sentence and byline date must roll back to the index values.
-    assert "스물일곱 연구, 스물여덟 갈래" in text
+    # Simulate the index dropping S28 while the hub still carries its count/list:
+    # the derived count and list sentence must roll back to the index values.
+    assert "스물여덟 연구, 스물아홉 갈래" in text
     new_text, changes, _ = publish_study.plan_hub_sync(text, root, data)
     kinds = {c["kind"] for c in changes}
     assert "hub_counts" in kinds and "hub_study_list" in kinds and "hub_byline_date" in kinds, kinds
-    assert "스물여섯 연구, 스물일곱 갈래 한눈에 보기" in new_text
-    assert "Twenty-six studies, twenty-seven strands at a glance" in new_text
-    assert "Study 25·Study 26는 실측이 끝났고" in new_text
-    assert "R1, R3, Study 2 to Study 26 are complete" in new_text
-    assert "최신 갱신 2026-12-23" in new_text
-    # a covered study (Study 27 already named in the meta description) gets no prose added,
+    assert "스물일곱 연구, 스물여덟 갈래 한눈에 보기" in new_text
+    assert "Twenty-seven studies, twenty-eight strands at a glance" in new_text
+    assert "Study 26·Study 27는 실측이 끝났고" in new_text
+    assert "R1, R3, Study 2 to Study 27 are complete" in new_text
+    assert "최신 갱신 2026-12-24" in new_text
+    # a covered study (Study 28 already named in the meta description) gets no prose added,
     # and the fixed hero lede never receives study sentences
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', new_text, re.S)
-    assert "Study 27" not in lede.group(1) and "Study 27" not in lede.group(2)
+    assert "Study 28" not in lede.group(1) and "Study 28" not in lede.group(2)
     new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
     assert new_text2 == new_text and len(changes2) == len(changes)
+
+
+def _minimal_hub_fixture(tmp_path: Path) -> tuple[Path, dict, str]:
+    """Three published studies (2027-01-02) plus one draft entry (2027-01-05, no page)."""
+    docs = tmp_path / "docs"
+    (docs / "papers").mkdir(parents=True)
+    (tmp_path / "knowledge").mkdir()
+    studies = [
+        {"id": "R1", "study_group": "g1", "title": "R1 study", "title_ko": "R1 연구",
+         "folder": "studies/2027-01-r1/", "landing_page": "docs/papers/r1.html",
+         "status": "measured", "updated": "2027-01-02"},
+        {"id": "R3", "study_group": "g1", "title": "R3 study", "title_ko": "R3 연구",
+         "folder": "studies/2027-01-r3/", "landing_page": "docs/papers/r3.html",
+         "status": "measured", "updated": "2027-01-02"},
+        {"id": "S2", "study_group": "g2", "title": "S2 study", "title_ko": "S2 연구",
+         "folder": "studies/2027-01-demo/", "landing_page": "docs/papers/demo.html",
+         "status": "measured", "updated": "2027-01-02"},
+        {"id": "S3", "study_group": "g3", "title": "S3 draft study", "title_ko": "S3 초안 연구",
+         "folder": "studies/2027-01-draft/", "landing_page": "docs/papers/draft.html",
+         "status": "draft", "updated": "2027-01-05"},
+    ]
+    for rel in ("r1.html", "r3.html", "demo.html"):
+        (docs / "papers" / rel).write_text("<!doctype html><html><body>paper</body></html>",
+                                             encoding="utf-8")
+    data = {"studies": studies}
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(json.dumps(data), encoding="utf-8")
+    hub = (
+        "<!doctype html><html lang=\"ko\"><head><title>Lab</title>"
+        "<meta name=\"description\" content=\"Two studies, three strands: R1, R3, Study 2.\"></head><body>\n"
+        "<p class=\"lede\"><span class=\"t-ko\">실험실 소개</span><span class=\"t-en\">Lab overview</span></p>\n"
+        "<h2><span class=\"t-ko\">두 연구, 세 갈래 한눈에 보기</span>"
+        "<span class=\"t-en\">Two studies, three strands at a glance</span></h2>\n"
+        "<p>R1·R3·Study 2는 실측이 끝났고, 키트는 아직 실행 전입니다. "
+        "R1, R3, Study 2 are complete; the kit has not been run yet.</p>\n"
+        "<p class=\"byline\">최신 갱신 2027-01-02 · last updated 2 Jan 2027</p>\n"
+        "</body></html>\n"
+    )
+    return tmp_path, data, hub
+
+
+def test_hub_byline_ignores_unpublished_draft_and_moves_on_publish(tmp_path: Path) -> None:
+    """Regression (2026-12-24): a draft entry in RESEARCH_INDEX.json with no docs/ paper
+    page yet must not move the live hub's byline date (the Study 27 draft broke the
+    up-to-date plan of every published study); once its paper page exists, the same
+    entry moves the byline to its `updated` date as before."""
+    root, data, hub = _minimal_hub_fixture(tmp_path)
+    draft = data["studies"][-1]
+    assert publish_study._published_paper_rel(root, draft) == ""
+    # draft S3 (updated 2027-01-05) is not on the site yet: the hub plans no change
+    text, changes, _ = publish_study.plan_hub_sync(hub, root, data)
+    assert changes == [], changes
+    assert text == hub
+    # publishing S3 creates docs/papers/draft.html: the byline moves to 2027-01-05
+    (root / "docs" / "papers" / "draft.html").write_text(
+        "<!doctype html><html><body>paper</body></html>", encoding="utf-8")
+    assert publish_study._published_paper_rel(root, draft) == "papers/draft.html"
+    moved, changes2, _ = publish_study.plan_hub_sync(hub, root, data)
+    kinds = [c["kind"] for c in changes2]
+    assert kinds.count("hub_byline_date") == 2, changes2
+    assert "최신 갱신 2027-01-05" in moved and "last updated 5 Jan 2027" in moved
+    # rerunning on the synced text plans nothing (idempotent)
+    _, changes3, _ = publish_study.plan_hub_sync(moved, root, data)
+    assert changes3 == [], changes3
 
 
 # --------------------------------------------------------------------------

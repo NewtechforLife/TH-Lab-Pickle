@@ -1,0 +1,22 @@
+{
+ "tab_p1_compose.tex": {
+  "n_rows": 18,
+  "sha256": "5a0939886b897aff074814991577ea30b0d5648dba8d7550a63e2a253e761c78"
+ },
+ "tab_p2_equity.tex": {
+  "n_rows": 22,
+  "sha256": "380c961f2db3c9c1b84373050bb310428839630d7acc1c840ded1b6f2178a4ed"
+ },
+ "tab_p3_ladder.tex": {
+  "n_rows": 22,
+  "sha256": "0f85946f00fe0df8d319f8b132638bbf4715f113d9de4f3ab856f40227593bc3"
+ },
+ "tab_p4_waterfill.tex": {
+  "n_rows": 17,
+  "sha256": "cd4abd5b9fb39e05ca6d6acc4721449d68a9f47bd66a18466a2e40c1e693b816"
+ },
+ "tab_p5_audit.tex": {
+  "n_rows": 25,
+  "sha256": "cb64f16a4de18efa82079c98d3d0d9ba9f791145f0244c5c2326f77ec539fb0c"
+ }
+}

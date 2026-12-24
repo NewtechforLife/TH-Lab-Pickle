@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{CPU simulation summary: conditions per proposition, the largest absolute deviation between the simulated mean and the closed form, and the relative size of that same maximum against the closed-form value where it occurs (the absolute deviations span different scales, e.g. P4 residuals of order $10^4$ against P1 MSE of order $10^2$).}
+\label{tab:simsummary}
+\begin{tabular}{@{}lrllp{0.40\linewidth}@{}}
+\toprule
+group & conditions & max $|$sim $-$ closed form$|$ & relative at max & simulated quantity \\
+\midrule
+P1 & 18 & 0.35811 & 0.29\% & Gaussian privacy loss, averaged MSE \\
+P2 & 22 & 0.00006 & 0.64\% & Laplace group-mean errors \\
+P3 & 22 & 0.03138 & 0.09\% & uniform exposure draw \\
+P4 & 17 & 1316.67567 & 1.47\% & binomial breach counts \\
+P5 & 25 & 0.09293 & 0.80\% & audit evidence, geometric delay \\
+\bottomrule
+\end{tabular}
+\end{table}

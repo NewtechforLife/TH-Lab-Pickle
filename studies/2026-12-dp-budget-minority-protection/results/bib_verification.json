@@ -1,0 +1,465 @@
+{
+ "entries": {
+  "bun2016concentrated": {
+   "id": "1605.02065",
+   "arxiv_id_full": "1605.02065v1",
+   "title": "Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds",
+   "authors": [
+    "Mark Bun",
+    "Thomas Steinke"
+   ],
+   "published": "2016-05-06",
+   "source": "arxiv",
+   "bib_key": "bun2016concentrated",
+   "match": true
+  },
+  "abadi2016deep": {
+   "id": "1607.00133",
+   "arxiv_id_full": "1607.00133v2",
+   "title": "Deep Learning with Differential Privacy",
+   "authors": [
+    "Martín Abadi",
+    "Andy Chu",
+    "Ian Goodfellow",
+    "H. Brendan McMahan",
+    "Ilya Mironov",
+    "Kunal Talwar",
+    "Li Zhang"
+   ],
+   "published": "2016-07-01",
+   "source": "arxiv",
+   "bib_key": "abadi2016deep",
+   "match": true
+  },
+  "mironov2017renyi": {
+   "id": "1702.07476",
+   "arxiv_id_full": "1702.07476v3",
+   "title": "Renyi Differential Privacy",
+   "authors": [
+    "Ilya Mironov"
+   ],
+   "published": "2017-02-24",
+   "source": "arxiv",
+   "bib_key": "mironov2017renyi",
+   "match": true
+  },
+  "dong2020gaussian": {
+   "id": "1905.02383",
+   "arxiv_id_full": "1905.02383v3",
+   "title": "Gaussian Differential Privacy",
+   "authors": [
+    "Jinshuo Dong",
+    "Aaron Roth",
+    "Weijie J. Su"
+   ],
+   "published": "2019-05-07",
+   "source": "arxiv",
+   "bib_key": "dong2020gaussian",
+   "match": true
+  },
+  "kairouz2017composition": {
+   "id": "1311.0776",
+   "arxiv_id_full": "1311.0776v4",
+   "title": "The Composition Theorem for Differential Privacy",
+   "authors": [
+    "Peter Kairouz",
+    "Sewoong Oh",
+    "Pramod Viswanath"
+   ],
+   "published": "2013-11-04",
+   "source": "arxiv",
+   "bib_key": "kairouz2017composition",
+   "match": true
+  },
+  "shokri2017membership": {
+   "id": "1610.05820",
+   "arxiv_id_full": "1610.05820v2",
+   "title": "Membership Inference Attacks against Machine Learning Models",
+   "authors": [
+    "Reza Shokri",
+    "Marco Stronati",
+    "Congzheng Song",
+    "Vitaly Shmatikov"
+   ],
+   "published": "2016-10-18",
+   "source": "arxiv",
+   "bib_key": "shokri2017membership",
+   "match": true
+  },
+  "bagdasaryan2019differential": {
+   "id": "1905.12101",
+   "arxiv_id_full": "1905.12101v2",
+   "title": "Differential Privacy Has Disparate Impact on Model Accuracy",
+   "authors": [
+    "Eugene Bagdasaryan",
+    "Vitaly Shmatikov"
+   ],
+   "published": "2019-05-28",
+   "source": "arxiv",
+   "bib_key": "bagdasaryan2019differential",
+   "match": true
+  },
+  "xu2020removing": {
+   "id": "2003.03699",
+   "arxiv_id_full": "2003.03699v2",
+   "title": "Removing Disparate Impact of Differentially Private Stochastic Gradient Descent on Model Accuracy",
+   "authors": [
+    "Depeng Xu",
+    "Wei Du",
+    "Xintao Wu"
+   ],
+   "published": "2020-03-08",
+   "source": "arxiv",
+   "bib_key": "xu2020removing",
+   "match": true
+  },
+  "fioretto2022differential": {
+   "id": "2202.08187",
+   "arxiv_id_full": "2202.08187v2",
+   "title": "Differential Privacy and Fairness in Decisions and Learning Tasks: A Survey",
+   "authors": [
+    "Ferdinando Fioretto",
+    "Cuong Tran",
+    "Pascal Van Hentenryck",
+    "Keyu Zhu"
+   ],
+   "published": "2022-02-16",
+   "source": "arxiv",
+   "bib_key": "fioretto2022differential",
+   "match": true
+  },
+  "jayaraman2019evaluating": {
+   "id": "1902.08874",
+   "arxiv_id_full": "1902.08874v4",
+   "title": "Evaluating Differentially Private Machine Learning in Practice",
+   "authors": [
+    "Bargav Jayaraman",
+    "David Evans"
+   ],
+   "published": "2019-02-24",
+   "source": "arxiv",
+   "bib_key": "jayaraman2019evaluating",
+   "match": true
+  },
+  "kifer2020guidelines": {
+   "id": "2002.04049",
+   "arxiv_id_full": "2002.04049v2",
+   "title": "Guidelines for Implementing and Auditing Differentially Private Systems",
+   "authors": [
+    "Daniel Kifer",
+    "Solomon Messing",
+    "Aaron Roth",
+    "Abhradeep Thakurta",
+    "Danfeng Zhang"
+   ],
+   "published": "2020-02-10",
+   "source": "arxiv",
+   "bib_key": "kifer2020guidelines",
+   "match": true
+  },
+  "nasr2023tight": {
+   "id": "2302.07956",
+   "arxiv_id_full": "2302.07956v1",
+   "title": "Tight Auditing of Differentially Private Machine Learning",
+   "authors": [
+    "Milad Nasr",
+    "Jamie Hayes",
+    "Thomas Steinke",
+    "Borja Balle",
+    "Florian Tramèr",
+    "Matthew Jagielski",
+    "Nicholas Carlini",
+    "Andreas Terzis"
+   ],
+   "published": "2023-02-15",
+   "source": "arxiv",
+   "bib_key": "nasr2023tight",
+   "match": true
+  },
+  "tramer2022debugging": {
+   "id": "2202.12219",
+   "arxiv_id_full": "2202.12219v2",
+   "title": "Debugging Differential Privacy: A Case Study for Privacy Auditing",
+   "authors": [
+    "Florian Tramer",
+    "Andreas Terzis",
+    "Thomas Steinke",
+    "Shuang Song",
+    "Matthew Jagielski",
+    "Nicholas Carlini"
+   ],
+   "published": "2022-02-24",
+   "source": "arxiv",
+   "bib_key": "tramer2022debugging",
+   "match": true
+  },
+  "nasr2020auditing": {
+   "id": "2006.07709",
+   "arxiv_id_full": "2006.07709v1",
+   "title": "Auditing Differentially Private Machine Learning: How Private is Private SGD?",
+   "authors": [
+    "Matthew Jagielski",
+    "Jonathan Ullman",
+    "Alina Oprea"
+   ],
+   "published": "2020-06-13",
+   "source": "arxiv",
+   "bib_key": "nasr2020auditing",
+   "match": true
+  },
+  "kong2023dpauditorium": {
+   "id": "2307.05608",
+   "arxiv_id_full": "2307.05608v2",
+   "title": "DP-Auditorium: a Large Scale Library for Auditing Differential Privacy",
+   "authors": [
+    "William Kong",
+    "Andrés Muñoz Medina",
+    "Mónica Ribero",
+    "Umar Syed"
+   ],
+   "published": "2023-07-10",
+   "source": "arxiv",
+   "bib_key": "kong2023dpauditorium",
+   "match": true
+  },
+  "ko2024fairness": {
+   "id": "2408.08471",
+   "arxiv_id_full": "2408.08471v2",
+   "title": "Fairness Issues and Mitigations in (Differentially Private) Socio-Demographic Data Processes",
+   "authors": [
+    "Joonhyuk Ko",
+    "Juba Ziani",
+    "Saswat Das",
+    "Matt Williams",
+    "Ferdinando Fioretto"
+   ],
+   "published": "2024-08-16",
+   "source": "arxiv",
+   "bib_key": "ko2024fairness",
+   "match": true
+  },
+  "arcolezi2023local": {
+   "id": "2304.12845",
+   "arxiv_id_full": "2304.12845v2",
+   "title": "(Local) Differential Privacy has NO Disparate Impact on Fairness",
+   "authors": [
+    "Héber H. Arcolezi",
+    "Karima Makhlouf",
+    "Catuscia Palamidessi"
+   ],
+   "published": "2023-04-25",
+   "source": "arxiv",
+   "bib_key": "arcolezi2023local",
+   "match": true
+  },
+  "acharya2024personalized": {
+   "id": "2401.17127",
+   "arxiv_id_full": "2401.17127v1",
+   "title": "Personalized Differential Privacy for Ridge Regression",
+   "authors": [
+    "Krishna Acharya",
+    "Franziska Boenisch",
+    "Rakshit Naidu",
+    "Juba Ziani"
+   ],
+   "published": "2024-01-30",
+   "source": "arxiv",
+   "bib_key": "acharya2024personalized",
+   "match": true
+  },
+  "cyffers2026limits": {
+   "id": "2605.13503",
+   "arxiv_id_full": "2605.13503v1",
+   "title": "Limits of Personalizing Differential Privacy Budgets",
+   "authors": [
+    "Edwige Cyffers",
+    "Juba Ziani"
+   ],
+   "published": "2026-05-13",
+   "source": "arxiv",
+   "bib_key": "cyffers2026limits",
+   "match": true
+  },
+  "dwork2006calibrating": {
+   "doi": "10.1007/11681878_14",
+   "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+   "authors": [
+    "Cynthia Dwork",
+    "Frank McSherry",
+    "Kobbi Nissim",
+    "Adam Smith"
+   ],
+   "year": 2006,
+   "source": "crossref",
+   "container": "Lecture Notes in Computer Science",
+   "bib_key": "dwork2006calibrating",
+   "match": true
+  },
+  "dwork2014algorithmic": {
+   "doi": "10.1561/0400000042",
+   "title": "The Algorithmic Foundations of Differential Privacy",
+   "authors": [
+    "Cynthia Dwork",
+    "Aaron Roth"
+   ],
+   "year": 2014,
+   "source": "crossref",
+   "container": "Foundations and Trends® in Theoretical Computer Science",
+   "bib_key": "dwork2014algorithmic",
+   "match": true
+  },
+  "dwork2010boosting": {
+   "doi": "10.1109/FOCS.2010.12",
+   "title": "Boosting and Differential Privacy",
+   "authors": [
+    "Cynthia Dwork",
+    "Guy N. Rothblum",
+    "Salil Vadhan"
+   ],
+   "year": 2010,
+   "source": "crossref",
+   "container": "2010 IEEE 51st Annual Symposium on Foundations of Computer Science",
+   "bib_key": "dwork2010boosting",
+   "match": true
+  },
+  "dwork2019differential": {
+   "doi": "10.29012/jpc.689",
+   "title": "Differential Privacy in Practice: Expose your Epsilons!",
+   "authors": [
+    "Cynthia Dwork",
+    "Nitin Kohli",
+    "Deirdre Mulligan"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "Journal of Privacy and Confidentiality",
+   "bib_key": "dwork2019differential",
+   "match": true
+  },
+  "sweeney2002kanonymity": {
+   "doi": "10.1142/S0218488502001648",
+   "title": "k-ANONYMITY: A MODEL FOR PROTECTING PRIVACY",
+   "authors": [
+    "LATANYA SWEENEY"
+   ],
+   "year": 2002,
+   "source": "crossref",
+   "container": "International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems",
+   "bib_key": "sweeney2002kanonymity",
+   "match": true
+  },
+  "rocher2019estimating": {
+   "doi": "10.1038/s41467-019-10933-3",
+   "title": "Estimating the success of re-identifications in incomplete datasets using generative models",
+   "authors": [
+    "Luc Rocher",
+    "Julien M. Hendrickx",
+    "Yves-Alexandre de Montjoye"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "Nature Communications",
+   "bib_key": "rocher2019estimating",
+   "match": true
+  },
+  "obermeyer2019dissecting": {
+   "doi": "10.1126/science.aax2342",
+   "title": "Dissecting racial bias in an algorithm used to manage the health of populations",
+   "authors": [
+    "Ziad Obermeyer",
+    "Brian Powers",
+    "Christine Vogeli",
+    "Sendhil Mullainathan"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "Science",
+   "bib_key": "obermeyer2019dissecting",
+   "match": true
+  },
+  "boyd2004convex": {
+   "doi": "10.1017/CBO9780511804441",
+   "title": "Convex Optimization",
+   "authors": [
+    "Stephen Boyd",
+    "Lieven Vandenberghe"
+   ],
+   "year": 2004,
+   "source": "crossref",
+   "container": "",
+   "bib_key": "boyd2004convex",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 27,
+ "n_matched": 27,
+ "n_arxiv": 19,
+ "n_doi": 8,
+ "n_cited": 27,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "abadi2016deep",
+  "acharya2024personalized",
+  "arcolezi2023local",
+  "bagdasaryan2019differential",
+  "boyd2004convex",
+  "bun2016concentrated",
+  "cyffers2026limits",
+  "dong2020gaussian",
+  "dwork2006calibrating",
+  "dwork2010boosting",
+  "dwork2014algorithmic",
+  "dwork2019differential",
+  "fioretto2022differential",
+  "jayaraman2019evaluating",
+  "kairouz2017composition",
+  "kifer2020guidelines",
+  "ko2024fairness",
+  "kong2023dpauditorium",
+  "mironov2017renyi",
+  "nasr2020auditing",
+  "nasr2023tight",
+  "obermeyer2019dissecting",
+  "rocher2019estimating",
+  "shokri2017membership",
+  "sweeney2002kanonymity",
+  "tramer2022debugging",
+  "xu2020removing"
+ ],
+ "bib_keys": [
+  "abadi2016deep",
+  "acharya2024personalized",
+  "arcolezi2023local",
+  "bagdasaryan2019differential",
+  "boyd2004convex",
+  "bun2016concentrated",
+  "cyffers2026limits",
+  "dong2020gaussian",
+  "dwork2006calibrating",
+  "dwork2010boosting",
+  "dwork2014algorithmic",
+  "dwork2019differential",
+  "fioretto2022differential",
+  "jayaraman2019evaluating",
+  "kairouz2017composition",
+  "kifer2020guidelines",
+  "ko2024fairness",
+  "kong2023dpauditorium",
+  "mironov2017renyi",
+  "nasr2020auditing",
+  "nasr2023tight",
+  "obermeyer2019dissecting",
+  "rocher2019estimating",
+  "shokri2017membership",
+  "sweeney2002kanonymity",
+  "tramer2022debugging",
+  "xu2020removing"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "a8afe1b0697af8c7122f52d9eafca8c2fe66f886aed5fc323aa2f8279d5abaf3",
+  "main_tex_sha256": "dce1024f86024b855a8a89c6fc01bcf5e249e78e4cbd7bfc54d3cc7db2672b0c"
+ }
+}

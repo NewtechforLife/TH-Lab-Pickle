@@ -1,0 +1,56 @@
+{
+ "fails": {},
+ "groups": {
+  "p1": {
+   "checks": 53,
+   "fails": [],
+   "identities": 5,
+   "independent": 48,
+   "max_residual": 5.694151816726389e-10,
+   "n_fail": 0,
+   "name": "p1"
+  },
+  "p2": {
+   "checks": 82,
+   "fails": [],
+   "identities": 4,
+   "independent": 78,
+   "max_residual": 1.3483134164715693e-08,
+   "n_fail": 0,
+   "name": "p2"
+  },
+  "p3": {
+   "checks": 56,
+   "fails": [],
+   "identities": 2,
+   "independent": 54,
+   "max_residual": 0.0,
+   "n_fail": 0,
+   "name": "p3"
+  },
+  "p4": {
+   "checks": 30,
+   "fails": [],
+   "identities": 2,
+   "independent": 28,
+   "max_residual": 2.512788341846317e-07,
+   "n_fail": 0,
+   "name": "p4"
+  },
+  "p5": {
+   "checks": 91,
+   "fails": [],
+   "identities": 2,
+   "independent": 89,
+   "max_residual": 7.0744623492657865e-09,
+   "n_fail": 0,
+   "name": "p5"
+  }
+ },
+ "n_checks": 312,
+ "n_fail": 0,
+ "n_identities": 15,
+ "n_independent": 297,
+ "verdict": "PASS",
+ "worst_residual": 2.512788341846317e-07
+}

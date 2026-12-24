@@ -1,0 +1,1040 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{macros}
+
+\title{\bf Differential privacy budget depletion and minority-group protection
+boundaries\\[2pt]
+\large Closed-form thresholds for composition, group-adaptive allocation, protection
+ladders, water-filling and noisy audit}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Differential privacy (DP) is sold as a budget: a data release spends some privacy loss
+and what remains is safe. That accounting hides three failures. A budget can deplete
+faster or slower than per-query composition suggests, a budget that looks safe for the
+population can expose a small minority group first, and a noisy audit can certify a
+pipeline whose true loss is larger than the claim. This study reduces these failures
+to five closed-form propositions and two CPU simulation environments. First, under
+zero-concentrated DP each query adds $\rho$, $n$ composed queries satisfy
+$\varepsilon(n)=n\rho+2\sqrt{n\rho\ln(1/\delta)}$, the budget funds
+$n_{\max}=\DpNMax$ queries at the baseline against $n_{\rm simple}=\DpNSimple$ under
+per-query composition (a factor $\DpRatioNmax$), the utility--risk balance
+$W(\varepsilon)=u(1-e^{-\alpha\varepsilon})-w(e^{\varepsilon}-1)$ has the interior
+optimum $\varepsilon^{\star}=\DpEpsStar$ and funds $n^{\star}=\DpNStar$ queries, and
+the composed Gaussian privacy loss has variance $\DpVarStar$ with exact tail
+$\DpTailStar\le\delta$. Second, a majority and a minority of share $\pi=\DpPiV$ and
+size $N_V=\DpNV$ see an error ratio $(1-\pi)/\pi=\DpRatioCommon$ under an equal split;
+the error-optimal split gives the minority $\varepsilon_V^{\star}=\DpEpsVStar$, yet
+its membership bound $e^{\varepsilon}/(N_V-1+e^{\varepsilon})$ breaches the ceiling
+$R^{\star}=\DpRStar$ as soon as the total budget exceeds
+$\varepsilon_{\rm tot}^{\rm crit}=\DpEpsTotCrit$ (or, at the baseline budget,
+$N_V<N_V^{\rm crit}=\DpNVCrit$), even though the population-level bound stays safe up to
+$\varepsilon_{\rm pop}^{\rm safe}=\DpEpsSafePop$; the minority needs a budget share
+of at least $1-\pi=\DpRhoMin$ to meet an accuracy floor. Third, a ladder of four
+protection instruments (raw release, global fixed DP, group-adaptive DP,
+stop/synthetic gate) is the lower envelope of affine cost lines; the exact
+max--min condition for a middle instrument to be active is stated, and two
+counterexamples show that an adjacent ratio order alone is not sufficient. Fourth, a
+capped KKT water-filling across five release classes has water level
+$\mu=\DpMu$, residual risk $\DpResidual$ and a reduction $\DpRedEq$ against a
+feasible equal-level split. Fifth, a noisy audit shuts down at full detection if and
+only if the audit separation satisfies $\delta<\delta_{\max}=\DpDMax$; at an optimal
+frequency $f^{\star}=\DpFStar$ the boundary relaxes to $\delta_{\rm sw}=\DpDSw$, the
+optimal audit effort is $q^{\star}=\DpQStar$ with the effort-cost collapse at
+$h_{\rm col}=\DpHCol$, and overconfidence leaves an under-audit band of width
+$\DpBiasWidth$. Every statement is re-derived by $\DpVerifNChecks$ verification
+checks ($\DpVerifIndependent$ independent-route checks and $\DpVerifIdentities$
+definitional identities counted separately; $\DpVerifNFail$ failures, largest
+residual $\DpVerifWorst$) and cross-checked by two CPU environments
+($\DpNCond$ conditions $\times$ $\DpNSeeds$ seeds). All parameters are illustrative.
+A first round of third-party independent adversarial verification of an isolated copy
+scored the earlier version $7.0/10$ (conditional hold: no critical defect, four major
+defects M1--M4, fourteen minor defects m1--m14 and ten undetected reconciled-tamper
+layers). Every reported defect is fixed and the semantic pins are strengthened in
+this revision; a second-round independent re-audit of this revised version is
+awaited. Human peer review, real medical or population data, a language-model
+experiment and a human subject have not been used.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Differential privacy has moved from a definition \citep{dwork2006calibrating} to a
+deployment rule \citep{dwork2014algorithmic,dwork2019differential}. A statistical
+agency, a hospital or a product team fixes a total budget $\varepsilon_{\rm tot}$,
+spends it on queries, releases or training runs, and reports the remaining budget as
+a guarantee \citep{abadi2016deep}. Three things sit between that accounting and the
+person whose record is in the data.
+
+The first is \emph{how the budget is spent}. Composing the per-query guarantee
+literally is pessimistic, so practitioners use a tighter composition rule:
+concentrated DP and Rényi DP \citep{bun2016concentrated,mironov2017renyi}, the
+moments accountant \citep{abadi2016deep}, and the exact composition theorem
+\citep{kairouz2017composition,dwork2010boosting}. Under zero-concentrated DP the
+accumulated loss is concave in the number of queries, so the first query costs more
+than the last and a budget funds quadratically more queries than the naive count
+suggests. How much more, and how the utility of the release balances the worst-case
+odds inflation $e^{\varepsilon}-1$ that the DP guarantee permits, is a closed-form
+question with a threshold at which the service should stop querying.
+
+The second is \emph{whom the budget protects}. DP bounds the influence of any one
+record, but the posterior bound it implies depends on the group the record sits in:
+the membership posterior after a budget $\varepsilon$ is bounded by
+$e^{\varepsilon}/(N_g-1+e^{\varepsilon})$ where $N_g$ is the size of the group, not
+of the whole population \citep{rocher2019estimating,shokri2017membership}. A
+minority group of a few hundred records is therefore exposed at a budget at which
+the population-level bound is unremarkable. The machine-learning literature has
+documented the mirror image of this inaccuracy: DP training hurts minority subgroups
+more \citep{bagdasaryan2019differential,xu2020removing}, and the fairness and
+privacy tensions are surveyed by \citet{fioretto2022differential} and studied for
+socio-demographic data by \citet{ko2024fairness}. A group-adaptive budget can close
+the accuracy gap, but the same allocation can raise the minority's exposure; a floor
+on accuracy and a ceiling on risk must be checked together.
+
+The third is \emph{whether the accounting is true}. Audits of DP deployments
+\citep{kifer2020guidelines,tramer2022debugging,nasr2023tight,kong2023dpauditorium,
+nasr2020auditing} are noisy: a finite sample separates a compliant pipeline from a
+mismatched one imperfectly. An audit that is run too rarely misses a persisting
+violation; one that is run too often is expensive and triggers false shutdowns.
+Overconfidence about the mismatch probability shrinks the range of audits a team is
+willing to run, and an overconfident audit can cost more than no audit at all.
+
+\paragraph{What this paper adds.}
+\begin{itemize}
+\item \textbf{Budget depletion and the utility--risk balance (Proposition~\ref{prop:p1}).}
+Zero-concentrated DP composition gives $\varepsilon(n)=n\rho+2\sqrt{n\rho c}$,
+the exact capacity $n_{\max}$ and the naive count $n_{\rm simple}$, a strictly
+concave welfare $W(\varepsilon)$ with the interior optimum $\varepsilon^{\star}$ and
+the funding count $n^{\star}$, and the exact Gaussian tail of the composed privacy
+loss.
+\item \textbf{Majority--minority equity boundary (Proposition~\ref{prop:p2}).}
+The equal-split error ratio $(1-\pi)/\pi$, the error-minimising group split, the
+membership risk ceiling $\varepsilon_g^{\rm safe}$, the critical total budget and
+group size at which the minority breaches first while the population bound is safe,
+the accuracy floor and its minimal budget share, and the floor/ceiling adaptive
+allocation.
+\item \textbf{Protection ladder (Proposition~\ref{prop:p3}).} Four instruments with
+affine cost in exposure $r$; exact max--min envelope conditions for each instrument;
+two counterexamples showing the adjacent-ratio order is necessary but not sufficient;
+the population cost of the envelope.
+\item \textbf{Capped water-filling across five release classes (Proposition~\ref{prop:p4}).}
+KKT conditions, the closed-form water level (product form when uncapped, active-set
+product form with caps), benchmarks on named bases and relative measures.
+\item \textbf{Noisy privacy audit (Proposition~\ref{prop:p5}).} The single-audit
+shutdown boundary $\delta_{\max}$, the optimal frequency $f^{\star}$ and the relaxed
+frequency boundary $\delta_{\rm sw}$, the optimal audit effort $q^{\star}$ and the
+effort-cost collapse $h_{\rm col}$, and the overconfidence band and loss.
+\end{itemize}
+
+\paragraph{Real-world value and impact.}
+Each proposition answers a question a privacy officer, an equity team or an auditor
+has to answer with its own numbers. A data platform can recompute $n_{\max}$ and
+$\varepsilon^{\star}$ to decide how many queries a budget funds and when to stop. An
+equity team can see whether its budget breaches a small group's membership ceiling
+before the population ceiling, and what a floor on accuracy costs. A privacy
+committee can check which protection instrument sits on the efficient ladder. An
+office with a limited budget can allocate it across release classes by water-filling.
+An auditor can set the shutdown threshold, the audit frequency and the audit depth,
+and see how overconfidence narrows the region in which it audits at all.
+
+\section{Related literature and positioning}\label{sec:related}
+
+\paragraph{Differential privacy and composition.}
+The definition and the calibrated-noise mechanism are from
+\citet{dwork2006calibrating}; the textbook treatment is \citet{dwork2014algorithmic}.
+Composition was tightened from the basic theorem by \citet{dwork2010boosting},
+\citet{kairouz2017composition} and the moments accountant \citet{abadi2016deep}, and
+reframed as concentrated DP \citep{bun2016concentrated} and Rényi DP
+\citep{mironov2017renyi}, with Gaussian DP \citep{dong2020gaussian} as the sharp
+limit. Our P1 uses the zero-concentrated conversion
+$\varepsilon=\rho+2\sqrt{\rho\ln(1/\delta)}$ \citep{bun2016concentrated} because it
+inverts in closed form and exposes the concavity of the accumulated loss. The
+debate over what $\varepsilon$ should be reported and how it should be read is in
+\citet{dwork2019differential}.
+
+\paragraph{Re-identification and group-level exposure.}
+Re-identification from incomplete releases \citep{rocher2019estimating} and membership
+inference against models \citep{shokri2017membership} show why a posterior bound is
+the quantity that matters to a person. Since the DP posterior bound multiplies prior
+odds by at most $e^{\varepsilon}$, the same budget is a stronger statement for a
+large population than for a small group; P2 makes that difference the object of a
+threshold. Anonymity-set arguments go back to $k$-anonymity \citep{sweeney2002kanonymity},
+which our membership bound generalises in the DP language.
+
+\paragraph{Privacy and fairness for minority groups.}
+\citet{bagdasaryan2019differential} showed that DP training degrades the accuracy of
+under-represented groups; \citet{xu2020removing} proposed a remedy; the survey of
+\citet{fioretto2022differential} and the study of socio-demographic data processes
+\citep{ko2024fairness} map the space; \citet{arcolezi2023local} argue that local DP
+need not have a disparate impact on fairness; \citet{acharya2024personalized} and
+\citet{cyffers2026limits} study personalised budgets and their limits. Our P2 is a
+budget-allocation model rather than a training result: the minority's accuracy is a
+Laplace error scale and its protection is a membership bound, and the two constraints
+interact at a closed-form boundary. In health data, algorithmic bias against
+under-served groups is documented by \citet{obermeyer2019dissecting}.
+
+\paragraph{Privacy auditing.}
+\citet{kifer2020guidelines} set out how DP systems should be implemented and audited;
+\citet{tramer2022debugging} and \citet{nasr2023tight} audit DP machine learning;
+\citet{kong2023dpauditorium} provide an auditing library; \citet{nasr2020auditing}
+audit private SGD. \citet{jayaraman2019evaluating} evaluate DP learning in practice.
+Our P5 abstracts an audit as a capped linear ROC with a cost per round, a loss rate
+while a violation persists, and a frequency and depth choice.
+
+\paragraph{Allocation and thresholds.}
+Water-filling is the textbook KKT allocation rule \citep{boyd2004convex}; our P4
+applies it to a privacy budget across release classes with per-class ceilings and
+compares it with equal-level, proportional and risk-first rules on named bases. The
+protection ladder of P3 is a lower-envelope problem over instruments, in the spirit
+of cost-effectiveness thresholds.
+
+\section{Model and propositions}\label{sec:model}
+
+All five propositions share one story: a data-release service spends a privacy
+budget, and every decision has a closed-form boundary. Table~\ref{tab:params} lists
+the baseline parameters; they are illustrative settings, not estimates of any real
+system. Throughout, a star marks an optimum and a subscript $o$ a constrained
+optimum. Table~\ref{tab:keythresholds} collects the baseline thresholds.
+
+\input{tables/tab_params}
+\input{tables/tab_key_thresholds}
+
+\subsection{Budget depletion and the utility--risk balance}\label{sec:p1}
+
+A service answers repeated queries on a bounded statistic of sensitivity one. Each
+query is $\rho$-zCDP: the Gaussian mechanism adds noise of standard deviation
+$\sigma=1/\sqrt{2\rho}$ to an answer of sensitivity one \citep{bun2016concentrated,
+dong2020gaussian}. After $n$ queries the composition is $n\rho$-zCDP, and a
+$\rho'$-zCDP mechanism is $(\varepsilon,\delta)$-DP with
+$\varepsilon=\rho'+2\sqrt{\rho'\ln(1/\delta)}$. Write $c:=\ln(1/\delta)$.
+
+\begin{proposition}[Composition, depletion and the utility--risk optimum]\label{prop:p1}
+\emph{(a)} The accumulated privacy loss after $n$ composed queries is
+\begin{equation}\label{eq:p1epsn}
+\varepsilon(n)=n\rho+2\sqrt{n\rho c},\qquad c=\ln(1/\delta),
+\end{equation}
+which is strictly concave in $n$; the marginal loss $\varepsilon(n)-\varepsilon(n-1)$
+falls in $n$. The total budget $\varepsilon_{\rm tot}$ funds
+\begin{equation}\label{eq:p1nmax}
+n_{\max}=\Big\lfloor\frac{\big(\sqrt{\varepsilon_{\rm tot}+c}-\sqrt{c}\big)^2}{\rho}\Big\rfloor
+\quad\text{queries, against}\quad
+n_{\rm simple}=\Big\lfloor\frac{\varepsilon_{\rm tot}}{\rho+2\sqrt{\rho c}}\Big\rfloor
+\end{equation}
+under per-query composition of the converted guarantee.
+\emph{(b)} With utility $u(1-e^{-\alpha\varepsilon})$ and an excess-risk cost
+$w(e^{\varepsilon}-1)$ linear in the worst-case odds inflation implied by DP, the net
+welfare
+\begin{equation}\label{eq:p1w}
+W(\varepsilon)=u\big(1-e^{-\alpha\varepsilon}\big)-w\big(e^{\varepsilon}-1\big)
+\end{equation}
+is strictly concave, with the interior optimum and the capped budget
+\begin{equation}\label{eq:p1epsstar}
+\varepsilon^{\star}=\max\Big\{0,\frac{\ln(u\alpha/w)}{1+\alpha}\Big\},\qquad
+\varepsilon_o=\min\{\varepsilon^{\star},\varepsilon_{\rm tot}\},\qquad
+n^{\star}=n_{\max}(\varepsilon_o),
+\end{equation}
+and the cap binds if and only if $\varepsilon_{\rm tot}<\varepsilon^{\star}$.
+\emph{(c)} The composed privacy-loss random variable of the Gaussian mechanism is
+$L_n\sim\mathcal{N}(-n\rho,2n\rho)$; its exact tail at the accounted loss is
+\begin{equation}\label{eq:p1tail}
+\Pr(L_n>\varepsilon(n))=\bar\Phi\!\Big(\frac{\varepsilon(n)+n\rho}{\sqrt{2n\rho}}\Big)\le\delta,
+\end{equation}
+and its $q$-quantile is $-n\rho+\sqrt{2n\rho}\,\Phi^{-1}(q)$.
+\emph{(d)} In the interior, $\varepsilon^{\star}$ rises in $u$ and falls in $w$; its
+derivative in $\alpha$ has the sign of $1/\alpha-\varepsilon^{\star}$. The capacity
+$n_{\max}$ rises in $\varepsilon_{\rm tot}$ and $\delta$ and falls in $\rho$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $\rho=\DpParamRho$, $\delta=\DpParamDelta$, $\varepsilon_{\rm tot}=\DpParamEpsTot$,
+$u=\DpParamU$, $\alpha=\DpParamAlpha$ and $w=\DpParamW$ we have $c=\DpCone$, a
+per-query converted cost $\DpEpsQuery$, and the budget funds $n_{\max}=\DpNMax$
+queries against $n_{\rm simple}=\DpNSimple$ under per-query composition, a factor
+$\DpRatioNmax$. The utility--risk optimum is $\varepsilon^{\star}=\DpEpsStar$ (cap
+slack, so $\varepsilon_o=\DpEpsOpt$), funding $n^{\star}=\DpNStar$ queries, which spend $\DpEpsUsed$, carry a
+composed-loss variance $\DpVarStar$ and mean $\DpMeanStar$, an exact tail
+$\DpTailStar\le\delta$, a ninety-fifth percentile $\DpQNinetyFiveStar$ and an
+averaged-answer mean squared error $\DpMseStar$; the net welfare is
+$\DpNetStar$ against $\DpNetTot$ for spending the whole budget, and the marginal
+loss at $n_{\max}$ is $\DpMarginalN$.
+
+\paragraph{Examples.}
+A tighter budget $\varepsilon_{\rm tot}=1$ makes the cap bind and leaves
+$\varepsilon_o=\DpPoneEpsTOneEpsOpt$ with $\DpPoneEpsTOneNStar$ queries out of
+$n_{\max}=\DpPoneEpsTOneNMax$. On the composition side, $\rho=0.02$ cuts the
+capacity to $\DpPoneRhoBigNMax$ queries, $\rho=0.005$ gives $\DpPoneRhoMidNMax$ and
+$\rho=0.0002$ gives $\DpPoneRhoSmallNMax$; a stricter $\delta=10^{-4}$ gives
+$n_{\max}=\DpPoneDelSmallNMax$ with tail $\DpPoneDelSmallTail$, while
+$\delta=10^{-2}$ gives $\DpPoneDelBigNMax$ with tail $\DpPoneDelBigTail$. On the
+welfare side, $u=5$ gives $\varepsilon^{\star}=\DpPoneUFiveEpsStar$ and
+$n^{\star}=\DpPoneUFiveNStar$, $u=20$ gives $\varepsilon^{\star}=\DpPoneUTwentyEpsStar$,
+and $u\alpha<w$ puts the corner $\varepsilon^{\star}=\DpPoneUCornerEpsStar$ and
+$n^{\star}=\DpPoneUCornerNStar$; $\alpha=0.2$ gives
+$\varepsilon^{\star}=\DpPoneAlphaLowEpsStar$ with $n^{\star}=\DpPoneAlphaLowNStar$,
+$\alpha=1.0$ gives $\varepsilon^{\star}=\DpPoneAlphaHighEpsStar$ with
+$n^{\star}=\DpPoneAlphaHighNStar$; $w=0.3$ gives $\varepsilon^{\star}=\DpPoneWLowEpsStar$
+and $w=3$ gives $\DpPoneWHighEpsStar$. The mixed conditions give
+$\varepsilon^{\star}=\DpPoneMixAEpsStar$ ($n^{\star}=\DpPoneMixANStar$) and
+$\varepsilon^{\star}=\DpPoneMixBEpsStar$ ($n^{\star}=\DpPoneMixBNStar$).
+Table~\ref{tab:p1compose} lists all $\DpNcondPone$ conditions and
+Figure~\ref{fig:budget} plots the accumulated loss and the welfare curves.
+
+\input{tables/tab_p1_compose}
+
+\subsection{Majority--minority equity gap and the protection ceiling}\label{sec:p2}
+
+A population of $N$ records has minority share $\pi$, so $N_V=\pi N$ and
+$N_M=(1-\pi)N$. A group-mean release for group $g$ with privacy budget $\varepsilon_g$
+has Laplace sensitivity $1/N_g$ and mean absolute error
+\begin{equation}\label{eq:p2err}
+E_g(\varepsilon_g)=\frac{1}{N_g\varepsilon_g},\qquad N_V=\pi N,\ N_M=(1-\pi)N,\qquad
+\varepsilon_M+\varepsilon_V\le\varepsilon_{\rm tot}.
+\end{equation}
+The DP guarantee also bounds the membership posterior of a record in group $g$: if
+the prior odds of membership are $1/(N_g-1)$, the posterior probability is at most
+\begin{equation}\label{eq:p2risk}
+R_g(\varepsilon)=\frac{e^{\varepsilon}}{N_g-1+e^{\varepsilon}},\qquad
+\varepsilon_g^{\rm safe}=\ln\frac{R^{\star}(N_g-1)}{1-R^{\star}}.
+\end{equation}
+
+\begin{proposition}[Equity gap, risk ceiling, floor and adaptive split]\label{prop:p2}
+\emph{(a)} Under an equal split $\varepsilon_M=\varepsilon_V=\varepsilon_{\rm tot}/2$
+the group errors satisfy
+\begin{equation}\label{eq:p2ratio}
+\frac{E_V}{E_M}=\frac{1-\pi}{\pi},\qquad
+E_V-E_M=\frac{2(1-2\pi)}{N\pi(1-\pi)\varepsilon_{\rm tot}}>0\quad(\pi<1/2).
+\end{equation}
+\emph{(b)} The split minimising the total squared error
+$2/(N_M^2\varepsilon_M^2)+2/(N_V^2\varepsilon_V^2)$ is
+\begin{equation}\label{eq:p2split}
+\varepsilon_V^{\star}=\frac{\varepsilon_{\rm tot}}{1+\big(\frac{\pi}{1-\pi}\big)^{2/3}},
+\qquad \varepsilon_M^{\star}=\varepsilon_{\rm tot}-\varepsilon_V^{\star},
+\end{equation}
+which gives the minority more than half the budget.
+\emph{(c)} The minority breaches its membership ceiling under the error-optimal split
+if and only if
+\begin{equation}\label{eq:p2crit}
+\varepsilon_{\rm tot}>\varepsilon_{\rm tot}^{\rm crit}:=\varepsilon_V^{\rm safe}\Big(1+\big(\tfrac{\pi}{1-\pi}\big)^{2/3}\Big),
+\qquad\text{equivalently}\qquad
+N_V<N_V^{\rm crit}:=1+\frac{1-R^{\star}}{R^{\star}}e^{\varepsilon_V^{\star}},
+\end{equation}
+while the population-level bound $R_{\rm pop}(\varepsilon_{\rm tot})\le R^{\star}$
+still holds whenever $\varepsilon_{\rm tot}\le\varepsilon_{\rm pop}^{\rm safe}
+=\ln\frac{R^{\star}(N-1)}{1-R^{\star}}$.
+\emph{(d)} An accuracy floor $E_g\le\tau$ requires
+$\varepsilon_g^{\rm floor}=1/(N_g\tau)$; the minimal total budget is
+\begin{equation}\label{eq:p2floor}
+\varepsilon_{\rm min}=\frac{1}{N\tau}\Big(\frac{1}{1-\pi}+\frac{1}{\pi}\Big),\qquad
+\frac{\varepsilon_V^{\rm floor}}{\varepsilon_{\rm min}}=1-\pi,
+\end{equation}
+and the floor is feasible if and only if $\varepsilon_g^{\rm floor}\le\varepsilon_g^{\rm safe}$
+for both groups.
+\emph{(e)} The adaptive allocation is
+\begin{equation}\label{eq:p2adapt}
+\varepsilon_V^{\rm ad}=\min\{\varepsilon_V^{\rm safe},\ \max(\varepsilon_V^{\star},\varepsilon_V^{\rm floor})\},\qquad
+\varepsilon_M^{\rm ad}=\varepsilon_{\rm tot}-\varepsilon_V^{\rm ad}.
+\end{equation}
+\emph{(f)} $\varepsilon_V^{\star}$ falls in $\pi$; the equal-split ratio falls in
+$\pi$; $\varepsilon_g^{\rm safe}$ rises in $N_g$ and $R^{\star}$;
+$\varepsilon_{\rm tot}^{\rm crit}$ rises in $N$, $\pi$ and $R^{\star}$ and does not
+depend on $\varepsilon_{\rm tot}$; $N_V^{\rm crit}$ rises in $\varepsilon_{\rm tot}$
+and falls in $R^{\star}$ and $\pi$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $N=\DpNPop$, $\pi=\DpParamPi$ ($N_V=\DpNV$, $N_M=\DpNM$) and
+$\varepsilon_{\rm tot}=\DpEpsTotTwo$, an equal split leaves a group-error ratio
+$\DpRatioCommon$ and a gap $\DpGapCommon$ (errors $\DpErrCommonV$ and
+$\DpErrCommonM$). The error-optimal split is $\varepsilon_V^{\star}=\DpEpsVStar$ and
+$\varepsilon_M^{\star}=\DpEpsMStar$, with errors $\DpErrVStar$ and $\DpErrMStar$.
+The minority ceiling at $R^{\star}=\DpParamRStar$ is $\varepsilon_V^{\rm safe}=\DpEpsSafeV$
+(majority $\DpEpsSafeM$, population $\DpEpsSafePop$). At the baseline the minority
+breaches: its bound is $\DpRiskVStar>R^{\star}$ while the population bound is only
+$\DpRiskPop$; the critical total budget is $\varepsilon_{\rm tot}^{\rm crit}=\DpEpsTotCrit$
+and the critical group size $N_V^{\rm crit}=\DpNVCrit$. With accuracy target
+$\tau=\DpTauAcc$ the floors are $\varepsilon_V^{\rm floor}=\DpEpsFloorV$ and
+$\varepsilon_M^{\rm floor}=\DpEpsFloorM$, the minimal budget is
+$\varepsilon_{\rm min}=\DpEpsMin$, the minority share of it is $\DpRhoMin$, and the
+floor is feasible. The adaptive split therefore hits the ceiling:
+$\varepsilon_V^{\rm ad}=\DpEpsVAdapt$ and $\varepsilon_M^{\rm ad}=\DpEpsMAdapt$,
+with errors $\DpErrVAdapt$ and $\DpErrMAdapt$ and the minority bound exactly at
+$R^{\star}=\DpRiskVAdapt$. The ratio $\big(\pi/(1-\pi)\big)^{2/3}=\DpKappaRatio$.
+
+\paragraph{Shares, noise, sizes and examples.}
+At $\pi=0.01$ ($N_V=\DpPtwoPiOneNV$) the error-optimal budget is
+$\DpPtwoPiOneEpsVStar$, the ceiling is $\DpPtwoPiOneEpsSafeV$ and the adaptive
+budget is $\DpPtwoPiOneEpsVAdapt$; at $\pi=0.10$ ($N_V=\DpPtwoPiTenPctNV$) the ceiling is
+$\DpPtwoPiTenPctEpsSafeV$ and the adaptive budget $\DpPtwoPiTenPctEpsVAdapt$; at
+$\pi=0.30$ ($N_V=\DpPtwoPiThirtyPctNV$) it is $\DpPtwoPiThirtyPctEpsSafeV$. On the
+budget side, $\varepsilon_{\rm tot}=1$ does not breach (breach $=\DpPtwoEpsOneBreach$),
+$\varepsilon_{\rm tot}=2$ does ($\DpPtwoEpsTwoExBreach$), and at
+$\varepsilon_{\rm tot}=6$ the minority breaches ($\DpPtwoEpsSixBreach$) while the
+population bound $R_{\rm pop}=\DpPtwoEpsSixRiskPop$ is still below $R^{\star}$ with
+population ceiling $\DpPtwoEpsSixEpsSafePop$; at $\varepsilon_{\rm tot}=8$ the
+population bound itself breaches ($\DpPtwoEpsEightRiskPop$, breach
+$\DpPtwoEpsEightBreach$). On the ceiling: $R^{\star}=0.05$ gives
+$\varepsilon_V^{\rm safe}=\DpPtwoRFiveEpsSafeV$ and critical budget
+$\DpPtwoRFiveEpsTotCrit$; $R^{\star}=0.005$ gives $\DpPtwoRHalfPctEpsSafeV$;
+$R^{\star}=0.02$ gives $\DpPtwoRTwoPctEpsSafeV$ and adaptive budget
+$\DpPtwoRTwoPctEpsVAdapt$. On the floor: $\tau=0.005$ gives
+$\varepsilon_V^{\rm floor}=\DpPtwoTauSmallEpsFloorV$ and
+$\varepsilon_{\rm min}=\DpPtwoTauSmallEpsMin$; a demanding $\tau=0.001$ gives
+$\varepsilon_V^{\rm floor}=\DpPtwoTauTinyEpsFloorV$ above the ceiling, so the floor
+is infeasible (feasible $=\DpPtwoTauTinyFeasible$); $\tau=0.05$ gives
+$\DpPtwoTauBigEpsFloorV$. On size: $N=50000$ gives
+$\varepsilon_V^{\rm safe}=\DpPtwoNSmallEpsSafeV$ and critical budget
+$\DpPtwoNSmallEpsTotCrit$; $N=200000$ gives $\DpPtwoNBigEpsSafeV$ with
+$N_V=\DpPtwoNBigNV$. The mixed conditions give an interior adaptive budget
+$\DpPtwoMixAEpsVAdapt$ (ceiling $\DpPtwoMixAEpsSafeV$); a ceiling-capped
+$\DpPtwoMixBEpsVAdapt$ against ceiling $\DpPtwoMixBEpsSafeV$ with floor
+$\DpPtwoMixBEpsFloorV$ (feasible $\DpPtwoMixBFeasible$); and
+$\varepsilon_V^{\rm ad}=\DpPtwoMixCEpsVAdapt$ against critical budget
+$\DpPtwoMixCEpsTotCrit$. Table~\ref{tab:p2equity} lists all $\DpNcondPtwo$
+conditions and Figure~\ref{fig:equity} plots the error curves and the simulated
+check.
+
+\input{tables/tab_p2_equity}
+
+\subsection{The protection ladder}\label{sec:p3}
+
+A release faces exposure $r\in[0,1]$ (the share of the data or query load that is
+sensitive). Four protection instruments are available: raw release ($0$), global
+fixed DP ($1$), group-adaptive DP ($2$) and a query-stop or synthetic-summary gate
+($3$). Instrument $i$ has fixed cost $a_i$, protection efficacy $s_i\in[0,1]$ and
+cost
+\begin{equation}\label{eq:p3cost}
+C_i(r)=a_i+(1-s_i)Lr,\qquad (a_0,s_0)=(0,0),\qquad 0<s_1<s_2<s_3\le1,
+\end{equation}
+where $L$ is the breach loss per unit exposure. The efficient ladder is the lower
+envelope of the four lines.
+
+\begin{proposition}[Protection ladder and the exact envelope condition]\label{prop:p3}
+\emph{(a)} Define the incremental cost per unit protection and the pairwise
+crossings
+\begin{equation}\label{eq:p3thr}
+\rho_1=\frac{a_1}{s_1},\quad \rho_2=\frac{a_2-a_1}{s_2-s_1},\quad \rho_3=\frac{a_3-a_2}{s_3-s_2},\qquad
+r_{ij}=\frac{a_j-a_i}{(s_j-s_i)L}\ (i<j).
+\end{equation}
+If $\rho_1<\rho_2<\rho_3$ and every switch $r_{01},r_{12},r_{23}$ lies inside
+$(0,1)$, the ladder is ordered: raw for $r<r_{01}$, global DP for
+$r_{01}<r<r_{12}$, group-adaptive for $r_{12}<r<r_{23}$ and the gate for $r>r_{23}$.
+\emph{(b)} Because the slopes $(1-s_i)L$ decrease with $i$, instrument $i$ lies on
+the lower envelope over $(0,1)$ if and only if the interval of exposures on which it
+beats every other instrument meets $(0,1)$:
+\begin{equation}\label{eq:p3env}
+\begin{aligned}
+&\text{global DP:} && \max\{r_{01},0\}<\min\{r_{12},r_{13},1\},\\
+&\text{group-adaptive:} && \max\{r_{12},r_{02},0\}<\min\{r_{23},1\},\\
+&\text{gate:} && \max\{r_{03},r_{13},r_{23},0\}<1,
+\end{aligned}
+\end{equation}
+with $r_{02}=a_2/(s_2L)$, $r_{13}=(a_3-a_1)/[(s_3-s_1)L]$ and $r_{03}=a_3/(s_3L)$.
+An adjacent ratio order ($\rho_i<\rho_{i+1}$, equivalently $r_{i-1,i}<r_{i,i+1}$)
+is necessary for instrument $i$ to stay, but not sufficient: a non-adjacent
+instrument can undercut it.
+\emph{(c)} With a uniform case mix and band boundaries $h_0<\dots<h_K$, the
+population expected cost is
+\begin{equation}\label{eq:p3pop}
+C_{\rm pop}=\sum_k\Big[a_k(h_{k+1}-h_k)+\frac{b_k}{2}\big(h_{k+1}^2-h_k^2\big)\Big],\qquad b_k=(1-s_k)L.
+\end{equation}
+\emph{(d)} $r_{01}$ falls in $L$ and $s_1$ and rises in $a_1$; $r_{12}$ falls in
+$L$, $a_1$ and $s_2$ and rises in $a_2$ and $s_1$; $r_{23}$ falls in $L$, $a_2$ and
+$s_3$ and rises in $a_3$ and $s_2$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $L=\DpLThree$, $a_1=\DpAOne$, $s_1=\DpSOne$, $a_2=\DpATwo$, $s_2=\DpSTwo$,
+$a_3=\DpAThree$ and $s_3=\DpSThree$ the ratios are $\rho_1=\DpRhoOne$, $\rho_2=\DpRhoTwo$, $\rho_3=\DpRhoThree$
+(ordered), the switches are $r_{01}=\DpROne$, $r_{12}=\DpRTwo$, $r_{23}=\DpRThree$
+(with $r_{02}=\DpRZeroTwo$, $r_{13}=\DpROneThree$, $r_{03}=\DpRZeroThree$), all
+$\DpNActiveThree$ instruments are active with band shares $\DpShareZero$,
+$\DpShareOne$, $\DpShareTwo$, $\DpShareThree$ and population cost $\DpPopCost$. The
+global-DP instrument leaves the envelope when $a_1$ crosses $s_1a_2/s_2=\DpAOneStar$,
+the group-adaptive instrument enters when $a_3$ crosses $\DpAThreeStar$, and the
+gate becomes unreachable at $a_3=\DpLGateCorner$.
+
+\paragraph{Examples and counterexamples.}
+Cheaper global DP ($a_1=4$) gives $r_{01}=\DpPthreeAOneFourROne$,
+$r_{12}=\DpPthreeAOneFourRTwo$ and $C_{\rm pop}=\DpPthreeAOneFourPopCost$; at
+$a_1=14$ the global-DP instrument is skipped (not on the envelope: flag $=\DpPthreeAOneFourteenOnOne$),
+$r_{01}=\DpPthreeAOneFourteenROne$ exceeds $r_{12}=\DpPthreeAOneFourteenRTwo$, only
+$\DpPthreeAOneFourteenNActive$ instruments remain and
+$C_{\rm pop}=\DpPthreeAOneFourteenPopCost$. Cheaper group-adaptive DP ($a_2=14$)
+gives $r_{12}=\DpPthreeATwoFourteenRTwo$ and $r_{23}=\DpPthreeATwoFourteenRThree>1$:
+the gate is never reached, $\DpPthreeATwoFourteenNActive$ instruments are active
+with group-adaptive share $\DpPthreeATwoFourteenShareTwo$ and
+$C_{\rm pop}=\DpPthreeATwoFourteenPopCost$; $a_2=30$ gives
+$r_{12}=\DpPthreeATwoThirtyRTwo>r_{23}=\DpPthreeATwoThirtyRThree$, the
+group-adaptive instrument is skipped (not on the envelope: flag $=\DpPthreeATwoThirtyOnTwo$), the
+shares of global DP and the gate are $\DpPthreeATwoThirtyShareOne$ and
+$\DpPthreeATwoThirtyShareThree$, and $C_{\rm pop}=\DpPthreeATwoThirtyPopCost$. On
+the gate: $a_3=28$ gives $r_{23}=\DpPthreeAThreeTwentyeightRThree$, the
+group-adaptive instrument is skipped (not on the envelope: flag $=\DpPthreeAThreeTwentyeightOnTwo$)
+and $C_{\rm pop}=\DpPthreeAThreeTwentyeightPopCost$; $a_3=34$ gives
+$r_{23}=\DpPthreeAThreeThirtyfourRThree$, group-adaptive share
+$\DpPthreeAThreeThirtyfourShareTwo$, gate share $\DpPthreeAThreeThirtyfourShareThree$
+and $C_{\rm pop}=\DpPthreeAThreeThirtyfourPopCost$; $a_3=50$ gives
+$r_{23}=\DpPthreeAThreeFiftyRThree>1$, the gate is unreachable (not on the envelope:
+flag $=\DpPthreeAThreeFiftyOnThree$), the group-adaptive share rises to
+$\DpPthreeAThreeFiftyShareTwo$ and $C_{\rm pop}=\DpPthreeAThreeFiftyPopCost$. On
+efficacy: $s_1=0.20$ gives $\rho_1=\DpPthreeSOneLowRhoOne$, $r_{01}=\DpPthreeSOneLowROne$,
+the global-DP instrument is skipped (not on the envelope: flag $=\DpPthreeSOneLowOnOne$) and
+$\DpPthreeSOneLowNActive$ instruments remain; $s_1=0.45$ gives
+$r_{01}=\DpPthreeSOneHighROne$, $r_{12}=\DpPthreeSOneHighRTwo$ with shares
+$\DpPthreeSOneHighShareTwo$ and $\DpPthreeSOneHighShareThree$; $s_2=0.50$ gives
+$r_{12}=\DpPthreeSTwoLowRTwo>r_{23}=\DpPthreeSTwoLowRThree$, the group-adaptive
+instrument is skipped (not on the envelope: flag $=\DpPthreeSTwoLowOnTwo$), the global-DP share is
+$\DpPthreeSTwoLowShareOne$ and $C_{\rm pop}=\DpPthreeSTwoLowPopCost$; $s_2=0.80$
+gives $r_{12}=\DpPthreeSTwoHighRTwo$, $r_{23}=\DpPthreeSTwoHighRThree>1$, the gate is
+unreachable (not on the envelope: flag $=\DpPthreeSTwoHighOnThree$) with
+$\DpPthreeSTwoHighNActive$ active; $s_3=0.75$ gives
+$r_{23}=\DpPthreeSThreeLowRThree>1$ (gate not on the envelope: flag $=\DpPthreeSThreeLowOnThree$);
+$s_3=0.98$ gives $r_{23}=\DpPthreeSThreeHighRThree$ with shares
+$\DpPthreeSThreeHighShareTwo$ and $\DpPthreeSThreeHighShareThree$. On the breach
+loss: $L=50$ gives $r_{01}=\DpPthreeLFiftyROne$, $r_{12}=\DpPthreeLFiftyRTwo$,
+$r_{23}>1$ (gate not on the envelope: flag $=\DpPthreeLFiftyOnThree$) and
+$C_{\rm pop}=\DpPthreeLFiftyPopCost$; $L=200$ gives $r_{01}=\DpPthreeLTwoHundredROne$,
+$r_{12}=\DpPthreeLTwoHundredRTwo$, $r_{23}=\DpPthreeLTwoHundredRThree$ and
+$C_{\rm pop}=\DpPthreeLTwoHundredPopCost$; $L=400$ gives
+$r_{23}=\DpPthreeLFourHundredRThree$ and $C_{\rm pop}=\DpPthreeLFourHundredPopCost$;
+$L=1000$ gives $r_{01}=\DpPthreeLOneThousandROne$ and
+$C_{\rm pop}=\DpPthreeLOneThousandPopCost$. The two counterexamples: in the first,
+$\rho_2=\DpPthreeCexOneRhoTwo<\rho_3=\DpPthreeCexOneRhoThree$ (the adjacent order for
+the group-adaptive instrument holds) yet the raw release undercuts it at
+$r_{02}=\DpPthreeCexOneRZeroTwo>r_{23}=\DpPthreeCexOneRThree$, so the instrument is
+skipped (not on the envelope: flag $=\DpPthreeCexOneOnTwo$), only $\DpPthreeCexOneNActive$
+instruments remain and $C_{\rm pop}=\DpPthreeCexOnePopCost$; in the second,
+$\rho_1=\DpPthreeCexTwoRhoOne<\rho_2=\DpPthreeCexTwoRhoTwo$ holds, yet the gate
+undercuts the global-DP instrument at $r_{13}=\DpPthreeCexTwoROneThree<r_{01}=\DpPthreeCexTwoROne$,
+so both middle instruments are skipped (not on the envelope: flags $=\DpPthreeCexTwoOnOne$ and
+$\DpPthreeCexTwoOnTwo$), only $\DpPthreeCexTwoNActive$ instruments remain and
+$C_{\rm pop}=\DpPthreeCexTwoPopCost$. The mixed
+conditions give $C_{\rm pop}=\DpPthreeMixAPopCost$ and
+$C_{\rm pop}=\DpPthreeMixBPopCost$ with $\DpPthreeMixBNActive$ active instruments.
+Table~\ref{tab:p3ladder} lists all $\DpNcondPthree$ conditions and
+Figure~\ref{fig:ladder} plots the envelope and the simulated check.
+
+\input{tables/tab_p3_ladder}
+
+\subsection{Capped water-filling across five release classes}\label{sec:p4}
+
+Five release classes $i=1,\dots,5$ hold request volumes $n_i$, baseline breach
+probabilities $p_i$ and harm weights $Lv_i$ per breach. Expected harm without
+protection is $H_i=n_ip_iLv_i$. Spending privacy budget $\varepsilon_i\ge0$ on class
+$i$ lowers its residual harm to $H_ie^{-\gamma\varepsilon_i}$; the total budget is
+$\sum_i\varepsilon_i\le B$ with per-class ceilings $\varepsilon_i\le\bar c_i$. Write
+$x_i=\gamma H_i$.
+
+\begin{proposition}[Capped KKT water-filling]\label{prop:p4}
+\emph{(a)} The optimal allocation and the KKT conditions are
+\begin{equation}\label{eq:p4kkt}
+\varepsilon_i^{\star}=\min\Big\{\bar c_i,\ \max\Big\{0,\ \frac{1}{\gamma}\ln\frac{x_i}{\mu}\Big\}\Big\},\qquad
+\sum_i\varepsilon_i^{\star}=B,
+\end{equation}
+with water level $\mu$ such that an active class ($0<\varepsilon_i^{\star}<\bar c_i$)
+satisfies $x_ie^{-\gamma\varepsilon_i^{\star}}=\mu$, a capped class
+($\varepsilon_i^{\star}=\bar c_i$) satisfies $x_ie^{-\gamma\bar c_i}>\mu$, and an
+inactive class satisfies $x_i\le\mu$. Without caps ($\bar c_i=\infty$) the active set
+$\mathcal A=\{i:x_i>\mu\}$ gives the product form
+\begin{equation}\label{eq:p4mu}
+\mu=\Big(\prod_{i\in\mathcal A}x_i\Big)^{1/|\mathcal A|}e^{-\gamma B/|\mathcal A|},\qquad
+R_{\rm wf}=\sum_{i\in\mathcal A}\frac{\mu}{\gamma}+\sum_{i\notin\mathcal A}H_i.
+\end{equation}
+With caps, $\mu=(\prod_{i\in\mathcal A}x_i)^{1/|\mathcal A|}
+e^{-\gamma(B-\sum_{i\in\mathcal C}\bar c_i)/|\mathcal A|}$ where $\mathcal C$ is the
+capped set.
+\emph{(b)} Benchmarks: the feasible equal-level split
+$\varepsilon_i^{\rm eq}=\min\{\bar c_i,\tau\}$ with $\sum_i\varepsilon_i^{\rm eq}=B$
+leaves $R_{\rm eq}=\sum_iH_ie^{-\gamma\varepsilon_i^{\rm eq}}$; the harm-proportional
+rule $\varepsilon_i\propto H_i$ leaves $R_{\rm prop}$; the risk-first rule leaves
+$R_{\rm prio}=H_{\rm top}e^{-\gamma B}+\sum_{i\ne\rm top}H_i$. The proportional and
+risk-first rules both ignore the per-class ceilings (they are uncapped and may be
+infeasible when a ceiling binds), so they are reported as uncapped reference rules
+rather than feasible allocations. The water-filling rule 
+attains the smallest residual among all feasible allocations. Two relative measures
+are reported on different bases: the reduction relative to the equal split
+$(R_{\rm eq}-R_{\rm wf})/R_{\rm eq}$, and the extra prevented harm as a share of
+total baseline harm $(R_{\rm eq}-R_{\rm wf})/H_{\rm tot}$.
+\emph{(c)} The leader is the class with the largest $x_i$; the ratio to the
+smallest-$x$ class is computed from those identified indices, not from fixed
+positions.
+\emph{(d)} $R_{\rm wf}$ is homogeneous of degree one in $L$; $\partial R_{\rm wf}/\partial B=-\mu$
+and $\partial R_{\rm wf}/\partial\gamma<0$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $L=\DpParamLFour$, $\gamma=\DpParamGamFour$ and $B=\DpParamBFour$ with
+\[
+n=\DpParamNList,\qquad \bar c=\DpParamCapList
+\]
+\[
+p=\DpParamPList,\qquad v=\DpParamVList
+\]
+the class harms and indices are
+\[
+H=(\DpHOne,\DpHTwo,\DpHThree,\DpHFour,\DpHFive)\ \ (\text{total }\DpHTot),\qquad
+x=(\DpXOne,\DpXTwo,\DpXThree,\DpXFour,\DpXFive).
+\]
+The water level is $\mu=\DpMu$; $\DpNActiveFour$ classes are active and
+$\DpNCappedFour$ is capped (class 5 at its ceiling $\DpCapFive$), with budgets
+$(\DpEpsOne,\DpEpsTwo,\DpEpsThree,\DpEpsFour,\DpEpsFive)$ and residual harms
+$(\DpResIOne,\DpResITwo,\DpResIThree,\DpResIFour,\DpResIFive)$. The residual risk is
+$\DpResidual$, the prevented harm $\DpPrevented$ (share $\DpPrevShare$ of
+$H_{\rm tot}$). The feasible equal-level split leaves $R_{\rm eq}=\DpREq$, the
+proportional rule $\DpRProp$ and the risk-first rule $\DpRPrio$; water-filling is
+$\DpRedEq$ lower than the equal split (base: the equal-split residual), $\DpRedProp$
+lower than the proportional rule and $\DpRedPrio$ lower than the risk-first rule;
+the proportional and risk-first rules are uncapped and exceed a per-class ceiling at
+the baseline. Across the $\DpNcondPfour$ conditions the proportional rule exceeds a
+ceiling in $\DpNCapViolProp$ and the risk-first rule in $\DpNCapViolPrio$, and in
+$\DpNPropBeats$ conditions where a ceiling binds the uncapped proportional residual is
+below the feasible water-filling residual because that rule is infeasible there. The
+extra prevented harm is $\DpGainEq$ of total baseline harm. The leader is class
+$\DpLeader$ with $x$-ratio $\DpRatioLeadMin$ and budget ratio $\DpELeadMin$ to the
+smallest-$x$ class. Removing the caps gives $\mu=\DpMuNoCap$ and
+$R_{\rm wf}=\DpResNoCap$ (the uncapped condition repeats $\mu=\DpPfourNoCapMu$,
+$R_{\rm wf}=\DpPfourNoCapResidual$); the cap sum is $\DpCapSum$.
+
+\paragraph{Examples.}
+At $B=5$ there are $\DpPfourBFiveNActive$ active classes ($\mu=\DpPfourBFiveMu$,
+residual $\DpPfourBFiveResidual$, prevented share $\DpPfourBFivePrevShare$,
+reduction $\DpPfourBFiveRedEq$); at $B=10$ all $\DpPfourBTenNActive$ are active
+($\mu=\DpPfourBTenMu$, residual $\DpPfourBTenResidual$, share
+$\DpPfourBTenPrevShare$); at $B=30$ there are $\DpPfourBThirtyNActive$ active and
+$\DpPfourBThirtyNCapped$ capped, residual $\DpPfourBThirtyResidual$, share
+$\DpPfourBThirtyPrevShare$, reduction $\DpPfourBThirtyRedEq$. A slower decay
+$\gamma=0.2$ gives $\mu=\DpPfourGamLowMu$ and residual $\DpPfourGamLowResidual$;
+$\gamma=1.0$ gives $\mu=\DpPfourGamHighMu$ and residual $\DpPfourGamHighResidual$.
+Scaling harm: $L=200$ leaves residual $\DpPfourLTwoHundredResidual$ and $L=5000$
+leaves $\DpPfourLFiveThousandResidual$, while the allocation does not move.
+Dropping vulnerability weights ($v_i=1$) makes class $\DpPfourVOneLeader$ the
+leader with class-5 budget $\DpPfourVOneEpsFive$ and $x$-ratio
+$\DpPfourVOneRatioLeadMin$; a risk-concentrated profile gives reduction
+$\DpPfourHighRiskRedEq$ and residual $\DpPfourHighRiskResidual$, a flatter profile
+gives $\DpPfourLowRiskRedEq$; a tenfold volume scale leaves the share
+$\DpPfourBigNPrevShare$ (residual $\DpPfourBigNResidual$); with equal volumes the
+leader is class $\DpPfourFlatNLeader$, reduction $\DpPfourFlatNRedEq$ and share
+$\DpPfourFlatNPrevShare$. A tight class-5 ceiling of $2$ leaves
+$\DpPfourCapFiveTwoNActive$ active and $\DpPfourCapFiveTwoNCapped$ capped
+($\varepsilon_5=\DpPfourCapFiveTwoEpsFive$), residual $\DpPfourCapFiveTwoResidual$,
+share $\DpPfourCapFiveTwoPrevShare$ and reduction $\DpPfourCapFiveTwoRedEq$. The
+mixed conditions give residual $\DpPfourMixAResidual$ (share $\DpPfourMixAPrevShare$,
+reduction $\DpPfourMixARedEq$, $\DpPfourMixANActive$ active) and
+$\DpPfourMixBResidual$ (leader class $\DpPfourMixBLeader$, $x$-ratio
+$\DpPfourMixBRatioLeadMin$, reduction $\DpPfourMixBRedEq$,
+$\DpPfourMixBNActive$ active). Table~\ref{tab:p4waterfill} lists all
+$\DpNcondPfour$ conditions and Figure~\ref{fig:audit}(a) plots the water-filling
+allocation.
+
+\input{tables/tab_p4_waterfill}
+
+\subsection{Noisy privacy audit: threshold, frequency, depth and overconfidence}\label{sec:p5}
+
+A deployed DP pipeline may be mismatched (a violation: its true per-query loss
+exceeds the claim) with probability $p$, or compliant. An audit round inspects a
+batch and returns evidence $e$: under a violation $e\sim U[1-\delta,1]$, under
+compliance $e\sim U[0,1]$, where $\delta\in(0,1]$ is the audit's noise spread
+(smaller is better separation). The pipeline is shut down or remediated when
+$e\ge1-\alpha$, a false shutdown rate $\alpha$ and detection probability
+$\theta(\alpha)=\min\{1,\alpha/\delta\}$. A missed violation costs $L$, a false
+shutdown costs $W$, and one audit round costs $k$.
+
+\begin{proposition}[Shutdown threshold, audit frequency, depth and overconfidence]\label{prop:p5}
+\emph{(a)} The expected cost of a single round is
+\begin{equation}\label{eq:p5cost}
+J(\alpha)=p\big(1-\theta(\alpha)\big)L+(1-p)\alpha W+k,\qquad\theta(\alpha)=\min\{1,\alpha/\delta\},
+\end{equation}
+which is linear on $[0,\delta]$ and rises on $[\delta,1]$. A shutdown policy is
+adopted at full detection ($\alpha=\delta$) if and only if
+\begin{equation}\label{eq:p5dmax}
+\delta<\delta_{\max}(k):=\frac{pL-k}{(1-p)W}\qquad\text{and}\qquad k<pL,
+\end{equation}
+and otherwise the pipeline is left unaudited at cost $pL$.
+\emph{(b)} At audit frequency $f$ (rounds per period) with detection probability
+$\theta$, a persisting violation is detected after mean delay $1/(f\theta)$ and
+accrues loss at rate $\ell$. The per-period cost at $\alpha=\delta$ is
+\begin{equation}\label{eq:p5freq}
+J(f)=kf+(1-p)f\delta W+\frac{p\ell}{f},\qquad
+f^{\star}=\sqrt{\frac{p\ell}{k+(1-p)W\delta}},
+\end{equation}
+with $J(f^{\star})=J_{\min}:=2\sqrt{p\ell\,(k+(1-p)W\delta)}$. The audit is
+worthwhile if and only if $J_{\min}<pL$, that is
+\begin{equation}\label{eq:p5dsw}
+\delta<\delta_{\rm sw}:=\frac{pL^2/(4\ell)-k}{(1-p)W}.
+\end{equation}
+The single-audit boundary $\delta_{\max}$ and the frequency boundary $\delta_{\rm sw}$
+coincide at $\ell=L/4=\DpEllCrit$; $\delta_{\rm sw}>\delta_{\max}$ if and only if $\ell<L/4$.
+\emph{(c)} Auditing at depth $q$ lowers the noise spread to $\delta(q)=e^{-\kappa q}$
+at cost $hq$ per round. With $\alpha=\delta$ and the optimal frequency, the
+effective per-round cost is $H(q)=k+hq+(1-p)We^{-\kappa q}$, minimised at
+\begin{equation}\label{eq:p5q}
+q^{\star}=\frac{1}{\kappa}\ln\frac{\kappa(1-p)W}{h}\quad\big(\kappa(1-p)W>h\big),\qquad
+H_{\min}=k+\frac{h}{\kappa}\big(1+\ln y\big),\ y:=\frac{\kappa(1-p)W}{h}.
+\end{equation}
+The audit survives at the optimal depth and frequency if and only if
+$2\sqrt{p\ell H_{\min}}<pL$; the boundary in the delay cost $h_{\rm col}$ is the
+unique root of this equality, and $q^{\star}$ is finite there.
+\emph{(d)} If the team believes the violation probability to be $\rho p$ ($\rho\le1$),
+its believed boundary is
+\begin{equation}\label{eq:p5bel}
+\delta_{\max}^b(\rho)=\frac{\rho pL-k}{(1-\rho p)W}.
+\end{equation}
+For $\delta\in(\delta_{\max}^b,\delta_{\max})$ the audit is declined although it
+would help. Conversely, a policy set at a claimed separation $\delta_c<\delta_{\max}$
+while the true separation is $\delta_t\ge\delta_{\max}$ has detection
+$\theta=\min\{1,\delta_c/\delta_t\}$ and cost
+\begin{equation}\label{eq:p5over}
+J_{\rm over}=p\Big(1-\min\Big\{1,\frac{\delta_c}{\delta_t}\Big\}\Big)L+(1-p)\delta_c W+k.
+\end{equation}
+\emph{(e)} On the region where the boundaries are positive ($k<pL$ for
+$\delta_{\max}$ and $k<pL^2/(4\ell)$ for $\delta_{\rm sw}$), $\delta_{\max}$ rises in $p$ and $L$ and falls in $W$ and $k$; $f^{\star}$
+rises in $p$ and $\ell$ and falls in $k$, $W$ and $\delta$; $\delta_{\rm sw}$ rises in
+$p$ and $L$ and falls in $\ell$, $W$ and $k$; $q^{\star}$ falls in $h$ and rises in
+$W$; its derivative in $\kappa$ has the sign of $1-\ln y$.
+\end{proposition}
+
+\paragraph{Baseline.}
+At $p=\DpParamPFive$, $L=\DpParamLFive$, $W=\DpParamWFive$, $k=\DpParamKFive$,
+$\ell=\DpParamEllFive$, $\delta=\DpParamDeltaFive$, $\kappa=\DpParamKapFive$ and
+$h=\DpParamHFive$ the separation boundary is $\delta_{\max}=\DpDMax$: the baseline
+spread $\delta=\DpDeltaFive$ is below it, so the single-audit policy shuts down at
+$\alpha=\delta$ with cost $\DpCostPolicy$ and benefit $\DpBenefitSingle$ against the
+no-audit cost $\DpLossNoAudit$. At the optimal frequency $f^{\star}=\DpFStar$ the cost
+is $J_{\min}=\DpJMin$ (at $f^{\star}$ the cost is $\DpFCost$), against the frequency
+boundary $\delta_{\rm sw}=\DpDSw$, a ratio $\DpDeltaSwRatio$ to $\delta_{\max}$. The
+optimal audit effort is $q^{\star}=\DpQStar$ with $H_{\min}=\DpHMin$ and
+$J_{\rm effort}=\DpJEffort$; the delay-cost collapse is at $h_{\rm col}=\DpHCol$
+(with $y=\DpYtwo$ and $q^{\star}=\DpQStarCol$ there). With overconfidence
+$\rho=\DpParamRhoFive$ the believed boundary is $\delta_{\max}^b=\DpDMaxBel$, leaving
+an under-audit band of width $\DpBiasWidth$: the baseline spread is declined. An
+overconfident policy at claimed $\delta_c=0.12$ against true $\delta_t=0.30$ has
+detection $\DpOverTheta$, cost $\DpOverCost$ and benefit $\DpOverBenefit<0$, a loss
+of $\DpOverLoss$ against no audit.
+
+\paragraph{Examples.}
+A low violation prior $p=0.02$ gives $\delta_{\max}=\DpPfivePTwoDMax$ (single audit
+worth $=\DpPfivePTwoWorth$, frequency worth $=\DpPfivePTwoWorthFreq$, $J_{\min}=\DpPfivePTwoJMin$);
+$p=0.04$ gives $\DpPfivePFourDMax$ (worth $=\DpPfivePFourWorth$); $p=0.15$ gives
+$\DpPfivePFifteenDMax$ and cost $\DpPfivePFifteenCost$. A loss $L=100$ gives
+$\delta_{\max}=\DpPfiveLHundredDMax$ (worth $=\DpPfiveLHundredWorth$) and $L=400$
+gives $\DpPfiveLFourHundredDMax$. A cheaper false shutdown $W=30$ gives
+$\DpPfiveWThirtyDMax$ and cost $\DpPfiveWThirtyCost$; $W=120$ gives
+$\DpPfiveWOneTwentyDMax$ (worth $=\DpPfiveWOneTwentyWorth$). A cheap audit $k=1$ gives
+$\DpPfiveKOneDMax$; $k=10$ gives $\DpPfiveKTenDMax$ (worth $=\DpPfiveKTenWorth$). A
+slow loss rate $\ell=5$ relaxes the frequency boundary to $\DpPfiveEllFiveDSw$; a
+fast $\ell=80$ tightens it to $\DpPfiveEllEightyDSw$ (frequency worth
+$=\DpPfiveEllEightyWorthFreq$). On the spread: $\delta=0.05$ is worthwhile in both
+senses (worth $=\DpPfiveDeltaFivePctWorth$, cost $\DpPfiveDeltaFivePctCost$,
+$f^{\star}=\DpPfiveDeltaFivePctFStar$, $J_{\min}=\DpPfiveDeltaFivePctJMin$);
+$\delta=0.25$ is declined by the single-audit rule (worth $=\DpPfiveDeltaTwentyfiveWorth$)
+but accepted at optimal frequency (worth $=\DpPfiveDeltaTwentyfiveWorthFreq$, cost
+$\DpPfiveDeltaTwentyfiveCostFreq$, $f^{\star}=\DpPfiveDeltaTwentyfiveFStar$);
+$\delta=0.45$ is also accepted by frequency (worth $=\DpPfiveDeltaFortyfiveWorthFreq$,
+cost $\DpPfiveDeltaFortyfiveCostFreq$) but not by the single audit
+(worth $=\DpPfiveDeltaFortyfiveWorth$); $\delta=0.70$ is declined in both senses
+(worth $=\DpPfiveDeltaSeventyWorthFreq$, cost $\DpPfiveDeltaSeventyCostFreq$). On
+depth: $\kappa=0.25$ gives $q^{\star}=\DpPfiveKapLowQStar$, $H_{\min}=\DpPfiveKapLowHMin$
+and $J_{\rm effort}=\DpPfiveKapLowJEffort$ (worth $=\DpPfiveKapLowWorthEffort$);
+$\kappa=1.0$ gives $q^{\star}=\DpPfiveKapHighQStar$, $H_{\min}=\DpPfiveKapHighHMin$
+and $J_{\rm effort}=\DpPfiveKapHighJEffort$; $h=2$ gives $q^{\star}=\DpPfiveHTwoQStar$,
+$H_{\min}=\DpPfiveHTwoHMin$ and $J_{\rm effort}=\DpPfiveHTwoJEffort$; $h=8$ gives
+$q^{\star}=\DpPfiveHEightQStar$, $H_{\min}=\DpPfiveHEightHMin$ and
+$J_{\rm effort}=\DpPfiveHEightJEffort$; $h=9$ gives $q^{\star}=\DpPfiveHNineQStar$,
+$J_{\rm effort}=\DpPfiveHNineJEffort$ (worth $=\DpPfiveHNineWorthEffort$); $h=12$
+gives $J_{\rm effort}=\DpPfiveHTwelveJEffort$ (worth $=\DpPfiveHTwelveWorthEffort$).
+Overconfidence at $\rho=0.3$ gives $\delta_{\max}^b=\DpPfiveRhoLowDMaxBel$ (band
+width $\DpPfiveRhoLowBiasWidth$); at $\rho=0.8$ it gives
+$\DpPfiveRhoHighDMaxBel$ (width $\DpPfiveRhoHighBiasWidth$). The overclaim witness
+has detection $\DpPfiveOverclaimOverTheta$, cost $\DpPfiveOverclaimOverCost$,
+benefit $\DpPfiveOverclaimOverBenefit$ and loss $\DpPfiveOverclaimOverLoss$.
+Table~\ref{tab:p5audit} lists all $\DpNcondPfive$ conditions and
+Figure~\ref{fig:audit}(b) plots the cost curves and the overconfidence band.
+
+\input{tables/tab_p5_audit}
+
+\section{Two CPU simulation environments}\label{sec:sim}
+
+Each proposition is cross-checked by simulating the mechanism and comparing the
+simulated mean with the closed form. Two independent CPU environments are used.
+Environment~A (\texttt{env\_dp.py}, numpy PCG64) simulates continuous mechanisms: for
+P1, the Gaussian mechanism of sensitivity one is run for $n^{\star}$ queries per
+draw and its privacy-loss samples and averaged-answer error are recorded; for P3,
+$r\sim U[0,1]$ is drawn and the exact lower-envelope instrument chosen; for P4,
+binomial breach counts are drawn for the five classes at the water-filling
+allocation. Environment~B (\texttt{env\_audit.py}, numpy MT19937) simulates discrete
+events: for P2, Laplace group-mean errors for both groups under the equal split and
+the floor/ceiling adaptive split; for P5, audit evidence draws and geometric
+detection delays at the optimal frequency.
+
+Every condition carries one explicit seed, $\mathrm{SEED\_BASE}+1000\,i$ with
+SEED\_STRIDE $=\DpSeedStride$ (so the $\DpNSeeds$-replicate windows of adjacent
+conditions never overlap), a resumable part file, and AST-normalised code, condition
+and payload hashes. The $\DpNCond$ conditions ($\DpNcondPone$ for P1, $\DpNcondPtwo$
+for P2, $\DpNcondPthree$ for P3, $\DpNcondPfour$ for P4 and $\DpNcondPfive$ for P5)
+were each run with $\DpNSeeds$ seeds and $\DpBboot$ bootstrap resamples. Two forced
+re-runs produced the byte-identical merged JSON with SHA-256 digest
+{\small\texttt{\DpResShaFull}} (first eight hex digits \texttt{\DpResSha}, a
+$\DpShabits$-bit hash; the provenance check reports no problem). The largest absolute
+deviation between the simulated mean and the closed form is $\DpDevPone$ (P1),
+$\DpDevPtwo$ (P2), $\DpDevPthree$ (P3), $\DpDevPfour$ (P4) and $\DpDevPfive$ (P5);
+Table~\ref{tab:simsummary} summarises the conditions, the absolute deviations and the
+relative size of each maximum (the absolute deviations live on different scales, so
+the relative column is the scale-free measure), and
+Figures~\ref{fig:budget}--\ref{fig:audit} show the simulated-against-closed-form
+checks.
+
+\input{tables/tab_sim_summary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_budget.png}
+\caption{Budget depletion and the utility--risk balance (P1). (a) Accumulated loss
+$\varepsilon(n)$ against the number of queries, the budget line $\varepsilon_{\rm tot}$
+and the capacity $n_{\max}$ against the naive count $n_{\rm simple}$. (b) Net welfare
+$W(\varepsilon)$ with the interior optimum $\varepsilon^{\star}$ and the cap
+$\varepsilon_{\rm tot}$.}
+\label{fig:budget}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_equity.png}
+\caption{Majority--minority equity boundary (P2). (a) Group mean absolute errors
+under the equal split, the error-optimal split and the ceiling-capped adaptive split,
+with the minority risk ceiling. (b) Simulated against closed-form group errors for
+the P2 conditions.}
+\label{fig:equity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ladder.png}
+\caption{Protection ladder (P3). (a) Costs of the four instruments and the switch
+exposures at the baseline. (b) Simulated mean population cost against the closed
+form for the P3 conditions.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_audit.png}
+\caption{Release-class allocation and noisy audit (P4 and P5). (a) KKT water-filling:
+budget $\varepsilon_i^{\star}$ against the index $x_i$ with the five classes, the
+water level $\mu$ and the class-5 ceiling. (b) Audit cost against frequency $f$ for
+the baseline spread and a wider spread, with the optimum $f^{\star}$, the no-audit
+cost $pL$, and the single-audit and frequency boundaries annotated in the panel.}
+\label{fig:audit}
+\end{figure}
+
+\section{Independent-route numerical verification}\label{sec:verify}
+
+Every closed form is re-derived by an independent route in
+\texttt{src/verify\_theory.py}: bounded numerical optimisation, bisection roots,
+central finite-difference derivatives for every parameter of every printed
+comparative-statics claim, a brute-force envelope scan, an independent dual
+bisection for the water-filling level, scipy quadrature for the population cost, a
+sixty-digit mpmath cross-check and, for the Gaussian tail, scipy's normal survival
+function. All boundaries are sampled on both sides at
+$\varepsilon=10^{-6},10^{-4},10^{-2}$: the utility-optimal corner $u\alpha=w$, the
+budget cap $\varepsilon^{\star}=\varepsilon_{\rm tot}$ and the composition inverse
+$n_{\max}$ (P1); the risk ceiling, the critical total budget, the critical group size
+and the feasibility boundary $\tau=1/(N_V\varepsilon_V^{\rm safe})$ (P2); the
+outer-instrument boundaries of the max--min conditions, the threshold corners
+$r_{01}=1$ and $r_{23}=1$, the two counterexamples and a deterministic
+$\DpVerifPthree$-check random-ladder cross-check (P3); the capped and uncapped
+water-filling, active-set entry boundaries, KKT conditions, optimality against
+random feasible allocations and the envelope theorem (P4); and the shutdown
+boundary, the frequency boundary, the ordering boundary $\ell=L/4$, the effort
+corner $h=\kappa(1-p)W$, the collapse $h_{\rm col}$, the believed boundary and the
+overconfident witness (P5). Two runs of the verifier produce an identical record
+(Theorem-level record SHA-256 prefix \texttt{\DpTSha}, file digest
+{\small\texttt{\DpTShaFull}}): $\DpVerifNChecks$ checks in
+$\DpVerifPone+\DpVerifPtwo+\DpVerifPthree+\DpVerifPfour+\DpVerifPfive$ groups
+($\DpVerifPone$, $\DpVerifPtwo$, $\DpVerifPthree$, $\DpVerifPfour$, $\DpVerifPfive$
+per proposition), $\DpVerifNFail$ failures and largest residual $\DpVerifWorst$
+(Table~\ref{tab:verify}). Of these checks, $\DpVerifIdentities$ compare a helper with
+its own definition (definitional identities, counted separately and not claimed as
+independent evidence) and $\DpVerifIndependent$ are independent-route checks.
+
+\input{tables/tab_verify}
+
+All numbers printed in this manuscript are LaTeX macros emitted from the results
+files and re-checked by \texttt{src/check\_numbers.py} (zero mismatches:
+regeneration of every table, figure and macro, a claim-resolution pass and a text
+match against the compiled PDF). The bibliography has $\DpNBib$ entries
+($\DpNBibArxiv$ arXiv and $\DpNBibDoi$ DOI), each matched live to its primary record
+($\DpNBibMatched$ matched) and cited ($\DpNBibCited$ cited). The package contains
+$\DpNTables$ generated tables, $\DpNFigs$ figures and $\DpNTests$ unit tests.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+The five propositions give a connected picture of the privacy-budget problem. A
+budget does not deplete linearly: under concentrated DP the accumulated loss is
+concave in the number of queries, so the naive per-query count understates the
+capacity by a wide factor, while the utility--risk balance puts an interior optimum
+on the budget spent and a cap that binds when the budget is small. Equity is a
+budget-allocation problem too: the error-optimal split gives the minority more
+budget, but the same budget can breach the minority's membership ceiling long before
+the population-level bound moves, because the ceiling scales with the group's own
+size; the accuracy floor then demands a budget share close to $1-\pi$ and can become
+infeasible against the ceiling. The protection ladder shows which instrument a
+release should use at each exposure and, importantly, that an ordered ratio is not
+enough to keep a middle instrument on the envelope. A limited budget across release
+classes is allocated by capped water-filling, with gains over equal-level rules
+stated on named bases. Finally, a noisy audit has two separate boundaries: the
+shutdown boundary for a single round and the relaxed boundary once audit frequency
+is optimised; audit depth has its own optimum and collapse point; and overconfidence
+leaves a band in which a helpful audit is declined or a harmful one is run.
+
+\paragraph{Limitations.}
+The models are deliberate reductions: a Gaussian mechanism of sensitivity one for
+composition; a two-group Laplace release with a membership bound for equity; four
+affine-cost protection instruments with a uniform exposure mix; five release classes
+with exponential residual harm and per-class ceilings; and a capped linear ROC audit
+with geometric detection delay. The two CPU environments check the implementation,
+not the assumptions, and their agreement is not independent evidence about the
+assumptions. All parameters are illustrative and not estimates of any real system.
+No real medical or population data, no language model and no human subject was used.
+This revision has passed a first round of third-party independent adversarial
+verification of an isolated copy ($7.0/10$, conditional hold: no critical defect,
+four major defects M1--M4 and fourteen minor defects m1--m14), every reported defect
+has been fixed and the semantic pins strengthened, and a second-round independent
+re-audit of this revised version is awaited. Human peer review has not taken place.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Privacy budgets are not spent line by line. This study writes down five boundaries
+that a privacy officer, an equity team and an auditor can recompute with their own
+numbers: how many queries a budget really funds and when to stop; when a budget that
+looks safe for the population exposes a small group first, and what a floor on
+accuracy and a ceiling on risk demand together; which protection instrument sits on
+the efficient ladder; how to split a limited budget across release classes under
+per-class ceilings; and how good, how frequent and how deep a noisy audit has to be
+before it is worth running. The numbers are illustrative; the boundaries are not.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:p1}.}
+A $\rho$-zCDP mechanism is $(\rho+2\sqrt{\rho\ln(1/\delta)},\delta)$-DP
+\citep{bun2016concentrated}, and $n$ composed $\rho$-zCDP mechanisms are $n\rho$-zCDP,
+so $\varepsilon(n)=n\rho+2\sqrt{n\rho c}$. Its second derivative in $n$ is
+$-\tfrac12\sqrt{c\rho}\,n^{-3/2}<0$, hence strict concavity and a decreasing marginal
+loss. Solving $\varepsilon(n)=\varepsilon_{\rm tot}$ for $\sqrt{n\rho}$ gives
+$\sqrt{n\rho}=\sqrt{\varepsilon_{\rm tot}+c}-\sqrt{c}$ and
+\eqref{eq:p1nmax}. For \eqref{eq:p1w},
+$W'(\varepsilon)=u\alpha e^{-\alpha\varepsilon}-we^{\varepsilon}$ and
+$W''(\varepsilon)=-u\alpha^2e^{-\alpha\varepsilon}-we^{\varepsilon}<0$, so $W$ is
+strictly concave; $W'(0)=u\alpha-w$ and the unique root is
+$\varepsilon^{\star}=\ln(u\alpha/w)/(1+\alpha)$ when $u\alpha>w$, and the corner
+$0$ otherwise. The cap binds when $\varepsilon^{\star}>\varepsilon_{\rm tot}$. For
+the Gaussian mechanism with sensitivity $\Delta=1$ and noise variance
+$\sigma^2=1/(2\rho)$, the privacy loss is
+$L=\frac{2(y-\theta)-1}{2\sigma^2}$, so under the dataset $L\sim\mathcal{N}(-\rho,2\rho)$;
+$n$ independent queries give $L_n\sim\mathcal{N}(-n\rho,2n\rho)$ and
+\eqref{eq:p1tail}. The comparative statics follow by differentiating
+$\varepsilon^{\star}$ and $n_{\max}$.
+
+\paragraph{Proposition~\ref{prop:p2}.}
+The Laplace mean of sensitivity $1/N_g$ at budget $\varepsilon_g$ has scale
+$b_g=1/(N_g\varepsilon_g)$ and mean absolute error $b_g$, giving \eqref{eq:p2err}
+and, at the equal split, the ratio and gap \eqref{eq:p2ratio}. Minimising
+$f(\varepsilon_V)=2/(N_M^2\varepsilon_M^2)+2/(N_V^2\varepsilon_V^2)$ with
+$\varepsilon_M=\varepsilon_{\rm tot}-\varepsilon_V$ gives
+$N_M^2\varepsilon_M^3=N_V^2\varepsilon_V^{\,3}$, i.e.\
+$\varepsilon_M/\varepsilon_V=(N_V/N_M)^{2/3}$ and \eqref{eq:p2split}. The DP
+posterior bound multiplies prior odds by at most $e^{\varepsilon}$; with prior odds
+$1/(N_g-1)$ the posterior is at most $e^{\varepsilon}/(N_g-1+e^{\varepsilon})$
+\eqref{eq:p2risk}; solving $R_g(\varepsilon)=R^{\star}$ gives
+$\varepsilon_g^{\rm safe}$, and substituting $\varepsilon_V^{\star}$ and inverting
+gives \eqref{eq:p2crit}. The floor $E_g\le\tau$ is $\varepsilon_g\ge1/(N_g\tau)$;
+summing the two floors gives $\varepsilon_{\rm min}$ and the share
+$\varepsilon_V^{\rm floor}/\varepsilon_{\rm min}=1-\pi$. The adaptive allocation
+\eqref{eq:p2adapt} takes the error-optimal budget, raises it to the floor when the
+floor binds and caps it at the ceiling when the ceiling binds. The comparative
+statics follow by differentiating \eqref{eq:p2split}, \eqref{eq:p2risk} and
+\eqref{eq:p2crit}.
+
+\paragraph{Proposition~\ref{prop:p3}.}
+Minimising $C_i(r)=a_i+(1-s_i)Lr$ is equivalent to maximising $(1-s_i)Lr-a_i$'s
+negative, i.e.\ taking the lower envelope of four lines whose slopes $(1-s_i)L$
+strictly decrease with $i$. For any $j<i$ instrument $i$ beats $j$ exactly when
+$r>r_{ji}=(a_i-a_j)/[(s_i-s_j)L]$, and for any $j>i$ exactly when
+$r<r_{ij}=(a_j-a_i)/[(s_j-s_i)L]$. Hence instrument $i$ lies on the lower envelope
+over $(0,1)$ if and only if the open interval
+$(\max_{j<i}r_{ji},\min_{j>i}r_{ij})$ meets $(0,1)$, which is \eqref{eq:p3env}:
+$r_{01}$ for the global-DP instrument, $\max\{r_{12},r_{02}\}$ and $r_{23}$ for the
+group-adaptive one, and $\max\{r_{03},r_{13},r_{23}\}$ for the gate. The adjacent
+condition $\rho_i<\rho_{i+1}$ is $r_{i-1,i}<r_{i,i+1}$, which compares only
+neighbours and cannot exclude an outer instrument crossing inside the interval; the
+two counterexamples exhibit that failure. With the band boundaries at the crossings,
+integrating the piecewise-linear envelope over $[0,1]$ gives \eqref{eq:p3pop}. The
+comparative statics follow by differentiating \eqref{eq:p3thr}.
+
+\paragraph{Proposition~\ref{prop:p4}.}
+The Lagrangian is $\sum_iH_ie^{-\gamma\varepsilon_i}+\lambda(\sum_i\varepsilon_i-B)
++\sum_i\nu_i(\varepsilon_i-\bar c_i)-\sum_i\omega_i\varepsilon_i$ with
+$\nu_i,\omega_i\ge0$ and complementary slackness. An active class satisfies
+$\gamma H_ie^{-\gamma\varepsilon_i}=\lambda$, i.e.\
+$\varepsilon_i=(1/\gamma)\ln(x_i/\mu)$ with $\mu=\lambda$; a capped class has
+$\nu_i>0$ and $\varepsilon_i=\bar c_i$ with $x_ie^{-\gamma\bar c_i}>\mu$; an inactive
+class has $x_i\le\mu$. Summing the active first-order conditions and using the budget
+constraint gives the active-set product form of $\mu$; substituting the active
+efforts into the residual gives \eqref{eq:p4mu}. The envelope theorem applied to the
+value function gives $\partial R_{\rm wf}/\partial B=-\mu$, and
+$\partial R_{\rm wf}/\partial\gamma=-\sum_i\varepsilon_iH_ie^{-\gamma\varepsilon_i}<0$;
+homogeneity in $L$ follows because $x_i$ scales with $L$ and $\mu$ with it, leaving
+the effort vector unchanged.
+
+\paragraph{Proposition~\ref{prop:p5}.}
+On $[0,\delta]$ the cost is $pL[1-\alpha/\delta]+(1-p)\alpha W+k$, linear in
+$\alpha$ with slope $(1-p)W-pL/\delta$; on $[\delta,1]$ the detection is capped at
+one and the cost rises at rate $(1-p)W$. Hence $\alpha=\delta$ minimises $J$ on
+$[0,\delta]$ iff $pL/\delta>(1-p)W$; it beats no audit ($\alpha=0$, cost $pL$) iff
+$(1-p)W\delta+k<pL\iff\delta<\delta_{\max}(k)$ and $k<pL$, and this is the binding
+condition, giving \eqref{eq:p5dmax}. With frequency $f$ and delay, the cost is
+$J(f)=kf+(1-p)f\delta W+p\ell/f$; $J''(f)=2p\ell/f^3>0$, so the unique minimiser
+solves $k+(1-p)\delta W=p\ell/f^2$, giving $f^{\star}$ and
+$J(f^{\star})=2\sqrt{p\ell(k+(1-p)\delta W)}$; the worth condition $J(f^{\star})<pL$
+solves for $\delta<\delta_{\rm sw}$ in \eqref{eq:p5dsw}. Comparing the two
+boundaries, $\delta_{\rm sw}>\delta_{\max}$ iff $pL^2/(4\ell)>pL$, i.e.\ $\ell<L/4$.
+With depth, $H''(q)=\kappa^2(1-p)We^{-\kappa q}>0$, so the unique minimiser solves
+$h=\kappa(1-p)We^{-\kappa q}$, giving $q^{\star}$ and $H_{\min}$ in \eqref{eq:p5q};
+the worth condition $2\sqrt{p\ell H_{\min}}<pL$ is monotone in $h$ and defines
+$h_{\rm col}$; at that point $q^{\star}$ is finite because
+$1+\ln y=\delta_{\rm sw}y$ has a finite root $y>1$ (with $\delta_{\rm sw}<1$, which
+holds when $h_{\rm col}$ is interior because $k+(1-p)W>pL^2/(4\ell)$). Replacing $p$ by $\rho p$ in
+\eqref{eq:p5dmax} gives \eqref{eq:p5bel}, and evaluating \eqref{eq:p5cost} at
+$\alpha=\delta_c$ with the true detection $\min\{1,\delta_c/\delta_t\}$ gives
+\eqref{eq:p5over}. The comparative statics follow by differentiating.
+
+\bibliography{refs}
+
+\end{document}

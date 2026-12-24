@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{P4 capped water-filling conditions: water level $\mu$, active and capped classes, feasible residual risk $R_{\rm wf}$ and the reduction $(R_{\rm eq}-R_{\rm wf})/R_{\rm eq}$ against the feasible equal-level split; the last two columns are the uncapped reference rules $R_{\rm prop}^{\dagger}$ (harm-proportional) and $R_{\rm prio}^{\dagger}$ (risk-first), which ignore the per-class ceilings and are not feasible allocations. $^{\dagger}$uncapped rule; $^{\ast}$exceeds at least one class ceiling (proportional in 13 of 17 conditions, risk-first in 16 of 17).}\label{tab:p4waterfill}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+id & $B$ & $\mu$ & active & capped & $R_{\rm wf}$ & $(R_{\rm eq}-R_{\rm wf})/R_{\rm eq}$ & $R_{\rm prop}^{\dagger}$ & $R_{\rm prio}^{\dagger}$ \\
+\midrule
+base & 20.0 & 804.40 & 4 & 1 & 8964.77 & 0.0617 & 9489.10$^\ast$ & 46601.09$^\ast$ \\
+nocap & 20.0 & 880.60 & 5 & 0 & 8806.04 & 0.0784 & 9489.10 & 46601.09 \\
+B5 & 5.0 & 4038.33 & 4 & 0 & 39506.67 & 0.0774 & 40323.74 & 48570.04$^\ast$ \\
+B10 & 10.0 & 2393.73 & 5 & 0 & 23937.29 & 0.0784 & 24013.04 & 46761.71$^\ast$ \\
+B30 & 30.0 & 230.46 & 4 & 1 & 4373.29 & 0.0179 & 4195.63$^\ast$ & 46600.01$^\ast$ \\
+gam02 & 20.0 & 1028.96 & 4 & 1 & 30336.86 & 0.0437 & 29404.73$^\ast$ & 47039.58$^\ast$ \\
+gam10 & 20.0 & 231.77 & 4 & 1 & 1193.69 & 0.0769 & 2009.48$^\ast$ & 46600.00$^\ast$ \\
+L200 & 20.0 & 160.88 & 4 & 1 & 1792.95 & 0.0617 & 1897.82$^\ast$ & 9320.22$^\ast$ \\
+L5000 & 20.0 & 4021.99 & 4 & 1 & 44823.83 & 0.0617 & 47445.50$^\ast$ & 233005.45$^\ast$ \\
+vone & 20.0 & 535.73 & 5 & 0 & 5357.28 & 0.0794 & 5843.39 & 28000.68$^\ast$ \\
+highrisk & 20.0 & 568.80 & 4 & 1 & 8766.33 & 0.2224 & 9399.34$^\ast$ & 43301.82$^\ast$ \\
+lowrisk & 20.0 & 733.15 & 5 & 0 & 7331.49 & 0.2559 & 8914.46$^\ast$ & 42801.36$^\ast$ \\
+bign & 20.0 & 8043.98 & 4 & 1 & 89647.66 & 0.0617 & 94891.00$^\ast$ & 466010.90$^\ast$ \\
+flatn & 20.0 & 887.45 & 4 & 1 & 32395.43 & 0.2377 & 29505.39$^\ast$ & 74010.90$^\ast$ \\
+cap5\_2 & 20.0 & 588.51 & 4 & 1 & 13537.19 & 0.0148 & 9489.10$^\ast$ & 46601.09$^\ast$ \\
+mixA & 25.0 & 608.12 & 4 & 1 & 8923.29 & 0.0130 & 9077.71$^\ast$ & 45800.95$^\ast$ \\
+mixB & 12.0 & 2545.81 & 4 & 1 & 21311.15 & 0.0810 & 21481.96$^\ast$ & 69771.00$^\ast$ \\
+\bottomrule
+\end{tabular}
+\end{table}
