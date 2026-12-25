@@ -1,0 +1,20 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Component & Mean high & Mean low & Contribution (pp) & Share of gap (\%) \\
+\midrule
+Food imports (\%) & \SfDecIncInfFoodMeanHigh{} & \SfDecIncInfFoodMeanLow{} & \SfDecIncInfFoodContrib{} & \SfDecIncInfFoodShare{} \\
+Fuel imports (\%) & \SfDecIncInfFuelMeanHigh{} & \SfDecIncInfFuelMeanLow{} & \SfDecIncInfFuelContrib{} & \SfDecIncInfFuelShare{} \\
+Log GDP per capita PPP & \SfDecIncInfLogGdpMeanHigh{} & \SfDecIncInfLogGdpMeanLow{} & \SfDecIncInfLogGdpContrib{} & \SfDecIncInfLogGdpShare{} \\
+Exchange-rate depreciation (\%) & \SfDecIncInfXrDeprMeanHigh{} & \SfDecIncInfXrDeprMeanLow{} & \SfDecIncInfXrDeprContrib{} & \SfDecIncInfXrDeprShare{} \\
+Current account (\% of GDP) & \SfDecIncInfCurAccMeanHigh{} & \SfDecIncInfCurAccMeanLow{} & \SfDecIncInfCurAccContrib{} & \SfDecIncInfCurAccShare{} \\
+Reserves (months) & \SfDecIncInfReservesMeanHigh{} & \SfDecIncInfReservesMeanLow{} & \SfDecIncInfReservesContrib{} & \SfDecIncInfReservesShare{} \\
+Gross capital formation (\% of GDP) & \SfDecIncInfInvestMeanHigh{} & \SfDecIncInfInvestMeanLow{} & \SfDecIncInfInvestContrib{} & \SfDecIncInfInvestShare{} \\
+\midrule
+Mean inflation (\%) & \SfDecIncInfMeanHigh{} & \SfDecIncInfMeanLow{} & & \\
+Observed gap (pp) & & & \SfDecIncInfGap{} & \\
+Explained [95\% CI] & & & \SfDecIncInfExpl{} [\SfDecIncInfExplLo{}, \SfDecIncInfExplHi{}] & \SfDecIncInfShare{} \\
+Unexplained [95\% CI] & & & \SfDecIncInfUnexpl{} [\SfDecIncInfUnexplLo{}, \SfDecIncInfUnexplHi{}] & \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Descriptive Oaxaca--Blinder accounting of the 2022 inflation gap (high-income minus low/lower-middle-income; $N_{\text{high}} = \SfDecIncInfNHigh{}$, $N_{\text{low}} = \SfDecIncInfNLow{}$). Pooled OLS coefficients multiply high-minus-low covariate means. The CI is conditional on observed covariate means; contributions are descriptive and correlated. Not a causal decomposition.\end{minipage}

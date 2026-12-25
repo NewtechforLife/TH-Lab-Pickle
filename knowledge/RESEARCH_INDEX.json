@@ -4903,6 +4903,103 @@
     "studies/2026-12-global-financial-inclusion-resilience/global_financial_inclusion_package.zip"
    ],
    "updated": "2026-12-25"
+  },
+  {
+   "id": "S32",
+   "study_group": "2026-12-global-trade-concentration-shocks",
+   "title": "Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies",
+   "title_ko": "무역 집중도·수입 의존과 글로벌 가격 충격: 무역 통계 사각지대, 횡단면·패널 연관, 비선형 수입 노출 (Study 32, S32)",
+   "folder": "studies/2026-12-global-trade-concentration-shocks/",
+   "landing_page": "studies/2026-12-global-trade-concentration-shocks/README.md",
+   "pdf": "studies/2026-12-global-trade-concentration-shocks/paper/main.pdf",
+   "package": "studies/2026-12-global-trade-concentration-shocks/global_trade_concentration_package.zip",
+   "question": "Where are the blind spots and reporting lags in global trade statistics, and how are food and fuel import dependence, trade openness and export product concentration associated with inflation surges and growth slowdowns across economies and during the 2008-09, 2020 and 2022 global shocks?",
+   "method": "Empirical analysis of public primary data (zero cost, CPU only): 20 World Bank WDI series 1995-2024, indicator and country metadata, and UN Comtrade public-preview annual HS2-chapter merchandise exports for 2008, 2019 and 2022; 26 raw files 42.1 MB fixed by SHA-256 manifest. Probed failures/unused recorded: WITS API HTTP 403; IMF WEO DataMapper initial 403 then 200 (not used); legacy WDI TX.CONC.IND.XQ HTTP 200 but no real-economy observation 1995-2024. 217 real economies, 2000-2023 panel (5,208 rows), 2022 cross-section (217 rows), export HHI (10,000*sum share^2 over HS2 chapters 01-97) for 503 economy-years (2008: 167, 2019: 170, 2022: 166), coverage lags for 21 series (4,557 rows). Cross-sectional OLS with HC1 SE (standardised beta, bivariate/income/income+FX/main/excl-extreme/fiscal; 38 models), two-way country+year fixed-effects panel with country-clustered CR1 SE (8 annual + 2 HHI-wave models; balanced and extreme-excluded sensitivity), quadratic and median-knot hinge fits (12 shock-year pairs), same-sample food-vs-fuel horse race (8 models), 75th-percentile import-dependence typology, and descriptive Oaxaca-Blinder gap accounting. Observational associations only; no causal claim. Deterministic results/analysis_results.json SHA-256 87657ceac92012de5a7f72cf2ccbd18d128a204436d99939a9afc13acd558af4; 1,278 bound macros, 14 tables, 6 figures, 16-page PDF; 25 live-verified references (20 Crossref DOIs + 5 URL); raw-to-processed re-derivation including cross_section.csv; Korean decimal gate; English/Korean causal lint; gates G1-G11.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 로컬 완결 패키지, 미게시. 217개 실경제. 무역 개방도 현재 174/217(80.2%, 인구 가중 94.4%), 식량 수입 비중 현재 146/217(67.3%), 연료 146/217, 2022 수출 HHI 166/217(76.5%, 인구 가중 91.3%), 핵심 무역 변수 완비 123/217(56.7%; 저소득국 6/25=24.0%, 고소득국 53/86=61.6%). 2022 횡단면 주요 통제 후 10개 모형 모두 5%에서 0과 구분되지 않음(식량 수입·물가 -0.051SD[-0.161,0.058], p=0.353, N=124; 무역 개방도 이변량 -0.164 p=0.037→통제 후 +0.008 p=0.915; 재정 확장 1차산품 수출 비중 +0.226 p=0.007, 연료 -0.131 p=0.067). 2008년 1차산품 수출 비중 +0.219 p=0.026·수출 HHI +0.275 p=0.011(물가), 식량 수입 -0.229 p=0.002(성장, 소득 통제); 2009년 식량 수입 -0.185 p=0.061(물가), 1차산품 수출 +0.237 p=0.034; 2020년 모두 0에 가까움. 패널(2000-2023): 무역 개방도→물가 0.055pp[0.006,0.105] p=0.028(SD당 3.16pp), 성장 0.036pp[0.021,0.050] p<0.001(SD당 2.02pp); 식량 수입→성장 이변량 -0.158 p<0.001, 주요 통제 -0.068 p=0.179, 균형패널 -0.2366 p=0.001, 극단 제외 -0.1249 p=0.008; HHI 패널 0. 비선형: 2008 식량 수입·물가 역U자 전환점 14.6%·기울기 변화 -0.688 p=0.022; 2009 연료 수입·물가 U자 전환점 14.8%·+0.584 p=0.001; 2020 무역 개방도·성장 71.9% 꺾임 아래 -0.132·변화 +0.139 p=0.001. 식량-연료 차이 2009 물가 -0.235 p=0.071. 2022 유형: 둘 다 높음 11개국 평균 물가 7.88%·성장 6.28%, 둘 다 아님 93개국 12.20%·3.77%, 연료만 높음 30개국 물가 16.06%. 격차 분해: 고소득-저·중하위소득 물가 격차 -11.83pp 중 81.4% 설명(p=0.004, 경상수지 -6.37pp), 수입 의존 상위 사분위 +7.49pp 중 37.0%만 설명(p=0.446). 게이트: pytest 42개 통과, check_numbers G1-G11 PASS(발견 0; G11 문서 수치 레코드(43개·76검사)·방향어–부호·매크로 개수 결속, G4 표 행–매크로 패밀리(172행), has_core_complete_2022 재유도, p<0.001 조판 검사 보강), verify_bib 25/25, Tectonic 16쪽 TeX 경고 0(SOURCE_DATE_EPOCH=1798156800), 분석 재실행 동일. Round 1 제3자 독립검증(2026-12-25, 별도 에이전트, 격리 사본): 8.0/10 조건부 보류 — 중대 M1·경미 m1–m4를 수정하고 변조 게이트를 보강(audit_response.md). Round 2 재감사(2026-12-25, 별도 에이전트, 격리 사본): 8.5/10, 공개 가능(치명 0·중대 0·기존 미해소 0, 신규 경미 문구 2건 R2-m1–R2-m2 마감; 비차단 잔여 공백 C4b·C5b·C20b, R2-P1–P5; Round 1 미탐지 변조 7/10 탐지 전환; 3차 재감사·인간 동료심사 미수행; 실패·미사용 출처 3건 기록만). PDF SHA-256 eccb9af6aa7229704daff08b6f369b68addea89a67db5ca279f0f2046db1ffca; ZIP SHA-256 0df39215f6ca40e70fc49dc87c3e742ba34bea948109caa59100a4fab03af351 (90 entries).",
+   "key_numbers": [
+    {
+     "label": "Trade-statistics blind spots (2024 reference)",
+     "value": "Trade openness current 174 of 217 (80.2%; 94.4% population-weighted); food import shares current 146 (67.3%) and stale/never 50 (23.0%); fuel import shares current 146 (67.3%) and stale/never 51 (23.5%); 2022 export HHI 166 (76.5%; 91.3% population-weighted), stale/never 51; core trade set complete 123 (56.7%), low-income 6 of 25 (24.0%) vs high-income 53 of 86 (61.6%) and upper-middle 39 of 59 (66.1%).",
+     "grade": "A"
+    },
+    {
+     "label": "2022 cross-section (main controls, HC1)",
+     "value": "Food imports and inflation -0.051 SD [-0.161,0.058], p=0.353, N=124; fuel +0.001 p=0.988; trade openness +0.008 p=0.915 (bivariate -0.164 p=0.037); primary export share +0.046 p=0.502; export HHI +0.095 p=0.224. GDP growth: food +0.115 p=0.274, fuel -0.023 p=0.815, trade -0.119 p=0.099, primary +0.139 p=0.119, HHI +0.189 p=0.069. Fiscal extension: primary +0.226 p=0.007, fuel -0.131 p=0.067 (N=91-97).",
+     "grade": "A"
+    },
+    {
+     "label": "2008-09 shock-year cross-sections",
+     "value": "2008 inflation: primary export share +0.219 p=0.026, export HHI +0.275 p=0.011; 2008 growth: food imports -0.130 p=0.074 (income-only -0.229 p=0.002). 2009 inflation: food imports -0.185 p=0.061 (fiscal -0.244 p=0.045), primary export share +0.237 p=0.034. 2020 and 2019 HHI models near zero and insignificant.",
+     "grade": "A"
+    },
+    {
+     "label": "Panel two-way fixed effects, 2000-2023",
+     "value": "Trade openness -> inflation 0.055 pp per pp [0.006,0.105], p=0.028 (3.16 pp per SD), growth 0.036 pp [0.021,0.050], p<0.001 (2.02 pp per SD); food imports -> growth bivariate -0.158 p<0.001, main -0.068 p=0.179, balanced -0.2366 p=0.001, extreme-excluded -0.1249 p=0.008; export HHI panel inflation -0.0004 p=0.694, growth 0.0008 p=0.194.",
+     "grade": "A"
+    },
+    {
+     "label": "Nonlinear thresholds",
+     "value": "2008 food imports and inflation: quadratic b2 -0.679 p<0.001, turning point 14.6%, hinge knot 10.6%, slope change -0.688 p=0.022. 2009 fuel imports and inflation: b2 0.729 p=0.032, turning point 14.8%, knot 13.2%, slope change +0.584 p=0.001. 2020 trade openness and growth: turning point 191.1%, knot 71.9%, slope below -0.132 p<0.001, change +0.139 p=0.001. 2022 pairs not significant at 5%.",
+     "grade": "A"
+    },
+    {
+     "label": "Food vs fuel, typology and gap accounting",
+     "value": "2009 inflation food-minus-fuel difference -0.235 p=0.071. 2022 typology: both high n=11 mean inflation 7.88% and growth 6.28%; neither high n=93 mean 12.20% and 3.77%; fuel-only n=30 mean inflation 16.06%. Income inflation gap -11.83 pp (-9.63 explained, 81.4%, p=0.004; current account -6.37 pp); top-quartile exposure gap +7.49 pp (2.77 explained, 37.0%, p=0.446; unexplained 4.72 pp).",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "Observational associations only; no causal identification, no policy counterfactual; omitted variables, reverse causality and measurement error remain.",
+    "UN Comtrade HHI covers only 2008, 2019 and 2022 at HS2 chapter level; chapter 99 is excluded; the 2022 vintage has a two-year reporting lag.",
+    "Food and fuel import shares are shares of merchandise imports, not total supply or gross output, and do not measure origin concentration.",
+    "Government expense is sparse (2 current in 2024; 60 never); the fiscal extension sample is much smaller (N=91-98).",
+    "Low-income economies have the smallest samples and lowest coverage (2022 HHI 56.0%, core complete 24.0%).",
+    "Fixed extreme-value thresholds and 75th-percentile typology cut-offs are descriptive rules, not estimated thresholds.",
+    "Thirty-eight cross-sectional models imply multiple-testing risk; marginal p-values are flagged as such.",
+    "Gap accounting is descriptive and conditional on observed covariate means; not causal mediation."
+   ],
+   "validation": {
+    "measured": [
+     "Deterministic pipeline results/analysis_results.json SHA-256 87657ceac92012de5a7f72cf2ccbd18d128a204436d99939a9afc13acd558af4 (898,586 B), byte-identical on rerun (G10 re-runs analysis.py)",
+     "Raw manifest: 26 files, 42.1 MB; G2 re-hashes all 26; 1 probed failure (WITS 403) and 2 probed-not-used endpoints recorded (IMF initial 403 then 200 not used; legacy WDI TX.CONC.IND.XQ empty for real economies)",
+     "Processed data: panel 5,208 rows (217 economies x 2000-2023), cross_section 217 rows (2022), hhi 503 rows (2008: 167, 2019: 170, 2022: 166), coverage_lag 4,557 rows (217 x 21), economy_coverage 217 rows; G7 re-derives every cell from raw including cross_section.csv directly from raw",
+     "1,278 bound macros, 14 tables, 6 figures, 16-page PDF at 10 pt dominant (min long line 7.97 pt, table-dominated pages 3), 0 TeX warnings",
+     "check_numbers G1-G11 PASS (0 findings); tests/test_analysis.py recomputes cross-section, panel FE, nonlinear and decomposition identities; test_data checks counts, bounds and HHI; Round-1 hardening (m4): results-derived document record binding (43 records, 76 checks), table row-macro family binding (G4, 172 rows), direction-word sign binding (21 EN + 8 KR clauses), bound-p formatting guard, has_core_complete_2022 re-derivation, has_core_complete_2022/flag tests and table-row swap tests in tests/test_semantic_pins.py (42 tests)",
+     "verify_bib live PASS 25/25 (20 Crossref DOI + 5 URL); bib_verification.json bound to refs.bib/main.tex SHA-256",
+     "Tectonic reproducible build with SOURCE_DATE_EPOCH=1798156800 (2026-12-25 00:00:00 UTC); package ZIP byte-identical to folder entries",
+     "pytest 42 passed; PDF SHA-256 eccb9af6aa7229704daff08b6f369b68addea89a67db5ca279f0f2046db1ffca; ZIP SHA-256 0c0f404bf0fbc381dbd4510589387354928e4fe79f72d6d897c97ba6ab972755 (90 entries); ZIP rebuilt after final PDF",
+     "Round 1 third-party independent adversarial verification (2026-12-25, separate agent, isolated copy): 8.0/10 conditional hold (0 critical, 1 major M1, 4 minor m1-m4); corrected and gates hardened per audit_response.md",
+     "Round 2 third-party independent re-audit (2026-12-25, separate agent, isolated copy): 8.5/10, publishable - 0 critical, 0 major, 0 unresolved prior findings (M1 and m1-m3 resolved; m4 partially reinforced), 2 new minor wording findings (R2-m1 status wording, R2-m2 audit_response test-count row label) closed in this revision; Round 1 undetected sealed tampers now detected 7/10 (C6b, C6c, C13b, C17b, C19b, B5b, D1), non-blocking residual gaps C4b, C5b, C20b and bypass probes R2-P1-R2-P5 (0/5 detected); independent rerun 42 tests, check_numbers G1-G11 0 findings, verify_bib 25/25 live, Tectonic 16 pages 0 warnings, ZIP 90/90 byte-identical; report appended to independent_verification_report.md (Round 1 text 0c38cd47... unchanged); ZIP rebuilt after the Round 2 wording fixes: SHA-256 0df39215f6ca40e70fc49dc87c3e742ba34bea948109caa59100a4fab03af351"
+    ],
+    "not_run": [
+     "Third-round re-audit of the closing revision (separate independent agent, isolated copy) - not run; Round 1 (8.0/10 conditional hold) and Round 2 (8.5/10 publishable) independent verifications completed 2026-12-25",
+     "Human peer review and journal submission not done",
+     "No policy counterfactual is estimated"
+    ],
+    "estimate": [
+     "Oaxaca-Blinder decompositions are descriptive, conditional on observed covariate means; not causal mediation"
+    ]
+   },
+   "open_gaps": [
+    "Non-blocking sealed-tamper gate gaps after Round 2 (m4 extension): C4b (same-value claim-path rebinding), C5b (prose sentence-macro context), C20b (prose literal insertion), bypass probes R2-P1-R2-P5 (table column swap, README direction word, prose integer, checklist integer, literal claim) and a fully consistent data rewrite including the manifest (D1) that only a live primary-source recheck detects; current values are correct. Round 2 independent verification (2026-12-25) scored 8.5/10, publishable (0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings closed); a third-round re-audit and human peer review have not been performed; 3 failed or unused sources (WITS 403, IMF WEO 403 then 200 unused, legacy WDI TX.CONC.IND.XQ empty) are recorded and unused.",
+    "Origin-level import concentration and gross-output import content require input-output or bilateral partner data not fetched in this zero-cost run",
+    "Fiscal data coverage limits the fiscal-extension sample; IMF WEO was probed but not used"
+   ],
+   "artefacts": [
+    "studies/2026-12-global-trade-concentration-shocks/README.md",
+    "studies/2026-12-global-trade-concentration-shocks/README.ko.md",
+    "studies/2026-12-global-trade-concentration-shocks/manuscript_kr.md",
+    "studies/2026-12-global-trade-concentration-shocks/AUDIT_CHECKLIST.md",
+    "studies/2026-12-global-trade-concentration-shocks/paper/main.pdf",
+    "studies/2026-12-global-trade-concentration-shocks/paper/main.tex",
+    "studies/2026-12-global-trade-concentration-shocks/paper/refs.bib",
+    "studies/2026-12-global-trade-concentration-shocks/results/analysis_results.json",
+    "studies/2026-12-global-trade-concentration-shocks/global_trade_concentration_package.zip",
+    "studies/2026-12-global-trade-concentration-shocks/audit_response.md",
+    "studies/2026-12-global-trade-concentration-shocks/independent_verification_report.md"
+   ],
+   "updated": "2026-12-25"
   }
  ]
 }

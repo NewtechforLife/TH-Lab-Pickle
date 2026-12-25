@@ -1,0 +1,19 @@
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Series & $N$ & Current & Lag 1--2 & Stale $>2$ & Never & Current (\%) & Pop.-wtd (\%) & Median lag \\
+\midrule
+Trade (\% of GDP) & \SfLagTradeN{} & \SfLagTradeCur{} & \SfLagTradeLag{} & \SfLagTradeStale{} & \SfLagTradeNever{} & \SfLagTradeCurShare{} & \SfLagTradePopCur{} & \SfLagTradeMedLag{} \\
+Merchandise trade (\% of GDP) & \SfLagMerchN{} & \SfLagMerchCur{} & \SfLagMerchLag{} & \SfLagMerchStale{} & \SfLagMerchNever{} & \SfLagMerchCurShare{} & \SfLagMerchPopCur{} & \SfLagMerchMedLag{} \\
+Food imports (\% of merch.) & \SfLagFoodImpN{} & \SfLagFoodImpCur{} & \SfLagFoodImpLag{} & \SfLagFoodImpStale{} & \SfLagFoodImpNever{} & \SfLagFoodImpCurShare{} & \SfLagFoodImpPopCur{} & \SfLagFoodImpMedLag{} \\
+Fuel imports (\% of merch.) & \SfLagFuelImpN{} & \SfLagFuelImpCur{} & \SfLagFuelImpLag{} & \SfLagFuelImpStale{} & \SfLagFuelImpNever{} & \SfLagFuelImpCurShare{} & \SfLagFuelImpPopCur{} & \SfLagFuelImpMedLag{} \\
+Manufactures exports (\% of merch.) & \SfLagManufExpN{} & \SfLagManufExpCur{} & \SfLagManufExpLag{} & \SfLagManufExpStale{} & \SfLagManufExpNever{} & \SfLagManufExpCurShare{} & \SfLagManufExpPopCur{} & \SfLagManufExpMedLag{} \\
+Export HHI (Comtrade) & \SfLagHhiN{} & \SfLagHhiCur{} & \SfLagHhiLag{} & \SfLagHhiStale{} & \SfLagHhiNever{} & \SfLagHhiCurShare{} & \SfLagHhiPopCur{} & \SfLagHhiMedLag{} \\
+Inflation & \SfLagInflN{} & \SfLagInflCur{} & \SfLagInflLag{} & \SfLagInflStale{} & \SfLagInflNever{} & \SfLagInflCurShare{} & \SfLagInflPopCur{} & \SfLagInflMedLag{} \\
+Real GDP growth & \SfLagGrowthN{} & \SfLagGrowthCur{} & \SfLagGrowthLag{} & \SfLagGrowthStale{} & \SfLagGrowthNever{} & \SfLagGrowthCurShare{} & \SfLagGrowthPopCur{} & \SfLagGrowthMedLag{} \\
+Official exchange rate & \SfLagFxN{} & \SfLagFxCur{} & \SfLagFxLag{} & \SfLagFxStale{} & \SfLagFxNever{} & \SfLagFxCurShare{} & \SfLagFxPopCur{} & \SfLagFxMedLag{} \\
+Government expense (\% of GDP) & \SfLagGovExpN{} & \SfLagGovExpCur{} & \SfLagGovExpLag{} & \SfLagGovExpStale{} & \SfLagGovExpNever{} & \SfLagGovExpCurShare{} & \SfLagGovExpPopCur{} & \SfLagGovExpMedLag{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Reporting lag is 2024 minus the latest year with a non-missing raw observation (1995--2024 for WDI; latest of 2008, 2019, 2022 for Comtrade export HHI). ``Current'' is lag 0, ``Lag 1--2'' is 1--2 years, ``Stale $>2$'' is more than two years and ``Never'' is no observation. Pop.-wtd is the share of the 217 economies' population living in economies with a current (lag 0) observation. The Comtrade HHI vintage is 2022 (lag 2).\end{minipage}

@@ -1,0 +1,521 @@
+{
+ "entries": {
+  "caliendo_parro2014": {
+   "doi": "10.1093/restud/rdu035",
+   "source": "crossref",
+   "title": "Estimates of the Trade and Welfare Effects of NAFTA",
+   "authors": [
+    [
+     "caliendo",
+     "l"
+    ],
+    [
+     "parro",
+     "f"
+    ]
+   ],
+   "year": 2014,
+   "container": "The Review of Economic Studies",
+   "bib_key": "caliendo_parro2014",
+   "match": true
+  },
+  "baqaee_farhi2019": {
+   "doi": "10.3982/ecta15202",
+   "source": "crossref",
+   "title": "The Macroeconomic Impact of Microeconomic Shocks: Beyond Hulten's Theorem",
+   "authors": [
+    [
+     "baqaee",
+     "d"
+    ],
+    [
+     "farhi",
+     "e"
+    ]
+   ],
+   "year": 2019,
+   "container": "Econometrica",
+   "bib_key": "baqaee_farhi2019",
+   "match": true
+  },
+  "carvalho2020": {
+   "doi": "10.1093/qje/qjaa044",
+   "source": "crossref",
+   "title": "Supply Chain Disruptions: Evidence from the Great East Japan Earthquake*",
+   "authors": [
+    [
+     "carvalho",
+     "v"
+    ],
+    [
+     "nirei",
+     "m"
+    ],
+    [
+     "saito",
+     "y"
+    ],
+    [
+     "tahbazsalehi",
+     "a"
+    ]
+   ],
+   "year": 2020,
+   "container": "The Quarterly Journal of Economics",
+   "bib_key": "carvalho2020",
+   "match": true
+  },
+  "eaton2016": {
+   "doi": "10.1257/aer.20101557",
+   "source": "crossref",
+   "title": "Trade and the Global Recession",
+   "authors": [
+    [
+     "eaton",
+     "j"
+    ],
+    [
+     "kortum",
+     "s"
+    ],
+    [
+     "neiman",
+     "b"
+    ],
+    [
+     "romalis",
+     "j"
+    ]
+   ],
+   "year": 2016,
+   "container": "American Economic Review",
+   "bib_key": "eaton2016",
+   "match": true
+  },
+  "bems2013": {
+   "doi": "10.1146/annurev-economics-082912-110201",
+   "source": "crossref",
+   "title": "The Great Trade Collapse",
+   "authors": [
+    [
+     "bems",
+     "r"
+    ],
+    [
+     "johnson",
+     "r"
+    ],
+    [
+     "yi",
+     "k"
+    ]
+   ],
+   "year": 2013,
+   "container": "Annual Review of Economics",
+   "bib_key": "bems2013",
+   "match": true
+  },
+  "autor2013": {
+   "doi": "10.1257/aer.103.6.2121",
+   "source": "crossref",
+   "title": "The China Syndrome: Local Labor Market Effects of Import Competition in the United States",
+   "authors": [
+    [
+     "autor",
+     "d"
+    ],
+    [
+     "dorn",
+     "d"
+    ],
+    [
+     "hanson",
+     "g"
+    ]
+   ],
+   "year": 2013,
+   "container": "American Economic Review",
+   "bib_key": "autor2013",
+   "match": true
+  },
+  "acemoglu2016": {
+   "doi": "10.1086/682384",
+   "source": "crossref",
+   "title": "Import Competition and the Great US Employment Sag of the 2000s",
+   "authors": [
+    [
+     "acemoglu",
+     "d"
+    ],
+    [
+     "autor",
+     "d"
+    ],
+    [
+     "dorn",
+     "d"
+    ],
+    [
+     "hanson",
+     "g"
+    ],
+    [
+     "price",
+     "b"
+    ]
+   ],
+   "year": 2016,
+   "container": "Journal of Labor Economics",
+   "bib_key": "acemoglu2016",
+   "match": true
+  },
+  "frankel_romer1999": {
+   "doi": "10.1257/aer.89.3.379",
+   "source": "crossref",
+   "title": "Does Trade Cause Growth?",
+   "authors": [
+    [
+     "frankel",
+     "j"
+    ],
+    [
+     "romer",
+     "d"
+    ]
+   ],
+   "year": 1999,
+   "container": "American Economic Review",
+   "bib_key": "frankel_romer1999",
+   "match": true
+  },
+  "dollar_kraay2004": {
+   "doi": "10.1111/j.0013-0133.2004.00186.x",
+   "source": "crossref",
+   "title": "Trade, Growth, and Poverty",
+   "authors": [
+    [
+     "dollar",
+     "d"
+    ],
+    [
+     "kraay",
+     "a"
+    ]
+   ],
+   "year": 2004,
+   "container": "The Economic Journal",
+   "bib_key": "dollar_kraay2004",
+   "match": true
+  },
+  "rodrik1998": {
+   "doi": "10.1086/250038",
+   "source": "crossref",
+   "title": "Why do More Open Economies Have Bigger Governments?",
+   "authors": [
+    [
+     "rodrik",
+     "d"
+    ]
+   ],
+   "year": 1998,
+   "container": "Journal of Political Economy",
+   "bib_key": "rodrik1998",
+   "match": true
+  },
+  "ha2019": {
+   "doi": "10.1596/1813-9450-8768",
+   "source": "crossref",
+   "title": "Global Inflation Synchronization",
+   "authors": [
+    [
+     "ha",
+     "j"
+    ],
+    [
+     "kose",
+     "m"
+    ],
+    [
+     "ohnsorge",
+     "f"
+    ]
+   ],
+   "year": 2019,
+   "container": "",
+   "bib_key": "ha2019",
+   "match": true
+  },
+  "kilian2009": {
+   "doi": "10.1257/aer.99.3.1053",
+   "source": "crossref",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "authors": [
+    [
+     "kilian",
+     "l"
+    ]
+   ],
+   "year": 2009,
+   "container": "American Economic Review",
+   "bib_key": "kilian2009",
+   "match": true
+  },
+  "baumeister_kilian2016": {
+   "doi": "10.1257/jep.30.1.139",
+   "source": "crossref",
+   "title": "Forty Years of Oil Price Fluctuations: Why the Price of Oil May Still Surprise Us",
+   "authors": [
+    [
+     "baumeister",
+     "c"
+    ],
+    [
+     "kilian",
+     "l"
+    ]
+   ],
+   "year": 2016,
+   "container": "Journal of Economic Perspectives",
+   "bib_key": "baumeister_kilian2016",
+   "match": true
+  },
+  "oaxaca1973": {
+   "doi": "10.2307/2525981",
+   "source": "crossref",
+   "title": "Male-Female Wage Differentials in Urban Labor Markets",
+   "authors": [
+    [
+     "oaxaca",
+     "r"
+    ]
+   ],
+   "year": 1973,
+   "container": "International Economic Review",
+   "bib_key": "oaxaca1973",
+   "match": true
+  },
+  "blinder1973": {
+   "doi": "10.2307/144855",
+   "source": "crossref",
+   "title": "Wage Discrimination: Reduced Form and Structural Estimates",
+   "authors": [
+    [
+     "blinder",
+     "a"
+    ]
+   ],
+   "year": 1973,
+   "container": "The Journal of Human Resources",
+   "bib_key": "blinder1973",
+   "match": true
+  },
+  "pavcnik2002": {
+   "doi": "10.1111/1467-937X.00205",
+   "source": "crossref",
+   "title": "Trade Liberalization, Exit, and Productivity Improvements: Evidence from Chilean Plants",
+   "authors": [
+    [
+     "pavcnik",
+     "n"
+    ]
+   ],
+   "year": 2002,
+   "container": "The Review of Economic Studies",
+   "bib_key": "pavcnik2002",
+   "match": true
+  },
+  "headey_martin2016": {
+   "doi": "10.1146/annurev-resource-100815-095303",
+   "source": "crossref",
+   "title": "The Impact of Food Prices on Poverty and Food Security",
+   "authors": [
+    [
+     "headey",
+     "d"
+    ],
+    [
+     "martin",
+     "w"
+    ]
+   ],
+   "year": 2016,
+   "container": "Annual Review of Resource Economics",
+   "bib_key": "headey_martin2016",
+   "match": true
+  },
+  "goldberg_pavcnik2007": {
+   "doi": "10.1257/jel.45.1.39",
+   "source": "crossref",
+   "title": "Distributional Effects of Globalization in Developing Countries",
+   "authors": [
+    [
+     "goldberg",
+     "p"
+    ],
+    [
+     "pavcnik",
+     "n"
+    ]
+   ],
+   "year": 2007,
+   "container": "Journal of Economic Literature",
+   "bib_key": "goldberg_pavcnik2007",
+   "match": true
+  },
+  "hummels2001": {
+   "doi": "10.1016/S0022-1996(00)00093-3",
+   "source": "crossref",
+   "title": "The nature and growth of vertical specialization in world trade",
+   "authors": [
+    [
+     "hummels",
+     "d"
+    ],
+    [
+     "ishii",
+     "j"
+    ],
+    [
+     "yi",
+     "k"
+    ]
+   ],
+   "year": 2001,
+   "container": "Journal of International Economics",
+   "bib_key": "hummels2001",
+   "match": true
+  },
+  "romer1993": {
+   "doi": "10.2307/2118453",
+   "source": "crossref",
+   "title": "Openness and Inflation: Theory and Evidence",
+   "authors": [
+    [
+     "romer",
+     "d"
+    ]
+   ],
+   "year": 1993,
+   "container": "The Quarterly Journal of Economics",
+   "bib_key": "romer1993",
+   "match": true
+  },
+  "wb_wdi": {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "NY.GDP.PCAP.PP.KD",
+   "keyword_found": true,
+   "bytes_read": 1415,
+   "bib_key": "wb_wdi",
+   "match": true
+  },
+  "wb_country_metadata": {
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "incomeLevel",
+   "keyword_found": true,
+   "bytes_read": 1886,
+   "bib_key": "wb_country_metadata",
+   "match": true
+  },
+  "comtrade_api": {
+   "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2022",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "reporterCode",
+   "keyword_found": true,
+   "bytes_read": 443920,
+   "bib_key": "comtrade_api",
+   "match": true
+  },
+  "worldbank_cmo": {
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "Commodity Markets Outlook",
+   "keyword_found": true,
+   "bytes_read": 56195,
+   "bib_key": "worldbank_cmo",
+   "match": true
+  },
+  "fao_fpi": {
+   "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "FAO Food Price Index",
+   "keyword_found": true,
+   "bytes_read": 65178,
+   "bib_key": "fao_fpi",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 25,
+ "n_matched": 25,
+ "n_doi": 20,
+ "n_url": 5,
+ "n_cited": 25,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "acemoglu2016",
+  "autor2013",
+  "baqaee_farhi2019",
+  "baumeister_kilian2016",
+  "bems2013",
+  "blinder1973",
+  "caliendo_parro2014",
+  "carvalho2020",
+  "comtrade_api",
+  "dollar_kraay2004",
+  "eaton2016",
+  "fao_fpi",
+  "frankel_romer1999",
+  "goldberg_pavcnik2007",
+  "ha2019",
+  "headey_martin2016",
+  "hummels2001",
+  "kilian2009",
+  "oaxaca1973",
+  "pavcnik2002",
+  "rodrik1998",
+  "romer1993",
+  "wb_country_metadata",
+  "wb_wdi",
+  "worldbank_cmo"
+ ],
+ "bib_keys": [
+  "acemoglu2016",
+  "autor2013",
+  "baqaee_farhi2019",
+  "baumeister_kilian2016",
+  "bems2013",
+  "blinder1973",
+  "caliendo_parro2014",
+  "carvalho2020",
+  "comtrade_api",
+  "dollar_kraay2004",
+  "eaton2016",
+  "fao_fpi",
+  "frankel_romer1999",
+  "goldberg_pavcnik2007",
+  "ha2019",
+  "headey_martin2016",
+  "hummels2001",
+  "kilian2009",
+  "oaxaca1973",
+  "pavcnik2002",
+  "rodrik1998",
+  "romer1993",
+  "wb_country_metadata",
+  "wb_wdi",
+  "worldbank_cmo"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "486f26076bb70a82485876b53a8ddb27ab42f783d68ced8654d9d96d49007d6e",
+  "main_tex_sha256": "72f6660eff75fc5c8444f194bc303ff14b831ff80776b5f7c92b864e65196e47"
+ }
+}

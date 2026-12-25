@@ -1,0 +1,20 @@
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Outcome & Predictor & $N$ & Countries & FE $b$ [95\% CI] & Per 1 SD & $p$ & Excl. extreme $b$ ($p$) \\
+\midrule
+Inflation & Food imports & \SfPFInfFoodN{} & \SfPFInfFoodG{} & \SfPFInfFoodMain{} [\SfPFInfFoodMainLo{}, \SfPFInfFoodMainHi{}] & \SfPFInfFoodPerSd{} & \SfPFInfFoodMainP{} & \SfPFInfFoodXc{} (\SfPFInfFoodXcP{}) \\
+Inflation & Fuel imports & \SfPFInfFuelN{} & \SfPFInfFuelG{} & \SfPFInfFuelMain{} [\SfPFInfFuelMainLo{}, \SfPFInfFuelMainHi{}] & \SfPFInfFuelPerSd{} & \SfPFInfFuelMainP{} & \SfPFInfFuelXc{} (\SfPFInfFuelXcP{}) \\
+Inflation & Trade openness & \SfPFInfTradeN{} & \SfPFInfTradeG{} & \SfPFInfTradeMain{} [\SfPFInfTradeMainLo{}, \SfPFInfTradeMainHi{}] & \SfPFInfTradePerSd{} & \SfPFInfTradeMainP{} & \SfPFInfTradeXc{} (\SfPFInfTradeXcP{}) \\
+Inflation & Primary export share & \SfPFInfPrimN{} & \SfPFInfPrimG{} & \SfPFInfPrimMain{} [\SfPFInfPrimMainLo{}, \SfPFInfPrimMainHi{}] & \SfPFInfPrimPerSd{} & \SfPFInfPrimMainP{} & \SfPFInfPrimXc{} (\SfPFInfPrimXcP{}) \\
+GDP growth & Food imports & \SfPFGrowFoodN{} & \SfPFGrowFoodG{} & \SfPFGrowFoodMain{} [\SfPFGrowFoodMainLo{}, \SfPFGrowFoodMainHi{}] & \SfPFGrowFoodPerSd{} & \SfPFGrowFoodMainP{} & \SfPFGrowFoodXc{} (\SfPFGrowFoodXcP{}) \\
+GDP growth & Fuel imports & \SfPFGrowFuelN{} & \SfPFGrowFuelG{} & \SfPFGrowFuelMain{} [\SfPFGrowFuelMainLo{}, \SfPFGrowFuelMainHi{}] & \SfPFGrowFuelPerSd{} & \SfPFGrowFuelMainP{} & \SfPFGrowFuelXc{} (\SfPFGrowFuelXcP{}) \\
+GDP growth & Trade openness & \SfPFGrowTradeN{} & \SfPFGrowTradeG{} & \SfPFGrowTradeMain{} [\SfPFGrowTradeMainLo{}, \SfPFGrowTradeMainHi{}] & \SfPFGrowTradePerSd{} & \SfPFGrowTradeMainP{} & \SfPFGrowTradeXc{} (\SfPFGrowTradeXcP{}) \\
+GDP growth & Primary export share & \SfPFGrowPrimN{} & \SfPFGrowPrimG{} & \SfPFGrowPrimMain{} [\SfPFGrowPrimMainLo{}, \SfPFGrowPrimMainHi{}] & \SfPFGrowPrimPerSd{} & \SfPFGrowPrimMainP{} & \SfPFGrowPrimXc{} (\SfPFGrowPrimXcP{}) \\
+\midrule
+Inflation & Export HHI & \SfHPInfN{} & \SfHPInfG{} & \SfHPInfMain{} [\SfHPInfMainLo{}, \SfHPInfMainHi{}] & \SfHPInfPerSd{} & \SfHPInfMainP{} & \SfHPInfXc{} (\SfHPInfXcP{}) \\
+GDP growth & Export HHI & \SfHPGrowN{} & \SfHPGrowG{} & \SfHPGrowMain{} [\SfHPGrowMainLo{}, \SfHPGrowMainHi{}] & \SfHPGrowPerSd{} & \SfHPGrowMainP{} & \SfHPGrowXc{} (\SfHPGrowXcP{}) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Two-way fixed-effects panel (economy and year fixed effects) with economy-clustered CR1 standard errors. Annual panel: 2000--2023, controls log GDP per capita PPP, exchange-rate depreciation, current account, reserves and gross capital formation. Export HHI panel: three Comtrade waves (2008, 2019, 2022) on the same controls. FE $b$ is the outcome in percentage points per one unit of the predictor (one percentage point of a share, or one HHI point). Per 1 SD multiplies $b$ by the pooled SD of the predictor. Excl. extreme drops observations above the fixed thresholds; balanced-panel estimates are reported in the text and replication JSON. Associations only.\end{minipage}

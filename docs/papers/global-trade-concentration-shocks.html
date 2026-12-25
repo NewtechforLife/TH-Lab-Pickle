@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 32 · Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies · TH-Lab</title>
+<meta name="description" content="Study 32: empirical analysis of public World Bank WDI and UN Comtrade HS2 data (26 raw files, 42.1 MB) across 217 real economies, a 2000-2023 panel (5,208 rows), the 2022 cross-section (217) and 503 economy-year export HHI rows (2008, 2019, 2022). At the 2024 reference year trade openness is current for 174 of 217 economies (80.2%, 94.4% of population), but food and fuel import shares are current for 146 each (67.3%), the 2022 export HHI covers 166 (76.5%, 91.3% of population) and the core trade set is complete for 123 (56.7%; low-income 24.0%). All ten 2022 main-control cross-sectional models are indistinguishable from zero (food imports and inflation -0.051 SD, p=0.353); in 2008 primary export share (+0.219) and export HHI (+0.275) are positively associated with inflation. In the panel trade openness is associated with inflation 0.055 pp and growth 0.036 pp, food imports and growth with -0.2366 in the balanced panel, and the shock-year associations are nonlinear (2008 food turning point 14.6%, 2009 fuel 14.8%, 2020 openness knot 71.9%). 42 tests, 1,278 macros, 14 tables, 6 figures, 16-page PDF, 25 live references, 90-entry package; third-party independent verification Round 1 8.0/10 conditional hold to Round 2 8.5/10 publishable (0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings closed), with non-blocking residual gate gaps (C4b, C5b, C20b, R2-P1-R2-P5) and no third re-audit or human peer review.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/global-trade-concentration-shocks.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-trade-concentration-shocks.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="trade concentration; import dependence; export HHI; food imports; fuel imports; trade openness; inflation; GDP growth; global price shocks; World Bank WDI; UN Comtrade; reporting lags; data coverage; panel fixed effects; nonlinear thresholds; Oaxaca-Blinder decomposition; observational association; empirical analysis">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/25">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 32 · Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies">
+<meta property="og:description" content="Public WDI and UN Comtrade HS2 data for 217 real economies: trade openness current for 174 (80.2%), food and fuel import shares for 146 each (67.3%), 2022 export HHI for 166 (76.5%, 91.3% of population), core trade set complete for 123 (56.7%; low-income 24.0%). All ten 2022 main-control cross-sectional models are null; 2008 primary export share +0.219 and export HHI +0.275 are positively associated with inflation; the panel gives trade openness 0.055 pp on inflation and 0.036 pp on growth and food imports -0.2366 on growth in the balanced panel; 2008 food inverted U (turning point 14.6%), 2009 fuel U (14.8%), 2020 openness knot 71.9%. 42 tests, 1,278 macros, 16-page PDF, 25 live references, 90-entry package; third-party independent verification Round 1 8.0/10 to Round 2 8.5/10 publishable (0 critical, 0 major, 2 new minor wording findings closed), non-blocking residual gate gaps remain, no third re-audit or human peer review.">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-trade-concentration-shocks.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/trade-fig1-coverage.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-trade-concentration-shocks.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span>
+        <span class="t-ko">TH-Lab 연구</span>
+        <span class="t-en">TH-Lab Research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <details class="nav-menu">
+        <summary><span class="t-ko">연구 목록</span><span class="t-en">Studies</span><span class="nav-menu-count">33</span></summary>
+        <ul class="nav-menu-list">
+          <li><a href="r1-libero-audit.html">R1 <span class="t-ko">감사</span><span class="t-en">Audit</span></a></li>
+          <li><a href="r3-chunk-latency.html">R3 <span class="t-ko">청킹</span><span class="t-en">Chunking</span></a></li>
+          <li><a href="multi-agent-collusion.html"><span class="nav-num">S2</span> <span class="t-ko">담합</span><span class="t-en">Collusion</span></a></li>
+          <li><a href="reward-hacking-goodhart.html"><span class="nav-num">S3</span> <span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a></li>
+          <li><a href="deceptive-alignment-sandbagging.html"><span class="nav-num">S4</span> <span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a></li>
+          <li><a href="scalable-oversight-debate.html"><span class="nav-num">S5</span> <span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a></li>
+          <li><a href="sycophancy-truthfulness-collapse.html"><span class="nav-num">S6</span> <span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a></li>
+          <li><a href="delegation-chain-moral-hazard.html"><span class="nav-num">S7</span> <span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a></li>
+          <li><a href="ai-control-protocol-pareto.html"><span class="nav-num">S8</span> <span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a></li>
+          <li><a href="recursive-self-modification-collapse.html"><span class="nav-num">S9</span> <span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a></li>
+          <li><a href="test-time-compute-safety-inversion.html"><span class="nav-num">S10</span> <span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a></li>
+          <li><a href="hitl-fatigue-automation-bias.html"><span class="nav-num">S11</span> <span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a></li>
+          <li><a href="judge-capture-evaluator-collusion.html"><span class="nav-num">S12</span> <span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a></li>
+          <li><a href="agent-memory-tool-contamination.html"><span class="nav-num">S13</span> <span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a></li>
+          <li><a href="safetywashing-capability-entanglement.html"><span class="nav-num">S14</span> <span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a></li>
+          <li><a href="instruction-hierarchy-pareto.html"><span class="nav-num">S15</span> <span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a></li>
+          <li><a href="human-ai-coevolution-polarization.html"><span class="nav-num">S16</span> <span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a></li>
+          <li><a href="open-weight-tamper-resistance.html"><span class="nav-num">S17</span> <span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a></li>
+          <li><a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="nav-num">S18</span> <span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a></li>
+          <li><a href="agent-least-privilege-pareto.html"><span class="nav-num">S19</span> <span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a></li>
+          <li><a href="long-term-memory-poisoning-forgetting.html"><span class="nav-num">S20</span> <span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a></li>
+          <li><a href="ai-deskilling-error-transfer.html"><span class="nav-num">S21</span> <span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a></li>
+          <li><a href="ai-phishing-cooling-defense.html"><span class="nav-num">S22</span> <span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a></li>
+          <li><a href="deepfake-watermark-provenance.html"><span class="nav-num">S23</span> <span class="t-ko">워터마크</span><span class="t-en">Watermark</span></a></li>
+          <li><a href="ai-race-safety-standards.html"><span class="nav-num">S24</span> <span class="t-ko">배포 경쟁</span><span class="t-en">Deployment race</span></a></li>
+          <li><a href="agent-payment-escrow.html"><span class="nav-num">S25</span> <span class="t-ko">결제 보호</span><span class="t-en">Payment escrow</span></a></li>
+          <li><a href="clinical-triage-fairness.html"><span class="nav-num">S26</span> <span class="t-ko">임상 트리아지</span><span class="t-en">Clinical triage</span></a></li>
+          <li><a href="dp-budget-minority-protection.html"><span class="nav-num">S27</span> <span class="t-ko">DP 예산</span><span class="t-en">DP budget</span></a></li>
+          <li><a href="global-amr-intervention-empirical.html"><span class="nav-num">S28</span> <span class="t-ko">AMR 실증</span><span class="t-en">AMR empirical</span></a></li>
+          <li><a href="global-aging-fiscal-sustainability.html"><span class="nav-num">S29</span> <span class="t-ko">고령화 재정</span><span class="t-en">Ageing &amp; fiscal</span></a></li>
+          <li><a href="sovereign-debt-fiscal-distress.html"><span class="nav-num">S30</span> <span class="t-ko">부채 사각지대</span><span class="t-en">Debt blind spots</span></a></li>
+          <li><a href="global-financial-inclusion-resilience.html"><span class="nav-num">S31</span> <span class="t-ko">금융포용</span><span class="t-en">Financial inclusion</span></a></li>
+          <li><a href="global-trade-concentration-shocks.html" aria-current="page"><span class="nav-num">S32</span> <span class="t-ko">무역 사각지대</span><span class="t-en">Trade blind spots</span></a></li>
+        </ul>
+      </details>
+      <a href="../kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 32</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 32 · <span class="t-ko">실증 데이터 분석 · 공개 1차 자료</span><span class="t-en">Empirical analysis · public primary data</span></p>
+      <h1>
+        <span class="t-ko">무역 집중도, 수입 의존과 글로벌 가격 충격: 무역 통계 사각지대, 횡단면·패널 연관과 비선형 수입 노출</span><span class="t-en">Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">공개 1차 자료로 무역 통계의 빈칸과 가격 충격과의 연관을 실측합니다. <strong>첫째</strong>, 217개 실경제에서 무역 개방도는 현재 <strong>174개국(80.2%)</strong>이지만 식량 수입 비중과 연료 수입 비중은 각 <strong>146개국(67.3%)</strong>, 2022년 수출 HHI는 <strong>166개국(76.5%, 인구 가중 91.3%)</strong>에만 있고 핵심 무역 변수 완비는 <strong>123개국(56.7%; 저소득국 24.0%)</strong>입니다. <strong>둘째</strong>, 2022년 주요 통제 횡단면의 10개 모형은 모두 5%에서 0과 구분되지 않고(식량 수입·물가 −0.051 SD, p=0.353), 2008년에는 1차산품 수출 비중(+0.219)과 수출 HHI(+0.275)가 물가와 양의 연관이었습니다. <strong>셋째</strong>, 2000–2023년 패널에서 무역 개방도는 물가(<strong>0.055pp</strong>)와 성장(<strong>0.036pp</strong>)에 양의 연관이고, 식량 수입 의존도→성장은 균형패널 <strong>−0.2366</strong>·극단값 제외 −0.1249로 남으며, 2008년 식량 수입(전환점 14.6%)은 역U자, 2009년 연료 수입(14.8%)은 U자, 2020년 무역 개방도(꺾임 71.9%)는 구간별로 달랐습니다. 원파일 26개(42.1MB), 1,278개 매크로, 14개 표, 6개 그림, 16쪽 PDF, 42개 테스트, 25개 실시간 문헌 대조, 90개 항목 패키지로 검증했습니다. 제3자 독립검증(2026-12-25)은 <strong>Round 1 8.0/10 조건부 보류 → 수정 → Round 2 8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0, 신규 경미 문구 2건 R2-m1–R2-m2 마감)으로 판정했습니다. <strong>비차단 잔여 게이트 공백(C4b·C5b·C20b, R2-P1–R2-P5), 3차 재감사·인간 동료심사, 실패·미사용 출처 3건은 남아 있거나 하지 않았습니다.</strong></span><span class="t-en">Where are the blind spots and reporting lags in global trade statistics, and how are food and fuel import dependence, trade openness and export concentration associated with inflation and growth across 217 real economies? <strong>First</strong>, trade openness is current for <strong>174 of 217</strong> economies (80.2%), but food and fuel import shares are current for <strong>146</strong> each (67.3%), the 2022 export HHI covers <strong>166</strong> (76.5%; 91.3% of population) and the full core trade set is complete for <strong>123</strong> (56.7%; low-income 24.0%). <strong>Second</strong>, all ten 2022 main-control cross-sectional models are indistinguishable from zero at the 5% level (food imports and inflation −0.051 SD, p=0.353), while in 2008 primary export share (+0.219) and export HHI (+0.275) were positively associated with inflation. <strong>Third</strong>, in the 2000–2023 panel trade openness is positively associated with inflation (<strong>0.055 pp</strong>) and growth (<strong>0.036 pp</strong>); food imports and growth remain negative in the balanced panel (<strong>−0.2366</strong>) and under extreme exclusion (−0.1249); and the shock-year associations are nonlinear (2008 food turning point 14.6%, 2009 fuel 14.8%, 2020 openness knot 71.9%). Checked with 26 raw files (42.1 MB), 1,278 macros, 14 tables, 6 figures, a 16-page PDF, 42 tests, 25 live-verified references and a 90-entry package. Third-party independent verification (2026-12-25) went from <strong>Round 1 8.0/10 conditional hold to Round 2 8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings R2-m1–R2-m2 closed). <strong>Non-blocking residual gate gaps (C4b, C5b, C20b, R2-P1–R2-P5), a third-round re-audit, human peer review and 3 failed or unused sources remain open or were not performed.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-25</span><span class="t-en">Preprint · 25 Dec 2026</span></span>
+        <span><span class="t-ko">16쪽 PDF</span><span class="t-en">16-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">실증 · 공개 1차 자료</span><span class="t-en">Empirical · public primary data</span></li>
+        <li><span class="t-ko">217개국 · 5,208개 패널 행</span><span class="t-en">217 economies · 5,208 panel rows</span></li>
+        <li><span class="t-ko">제3자 독립검증 8.5/10 공개 가능</span><span class="t-en">Third-party verification 8.5/10 publishable</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 없음</span><span class="t-en">No third re-audit or peer review</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/global-trade-concentration-shocks.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (16쪽)</span><span class="t-en">Download paper PDF (16 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/global_trade_concentration_package.zip" download>
+          <span class="t-ko">재현 패키지 (ZIP, 90개 항목)</span><span class="t-en">Reproduction package (ZIP, 90 entries)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>글로벌 무역 통계의 사각지대와 보고 지연은 어디에 있고, 식량·연료 수입 의존도, 무역 개방도, 수출 상품 집중도(수출 HHI)는 2008–09년, 2020년, 2022년 글로벌 충격기의 물가 급등과 성장 둔화에 어떻게 연관되는가? 이 연구는 세계은행 WDI 20개 지표(1995–2024), 지표·국가 메타데이터, UN Comtrade HS2 수출 자료(2008·2019·2022년) 등 공개 1차 자료 26개 파일(42.1MB, SHA-256 매니페스트 고정)로 217개 실경제를 분석했다. 2000–2023년 패널(5,208행), 2022년 횡단면(217행), 수출 HHI 503개 경제-연도, 보고 지연 21개 지표(4,557행)에서 커버리지와 보고 지연을 감사하고, HC1 횡단면 OLS 38개 모형, 국가 군집 CR1 2원 고정효과 패널 10개 모형(균형·극단 제외 민감도 포함), 이차·중앙값 꺾임 비선형 12쌍, 동일표본 식량 대 연료 8개 모형, 75백분위 유형 구분, 서술적 Oaxaca–Blinder 격차 분해를 실측했다. 모든 추정은 관찰적 연관이며 인과효과를 식별하지 않는다. <strong>첫째</strong>, 사각지대는 세부 무역 자료에 있다. 2024년 기준 무역 개방도는 217개국 중 174개국(80.2%, 인구 가중 94.4%)이 최신이지만 식량 수입 비중과 연료 수입 비중은 각 146개국(67.3%)이고, 2022년 수출 HHI는 166개국(76.5%, 인구 가중 91.3%)에 있으며 51개국은 오래됐거나 값이 없다. 핵심 무역 변수 완비는 123개국(56.7%)이고 저소득국 24.0%(6/25)는 고소득국 61.6%·중상위소득국 66.1%보다 훨씬 낮으며, 저소득국 2022년 HHI 보유율은 56.0%(14/25)다. <strong>둘째</strong>, 2022년 주요 통제 횡단면에서 10개 모형 모두 5% 수준에서 0과 구분되지 않는다(식량 수입·물가 −0.051 SD, 95% CI −0.161~0.058, p=0.353, N=124). 무역 개방도·물가의 이변량 연관 −0.164(p=0.037)는 통제 후 +0.008(p=0.915)로 바뀌고, 재정 확장(N=91)에서는 1차산품 수출 비중 +0.226(p=0.007), 연료 수입 −0.131(p=0.067)이다. 반대로 2008년에는 1차산품 수출 비중 +0.219(p=0.026)와 수출 HHI +0.275(p=0.011)가 물가와 양의 연관이었고 식량 수입 의존도는 소득 통제 후 성장과 −0.229(p=0.002; 주요 통제 −0.130, p=0.074)였으며, 2009년에는 식량 수입 −0.185(p=0.061; 재정 −0.244, p=0.045), 1차산품 수출 비중 +0.237(p=0.034)이었다. <strong>셋째</strong>, 2000–2023년 패널에서 무역 개방도는 물가 0.055pp/pp(0.006~0.105, p=0.028; SD당 3.16pp)와 성장 0.036pp(0.021~0.050, p&lt;0.001; SD당 2.02pp)에 양의 연관이고, 식량 수입 의존도→성장은 이변량 −0.158(p&lt;0.001), 주요 통제 −0.068(p=0.179)이지만 균형패널 −0.2366(p=0.001)과 극단값 제외 −0.1249(p=0.008)에서 남는다. <strong>넷째</strong>, 연관은 비선형이다. 2008년 식량 수입·물가는 전환점 14.6%·꺾임 10.6%의 역U자(기울기 변화 −0.688, p=0.022), 2009년 연료 수입·물가는 전환점 14.8%·꺾임 13.2%의 U자(+0.584, p=0.001), 2020년 무역 개방도·성장은 71.9% 꺾임 아래 −0.132(p&lt;0.001), 위는 평탄(변화 +0.139, p=0.001)이다. 식량−연료 차이는 대체로 불확실하고(가장 가까운 2009년 물가 −0.235, p=0.071), 2022년 식량·연료 둘 다 높은 11개국 평균 물가는 7.88%·성장 6.28%, 둘 다 높지 않은 93개국은 12.20%·3.77%, 연료만 높은 30개국은 물가 16.06%다. 고소득−저·중하위소득 물가 격차 −11.83pp 중 81.4%(−9.63pp, p=0.004)가 관측 변수로 설명되지만, 수입 의존 상위 사분위 격차 +7.49pp는 37.0%(2.77pp, p=0.446)만 설명되고 4.72pp가 남는다. 모든 수치는 저장된 결과 JSON에서 인용했고 42개 테스트, 1,278개 매크로, 14개 표, 6개 그림, 16쪽 PDF, 25개 실시간 문헌 대조로 검증했다. 제3자 독립검증은 Round 1 8.0/10 조건부 보류에서 수정을 거쳐 Round 2 8.5/10, 공개 가능(치명 0·중대 0·기존 미해소 0, 신규 경미 문구 2건 마감)으로 판정했으며, 비차단 잔여 게이트 공백(C4b·C5b·C20b, R2-P1–R2-P5)과 3차 재감사·인간 동료심사 미수행이 남아 있다.</p>
+      </div>
+      <div class="only-en">
+        <p>Where are the blind spots and reporting lags in global trade statistics, and how are food and fuel import dependence, trade openness and export concentration associated with inflation surges and growth slowdowns across economies and during the 2008–09, 2020 and 2022 global shocks? We analyse 217 real economies with 26 public primary files (42.1 MB, fixed by a SHA-256 manifest): 20 World Bank WDI series (1995–2024), indicator and country metadata, the UN Comtrade reporter list and three Comtrade HS2 export vintages (2008, 2019, 2022). Across a 2000–2023 panel (5,208 rows), the 2022 cross-section (217), 503 economy-year export HI values and 4,557 coverage-lag rows (21 series) we audit coverage and reporting lags and estimate 38 cross-sectional OLS models (HC1), 10 two-way fixed-effects panel models (country-clustered CR1, with balanced and extreme-excluded sensitivity), 12 quadratic and median-knot hinge pairs, an 8-model same-sample food-versus-fuel horse race, a 75th-percentile import-dependence typology and descriptive Oaxaca–Blinder gap accounting. All estimates are observational; no causal effect is identified. <strong>First</strong>, the blind spot is in the trade detail. At the 2024 reference year trade openness is current for 174 of 217 economies (80.2%; 94.4% of population), but food import shares are current for 146 (67.3%) and fuel import shares for 146, the 2022 export HHI covers 166 (76.5%; 91.3% of population) and 51 economies are stale or never; the full core trade set is complete for 123 (56.7%), 24.0% of low-income economies (6 of 25) against 61.6% of high-income and 66.1% of upper-middle-income economies, and low-income 2022 HHI coverage is 56.0% (14 of 25). <strong>Second</strong>, all ten 2022 main-control cross-sectional models are indistinguishable from zero at 5% (food imports and inflation −0.051 SD, 95% CI −0.161 to 0.058, p=0.353, N=124); the bivariate trade-openness association −0.164 (p=0.037) reverses to +0.008 (p=0.915) after controls, and the fiscal extension (N=91) gives primary export share +0.226 (p=0.007) and fuel imports −0.131 (p=0.067). In 2008, primary export share (+0.219, p=0.026) and export HHI (+0.275, p=0.011) were positively associated with inflation and food import dependence with growth after income controls (−0.229, p=0.002; main −0.130, p=0.074); in 2009 food imports were −0.185 (p=0.061; fiscal −0.244, p=0.045) and primary export share +0.237 (p=0.034). <strong>Third</strong>, in the 2000–2023 panel trade openness is associated with inflation 0.055 pp per pp (0.006–0.105, p=0.028; 3.16 pp per SD) and growth 0.036 pp (0.021–0.050, p&lt;0.001; 2.02 pp per SD); food imports and growth are −0.158 bivariate (p&lt;0.001), −0.068 with main controls (p=0.179), −0.2366 in the balanced panel (p=0.001) and −0.1249 under extreme exclusion (p=0.008), and the three-wave HHI panel is null. <strong>Fourth</strong>, the associations are nonlinear: 2008 food imports and inflation an inverted U (turning point 14.6%, knot 10.6%, slope change −0.688, p=0.022), 2009 fuel imports and inflation a U (14.8%, knot 13.2%, +0.584, p=0.001), and 2020 trade openness and growth negative below the 71.9% knot (−0.132, p&lt;0.001) and flatter above (+0.139, p=0.001). Food-minus-fuel differences are small and imprecise (closest 2009 inflation −0.235, p=0.071). In 2022, 11 economies high in both had mean inflation 7.88% and growth 6.28%, the 93 neither-high economies 12.20% and 3.77%, and the 30 fuel-only economies inflation 16.06%. The high-income minus low/lower-middle-income inflation gap of −11.83 pp is 81.4% accounted for (−9.63 pp, p=0.004), while only 37.0% (2.77 pp, p=0.446) of the +7.49 pp top-quartile import-exposure gap is accounted for, leaving 4.72 pp unexplained. Every number is quoted from the stored results JSON and checked with 42 tests, 1,278 macros, 14 tables, 6 figures, a 16-page PDF and 25 live-verified references. Third-party independent verification scored Round 1 8.0/10 conditional hold and, after corrections, Round 2 8.5/10 publishable (0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings closed); non-blocking residual gate gaps (C4b, C5b, C20b, R2-P1–R2-P5), a third-round re-audit and human peer review remain open or not performed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">166 / 217 · 76.5%</span>
+          <span class="stat-note"><span class="t-ko"><strong>무역 통계 사각지대 [A: 실측 커버리지].</strong> 2024년 기준 무역 개방도는 174/217개국(80.2%, 인구 가중 94.4%)이 최신이지만 식량 수입 비중과 연료 수입 비중은 각 146개국(67.3%)이고, 2022년 수출 HHI는 166개국(76.5%, 인구 가중 91.3%)에 있으며 51개국은 오래됐거나 값이 없습니다. 핵심 무역 변수 완비는 123/217(56.7%)로 저소득국 6/25(24.0%), 고소득국 53/86(61.6%), 중상위소득국 39/59(66.1%)이고 저소득국 2022년 HHI 보유율은 56.0%(14/25)입니다.</span><span class="t-en"><strong>Trade-statistics blind spot [A: measured coverage].</strong> At the 2024 reference year trade openness is current for 174 of 217 economies (80.2%; 94.4% of population), but food import shares are current for 146 (67.3%) and fuel import shares for 146, and the 2022 export HHI covers 166 (76.5%; 91.3% of population) while 51 economies are stale or never. The core trade set is complete for 123 of 217 (56.7%): low-income 6 of 25 (24.0%), high-income 53 of 86 (61.6%), upper-middle-income 39 of 59 (66.1%); low-income 2022 HHI coverage is 56.0% (14 of 25).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−0.051 SD · p=0.353</span>
+          <span class="stat-note"><span class="t-ko"><strong>2022년 횡단면, 주요 통제(HC1) [A: 관찰 연관].</strong> 1인당 GDP 로그, 환율 변동, 경상수지, 외환보유고, 투자를 통제하면 식량·연료 수입 비중, 무역 개방도, 1차산품 수출 비중, 수출 HHI의 물가·성장 계수 10개가 모두 5%에서 0과 구분되지 않습니다(식량 수입·물가 −0.051 SD [−0.161, 0.058], p=0.353, N=124; 무역 개방도 이변량 −0.164 p=0.037 → 통제 후 +0.008 p=0.915). 재정 확장(N=91)은 1차산품 수출 비중 +0.226(p=0.007), 연료 수입 −0.131(p=0.067)입니다. 38개 모형.</span><span class="t-en"><strong>2022 cross-section, main controls (HC1) [A: observational].</strong> With log GDP per capita, exchange-rate depreciation, current account, reserves and investment controlled, all ten food and fuel import, trade openness, primary export share and export HHI coefficients for inflation and growth are statistically indistinguishable from zero at 5% (food imports and inflation −0.051 SD, 95% CI −0.161 to 0.058, p=0.353, N=124; bivariate trade openness −0.164, p=0.037, reversing to +0.008, p=0.915, after controls). The fiscal extension (N=91) gives primary export share +0.226 (p=0.007) and fuel imports −0.131 (p=0.067). 38 models.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">+0.219 · +0.275 · −0.229</span>
+          <span class="stat-note"><span class="t-ko"><strong>2008–09년 상품가격 사이클 [A: 관찰 연관].</strong> 2008년 1차산품 수출 비중 +0.219(p=0.026)와 수출 HHI +0.275(p=0.011)는 물가와 양의 연관이고, 식량 수입 의존도는 소득 통제 후 성장과 −0.229(p=0.002; 주요 통제 −0.130, p=0.074)입니다. 2009년에는 식량 수입이 물가와 −0.185(p=0.061; 재정 −0.244, p=0.045), 1차산품 수출 비중이 +0.237(p=0.034)입니다. 2020년 횡단면과 2019년 HHI 기준선은 모두 0에 가깝습니다.</span><span class="t-en"><strong>2008–09 commodity cycle [A: observational].</strong> In 2008 primary export share (+0.219, p=0.026) and export HHI (+0.275, p=0.011) are positively associated with inflation, and food import dependence is negatively associated with growth after income controls (−0.229, p=0.002; main −0.130, p=0.074). In 2009 food imports are −0.185 (p=0.061; fiscal −0.244, p=0.045) and primary export share +0.237 (p=0.034). The 2020 cross-section and the 2019 HHI benchmark are near zero throughout.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.055 pp · 0.036 pp</span>
+          <span class="stat-note"><span class="t-ko"><strong>2000–2023년 패널, 2원 고정효과(국가 군집 CR1) [A: 관찰 연관].</strong> 무역 개방도는 물가와 0.055pp/pp [0.006, 0.105](p=0.028; SD당 3.16pp), 성장과 0.036pp [0.021, 0.050](p&lt;0.001; SD당 2.02pp) 양의 연관입니다. 식량 수입 의존도→성장은 이변량 −0.158(p&lt;0.001), 주요 통제 −0.068(p=0.179), 균형패널 −0.2366(p=0.001), 극단값 제외 −0.1249(p=0.008)입니다. 3개년 수출 HHI 패널은 0입니다(물가 −0.0004 p=0.694; 성장 0.0008 p=0.194).</span><span class="t-en"><strong>2000–2023 panel, two-way fixed effects (country-clustered CR1) [A: observational].</strong> Trade openness is positively associated with inflation 0.055 pp per pp (95% CI 0.006–0.105, p=0.028; 3.16 pp per SD) and growth 0.036 pp (0.021–0.050, p&lt;0.001; 2.02 pp per SD). Food imports and growth are −0.158 bivariate (p&lt;0.001), −0.068 with main controls (p=0.179), −0.2366 in the balanced panel (p=0.001) and −0.1249 under extreme exclusion (p=0.008). The three-wave export HHI panel is null (inflation −0.0004, p=0.694; growth 0.0008, p=0.194).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">14.6% · 14.8% · 71.9%</span>
+          <span class="stat-note"><span class="t-ko"><strong>비선형 임계점 [A: 서술].</strong> 2008년 식량 수입·물가는 전환점 14.6%·꺾임 10.6%의 역U자(기울기 변화 −0.688, p=0.022)이고, 2009년 연료 수입·물가는 전환점 14.8%·꺾임 13.2%의 U자(기울기 변화 +0.584, p=0.001)입니다. 2020년 무역 개방도·성장은 71.9% 꺾임 아래 −0.132(p&lt;0.001), 위는 평탄(변화 +0.139, p=0.001)입니다. 2022년 이차·꺾임 항은 5%에서 유의하지 않습니다.</span><span class="t-en"><strong>Nonlinear thresholds [A: descriptive].</strong> 2008 food imports and inflation: inverted U, quadratic turning point 14.6%, hinge knot 10.6%, slope change −0.688 (p=0.022). 2009 fuel imports and inflation: U shape, turning point 14.8%, knot 13.2%, slope change +0.584 (p=0.001). 2020 trade openness and growth: negative below the 71.9% knot (−0.132, p&lt;0.001) and flatter above (change +0.139, p=0.001). 2022 quadratic and hinge terms are not significant at 5%.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−0.235 · 7.88% · 16.06%</span>
+          <span class="stat-note"><span class="t-ko"><strong>식량 대 연료, 유형 [A: 동일표본 비교].</strong> 같은 표본의 식량−연료 차이는 작고 대체로 불확실하며, 가장 가까운 것은 2009년 물가 −0.235(p=0.071; 식량 −0.170, 연료 +0.064)입니다. 2022년 75백분위 유형별 평균 물가·성장은 식량·연료 둘 다 높은 11개국 7.88%·6.28%, 둘 다 높지 않은 93개국 12.20%·3.77%, 연료만 높은 30개국 물가 16.06%입니다.</span><span class="t-en"><strong>Food versus fuel and typology [A: same-sample comparison].</strong> Same-sample food-minus-fuel differences are small and mostly imprecise; the closest is 2009 inflation (−0.235, p=0.071; food −0.170, fuel +0.064). In 2022 the 11 economies high in both food and fuel imports had mean inflation 7.88% and growth 6.28%, the 93 neither-high economies 12.20% and 3.77%, and the 30 fuel-only economies mean inflation 16.06%.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−11.83 pp · 81.4% · +7.49 pp</span>
+          <span class="stat-note"><span class="t-ko"><strong>격차 분해(서술적) [B: 서술적 분해].</strong> 2022년 고소득−저·중하위소득 물가 격차 −11.83pp(평균 7.96% 대 19.80%)는 −9.63pp(81.4%, p=0.004)가 관측 변수로 설명되고 주로 경상수지(−6.37pp, 53.9%)입니다. 식량+연료 수입 상위 사분위 격차 +7.49pp(18.80% 대 11.31%)는 37.0%(2.77pp, p=0.446)만 설명되고 4.72pp가 미설명으로 남습니다. 인과 분해가 아닙니다.</span><span class="t-en"><strong>Gap accounting (descriptive) [B: descriptive decomposition].</strong> The 2022 high-income minus low/lower-middle-income inflation gap of −11.83 pp (means 7.96% vs 19.80%) is −9.63 pp accounted for (81.4%, p=0.004), mainly the current account balance (−6.37 pp, 53.9%). Only 37.0% (2.77 pp, p=0.446) of the +7.49 pp top-quartile food-plus-fuel import-exposure gap (18.80% vs 11.31%) is accounted for, leaving 4.72 pp unexplained. Not a causal decomposition.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">217 · 5,208 · 503 · 4,557</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본과 데이터.</strong> 217개 실경제, 2000–2023년 패널 5,208행, 2022년 횡단면 217행, 수출 HHI 503개 경제-연도(2008년 167, 2019년 170, 2022년 166), 보고 지연 4,557행(217×21개 지표), 경제 커버리지 217행. 원파일 26개(42.1MB: WDI 20개 지표 1995–2024, 지표·국가 메타데이터, Comtrade 보고국 목록, Comtrade HS2 수출 3개 빈티지)를 SHA-256 매니페스트로 고정했습니다. 시도 후 쓰지 않은 출처 3건: World Bank WITS API HTTP 403, IMF WEO DataMapper 첫 시도 403·후속 200(미사용), 옛 WDI <code>TX.CONC.IND.XQ</code> HTTP 200이나 217개 실경제 관측치 없음. 실패·미사용 출처는 값 없이 기록만 하고 대체·보간하지 않았습니다.</span><span class="t-en"><strong>Sample and data.</strong> 217 real economies, a 2000–2023 panel of 5,208 rows, the 2022 cross-section (217), 503 economy-year export HHI rows (2008: 167, 2019: 170, 2022: 166), 4,557 coverage-lag rows (217 × 21 series) and 217 economy-coverage rows. The 26 raw files (42.1 MB: 20 WDI series 1995–2024, indicator and country metadata, the Comtrade reporter list and three Comtrade HS2 export vintages) are fixed by a SHA-256 manifest. Three probed but unused sources: World Bank WITS API HTTP 403; IMF WEO DataMapper HTTP 403 on an initial probe and HTTP 200 later (not used); legacy WDI <code>TX.CONC.IND.XQ</code> HTTP 200 with no observation for any of the 217 real economies. No failed or unused source supplies a value and no value is imputed.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">42 · 1,278 · 14 · 6 · 16</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증 게이트.</strong> 단위 테스트 <strong>42개 통과</strong>, 수치 감사 PASS(발견 0; G1–G11: 매크로 1,278개, 표 14개(행 패밀리 172행), 그림 6개, 16쪽 PDF 본문 10.0 pt·<code>p &lt; 0.001</code> 10/10, 국문 소수 33개·린트 0, 원자료→가공 재유도 패널 151,032셀·횡단면 6,293셀·HHI 2,515셀·보고 지연 4,557행·커버리지 1,519셀, ZIP 90개 항목 바이트 동일, 그림 재생성 6/6, 분석 재현 1, G11 문서 레코드 43개·76검사·방향어 21+8절), 참고문헌 25개 실시간 대조(DOI 20, URL 5), Tectonic 16쪽·경고 0(<code>SOURCE_DATE_EPOCH=1798156800</code>으로 PDF 바이트 재현). 분석 재실행 바이트 동일(SHA-256 87657cea…).</span><span class="t-en"><strong>Validation gates.</strong> <strong>42 unit tests passed</strong>, number audit PASS (0 findings; G1–G11: 1,278 macros, 14 tables with 172 row-family checks, 6 figures, 16-page PDF at 10.0 pt with <code>p &lt; 0.001</code> printed 10/10, 33 Korean decimals with lint 0, raw→processed re-derivation of 151,032 panel cells, 6,293 cross-section cells, 2,515 HHI cells, 4,557 coverage-lag rows and 1,519 coverage cells, 90-entry ZIP byte-identical, figure regeneration 6/6, analysis reproduction 1, G11 with 43 document records and 76 checks and direction words in 21 + 8 clauses), 25 live-verified references (20 DOIs, 5 URLs), Tectonic 16 pages with 0 warnings (<code>SOURCE_DATE_EPOCH=1798156800</code> reproduces the PDF bytes). Deterministic rerun is byte-identical (SHA-256 87657cea…).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">8.5 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 독립검증 Round 1 → Round 2 (2026-12-25).</strong> 별도 독립검증 에이전트가 격리 사본에서 감사한 Round 1은 <strong>8.0/10, 조건부 보류</strong>(중대 1건 M1, 경미 4건 m1–m4)였고, 수정본을 다시 감사한 Round 2는 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0, 신규 경미 문구 2건 R2-m1–R2-m2 마감)으로 판정했습니다. Round 1이 놓친 밀봉 변조 10종 중 7종(C6b·C6c·C13b·C17b·C19b·B5b·D1)이 탐지로 전환됐고, 비차단 잔여 공백 C4b·C5b·C20b와 우회 탐침 R2-P1–R2-P5은 미탐지로 남습니다. 3차 재감사·인간 동료심사는 미수행입니다.</span><span class="t-en"><strong>Third-party independent verification, Round 1 → Round 2 (2026-12-25).</strong> A separate independent verification agent audited an isolated copy: Round 1 scored <strong>8.0/10, conditional hold</strong> (1 major M1, 4 minor m1–m4) and Round 2 on the corrected revision scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings R2-m1–R2-m2 closed). Seven of the ten sealed tampers missed in Round 1 are now detected (C6b, C6c, C13b, C17b, C19b, B5b, D1); non-blocking gaps C4b, C5b, C20b and bypass probes R2-P1–R2-P5 remain undetected. No third-round re-audit and no human peer review have been performed.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig1-coverage.png">
+          <img src="../assets/figures/trade-fig1-coverage.png" width="2029" height="621" loading="lazy"
+             alt="무역 통계 커버리지: (a) 지표별 보고 상태, (b) 소득군별 2022년 수출 HHI 보유 비율, (c) 핵심 무역 변수 완비 비율 / Trade-statistics coverage: (a) reporting status by series, (b) share of economies with a 2022 export HHI by income group, (c) share with the full core trade set">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 무역 통계 커버리지. (a) 지표별 보고 상태. (b) 소득군별 2022년 수출 HHI 보유 비율. (c) 2022년 핵심 무역 변수(무역 개방도, 식량·연료 수입 비중, 물가, 성장, 1인당 GDP, 환율 변동, 경상수지, 외환보유고, 투자) 완비 비율.</span><span class="t-en"><strong>Figure 1.</strong> Trade-statistics coverage. (a) Reporting status by series. (b) Share of economies with a 2022 export HHI by income group. (c) Share with the full core trade set (trade openness, food and fuel import shares, inflation, growth, GDP per capita, exchange-rate depreciation, current account, reserves and investment) in 2022.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig2-exposure.png">
+          <img src="../assets/figures/trade-fig2-exposure.png" width="2029" height="602" loading="lazy"
+             alt="2022년 수입 노출과 수출 집중도: (a) 식량 대 연료 수입 비중(점선은 표본 75백분위), (b) 소득군별 수출 상품 HHI, (c) 소득군별 식량·연료 수입 비중 중앙값 / Import exposure and export concentration in 2022: (a) food versus fuel import shares, (b) export product HHI by income group, (c) median food and fuel import shares by income group">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 2022년 수입 노출과 수출 집중도. (a) 식량 대 연료 수입 비중, 점선은 표본 75백분위. (b) 소득군별 수출 상품 HHI. (c) 소득군별 식량·연료 수입 비중 중앙값.</span><span class="t-en"><strong>Figure 2.</strong> Import exposure and export concentration in 2022. (a) Food versus fuel import shares, with dotted lines at the sample 75th percentiles. (b) Export product HHI by income group. (c) Median food and fuel import shares by income group.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig3-associations.png">
+          <img src="../assets/figures/trade-fig3-associations.png" width="1969" height="709" loading="lazy"
+             alt="횡단면 연관: (a) 2022년 주요 통제 모형 전체, (b) 2008·2009·2020년 추정치 일부. 점은 표준화 계수, 막대는 95% 신뢰구간 / Cross-sectional associations: (a) all 2022 main-control models, (b) selected 2008, 2009 and 2020 estimates; points are standardised coefficients and bars 95% confidence intervals">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 횡단면 연관. (a) 2022년 주요 통제 모형 전체. (b) 2008·2009·2020년 추정치 일부. 점은 표준화 계수, 막대는 95% 신뢰구간입니다.</span><span class="t-en"><strong>Figure 3.</strong> Cross-sectional associations. (a) All 2022 main-control models. (b) Selected 2008, 2009 and 2020 estimates. Points are standardised coefficients and bars are 95% confidence intervals.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig4-nonlinear.png">
+          <img src="../assets/figures/trade-fig4-nonlinear.png" width="1699" height="582" loading="lazy"
+             alt="물가와의 비선형 연관: 2008년 식량 수입 의존도(역U자)와 2009년 연료 수입 의존도(U자); 점은 분위평균, 실선은 이차식, 점선은 중앙값 매듭 hinge / Nonlinear associations with inflation: 2008 food import dependence (inverted U) and 2009 fuel import dependence (U shape)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> 물가와의 비선형 연관: 2008년 식량 수입 의존도(역U자)와 2009년 연료 수입 의존도(U자). 점은 분위평균, 실선은 이차 적합, 점선은 중앙값 매듭 hinge 적합, 점선 표식은 매듭과 이차 전환점입니다.</span><span class="t-en"><strong>Figure 4.</strong> Nonlinear associations with inflation: 2008 food import dependence (inverted U) and 2009 fuel import dependence (U shape). Points are quartile means; solid lines are quadratic fits, dashed lines are median-knot hinge fits, dotted lines mark the hinge knot and dash-dot lines the quadratic turning point.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig5-food-vs-fuel.png">
+          <img src="../assets/figures/trade-fig5-food-vs-fuel.png" width="1909" height="628" loading="lazy"
+             alt="(a) 같은 표본 식량−연료 표준화 계수(95% 신뢰구간), (b) 75백분위 기준 수입 의존 유형별 2022년 평균 물가와 GDP 성장 / (a) Food minus fuel standardised coefficients (same sample, 95% CI), (b) mean 2022 inflation and GDP growth by import-dependence type defined at the 75th percentiles">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 5.</strong> (a) 같은 표본의 식량−연료 표준화 계수(95% CI). (b) 75백분위 기준으로 정의한 수입 의존 유형별 2022년 평균 물가와 GDP 성장.</span><span class="t-en"><strong>Figure 5.</strong> (a) Food minus fuel standardised coefficients (same sample, 95% CI). (b) Mean 2022 inflation and GDP growth by import-dependence type defined at the 75th percentiles.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/trade-fig6-decomposition.png">
+          <img src="../assets/figures/trade-fig6-decomposition.png" width="1879" height="634" loading="lazy"
+             alt="2022년 물가 격차 기여: (a) 고소득−저·중하위소득 경제, (b) 식량+연료 수입 상위 사분위−나머지 경제 / Contributions to the 2022 inflation gap: (a) high-income minus low/lower-middle-income economies, (b) top-quartile food-plus-fuel import exposure minus other economies">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 6.</strong> 2022년 물가 격차 기여. (a) 고소득−저·중하위소득 경제. (b) 식량+연료 수입 상위 사분위−나머지 경제. 막대는 퍼센트포인트 기여도이며 미설명 성분은 각 패널 맨 아래에 표시합니다.</span><span class="t-en"><strong>Figure 6.</strong> Contributions to the 2022 inflation gap. (a) High-income minus low/lower-middle-income economies. (b) Top-quartile food-plus-fuel import exposure minus other economies. Bars are percentage-point contributions; the unexplained component is shown at the bottom of each panel.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">데이터 수집·매니페스트</span><span class="t-en">data retrieval and manifest</span></td><td><span class="t-ko">실측. WDI 20개 지표(1995–2024), 지표·국가 메타데이터, UN Comtrade 보고국 목록, Comtrade HS2 수출 3개 빈티지(2008·2019·2022) 26개 파일(42.1MB)을 SHA-256 매니페스트로 고정(비용 0원, 인증 없음). 보간·대체 없음. 시도 후 미사용 3건: WITS API HTTP 403, IMF WEO DataMapper 403→200(미사용), 옛 WDI <code>TX.CONC.IND.XQ</code> HTTP 200·관측치 없음.</span><span class="t-en">Measured. 26 files (42.1 MB: 20 WDI series 1995–2024, indicator and country metadata, the UN Comtrade reporter list and three Comtrade HS2 export vintages 2008, 2019 and 2022) pinned by a SHA-256 manifest (zero cost, no authentication). No imputation or interpolation. Three probed but unused sources: WITS API HTTP 403, IMF WEO DataMapper 403 then 200 (not used), legacy WDI <code>TX.CONC.IND.XQ</code> HTTP 200 with no observation.</span></td></tr>
+          <tr><td><span class="t-ko">분석 파이프라인</span><span class="t-en">analysis pipeline</span></td><td><span class="t-ko">실측(결정적). <code>python3 src/analysis.py</code> 재실행 시 <code>results/analysis_results.json</code> 바이트 동일(SHA-256 87657ceac92012de5a7f72cf2ccbd18d128a204436d99939a9afc13acd558af4). 횡단면 OLS(HC1) 38모형, 2원 고정효과 패널(군집 CR1) 10모형, 이차·hinge 12쌍, 식량 대 연료 8모형, 격차 분해를 <code>tests/test_analysis.py</code>에서 독립 재계산.</span><span class="t-en">Measured (deterministic). <code>python3 src/analysis.py</code> reproduces <code>results/analysis_results.json</code> byte for byte (SHA-256 87657ceac92012de5a7f72cf2ccbd18d128a204436d99939a9afc13acd558af4). Cross-sectional OLS (HC1) 38 models, two-way FE panel (cluster CR1) 10 models, 12 quadratic and hinge pairs, 8 food-vs-fuel models and the gap accounting are independently recomputed in <code>tests/test_analysis.py</code>.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">실측. <code>python3 -m pytest -q tests</code> → <strong>42개 통과</strong>(통계·데이터 불변식, 분석 재계산, 표·매크로 결속과 행 패밀리, 의미 pin과 변조 음성 대조 6건 포함).</span><span class="t-en">Measured. <code>python3 -m pytest -q tests</code> → <strong>42 passed</strong> (stats, data invariants, analysis recomputation, table/macro binding and row families, semantic pins with 6 mutation negative controls).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 게이트 G1–G11</span><span class="t-en">number audit · gates G1–G11</span></td><td><span class="t-ko">실측. <code>python3 src/check_numbers.py --json</code> → PASS(발견 0). 매크로 1,278 · 표 14 · 그림 6 · 16쪽 PDF(본문 10.0 pt, 긴 줄 최소 7.97 pt, 표 지배 3쪽). 국문 소수 33개·인과 린트 0, 원자료→가공 재유도 패널 151,032셀·횡단면 6,293셀·HHI 2,515셀·보고 지연 4,557행·커버리지 1,519셀, ZIP 90개 항목 바이트 동일, 그림 재생성 6/6, 분석 재현 1, G11 문서 레코드 43개·76검사·방향어 21+8절·매크로 개수 1,278 결속, G4 표 행–매크로 패밀리 172행, has_core_complete_2022 원자료 재유도 217행.</span><span class="t-en">Measured. <code>python3 src/check_numbers.py --json</code> → PASS (0 findings). 1,278 macros, 14 tables, 6 figures, 16-page PDF (body 10.0 pt, minimum long line 7.97 pt, 3 table-dominated pages). 33 Korean decimals with causal lint 0, raw→processed re-derivation of 151,032 panel cells, 6,293 cross-section cells, 2,515 HHI cells, 4,557 coverage-lag rows and 1,519 coverage cells, 90-entry ZIP byte-identical, figure regeneration 6/6, analysis reproduction 1, G11 with 43 document records and 76 checks, direction words in 21 + 8 clauses and macro count 1,278, G4 table row–macro family over 172 rows, has_core_complete_2022 re-derived from raw over 217 rows.</span></td></tr>
+          <tr><td><span class="t-ko">참고문헌(Crossref 실시간)</span><span class="t-en">bibliography (live Crossref)</span></td><td><span class="t-ko">실측. <code>python3 src/verify_bib.py</code> live → PASS, 25/25 대조·인용(DOI 20, 데이터 URL 5), 오류 0. <code>results/bib_verification.json</code>(SHA-256 81d32ca6…)을 <code>refs.bib</code>·<code>main.tex</code> 해시에 결속(G10).</span><span class="t-en">Measured. <code>python3 src/verify_bib.py</code> live → PASS, 25/25 matched and cited (20 DOIs, 5 dataset URLs), 0 errors. <code>results/bib_verification.json</code> (SHA-256 81d32ca6…) is bound to the <code>refs.bib</code> and <code>main.tex</code> hashes (G10).</span></td></tr>
+          <tr><td><span class="t-ko">Tectonic PDF 빌드</span><span class="t-en">Tectonic PDF build</span></td><td><span class="t-ko">실측. Tectonic 0.17.0으로 <code>paper/main.tex</code> → 16쪽, TeX 경고 0, 주 폰트 10.0 pt. <code>SOURCE_DATE_EPOCH=1798156800</code>(2026-12-25 00:00:00 UTC)로 <code>paper/main.pdf</code> 바이트 재현(SHA-256 eccb9af6…1ffca, 701,623 B); <code>main.tex</code> 72f6660e…6e47.</span><span class="t-en">Measured. Tectonic 0.17.0 compiles <code>paper/main.tex</code> → 16 pages, 0 TeX warnings, dominant font 10.0 pt. <code>SOURCE_DATE_EPOCH=1798156800</code> (2026-12-25 00:00:00 UTC) reproduces the <code>paper/main.pdf</code> bytes (SHA-256 eccb9af6…1ffca, 701,623 B); <code>main.tex</code> 72f6660e…6e47.</span></td></tr>
+          <tr><td><span class="t-ko">제3자 독립검증 Round 1 → Round 2</span><span class="t-en">third-party independent verification, Round 1 → Round 2</span></td><td><span class="t-ko">2026-12-25, 별도 독립검증 에이전트, 격리 사본. Round 1 <strong>8.0/10, 조건부 보류</strong>(중대 1건 M1, 경미 4건 m1–m4) → M1·m1–m3 수정·m4 국소 게이트 보강 → Round 2 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0, 신규 경미 R2-m1·R2-m2 마감). Round 1 미탐지 변조 7/10 탐지 전환, 우회 탐침 R2-P1–R2-P5 0/5 탐지. 독립 재실행 42개 테스트, 수치 감사 0, 서지 25/25, Tectonic 16쪽·경고 0, ZIP 90/90 바이트 동일. 보고서는 <code>independent_verification_report.md</code>, 수정 기록은 <code>audit_response.md</code>.</span><span class="t-en">2026-12-25, separate independent verification agent, isolated copy. Round 1 <strong>8.0/10, conditional hold</strong> (1 major M1, 4 minor m1–m4) → M1 and m1–m3 fixed, m4 locally reinforced → Round 2 <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings; new minor R2-m1, R2-m2 closed). Round 1 undetected tampers now detected 7/10; bypass probes R2-P1–R2-P5 0/5 detected. Independent rerun: 42 tests, number audit 0 findings, bibliography 25/25, Tectonic 16 pages with 0 warnings, ZIP 90/90 byte-identical. The report is <code>independent_verification_report.md</code> and the corrections are in <code>audit_response.md</code>.</span></td></tr>
+          <tr><td><span class="t-ko">미수행 · 잔여</span><span class="t-en">not performed · residual</span></td><td><span class="t-ko"><strong>미수행.</strong> 3차 재감사, 인간 동료심사, 저널 투고, 반사실 정책 추정은 하지 않았습니다. 비차단 잔여 게이트 공백 C4b(주장 경로 동값 치환)·C5b(산문 문장–매크로 문맥)·C20b(산문 리터럴 삽입)와 우회 탐침 R2-P1–R2-P5, 문서까지 정합 재작성한 원자료 변조(D1)는 실시간 1차 출처 재조회로만 탐지됩니다. 실패·미사용 출처 3건은 값 없이 기록만 합니다.</span><span class="t-en"><strong>Not run.</strong> No third-round re-audit, no human peer review, no journal submission and no policy counterfactual. Non-blocking residual gate gaps C4b (same-value claim-path rebinding), C5b (prose sentence–macro context), C20b (prose literal insertion), bypass probes R2-P1–R2-P5 and a fully consistent data rewrite including the manifest (D1) are detectable only against live primary sources. The 3 failed or unused sources are recorded only and supply no value.</span></td></tr>
+          <tr><td><span class="t-ko">인과효과</span><span class="t-en">causal effects</span></td><td><span class="t-ko">설계상 <strong>식별 불가</strong>. 모든 추정치는 조건부 연관이며 격차 분해는 서술적입니다.</span><span class="t-en"><strong>Not identified</strong> by design. All estimates are conditional associations and the gap accounting is descriptive.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 WDI와 UN Comtrade HS2의 국가 수준 실측 자료에 조건화된 관찰 연관이며 인과효과가 아닙니다. 수출 HHI는 2008·2019·2022년 HS2 장 단위만 있어 2022년 빈티지는 보고 지연이 2년이고, 식량·연료 수입 비중은 상품 수입 대비 비중이지 총공급·총산출 대비가 아니며 수입 원산지 집중도도 아닙니다. 217개 실경제를 다루지만 저소득국 표본과 커버리지가 가장 작아 전 세계 평균이 아닙니다.</span><span class="t-en">Scope warning: every number is an observational association conditional on national WDI and UN Comtrade HS2 data, not a causal effect. The export HHI exists only for 2008, 2019 and 2022 at HS2-chapter level (the 2022 vintage has a two-year reporting lag); food and fuel import shares are shares of merchandise imports, not of total supply or gross output, and do not measure origin concentration. The 217 real economies are covered unevenly, with the smallest samples and lowest coverage in low-income economies, so no value is a global average.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">독립검증 Round 1(8.0/10) → Round 2(8.5/10)에서 확인하고 마감한 것</span><span class="t-en">What the independent verification (Round 1 8.0/10 → Round 2 8.5/10) confirmed and what was closed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-25 격리 사본에서 감사했습니다. Round 1은 <strong>8.0/10, 조건부 보류</strong>로 중대 1건(M1)과 경미 4건(m1–m4)을 지적했고, 수정본을 다시 감사한 Round 2는 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0)으로 판정했습니다. Round 1 지적은 모두 고쳤습니다: (M1) 요약 문서·색인의 패널 식량수입→성장 균형패널·극단값 제외 계수 −0.181·−0.095 → <strong>−0.2366·−0.1249</strong>, (m1) 매크로 개수 1,300 → <strong>1,278</strong>, (m2) PDF 조판 <code>p =&lt; 0.001</code> 10곳 → <strong><code>p &lt; 0.001</code></strong>, (m3) 격차 설명량 문구 “(0.446, p=0.446)” → <strong>“(2.77 pp, p=0.446)”</strong>, (m4) 국소 게이트 보강(G4 표 행–매크로 패밀리 172행, G11 문서 레코드 43개·76검사·방향어 21+8절·매크로 개수 결속, G7 <code>has_core_complete_2022</code> 원자료 재유도 217행, G3/G8 <code>p =&lt;</code> 방지, 음성 대조 테스트 6건으로 스위트 36 → 42). Round 2는 신규 경미 문구 2건(R2-m1 상태 문구 과대 “M1, m1-m4 fixed”, R2-m2 대응서 테스트 수 행 라벨)을 지적했고 이 수정본에서 마감했습니다. Round 1이 놓친 밀봉 변조 10종 중 7종(C6b·C6c·C13b·C17b·C19b·B5b·D1)이 탐지로 바뀌었고, C4b·C5b·C20b 3종과 우회 탐침 5종(R2-P1–R2-P5)은 비차단 잔여 공백으로 남습니다.</span><span class="t-en">A separate third-party AI verification agent audited the study in an isolated copy on 2026-12-25. Round 1 scored <strong>8.0/10, conditional hold</strong> and raised 1 major (M1) and 4 minor (m1–m4) findings; Round 2 on the corrected revision scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings). All Round 1 findings are fixed: (M1) the balanced-panel and extreme-excluded food-imports-to-growth coefficients in the summary documents and index, −0.181 and −0.095, became <strong>−0.2366 and −0.1249</strong>; (m1) macro count 1,300 → <strong>1,278</strong>; (m2) ten PDF occurrences of <code>p =&lt; 0.001</code> → <strong><code>p &lt; 0.001</code></strong>; (m3) gap-accounting wording “(0.446, p=0.446)” → <strong>“(2.77 pp, p=0.446)”</strong>; (m4) locally closable gates reinforced (G4 table row–macro family over 172 rows; G11 document records 43 with 76 checks, direction words in 21 + 8 clauses and macro-count binding; G7 <code>has_core_complete_2022</code> re-derived from raw over 217 rows; G3/G8 bound-p guard; 6 negative-control tests taking the suite from 36 to 42). Round 2 raised 2 new minor wording findings (R2-m1 overstated “M1, m1-m4 fixed” status; R2-m2 audit-response test-count row label), closed in this revision. Of the ten sealed tampers missed in Round 1, seven (C6b, C6c, C13b, C17b, C19b, B5b, D1) are now detected; C4b, C5b, C20b and the five bypass probes R2-P1–R2-P5 remain as non-blocking residual gaps.</span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">확인한 것은 데이터 출처·재현성·산술·내부 정합성·패키지 위생입니다: 원자료 26개 파일 SHA-256 일치, 분석 재실행 바이트 동일, 42개 테스트, 1,278개 매크로 수치 감사 0불일치, 서지 25/25, ZIP 90개 항목 바이트 동일, 격리 사본의 독립 재실행. 확인하지 못한 것은 3차 독립 재감사, 인간 동료심사, 인과 식별, 수집하지 못한 출처 3건입니다. 누락 변수(제도·지리·환율제도·정책), 역인과, 측정오차, HS2 장 단위 수출 집중도의 한계, 2년 보고 지연, 판단이 들어간 극단값 임계값과 75백분위 유형 구분, 서술적 격차 분해의 공변량 상관은 배제하지 못합니다. 비차단 잔여 게이트 공백(C4b·C5b·C20b, R2-P1–R2-P5, 정합 재작성 D1)도 남아 있습니다.</span><span class="t-en">What is observed is data provenance, reproducibility, arithmetic, internal consistency and package hygiene: SHA-256 of the 26 raw files matching the manifest, a byte-identical analysis rerun, 42 tests, a 1,278-macro number audit with 0 mismatches, bibliography 25/25, 90 ZIP entries byte-identical to the folder, and independent reruns in an isolated copy. What is not observed is a third-round independent re-audit, human peer review, causal identification and the 3 sources that could not be collected. Omitted variables (institutions, geography, exchange-rate regimes, policy), reverse causality, measurement error, the HS2-chapter limit of export concentration, the two-year reporting lag, judgemental extreme-value thresholds and 75th-percentile typology cut-offs, and correlated covariate contributions in the descriptive gap accounting cannot be excluded. Non-blocking residual gate gaps (C4b, C5b, C20b, R2-P1–R2-P5, a fully consistent rewrite D1) also remain.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 글로벌 가격 충격이 어떤 나라의 물가와 성장으로 옮겨 가는지 논할 때 쓰는 무역 통계는 나라마다 다르게 비어 있고 늦게 온다. 이 연구는 공개 1차 자료만으로 (i) 어느 나라·소득군에 어떤 무역 지표가 없고 얼마나 지연됐는지, (ii) 식량·연료 수입 의존도, 무역 개방도, 수출 집중도가 2008–09년·2020년·2022년 충격기의 물가·성장과 어떻게 함께 움직이는지, (iii) 그 연관이 임계점에서 어떻게 달라지는지, (iv) 소득군과 취약국의 물가 격차가 무엇과 함께 움직이는지를 함께 제시합니다.</span><span class="t-en"><strong>Mechanism.</strong> The trade statistics used to argue about how global price shocks pass into inflation and growth are missing unevenly and arrive late. Using public primary data only, this study shows (i) which economies and income groups lack which trade indicators and how stale they are, (ii) how food and fuel import dependence, trade openness and export concentration co-move with inflation and growth in the 2008–09, 2020 and 2022 shocks, (iii) how those associations change at thresholds, and (iv) what the income-group and vulnerable-economy inflation gaps move with.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 무역·물가 정책 분석가, 개발금융과 국제기구의 통계 격차 담당자, 수입 의존과 식량·에너지 안보를 연구하는 연구자, 그리고 “수입 의존이 높으면 물가가 더 오른다”는 단순 서사를 검증하려는 정책 독자입니다.</span><span class="t-en"><strong>Who benefits.</strong> Trade and inflation policy analysts, statistical-gap teams in development finance and international organisations, researchers on import dependence and food or energy security, and policy readers testing the simple narrative that higher import dependence always means higher inflation.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정한 연관 조건부).</strong> (i) “수입 의존도가 몇 %인가”보다 “어느 나라의 어떤 무역 지표가 비어 있는가”를 먼저 보고(저소득국 핵심 무역 변수 완비 24.0% 대 고소득국 61.6%), 결측을 0이나 회귀로 채우지 않습니다. (ii) 2022년에는 수입 의존도가 높다고 물가가 더 높았다는 일률적 증거가 없으므로, 충격의 종류와 해(2008년 식량의 역U자, 2009년 연료의 U자, 2020년 개방도의 꺾임)를 나눠 봅니다. (iii) 수입 의존 상위 사분위 격차는 37.0%만 설명되므로, 격차 분해를 인과 정책 예측으로 쓰지 않도록 서술적으로 명시합니다. (iv) 잠재성장·성장과의 연관에서는 균형패널 −0.2366이 통제 후 −0.068과 달라 표본 설계를 함께 봅니다.</span><span class="t-en"><strong>What decision changes (conditional on the measured associations).</strong> (i) Look at which economies lack which trade indicators before quoting an import-dependence percentage (24.0% of low-income against 61.6% of high-income economies have the core trade set), and do not fill gaps with zeros or regression. (ii) Since there is no uniform 2022 evidence that higher import dependence meant higher inflation, examine the shock type and year separately (the 2008 food inverted U, the 2009 fuel U, the 2020 openness knot). (iii) Only 37.0% of the top-quartile import-exposure gap is accounted for, so keep the gap accounting labelled descriptive rather than a causal policy forecast. (iv) For growth, read the balanced-panel −0.2366 alongside the −0.068 main-control estimate, since sample design changes the association.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 인과 식별을 위한 설계(수입 관세·쿼터·공급망 충격의 준자연실험), 수입 원산지 집중도와 총산출 대비 수입 함량(투입산출·양자 무역 자료), 월별·분기별 물가 전이, 수집하지 못한 출처 3건, 인간 동료심사, 마감본 3차 재감사입니다.</span><span class="t-en"><strong>What this does not yet do.</strong> Designs for causal identification (quasi-experimental tariff, quota or supply-chain shocks), origin-level import concentration and import content of gross output (input–output or bilateral trade data), monthly or quarterly pass-through, the 3 sources that could not be collected, human peer review and a third-round re-audit of the closing revision.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">관찰 연구다: 누락 변수, 역인과, 측정오차를 배제할 수 없고, 수입 비중과 수출 집중도는 소득·지리·환율제도·정책과 함께 움직이는 균형 결과다.</span><span class="t-en">Observational design: omitted variables, reverse causality and measurement error cannot be excluded; import shares and export concentration are equilibrium outcomes that co-move with income, geography, exchange-rate regimes and policy.</span></li>
+        <li><span class="t-ko">Comtrade HHI는 2008·2019·2022년만 있고 HS2 장 단위이며, 2022년 빈티지는 보고 지연이 2년이다.</span><span class="t-en">The Comtrade HHI exists only for 2008, 2019 and 2022, uses HS2 chapters, and its 2022 vintage has a two-year reporting lag.</span></li>
+        <li><span class="t-ko">식량·연료 수입 비중은 상품 수입 대비 비중이지 총공급·총산출 대비가 아니고, 수입 원산지 집중도를 측정하지 않는다.</span><span class="t-en">Food and fuel import shares are shares of merchandise imports, not of total supply or gross output, and do not measure the origin concentration of imports.</span></li>
+        <li><span class="t-ko">재정 자료(정부 지출)는 희소해 재정 확장 표본이 훨씬 작고, 저소득국은 표본과 커버리지가 가장 작아 집단 대비의 정밀도가 낮다.</span><span class="t-en">Fiscal data (government expense) are sparse, so the fiscal extension has a much smaller sample; low-income economies have the smallest samples and lowest coverage, so group contrasts are less precise than point estimates suggest.</span></li>
+        <li><span class="t-ko">극단값 임계값과 75백분위 유형 구분은 고정된 서술 규칙이고, 38개 횡단면 모형은 우연한 한계적 p값 가능성을 높이며, 격차 분해는 서술적이고 관측 공변량 평균에 조건화하므로 인과 매개가 아니다.</span><span class="t-en">Extreme-value thresholds and 75th-percentile typology cut-offs are fixed descriptive rules; 38 cross-sectional models raise the chance of marginal p-values by chance; gap accounting is descriptive, conditional on observed covariate means, and not causal mediation.</span></li>
+        <li><span class="t-ko">제3자 독립검증 Round 2(8.5/10, 공개 가능; 치명 0·중대 0·기존 미해소 0·신규 경미 문구 2건 마감)를 받았으나, 3차 재감사·인간 동료심사는 하지 않았고 비차단 잔여 게이트 공백(C4b·C5b·C20b, R2-P1–R2-P5)과 실패·미사용 출처 3건이 남아 있다.</span><span class="t-en">Round 2 of the third-party independent verification (8.5/10, publishable; 0 critical, 0 major, 0 unresolved prior findings, 2 new minor wording findings closed) was received, but no third-round re-audit and no human peer review were performed, non-blocking residual gate gaps (C4b, C5b, C20b, R2-P1–R2-P5) remain, and the 3 failed or unused sources are recorded and unused.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies.</em> Independent Researcher, 25 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies.</em> Independent Researcher, 25 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 데이터 수집, 구현, 분석, 그림, 표, 원고 초안 작성, 수치 검증을 수행했고 저자가 결과와 한계를 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed data retrieval, implementation, analysis, figures, tables, drafting and number verification under the author’s direction; the author reviewed the results and limitations and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·공개 데이터 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, open-data only</span></p>
+  </div>
+</footer>
+</body>
+</html>

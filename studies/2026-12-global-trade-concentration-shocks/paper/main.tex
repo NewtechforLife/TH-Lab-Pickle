@@ -1,0 +1,663 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Trade concentration, import dependence and global price shocks: blind spots, associations and nonlinear exposure across economies\\[2pt]
+\large An empirical study of public primary data (Study 32, S32)}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}{\large\bfseries Abstract}\end{center}
+\noindent
+Global shocks in 2008--09, 2020 and 2022 were widely described as supply-chain and commodity-price
+shocks, yet the public data that would let a reader compare trade exposure across all economies
+have uneven coverage and reporting lags. We assemble public primary data from the World Bank and
+UN Comtrade: twenty World Development Indicators (WDI) series for \SfEconN{} economies
+(1995--2024), country and indicator metadata, and annual HS2-chapter merchandise exports from
+UN Comtrade for 2008, 2019 and 2022, fixed by SHA-256 manifest (\SfRawFiles{} raw files,
+\SfRawMB{} MB). We audit trade-statistics coverage and reporting lags, compute export product
+concentration (Herfindahl--Hirschman index, HHI) from \SfHhiRows{} economy-year export records,
+and estimate cross-sectional and two-way fixed-effects panel associations of food and fuel import
+dependence, trade openness and export concentration with inflation and real GDP growth in
+\SfBsEconN{} economies. Every estimate is observational; no causal effect is identified.
+
+Three findings stand out. First, the blind spot is in the trade detail, not the macro headline.
+Trade in goods and services (\% of GDP) is current (lag 0) for \SfBsTradeCur{} of \SfBsEconN{}
+economies (\SfBsTradeCurShare\%, \SfLagTradePopCur\% of population), but food and fuel import
+shares are current for only \SfBsFoodCur{} (\SfBsFoodCurShare\%) and \SfBsFuelCur{}
+(\SfBsFuelCurShare\%), and a 2022 export HHI exists for \SfBsHhiN{} economies
+(\SfBsHhiShare\%, \SfBsHhiPop\% of population). Low-income economies have a 2022 HHI for only
+\SfHhiCovLowN{} of \SfIncLagTradeLowN{} economies (\SfHhiCovLowShare\%), against
+\SfHhiCovHighShare\% in high-income and \SfHhiCovLmcShare\% in lower-middle-income economies.
+All core trade variables are complete in 2022 for \SfBsCoreN{} economies (\SfBsCoreShare\%):
+\SfBsCoreHighShare\% of high-income and \SfBsCoreLowShare\% of low-income economies.
+
+Second, 2022 inflation and growth are not systematically aligned with import dependence once
+macro controls are included. In the 2022 cross-section, the main standardised coefficients of
+food imports, fuel imports, trade openness, primary export share and export HHI are all small and
+statistically indistinguishable from zero (food imports and inflation \SfXTwentyTwoInfFoodMain{}
+SD, 95\% CI \SfXTwentyTwoInfFoodMainLo{} to \SfXTwentyTwoInfFoodMainHi; $p=\SfXTwentyTwoInfFoodMainP$).
+The bivariate trade-openness association with inflation is negative (\SfXTwentyTwoInfTradeBiv,
+$p=\SfXTwentyTwoInfTradeBivP$), but it reverses sign after controls (\SfXTwentyTwoInfTradeMain,
+$p=\SfXTwentyTwoInfTradeMainP$). The 2008 commodity-price peak is different: primary export share
+(\SfXEightInfPrimMain, $p=\SfXEightInfPrimMainP$) and export HHI (\SfXEightInfHhiMain,
+$p=\SfXEightInfHhiMainP$) are positively associated with inflation, and food import dependence is
+negatively associated with GDP growth after income controls (\SfXEightGrowFoodInc,
+$p=\SfXEightGrowFoodIncP$). In the 2000--2023 two-way fixed-effects panel, trade openness is
+positively associated with both inflation (\SfPFInfTradeMain{} pp per pp, 95\% CI
+\SfPFInfTradeMainLo{} to \SfPFInfTradeMainHi) and growth (\SfPFGrowTradeMain{} pp, CI
+\SfPFGrowTradeMainLo{} to \SfPFGrowTradeMainHi), while food import dependence has a negative
+unadjusted growth association (\SfPFGrowFoodBiv, $p\SfPFGrowFoodBivP$) that attenuates with
+controls (\SfPFGrowFoodMain, $p=\SfPFGrowFoodMainP$) but strengthens in the balanced panel
+(\SfPFGrowFoodBal, $p=\SfPFGrowFoodBalP$) and when extreme observations are excluded
+(\SfPFGrowFoodXc, $p=\SfPFGrowFoodXcP$).
+
+Third, nonlinearities and gap accounting locate the associations. In 2008, food import dependence
+has an inverted-U association with inflation: the quadratic turning point is \SfNlEInfFoodTurn\%,
+the hinge knot is \SfNlEInfFoodKnot\%, and the slope changes by \SfNlEInfFoodChange{} pp per pp
+($p=\SfNlEInfFoodChangeP$). In 2009, fuel import dependence has a U-shaped association with
+inflation: turning point \SfNlNInfFuelTurn\%, knot \SfNlNInfFuelKnot\%, slope change
+\SfNlNInfFuelChange{} ($p=\SfNlNInfFuelChangeP$). In 2020, trade openness has a negative growth
+association below a \SfNlTGrowTradeKnot\% knot and flattens above it (slope change
+\SfNlTGrowTradeChange, $p\SfNlTGrowTradeChangeP$). In the same-sample food-versus-fuel horse race,
+the difference is modest and mostly imprecise: in 2009 inflation the food coefficient is
+\SfFfNineInfFood{} and the fuel coefficient \SfFfNineInfFuel{} (difference \SfFfNineInfDiff,
+$p=\SfFfNineInfDiffP$). A 2022 import-dependence typology shows that the \SfTypBothN{} economies
+high in both food and fuel imports had mean inflation \SfTypBothInfMean\% and growth
+\SfTypBothGrowMean\%, against \SfTypNeitherInfMean\% inflation and \SfTypNeitherGrowMean\% growth
+in the \SfTypNeitherN{} economies high in neither ($\SfTypDiffInf$ pp inflation difference). The
+income-group inflation gap in 2022 (high-income minus low/lower-middle-income, \SfDecIncInfGap{} pp)
+is \SfDecIncInfShare\% accounted for by observables ($p=\SfDecIncInfExplP$), mainly the current
+account balance; the top-quartile import-exposure gap (\SfDecVulnInfGap{} pp) is only
+\SfDecVulnInfShare\% accounted for ($p=\SfDecVulnInfExplP$), leaving an unexplained residual of
+\SfDecVulnInfUnexpl{} pp. Trade exposure is not a single, uniform transmission channel.
+
+\bigskip
+
+\section{Introduction}
+
+The pandemic, the 2021--2022 energy and food price surge and the 2008--09 commodity cycle each
+renewed interest in how dependence on imported food, fuel and a narrow export basket shapes a
+country's exposure to global shocks. The policy intuition is straightforward: a country that buys
+much of its food or fuel abroad, or that sells a narrow set of products to the world, may face a
+larger terms-of-trade shock when world prices move. The empirical question is harder. Import
+shares and export concentration are themselves outcomes of geography, income, industrial policy and
+statistical capacity; inflation and growth respond to exchange rates, monetary policy, fiscal
+space, reserves and global demand; and the public data needed to compare economies arrive with
+long and unequal lags.
+
+This study treats the measurement architecture first and associations second. The literature already
+gives strong reasons to expect heterogeneous transmission. Trade shocks propagate through input--output
+networks, vertical specialisation and supply chains \citep{hummels2001,caliendo_parro2014,
+baqaee_farhi2019,carvalho2020}; the 2008--09 trade collapse was a global demand and supply-chain
+phenomenon rather than a set of isolated country shocks \citep{eaton2016,bems2013}; import
+competition reaches local labour markets and income groups \citep{autor2013,acemoglu2016,
+pavcnik2002,goldberg_pavcnik2007}; openness has been linked to growth \citep{frankel_romer1999,
+dollar_kraay2004} and to a negative inflation association in some institutional settings \citep{romer1993,rodrik1998,
+ha2019}; oil and food prices transmit through distinct demand and supply channels
+\citep{kilian2009,baumeister_kilian2016,headey_martin2016,worldbank_cmo,fao_fpi}; and descriptive
+gap accounting has a long pedigree in labour economics \citep{oaxaca1973,blinder1973}. We ask four
+questions. (i) Where are the blind spots and reporting lags in the trade statistics that a
+cross-country shock analysis needs? (ii) How are food and fuel import shares, trade openness and
+export product concentration associated with inflation and GDP growth in the global shock years
+2008--09, 2020 and 2022, before and after income, exchange-rate and fiscal controls? (iii) Are
+there nonlinear thresholds and do food and fuel dependence differ in the same sample? (iv) How
+much of the vulnerable-country and income-group inflation gap can be accounted for by observable
+trade and macro covariates?
+
+Our data are public, zero-cost and fixed by a SHA-256 manifest. We combine twenty World
+Development Indicators for 1995--2024 with annual HS2-chapter merchandise exports from the UN
+Comtrade public preview API for 2008, 2019 and 2022. The WDI series measure trade in goods and
+services (\% of GDP), merchandise trade (\% of GDP), food, fuel and manufactures shares of
+merchandise imports and exports, consumer-price inflation, real GDP growth, GDP per capita in PPP
+dollars, population, current account, reserves in months of imports, gross capital formation,
+the official exchange rate, government expense and urbanisation. The Comtrade records are used
+to compute an export product Herfindahl--Hirschman index (HHI), the top HS2-chapter share and
+the number of active HS2 chapters.
+
+We make four contributions. First, we document a two-sided data blind spot. The aggregate trade
+ratio is current for most economies, but the import shares that a food-versus-fuel analysis
+needs are stale or missing for nearly a quarter of economies, and the 2022 export HHI is missing
+for \SfBsHhiStale{} of \SfBsEconN{} economies. Coverage is lowest in low-income economies: only
+\SfHhiCovLowShare\% have a 2022 HHI and only \SfBsCoreLowShare\% have the full core trade set.
+Second, we show that the 2022 cross-section provides little evidence of a uniform import-dependence
+gradient in inflation or growth once macro controls are included, while the 2008 commodity boom
+and 2009 recession show associations that are larger and more differentiated. Third, we locate
+nonlinear thresholds: an inverted-U for food import dependence in 2008, a U-shape for fuel import
+dependence in 2009 and a flattening of the trade-openness--growth association in 2020. Fourth, we
+compare food and fuel dependence in the same sample and account for the 2022 inflation gap between
+vulnerable and other economies and between income groups.
+
+The remainder of the paper is organised as follows. Section~2 describes the data, definitions and
+quality rules. Section~3 audits coverage, reporting lags and exposure levels. Section~4 reports
+shock-year cross-sectional associations, Section~5 the panel, Section~6 nonlinear thresholds,
+Section~7 the food-versus-fuel contrast and exposure typology, and Section~8 the gap accounting.
+Section~9 lists limitations and Section~10 concludes. Appendix~A describes the replication
+package.
+
+\section{Data and measurement}
+
+\subsection{Sources and retrieval}
+All data are public and zero-cost. The raw manifest has \SfRawFiles{} files (\SfRawMB{} MB): twenty
+WDI indicator files for 1995--2024, indicator metadata, World Bank country metadata, the Comtrade
+reporter reference list and three annual Comtrade HS2 export files (2008, 2019, 2022)
+\citep{wb_wdi,wb_country_metadata,comtrade_api}. Every entry records its URL, HTTP status, byte
+size, record count and SHA-256 in \texttt{data/manifest.json}; the manifest contains no timestamp
+and is a pure function of the downloaded bytes. Table~\ref{tab:sources} summarises the sources.
+
+Three endpoints were probed and are recorded in \texttt{data/data\_inventory.json}. The World Bank
+WITS API answered HTTP 403 with an empty body and was not used. The IMF WEO DataMapper answered
+HTTP 403 on an initial request and HTTP 200 on a later probe; it is not used because the study
+relies on WDI outcomes and Comtrade concentration. The legacy WDI export-concentration series
+\texttt{TX.CONC.IND.XQ} answered HTTP 200 but has no observation for any of the 217 real economies
+in 1995--2024. No failed or unused endpoint supplies a value, and no value is imputed.
+
+\subsection{Economies, years and units}
+``Real economies'' are the \SfEconN{} World Bank economies with a geographic region in the country
+metadata; aggregates such as world, income-group and regional codes are excluded. The analysis
+panel covers 2000--2023 (\SfPanelN{} economy-year rows), while coverage and reporting-lag
+diagnostics use the full raw availability window 1995--2024. The 2022 cross-section has
+\SfEconN{} economy rows with values available per variable; the number of economies with an
+inflation observation is \SfBsInflN{} and with a growth observation \SfBsGrowthN{}.
+
+All trade and import/export shares are in percent. GDP per capita is in constant 2021
+international dollars (PPP); population is in persons; logs are natural logs. The official
+exchange rate is local currency units per US dollar (period average). Exchange-rate depreciation
+is $100\times(\ln \mathrm{fx}_t-\ln \mathrm{fx}_{t-1})$, so positive values mean local-currency
+depreciation against the dollar. Export HHI is on a 0--10000 scale; 10000 means a single product
+chapter. Reserves are in months of imports. Government expense is in percent of GDP.
+
+\subsection{Definitions of the core indicators}
+\emph{Trade openness} is trade in goods and services (exports plus imports) as a share of GDP.
+\emph{Merchandise trade} is merchandise trade as a share of GDP. \emph{Food imports} and
+\emph{fuel imports} are the shares of food and fuel in merchandise imports; \emph{food exports} and
+\emph{fuel exports} are the corresponding shares of merchandise exports. \emph{Primary export
+share} is the sum of food and fuel export shares and is defined only when both components exist.
+\emph{Export HHI} is computed from UN Comtrade annual HS2-chapter merchandise exports to the world
+(partner code 0, flow X): for each economy-year we keep chapters 01--97 (chapter 99, special
+classification, is excluded), compute each chapter's share of total exports and set
+$\mathrm{HHI}=10000\sum_i s_i^2$; the top-chapter share is $100\max_i s_i$ and the active-chapter
+count is the number of positive chapters. If two reporter codes map to one ISO3 economy in the
+same year, the larger export total is kept (this affects no economy in the final data).
+\emph{Inflation} is annual consumer-price inflation; \emph{GDP growth} is annual real GDP growth.
+\emph{Current account} is the current account balance as a share of GDP; \emph{investment} is
+gross capital formation (\% of GDP); \emph{government expense} is expense (\% of GDP);
+\emph{reserves} is total reserves in months of imports; \emph{log GDP per capita} is the natural
+log of GDP per capita PPP; \emph{urban share} is the urban population share.
+
+\subsection{Bounds, composites and extreme values}
+Our bounds only set impossible values to missing and never alter a value: percent shares outside
+$[0,100]$ are set to missing; non-negative rates below zero are set to missing; positive-only
+series at or below zero are set to missing. Trade ratios that may legitimately exceed 100 (trade
+in goods and services over GDP, merchandise trade over GDP, exports and imports of goods and
+services over GDP, investment, government expense) are bounded below at zero only. In this data
+the bounds removed \SfBoundsRemoved{} observations (food exports 2, manufactures exports 1 and
+investment 5), all retained zero values count \SfZeroCells{} cells. Table~\ref{tab:descriptives}
+reports the 2022 distributions.
+
+Extreme-but-valid sensitivity uses fixed thresholds stored in the data inventory: $|\text{inflation}|>100$\%,
+$|\text{GDP growth}|>30$\%, food or fuel imports $>60$\%, export HHI $>6000$, trade openness
+$>300$\% of GDP, primary export share $>80$\%, GDP per capita $>100{,}000$ dollars,
+$|$exchange-rate depreciation$|>100$\%, $|$current account$|>30$\%, reserves $>24$ months,
+investment $>50$\% and government expense $>60$\%. These are descriptive thresholds, not
+$z$-score rules. Each model reports how many observations it excludes.
+
+\subsection{Coverage and reporting-lag measure}
+For every economy and series we define the reporting lag as \SfLagRefYear{} minus the latest year
+with a non-missing raw value: 1995--2024 for WDI series and the latest of 2008, 2019 and 2022 for
+the Comtrade HHI. Lag 0 is current, 1--2 years is lag 1--2, more than two years is stale and no
+observation is never. The lag is a property of the public data vintage; the Comtrade HHI vintage
+is 2022 and therefore has a two-year lag by construction.
+
+\section{Coverage, reporting lags and exposure levels}
+
+\subsection{Trade-statistics blind spots}
+Table~\ref{tab:coverage} and Figure~\ref{fig:coverage} stack reporting status by series. Trade in
+goods and services is current for \SfBsTradeCur{} economies (\SfLagTradeCurShare\%, \SfLagTradePopCur\%
+of population), with \SfLagTradeNever{} never observations and \SfLagTradeStale{} stale. Merchandise
+trade (\SfLagMerchCur{} economies; \SfLagMerchCurShare\%) and GDP growth
+(\SfLagGrowthCurShare\%) are almost as complete. The detail needed for a shock analysis is thinner:
+food import shares are current for \SfBsFoodCur{} economies (\SfBsFoodCurShare\%) and stale or
+never for \SfBsFoodStale{} (\SfBsFoodStaleShare\%); fuel import shares are current for
+\SfBsFuelCur{} (\SfBsFuelCurShare\%) and stale or never for \SfBsFuelStale{} (\SfBsFuelStaleShare\%).
+A 2022 export HHI exists for \SfBsHhiN{} economies (\SfBsHhiShare\%, \SfBsHhiPop\% of population);
+\SfBsHhiStale{} economies have only an older HHI or none. Fiscal data are the weakest link:
+government expense is current for only \SfLagGovExpCur{} economies (\SfLagGovExpCurShare\%),
+stale or never for \SfLagGovExpStale{} economies and never observed for \SfLagGovExpNever{}.
+
+\begin{table}[htbp]
+\centering
+\caption{Data sources and raw-file manifest}
+\label{tab:sources}
+\input{tables/tab_sources.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reporting status of core trade, price and macro series, 2024 reference}
+\label{tab:coverage}
+\input{tables/tab_coverage.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_coverage.png}
+\caption{Trade-statistics coverage. (a) Reporting status by series; (b) share of economies with
+a 2022 export HHI by income group; (c) share with the full core trade set (trade openness, food and
+fuel import shares, inflation, growth, GDP per capita, exchange-rate depreciation, current account,
+reserves and investment) in 2022.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Which economies are missing?}
+Table~\ref{tab:coverageincome} breaks coverage down by income group. The lowest-income group is
+the most affected: food import data are stale or never for \SfRankFoodStaleVal\% of
+\SfRankFoodStaleName{} economies, and the 2022 HHI coverage of \SfHhiCovLowShare\% is the lowest
+among the four income groups. Export concentration data are least complete in
+\SfRankHhiLowName{} economies (\SfRankHhiLowVal\%), while lower-middle-income economies reach
+\SfHhiCovLmcShare\% and upper-middle-income economies \SfHhiCovUmcShare\%. High-income coverage is
+\SfHhiCovHighShare\%, held down by small high-income economies that do not report HS2 exports to
+Comtrade. Consequently, the core trade set is complete for \SfBsCoreHighShare\% of high-income
+economies and \SfBsCoreUmcShare\% of upper-middle-income economies, but only \SfBsCoreLmcShare\%
+of lower-middle-income and \SfBsCoreLowShare\% of low-income economies. Any global statistic that
+treats missing values as zeros would overstate the trade exposure of small low-income states.
+
+\begin{table}[htbp]
+\centering
+\caption{Coverage and reporting status of core trade series by income group}
+\label{tab:coverageincome}
+\input{tables/tab_coverage_income.tex}
+\end{table}
+
+\subsection{Exposure levels in 2022}
+The 2022 cross-section has median inflation \SfWInfMed\% (mean \SfDInfMean\%, range \SfDInfMin\%
+to \SfDInfMax\%), median GDP growth \SfWGrowMed\% and median trade openness \SfWTradeMed\% of GDP.
+Median food import dependence is \SfWFoodMed\% and median fuel import dependence \SfWFuelMed\%;
+the 90th percentiles are \SfWFoodPTopTen\% and \SfWFuelPTopTen\%, and maxima \SfWFoodMax\% and
+\SfWFuelMax\%. Export HHI has median \SfWHhiMed{} and mean \SfWHhiMean{} (90th percentile
+\SfWHhiPTopTen{}, maximum \SfWHhiMax{}), a long right tail of concentrated exporters.
+Table~\ref{tab:exposure} and Figure~\ref{fig:exposure} show the income gradient: food import
+dependence is highest in median terms in \SfRankFoodTopName{} economies (\SfRankFoodTopVal\%),
+fuel import dependence is highest in \SfRankFuelTopName{} economies (\SfRankFuelTopVal\%), and
+export HHI is highest in median terms in \SfRankHhiTopName{} economies (\SfRankHhiTopVal). In
+2022, median inflation is highest in \SfRankInflTopName{} economies (\SfRankInflTopVal\%) and
+lowest in \SfRankInflLowName{} economies (\SfRankInflLowVal\%), while trade openness is highest in
+high-income economies (median \SfIncHighTradeMed\% of GDP) and lowest in low-income economies
+(\SfIncLowTradeMed\%).
+
+\begin{table}[htbp]
+\centering
+\caption{2022 exposure and shock outcomes by income group (medians)}
+\label{tab:exposure}
+\input{tables/tab_exposure.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_exposure.png}
+\caption{Import exposure and export concentration in 2022. (a) Food versus fuel import shares,
+with dotted lines at the sample 75th percentiles; (b) export product HHI by income group; (c)
+median food and fuel import shares by income group.}
+\label{fig:exposure}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics, 2022 cross-section}
+\label{tab:descriptives}
+\input{tables/tab_descriptives.tex}
+\end{table}
+
+\section{Shock-year cross-sectional associations}
+
+\subsection{2022: no uniform import-dependence gradient}
+Table~\ref{tab:csmain} reports the 2022 cross-section in which the outcome and all right-hand
+variables are z-scored; the coefficient is the standard-deviation difference in the outcome per
+one standard deviation of the predictor, with HC1 robust standard errors. With main controls
+(log GDP per capita, exchange-rate depreciation, current account, reserves and investment), none
+of the ten 2022 models is statistically distinguishable from zero at the 5\% level. The food
+import coefficient for inflation is \SfXTwentyTwoInfFoodMain{} (95\% CI \SfXTwentyTwoInfFoodMainLo{}
+to \SfXTwentyTwoInfFoodMainHi, $p=\SfXTwentyTwoInfFoodMainP$, $N=\SfXTwentyTwoInfFoodMainN$); the
+fuel import coefficient is \SfXTwentyTwoInfFuelMain{} ($p=\SfXTwentyTwoInfFuelMainP$); trade
+openness is \SfXTwentyTwoInfTradeMain{} ($p=\SfXTwentyTwoInfTradeMainP$); primary export share is
+\SfXTwentyTwoInfPrimMain{} ($p=\SfXTwentyTwoInfPrimMainP$); and export HHI is
+\SfXTwentyTwoInfHhiMain{} ($p=\SfXTwentyTwoInfHhiMainP$). For GDP growth, the corresponding main
+coefficients are \SfXTwentyTwoGrowFoodMain{} (food, $p=\SfXTwentyTwoGrowFoodMainP$),
+\SfXTwentyTwoGrowFuelMain{} (fuel, $p=\SfXTwentyTwoGrowFuelMainP$), \SfXTwentyTwoGrowTradeMain{}
+(trade openness, $p=\SfXTwentyTwoGrowTradeMainP$), \SfXTwentyTwoGrowPrimMain{} (primary export
+share, $p=\SfXTwentyTwoGrowPrimMainP$) and \SfXTwentyTwoGrowHhiMain{} (HHI,
+$p=\SfXTwentyTwoGrowHhiMainP$).
+
+The stepwise controls in Table~\ref{tab:cscontrols} matter. Without controls, trade openness has
+a negative bivariate association with inflation (\SfXTwentyTwoInfTradeBiv, $p=\SfXTwentyTwoInfTradeBivP$);
+it becomes \SfXTwentyTwoInfTradeInc{} after income and \SfXTwentyTwoInfTradeExch{} after adding
+exchange-rate depreciation, and turns positive under full controls. Conversely, the fiscal
+extension (which adds government expense and reduces the sample) produces a positive association
+between primary export share and inflation (\SfXTwentyTwoInfPrimFis, $p=\SfXTwentyTwoInfPrimFisP$,
+$N=\SfXTwentyTwoInfPrimFisN$) and a negative fuel-import coefficient (\SfXTwentyTwoInfFuelFis,
+$p=\SfXTwentyTwoInfFuelFisP$). These sign changes across specifications warn against reading any
+single 2022 cross-section coefficient as a structural exposure effect.
+
+\begin{table}[htbp]
+\centering
+\caption{2022 cross-section associations with inflation and GDP growth (main controls)}
+\label{tab:csmain}
+\input{tables/tab_cs_main.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{2022 cross-section: stepwise controls and extreme-value sensitivity}
+\label{tab:cscontrols}
+\input{tables/tab_cs_controls.tex}
+\end{table}
+
+\subsection{2008--09: commodity-price and recession shock}
+The 2008 cross-section (Table~\ref{tab:csshocks}) looks different. Primary export share
+(\SfXEightInfPrimMain, $p=\SfXEightInfPrimMainP$, $N=\SfXEightInfPrimMainN$) and export HHI
+(\SfXEightInfHhiMain, $p=\SfXEightInfHhiMainP$) are positively associated with inflation after
+main controls, consistent with a commodity-price boom reaching economies whose export basket is
+concentrated in food or fuel. Food import dependence is negatively associated with GDP growth
+once income is controlled: the income-only coefficient is \SfXEightGrowFoodInc{}
+($p=\SfXEightGrowFoodIncP$), attenuating to \SfXEightGrowFoodMain{} ($p=\SfXEightGrowFoodMainP$)
+with the full macro set. Trade openness has a positive but only marginal main coefficient with
+inflation (\SfXEightInfTradeMain, $p=\SfXEightInfTradeMainP$). In 2009, food import dependence
+has a negative main association with inflation (\SfXNineInfFoodMain, $p=\SfXNineInfFoodMainP$)
+that is slightly stronger in the fiscal sample (\SfXNineInfFoodFis, $p=\SfXNineInfFoodFisP$),
+while primary export share remains positively associated with inflation
+(\SfXNineInfPrimMain, $p=\SfXNineInfPrimMainP$). Trade openness has a negative bivariate
+association with 2009 growth (\SfXNineGrowTradeBiv, $p\SfXNineGrowTradeBivP$) that disappears
+with controls (\SfXNineGrowTradeMain, $p=\SfXNineGrowTradeMainP$).
+
+\subsection{2020 and the pre-shock HHI benchmark}
+The 2020 cross-section has no clear association with any of the trade exposure measures: food
+imports and inflation \SfXTwentyInfFoodMain{} ($p=\SfXTwentyInfFoodMainP$), fuel imports
+\SfXTwentyInfFuelMain{} ($p=\SfXTwentyInfFuelMainP$), food imports and growth
+\SfXTwentyGrowFoodMain{} ($p=\SfXTwentyGrowFoodMainP$) and trade openness and growth
+\SfXTwentyGrowTradeMain{} ($p=\SfXTwentyGrowTradeMainP$). The 2019 pre-shock HHI benchmark also
+shows no association with inflation (\SfXNineteenInfHhiMain, $p=\SfXNineteenInfHhiMainP$) or
+growth (\SfXNineteenGrowHhiMain, $p=\SfXNineteenGrowHhiMainP$). Across the 38 cross-sectional
+models, the strongest associations are concentrated in the 2008--09 commodity cycle, not in the
+2020 or 2022 global shocks.
+
+\begin{table}[htbp]
+\centering
+\caption{Shock-year cross-sectional associations (standardised $\beta$, main controls)}
+\label{tab:csshocks}
+\input{tables/tab_cs_shocks.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_associations.png}
+\caption{Cross-sectional associations. (a) All 2022 main-control models; (b) selected 2008, 2009
+and 2020 estimates. Points are standardised coefficients and bars are 95\% confidence intervals.}
+\label{fig:associations}
+\end{figure}
+
+\section{Panel associations, 2000--2023 and HHI waves}
+
+Table~\ref{tab:panel} reports two-way fixed-effects models (economy and year fixed effects) with
+economy-clustered CR1 standard errors. Trade openness is positively associated with inflation
+(\SfPFInfTradeMain{} pp per pp, 95\% CI \SfPFInfTradeMainLo{} to \SfPFInfTradeMainHi,
+$p=\SfPFInfTradeMainP$; \SfPFInfTradePerSd{} pp per SD, $N=\SfPFInfTradeN$ economies
+$=\SfPFInfTradeG$) and with GDP growth (\SfPFGrowTradeMain{} pp, CI \SfPFGrowTradeMainLo{} to
+\SfPFGrowTradeMainHi, $p\SfPFGrowTradeMainP$; \SfPFGrowTradePerSd{} pp per SD,
+$N=\SfPFGrowTradeN$). The inflation association is not present in the bivariate FE model
+(\SfPFInfTradeBiv, $p=\SfPFInfTradeBivP$) and is sensitive to sample composition, so we treat it
+as a conditional association rather than a robust fact. The growth association survives the
+balanced panel (\SfPFGrowTradeBal, $p\SfPFGrowTradeBalP$) and extreme-value exclusion
+(\SfPFGrowTradeXc, $p\SfPFGrowTradeXcP$).
+
+Food import dependence has a negative bivariate association with GDP growth
+(\SfPFGrowFoodBiv, $p\SfPFGrowFoodBivP$); with main controls it is \SfPFGrowFoodMain{}
+($p=\SfPFGrowFoodMainP$), but it is \SfPFGrowFoodBal{} in the balanced panel
+($p=\SfPFGrowFoodBalP$) and \SfPFGrowFoodXc{} when extreme observations are excluded
+($p=\SfPFGrowFoodXcP$). Fuel import dependence has a positive but imprecise association with
+inflation (\SfPFInfFuelMain, $p=\SfPFInfFuelMainP$; bivariate \SfPFInfFuelBiv,
+$p=\SfPFInfFuelBivP$); food imports and inflation (\SfPFInfFoodMain, $p=\SfPFInfFoodMainP$),
+fuel imports and growth (\SfPFGrowFuelMain, $p=\SfPFGrowFuelMainP$) and primary export share
+(\SfPFInfPrimMain, $p=\SfPFInfPrimMainP$; \SfPFGrowPrimMain, $p=\SfPFGrowPrimMainP$) are near zero.
+In the three-wave Comtrade HHI panel (2008, 2019, 2022), export concentration is not associated
+with inflation (\SfHPInfMain, $p=\SfHPInfMainP$, $N=\SfHPInfN$) or growth
+(\SfHPGrowMain, $p=\SfHPGrowMainP$, $N=\SfHPGrowN$). The panel thus does not support a simple
+``more concentrated or more import-dependent $\Rightarrow$ worse outcomes'' story; within an
+economy over time, the level of trade openness is the more consistent correlate of both price and
+output growth.
+
+\begin{table}[htbp]
+\centering
+\caption{Two-way fixed-effects panel associations, 2000--2023 and Comtrade HHI waves}
+\label{tab:panel}
+\input{tables/tab_panel_fe.tex}
+\end{table}
+
+\section{Nonlinear thresholds}
+
+Table~\ref{tab:nonlinear} and Figure~\ref{fig:nonlinear} report quadratic and hinge fits for
+selected shock-year pairs with main controls. The clearest thresholds are in the 2008--09
+commodity cycle. In 2008, food import dependence has an inverted-U association with inflation
+(quadratic $b_2=\SfNlEInfFoodQuadBTwo$, $p\SfNlEInfFoodQuadP$): the turning point is
+\SfNlEInfFoodTurn\% (95\% CI \SfNlEInfFoodTurnLo{} to \SfNlEInfFoodTurnHi), the hinge knot is
+\SfNlEInfFoodKnot\%, the slope below the knot is \SfNlEInfFoodBelow{} ($p=\SfNlEInfFoodBelowP$)
+and the slope above is \SfNlEInfFoodAbove{} ($p=\SfNlEInfFoodAboveP$), a change of
+\SfNlEInfFoodChange{} ($p=\SfNlEInfFoodChangeP$). In 2009, fuel import dependence has a U-shaped
+association with inflation (quadratic $b_2=\SfNlNInfFuelQuadBTwo$, $p=\SfNlNInfFuelQuadP$), with a
+turning point at \SfNlNInfFuelTurn\% and a hinge knot at \SfNlNInfFuelKnot\%; the slope is
+\SfNlNInfFuelBelow{} below the knot ($p=\SfNlNInfFuelBelowP$) and \SfNlNInfFuelAbove{} above it
+($p=\SfNlNInfFuelAboveP$), a change of \SfNlNInfFuelChange{} ($p=\SfNlNInfFuelChangeP$). In 2020,
+trade openness has a negative growth association below a knot of \SfNlTGrowTradeKnot\%
+(\SfNlTGrowTradeBelow, $p\SfNlTGrowTradeBelowP$) that flattens to \SfNlTGrowTradeAbove{}
+($p=\SfNlTGrowTradeAboveP$) above it (change \SfNlTGrowTradeChange, $p\SfNlTGrowTradeChangeP$).
+
+The remaining pairs are weaker. In 2008, trade openness has a quadratic association with inflation
+($b_2=\SfNlEInfTradeQuadBTwo$, $p=\SfNlEInfTradeQuadP$) and export HHI has a positive hinge slope
+above \SfNlEInfHhiKnot{} (\SfNlEInfHhiAbove, $p=\SfNlEInfHhiAboveP$) but no significant slope
+change ($p=\SfNlEInfHhiChangeP$). In 2022, the food-import--inflation curve is not significant
+(change \SfNlTTInfFoodChange, $p=\SfNlTTInfFoodChangeP$) and the export-HHI--inflation hinge is
+only marginal (change \SfNlTTInfHhiChange, $p=\SfNlTTInfHhiChangeP$). Turning points are
+sample-specific descriptions of curvature, not policy thresholds.
+
+\begin{table}[htbp]
+\centering
+\caption{Quadratic and hinge nonlinearities, selected shock-year pairs}
+\label{tab:nonlinear}
+\input{tables/tab_nonlinear.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_nonlinear.png}
+\caption{Nonlinear associations with inflation: 2008 food import dependence (inverted U) and
+2009 fuel import dependence (U shape). Points are quartile means; solid lines are quadratic fits,
+dashed lines are median-knot hinge fits, dotted lines mark the hinge knot and dash-dot lines the
+quadratic turning point.}
+\label{fig:nonlinear}
+\end{figure}
+
+\section{Food versus fuel and import-dependence types}
+
+\subsection{Same-sample horse race}
+Table~\ref{tab:foodfuel} enters food and fuel import shares together, with the five main controls
+and all variables z-scored, in the same sample for each shock year. Most differences are small
+relative to their confidence intervals. In 2009 inflation, the food coefficient is
+\SfFfNineInfFood{} ($p=\SfFfNineInfFoodP$) and the fuel coefficient is \SfFfNineInfFuel{}
+($p=\SfFfNineInfFuelP$); the difference (food minus fuel) is \SfFfNineInfDiff{} (95\% CI
+\SfFfNineInfDiffLo{} to \SfFfNineInfDiffHi, $p=\SfFfNineInfDiffP$). In 2008 growth, food import
+dependence is negative (\SfFfEightGrowFood, $p=\SfFfEightGrowFoodP$) and fuel is near zero
+(\SfFfEightGrowFuel, $p=\SfFfEightGrowFuelP$), with a difference of \SfFfEightGrowDiff{}
+($p=\SfFfEightGrowDiffP$). In 2022 the difference is \SfFfTwentyTwoInfDiff{} for inflation
+($p=\SfFfTwentyTwoInfDiffP$) and \SfFfTwentyTwoGrowDiff{} for growth
+($p=\SfFfTwentyTwoGrowDiffP$). We find no evidence that fuel dependence is systematically more
+inflationary than food dependence, or vice versa, in the 2022 cross-section.
+
+\begin{table}[htbp]
+\centering
+\caption{Food versus fuel import dependence in the same sample (standardised $\beta$)}
+\label{tab:foodfuel}
+\input{tables/tab_food_vs_fuel.tex}
+\end{table}
+
+\subsection{Import-dependence typology in 2022}
+Figure~\ref{fig:foodfuel} and Table~\ref{tab:typology} group the \SfTypN{} economies with both
+import shares into high-food and high-fuel cells using the sample 75th percentiles (food
+\SfTypFoodCut\%, fuel \SfTypFuelCut\%). The \SfTypBothN{} economies high in both had mean
+inflation \SfTypBothInfMean\% (median \SfTypBothInfMed\%) and mean growth \SfTypBothGrowMean\%
+(median \SfTypBothGrowMed\%), while the \SfTypFuelOnlyN{} high-fuel-only economies had mean
+inflation \SfTypFuelOnlyInfMean\% (median \SfTypFuelOnlyInfMed\%) and the \SfTypNeitherN{}
+neither-high economies had mean inflation \SfTypNeitherInfMean\% (median \SfTypNeitherInfMed\%).
+The both-high minus neither-high contrast is \SfTypDiffInf{} pp for inflation and
+\SfTypDiffGrow{} pp for growth. The both-high group is small and mostly middle-income economies
+(high-income share \SfTypBothHighShare\%; high-fuel-only \SfTypFuelOnlyHighShare\%; neither
+\SfTypNeitherHighShare\%). Import dependence is therefore not a sufficient description of 2022
+inflation exposure: country size, exchange-rate regime, price controls and the composition of
+the import basket are not captured by a two-share classification.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_food_vs_fuel.png}
+\caption{(a) Food minus fuel standardised coefficients (same sample, 95\% CI); (b) mean 2022
+inflation and GDP growth by import-dependence type defined at the 75th percentiles.}
+\label{fig:foodfuel}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Import-dependence typology in 2022 (75th-percentile cut-offs)}
+\label{tab:typology}
+\input{tables/tab_typology.tex}
+\end{table}
+
+\section{Accounting for the 2022 inflation gap}
+
+Tables~\ref{tab:decompincome} and~\ref{tab:decompvuln} report descriptive Oaxaca--Blinder
+accounting for the 2022 inflation gap, and Figure~\ref{fig:decomp} plots the contributions. The
+high-income minus low/lower-middle-income inflation gap is \SfDecIncInfGap{} pp (mean
+\SfDecIncInfMeanHigh\% against \SfDecIncInfMeanLow\%, ($N=\SfDecIncInfNHigh$ and $N=\SfDecIncInfNLow$). Observables account for \SfDecIncInfExpl{} pp (95\% CI \SfDecIncInfExplLo{}
+to \SfDecIncInfExplHi, $p=\SfDecIncInfExplP$), or \SfDecIncInfShare\% of the gap. The largest
+component is the current account balance (\SfDecIncInfCurAccContrib{} pp,
+\SfDecIncInfCurAccShare\% of the gap), followed by exchange-rate depreciation
+(\SfDecIncInfXrDeprContrib{} pp) and reserves (\SfDecIncInfReservesContrib{} pp); food and fuel
+import shares contribute little (\SfDecIncInfFoodContrib{} and \SfDecIncInfFuelContrib{} pp).
+
+The top-quartile import-exposure gap is \SfDecVulnInfGap{} pp (mean \SfDecVulnInfMeanHigh\%
+against \SfDecVulnInfMeanLow\%, ($N=\SfDecVulnInfNHigh$ and $N=\SfDecVulnInfNLow$). Observables
+account for only \SfDecVulnInfExpl{} pp (\SfDecVulnInfShare\%, $p=\SfDecVulnInfExplP$), leaving
+\SfDecVulnInfUnexpl{} pp unexplained (95\% CI \SfDecVulnInfUnexplLo{} to \SfDecVulnInfUnexplHi).
+Among the components, food imports contribute \SfDecVulnInfFoodContrib{} pp, fuel imports
+\SfDecVulnInfFuelContrib{} pp, current account \SfDecVulnInfCurAccContrib{} pp, reserves
+\SfDecVulnInfReservesContrib{} pp and exchange-rate depreciation \SfDecVulnInfXrDeprContrib{} pp.
+For growth, the income-group gap is \SfDecIncGrowGap{} pp ($p=\SfDecIncGrowExplP$) and the
+vulnerable-group gap \SfDecVulnGrowGap{} pp ($p=\SfDecVulnGrowExplP$); neither is accounted for by
+observables. These are descriptive decompositions, not causal mediation; covariate contributions
+are correlated and the CIs are conditional on observed means.
+
+\begin{table}[htbp]
+\centering
+\caption{Oaxaca--Blinder accounting of the 2022 inflation gap: high income versus low and lower-middle income}
+\label{tab:decompincome}
+\input{tables/tab_decomp_income.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Oaxaca--Blinder accounting of the 2022 inflation gap: top-quartile import exposure versus others}
+\label{tab:decompvuln}
+\input{tables/tab_decomp_vulnerable.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_decomposition.png}
+\caption{Contributions to the 2022 inflation gap. (a) High-income minus low/lower-middle-income
+economies; (b) top-quartile food-plus-fuel import exposure minus other economies. Bars are
+percentage-point contributions; the unexplained component is shown at the bottom of each panel.}
+\label{fig:decomp}
+\end{figure}
+
+\section{Limitations}
+
+Our estimates are observational associations, not causal effects. Import shares and export
+concentration are equilibrium outcomes that co-move with income, geography, exchange-rate regimes
+and policy; the five main controls cannot absorb those channels. The 2022 cross-section is one
+year, and multiple testing across the 38 models means a few marginal $p$-values should not be read
+as established. The Comtrade HHI exists only for 2008, 2019 and 2022 and uses HS2 chapters, which
+is coarser than the product-level concentration measures used in trade research; the 2022
+vintage also has a two-year reporting lag. Food and fuel import shares are shares of merchandise
+imports, not shares of total supply or gross output, and they do not identify the origin or
+concentration of imports. WDI fiscal data are sparse, which both reduces the fiscal-extension
+sample and motivates the separate fiscal specification. Low-income economies have the smallest
+samples and the lowest coverage, so the group contrasts are less precise than the point estimates
+suggest. The extreme-value thresholds and the 75th-percentile typology cut-offs are descriptive
+rules chosen before estimation, not estimated thresholds. Finally, the 2022 inflation gap
+decomposition conditions on observed covariate means and is not a causal mediation analysis.
+
+\section{Conclusion}
+
+Three conclusions follow. First, the global trade data that an exposure analysis needs have a
+specific blind spot: aggregate trade openness is widely current, but detailed import shares and
+export concentration are stale or absent for roughly a quarter of economies, and low-income
+economies are the least covered. Second, import dependence and export concentration are not a
+uniform predictor of inflation or growth across global shocks. In 2022, the cross-section
+associations are small and control-sensitive; in the 2008--09 commodity cycle they are larger,
+with export concentration positively associated with inflation and food imports negatively
+associated with growth after income controls; in the 2020 crisis they are near zero. Third, the
+association is nonlinear and context-dependent: food import dependence shows an inverted-U with
+inflation in 2008 and fuel import dependence a U-shape in 2009, while the 2022 inflation gap
+between high-income and developing economies is mostly accounted for by macro buffers such as the
+current account balance rather than by food and fuel import shares. Practically, a reader of
+global shock claims should ask which direction of trade exposure is being measured, in which
+vintage, with what controls and at what point on the exposure curve---and should treat missing
+trade detail as a coverage fact, not as zero exposure.
+
+\appendix
+\section{Replication package}
+
+The replication package is the folder \texttt{studies/2026-12-global-trade-concentration-shocks/}
+and the ZIP file built by \texttt{src/build\_package.py}. Raw public files are fixed by SHA-256 in
+\texttt{data/manifest.json} (no timestamps). Re-run from the study folder:
+
+\begin{verbatim}
+python3 src/build_data.py
+python3 src/analysis.py
+python3 src/build_tables.py
+python3 src/make_figures.py
+python3 src/verify_bib.py
+python3 src/build_package.py
+python3 -m pytest -q tests
+python3 src/check_numbers.py --json
+\end{verbatim}
+
+All results are deterministic and carry no RNG seed. \texttt{SOURCE\_DATE\_EPOCH} is fixed for the
+PDF build so that \texttt{paper/main.pdf} and the package ZIP are byte-reproducible; the
+\texttt{README.md}, \texttt{README.ko.md} and \texttt{AUDIT\_CHECKLIST.md} state the gate results
+and the status separation of measured, not run and estimate. The Python analysis uses only the
+standard library, NumPy, SciPy, matplotlib and PyMuPDF for the audit; no paid API or personal data
+is used.
+
+{\sloppy
+\bibliography{refs}
+}
+
+\end{document}

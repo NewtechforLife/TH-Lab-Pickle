@@ -1,0 +1,410 @@
+{
+ "BN.CAB.XOKA.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "BN.CAB.XOKA.GD.ZS",
+  "name": "Current account balance (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Balance of current transactions (transactions in goods and services, earned income and transfer income) between residents and non-residents. The term current account balance is used in the external accounts and is expressed from the perspective of resident units. The term current external balance is used in the national accounts and is expressed from the perspective of the non-resident units, and therefore with the opposite sign. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "FI.RES.TOTL.MO": {
+  "aggregationmethod": null,
+  "id": "FI.RES.TOTL.MO",
+  "name": "Total reserves in months of imports",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Reserve assets are external assets, including monetary gold, that are readily available to and controlled by monetary authorities for meeting balance of payments financing needs, for intervention in exchange markets to affect the currency exchange rate, and for other related purposes (such as maintaining confidence in the currency and the economy, and serving as a basis for foreign borrowing). Reserve assets must be denominated and settled in foreign currency. This item is expressed in terms of the number of months of imports of goods and services they could pay for [X/(Imports/12)].",
+  "topics": [
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "FP.CPI.TOTL.ZG": {
+  "aggregationmethod": null,
+  "id": "FP.CPI.TOTL.ZG",
+  "name": "Inflation, consumer prices (annual %)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "GC.XPN.TOTL.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "GC.XPN.TOTL.GD.ZS",
+  "name": "Expense (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Expense is a decrease in net worth resulting from a transaction. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "13",
+    "value": "Public Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "NE.EXP.GNFS.ZS": {
+  "aggregationmethod": null,
+  "id": "NE.EXP.GNFS.ZS",
+  "name": "Exports of goods and services (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Exports of goods includes changes in the economic ownership of goods from residents of the compiling economy to non-residents, irrespective of physical movement of goods across national borders. Exports of services includes services provided by residents to non-residents. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "NE.GDI.TOTL.ZS": {
+  "aggregationmethod": null,
+  "id": "NE.GDI.TOTL.ZS",
+  "name": "Gross capital formation (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Gross capital formation includes acquisitions less disposals of produced assets for purposes of fixed capital formation, inventories or valuables. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "NE.IMP.GNFS.ZS": {
+  "aggregationmethod": null,
+  "id": "NE.IMP.GNFS.ZS",
+  "name": "Imports of goods and services (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Imports of goods includes change in the economic ownership of goods from non-residents to\n\n\n\n\nresidents of the compiling economy, irrespective of physical movement of goods across national borders. Imports of services includes services provided by non-residents to residents. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "NE.TRD.GNFS.ZS": {
+  "aggregationmethod": null,
+  "id": "NE.TRD.GNFS.ZS",
+  "name": "Trade (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Trade is the sum of exports and imports of goods and services. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "NY.GDP.MKTP.KD.ZG": {
+  "aggregationmethod": null,
+  "id": "NY.GDP.MKTP.KD.ZG",
+  "name": "GDP growth (annual %)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "NY.GDP.PCAP.PP.KD": {
+  "aggregationmethod": null,
+  "id": "NY.GDP.PCAP.PP.KD",
+  "name": "GDP per capita, PPP (constant 2021 international $)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "This indicator provides values for gross domestic product (GDP) per person expressed in constant international dollars, converted by purchasing power parities (PPPs). PPPs account for the different price levels across countries and thus PPP-based comparisons of economic output are more appropriate for comparing the output of economies and the average material well-being of their inhabitants than exchange-rate based comparisons. \n\nGross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate. This indicator is expressed in constant prices, meaning the series has been adjusted to account for price changes over time. The reference year for this adjustment is 2021. The PPP conversion factor is a currency conversion factor and a spatial price deflator. PPPs convert different currencies to a common currency and, in the process of conversion, equalize their purchasing power by eliminating the differences in price levels between countries, thereby allowing volume or output comparisons of GDP and its expenditure components.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "PA.NUS.FCRF": {
+  "aggregationmethod": null,
+  "id": "PA.NUS.FCRF",
+  "name": "Official exchange rate (LCU per US$, period average)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Official exchange rate refers to the exchange rate determined by national authorities or to the rate determined in the legally sanctioned exchange market. This indicator represents the ratio of Local Currency Units relative to United States dollars.This indicator is derived as an average over the reference period.",
+  "topics": [
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.POP.TOTL": {
+  "aggregationmethod": null,
+  "id": "SP.POP.TOTL",
+  "name": "Population, total",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+  "topics": [
+   {
+    "id": "19",
+    "value": "Climate Change"
+   },
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.URB.TOTL.IN.ZS": {
+  "aggregationmethod": null,
+  "id": "SP.URB.TOTL.IN.ZS",
+  "name": "Urban population (% of total population)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+  "topics": [
+   {
+    "id": "19",
+    "value": "Climate Change"
+   },
+   {
+    "id": "16",
+    "value": "Urban Development "
+   }
+  ],
+  "unit": ""
+ },
+ "TG.VAL.TOTL.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "TG.VAL.TOTL.GD.ZS",
+  "name": "Merchandise trade (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "General merchandise trade includes goods whose economic ownership is changed between a resident and a non-resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e. It is the total of merchandise exports plus merchandise imports. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TM.VAL.FOOD.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TM.VAL.FOOD.ZS.UN",
+  "name": "Food imports (% of merchandise imports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Food comprises the commodities in SITC (Rev. 3) sections 0 (food and live animals), 1 (beverages and tobacco), and 4 (animal and vegetable oils and fats) and division 22 (oil seeds, oil nuts, and oil kernels). This indicator is expressed as a percentage of merchandise imports which is comprised of goods whose economic ownership is changed between a non-resident and a resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TM.VAL.FUEL.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TM.VAL.FUEL.ZS.UN",
+  "name": "Fuel imports (% of merchandise imports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Fuels comprise the commodities in SITC (Rev. 3) section 3 (mineral fuels, lubricants and related materials). This indicator is expressed as a percentage of merchandise imports which is comprised of goods whose economic ownership is changed between a non-resident and a resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "5",
+    "value": "Energy & Mining "
+   },
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TM.VAL.MANF.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TM.VAL.MANF.ZS.UN",
+  "name": "Manufactures imports (% of merchandise imports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Manufactures comprise commodities in SITC (Rev. 3) sections 5 (chemicals), 6 (basic manufactures), 7 (machinery and transport equipment), and 8 (miscellaneous manufactured goods), excluding division 68 (non-ferrous metals). This indicator is expressed as a percentage of merchandise imports which is comprised of goods whose economic ownership is changed between a non-resident and a resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TX.VAL.FOOD.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TX.VAL.FOOD.ZS.UN",
+  "name": "Food exports (% of merchandise exports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Food comprises the commodities in SITC (Rev. 3) sections 0 (food and live animals), 1 (beverages and tobacco), and 4 (animal and vegetable oils and fats) and division 22 (oil seeds, oil nuts, and oil kernels). This indicator is expressed as a percentage of merchandise exports which is comprised of goods whose economic ownership is changed between a resident and a non-resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TX.VAL.FUEL.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TX.VAL.FUEL.ZS.UN",
+  "name": "Fuel exports (% of merchandise exports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Fuels comprise the commodities in SITC (Rev. 3) section 3 (mineral fuels, lubricants and related materials). This indicator is expressed as a percentage of merchandise exports which is comprised of goods whose economic ownership is changed between a resident and a non-resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "5",
+    "value": "Energy & Mining "
+   },
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "TX.VAL.MANF.ZS.UN": {
+  "aggregationmethod": null,
+  "id": "TX.VAL.MANF.ZS.UN",
+  "name": "Manufactures exports (% of merchandise exports)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Manufactures comprise commodities in SITC (Rev. 3) sections 5 (chemicals), 6 (basic manufactures), 7 (machinery and transport equipment), and 8 (miscellaneous manufactured goods), excluding division 68 (non-ferrous metals). This indicator is expressed as a percentage of merchandise exports which is comprised of goods whose economic ownership is changed between a resident and a non-resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+  "topics": [
+   {
+    "id": "12",
+    "value": "Private Sector"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ }
+}
