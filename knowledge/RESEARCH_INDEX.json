@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "repository": "https://github.com/NewtechforLife/TH-Lab-Pickle",
  "site": "https://newtechforlife.github.io/TH-Lab-Pickle/",
  "author": "TechforHuman (@NewtechforLife) · Independent Researcher",
@@ -4691,6 +4691,110 @@
     "studies/2026-12-global-aging-fiscal-sustainability/independent_verification_report.md"
    ],
    "updated": "2026-12-24"
+  },
+  {
+   "id": "S30",
+   "study_group": "2026-12-sovereign-debt-fiscal-distress",
+   "title": "Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies",
+   "title_ko": "부채 과잉일까, 데이터 사각지대일까? 217개 경제의 정부·대외 부채 부담, 재정·사회지출 연관, 조기경보 신호 (Study 30, S30)",
+   "folder": "studies/2026-12-sovereign-debt-fiscal-distress/",
+   "landing_page": "studies/2026-12-sovereign-debt-fiscal-distress/README.md",
+   "pdf": "studies/2026-12-sovereign-debt-fiscal-distress/paper/main.pdf",
+   "package": "studies/2026-12-sovereign-debt-fiscal-distress/sovereign_debt_package.zip",
+   "question": "Where are the blind spots and reporting lags in public and external debt data, how strongly are debt levels, debt service and the interest burden associated with government health and education spending across countries (2023) and within countries (2000-2023), and how well do simple rules and logistic models predict debt surges, fiscal deterioration and external debt-service stress out of sample?",
+   "method": "Empirical analysis of public primary data (zero cost): World Bank WDI / International Debt Statistics API 26 indicators and IMF WEO DataMapper API 11 series, 2000-2024 raw (analysis 2000-2023), 217 economies, 40 raw files 42.2 MB fixed by SHA-256 manifest. 2023 cross-section (latest value <= 2023, no imputation), panel of 5,208 country-years (2000-2023), reporting-lag audit (exclusive statuses current / lag 1-2 / stale >2 / never), legitimate raw zero values kept (299 records restored). OLS with HC1 robust SE (bivariate and adjusted for log GDP pc, 65+ share, trade openness, log population; per 1 SD standardised; VIF; extreme-excluded sensitivity); two-way FE panel with country-clustered CR1 SE (lagged, country-FE-only, extreme-excluded sensitivity); quadratic and grid-searched single-knot hinge (slope below / change / above, delta CI) and quartile slopes; early-warning simple rules and L2 logistic (core 6 features, extended 10 features; primary time split train <=2012 test 2013-2020; 3 rolling-origin folds; bootstrap AUROC CI; event definitions debt surge >=10pp/3y, fiscal deterioration <=-3pp/3y, external debt-service stress >=20% exports, high-debt >=90% benchmark); observational five-year debt-arithmetic scenarios (149 economies, 2023 medians). Deterministic pipeline results/analysis_results.json SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37 (184,401 B); 1,121 macros, 10 tables, 6 figures, 18-page PDF; 16 live-verified references (13 Crossref DOIs + 3 dataset URLs); raw-to-processed re-derivation (2,821 cross-section cells, 3,500 panel cells); Korean summary decimal gate + 11 record bindings; causal-language lint (EN prefix-scoped, KR clause-scoped); gates G1-G13 incl. table-row/sentence/direction/prose-literal pins, figure regeneration bytes, README/inventory binding and analysis reproduction.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 패키지. 217개 경제, 패널 5,208 국가-연도(2000-2023), 원파일 40개 42.2MB. 핵심 시리즈 네 가지(대외부채·IMF 총부채·IMF 이자·정부 보건지출) 완비 91/217개국(41.9%, 217개 경제 인구의 76.7%), 결측 126개국에 1,872백만 명(23.3%); 고소득국 3/86개국(3.5%), 저소득국 13/25개국(52.0%). 2023 횡단면 수입 대비 이자 1SD당 보건 -0.430[-0.654,-0.207], 교육 -0.492[-0.760,-0.223], 합산 -0.957[-1.390,-0.523]; 정부 부채 수준 보건 -0.026[-0.275,0.222], 교육 -0.232[-0.577,0.114](같은 표준화 단위 극단값 제외 -0.329[-0.581,-0.078]; 비표준화 -0.009[-0.015,-0.002]). 양방향 FE 패널: 수입 대비 이자→합산 -0.040[-0.075,-0.005]; 1년 지연 부채→교육 -0.005[-0.010,-0.001], 합산 -0.008[-0.015,-0.001]. 조기경보 표본 밖(학습 <=2012, 검증 2013-2020): 부채 급증 핵심 0.551[0.516,0.588]·확장 0.472[0.424,0.521], 재정 악화 핵심 0.703[0.671,0.737]·확장 0.666, 대외 상환 압박 확장 0.876[0.847,0.906](민감도 0.801, 특이도 0.775, 거짓경보율 0.225, 단순 규칙 0.879). 관찰적 산술: 중위 부채 56.5%, r-g -5.68%p(r>g 8.1%), 이자율 +2%p +4.59%p, 성장 -1%p +2.28%p, 동시 +7.10%p, 부채 90% 이상 25개국 동시 +14.79%p. Round 1 독립 적대적 검증(2026-12-25, 6.5/10 조건부 보류)에서 나온 중대 5건(M1-M5)·경미 14건(m1-m14)을 수정하고 변조 탐지 게이트를 보강함. 게이트: pytest 69개 통과, check_numbers G1-G13 PASS(발견 0; 매크로 1,121개·표 10개·그림 6개·PDF 18쪽·ZIP 94개 항목), 참고문헌 16/16 실시간 대조, Tectonic 18쪽 경고 0, 원자료→가공 재유도 2,821+3,500셀 일치, 분석 재실행 동일(SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37). 수정 기록은 audit_response.md. 수집 실패: IMF SDMX HTTP 204, 세계은행 지표 3건 응답 오류(미사용).  별도 제3자 독립검증 에이전트의 Round 2 재감사(2026-12-25): 8.0/10, 공개 가능(치명 0·중대 0, Round 1 지적 19/19 해소, Round 1 미탐지 변조 9/9 탐지 전환, 우회 탐침 5종 0/5). 비차단 경미 R2-N1–R2-N3 마감, R2-N4(게이트 공백 5종 P1–P5)는 코드 변경 없이 비차단 잔여 한계로 기록. 잔여 한계: R2-N4 비차단 게이트 공백, 3차 재감사·인간 동료심사 미수행, 수집 실패 출처 4건(IMF SDMX HTTP 204, 세계은행 지표 3건 응답 오류) 기록만 하고 미사용.",
+   "key_numbers": [
+    {
+     "label": "Headline-four coverage (2023 cross-section, 217 economies)",
+     "value": "All four (external debt, IMF gross debt, IMF interest paid, government health spending) present for 91 of 217 economies (41.9%), 76.7% of the population of the 217 economies; 126 incomplete economies hold 1,872 million people (23.3%); high income 3/86 (3.5%), low income 13/25 (52.0%), lower-middle 72.3%, upper-middle 69.5%; largest incomplete: United States (336.8M), Japan (124.5M), Egypt (114.5M), Germany (83.3M); regional minimum North America 0.0% (3 economies), Europe and Central Asia 22.4%",
+     "grade": "A"
+    },
+    {
+     "label": "Reporting lags (lag = 2023 minus latest year 2000-2023)",
+     "value": "Most widespread: interest relative to revenue 46 economies lag >0, 27 lag >2, max 16; longest lags: debt service max 23 (Eritrea), education max 21, interest relative to revenue max 16; short-term debt (zero values restored): present 122, current 120, lag >0 2, lag >2 0, max lag 1, never 95; education 38 lag >0, 18 lag >2; external debt present 122, never 95; IMF interest present 151, never 66",
+     "grade": "A"
+    },
+    {
+     "label": "Cross-section 2023, adjusted per 1 SD of predictor (HC1)",
+     "value": "Interest relative to revenue: health -0.430 [-0.654, -0.207] (N=145), education -0.492 [-0.760, -0.223] (N=142), social total -0.957 [-1.390, -0.523] (N=142); debt service: health +0.270 [0.033, 0.506] (N=111); gross debt: health -0.026 [-0.275, 0.222] (N=172), education -0.232 [-0.577, 0.114] (N=172); extreme-excluded education-debt on the same per-SD scale -0.329 [-0.581, -0.078] (N=169; per unit -0.009 [-0.015, -0.002])",
+     "grade": "A"
+    },
+    {
+     "label": "Two-way FE panel 2000-2023 (country-clustered CR1)",
+     "value": "Interest relative to revenue -> social total -0.040 [-0.075, -0.005] (N=2015, 135 countries); lagged gross debt -> education -0.005 [-0.010, -0.001], social total -0.008 [-0.015, -0.001]; contemporaneous gross debt near zero; education~debt N 2811 after zero-value recovery",
+     "grade": "A"
+    },
+    {
+     "label": "Early-warning out-of-sample AUROC (train <=2012, test 2013-2020)",
+     "value": "Debt surge core 0.551 [0.516, 0.588], extended 0.472 [0.424, 0.521]; fiscal deterioration core 0.703 [0.671, 0.737] (sens 0.428, spec 0.815, FAR 0.185), extended 0.666; external service stress extended 0.876 [0.847, 0.906] (sens 0.801, spec 0.775, FAR 0.225; pooled OOS 0.887), simple rule 0.879 (sens 0.644, spec 0.893, FAR 0.107); high-debt benchmark core 0.940 [0.924, 0.954]; extended-model standardized coefficients: external stress debt level -1.47, interest 1.24, reserves -1.08; fiscal balance 1.26; debt surge reserves -1.01, debt level -0.75, debt change 0.29",
+     "grade": "A"
+    },
+    {
+     "label": "Observational debt-arithmetic scenarios (2023 medians, 149 economies)",
+     "value": "Median debt 56.5% of GDP, r-g -5.68 pp (r>g 8.1%), 5-year baseline 48.4%; +2 pp rate +4.59 pp, -1 pp growth +2.28 pp, both +7.10 pp, +1 pp primary balance -4.53 pp; high-debt group (N=25) 109.9% -> baseline 100.0%, both +14.79 pp",
+     "grade": "estimate"
+    },
+    {
+     "label": "Validation gates",
+     "value": "69 pytest tests passed; check_numbers PASS (0 findings; 1,121 macros, 10 tables, 6 figures, 18-page PDF, ZIP 94 entries, gates G1-G13); 16/16 live references; Tectonic 0 warnings; re-derivation 2,821 cross-section + 3,500 panel cells matched; figure regeneration byte-identical; analysis.py rerun byte-identical",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "Observational associations only; no causal identification; stress scenarios are accounting arithmetic.",
+    "External-debt series cover borrowing low- and middle-income economies only (reporting design), so external-debt models are not global.",
+    "Some models have small samples (health-debt service N=111) and the education-debt slope is sensitive in magnitude to one extreme observation (it strengthens, per SD -0.329 vs -0.232, when that observation is dropped).",
+    "Early-warning windows overlap over three years, use a single data vintage, and the training-period threshold did not transport for debt surges (specificity 0.224, FAR 0.776).",
+    "Stress arithmetic holds behaviour fixed and ignores contingent liabilities, currency composition and maturity structure.",
+    "Independent adversarial verification: Round 1 (2026-12-25) 6.5/10 conditional hold (0 critical, 5 major M1-M5, 14 minor m1-m14) - all fixed in audit_response.md; Round 2 re-audit by a separate third-party agent (2026-12-25) 8.0/10 publishable (0 critical, 0 major, 19/19 earlier findings resolved, 9/9 previously undetected tampers now detected, 5 bypass probes undetected). Residual non-blocking limits: R2-N4 gate gaps (probes P1-P5), no third-round re-audit of this closing revision, no human peer review, and 4 failed sources recorded and unused (IMF SDMX WEO HTTP 204; World Bank indicators DT.INT.DECT.CD, DT.INT.DECT.EX.ZS, DT.DOD.DECT.EX.ZS not found)."
+   ],
+   "validation": {
+    "measured": [
+     "Deterministic pipeline analysis_results.json SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37 (184,401 B), byte-identical on rerun (gate G12 re-runs analysis.py)",
+     "check_numbers G1-G13 PASS (0 findings): 1,121 bound macros, 10 tables, 6 figures, 18-page PDF at 10 pt dominant (minimum long-line 7.97 pt; gate threshold 7.5 pt), Korean decimal gate and 11 record bindings, causal lint 0 hits, raw-to-processed re-derivation 2,821 + 3,500 cells, ZIP byte identity 94 entries, figure regeneration bytes, README/inventory binding, analysis reproduction, table-row/sentence/direction/prose-literal pins",
+     "pytest 69 passed (stats, data re-derivation with zero-value and tamper controls, analysis recomputation, tables with same-pool swap control, semantic pins incl. causal synonym controls, figure pixel/clipping, ZIP, tamper-hardening negative controls)",
+     "verify_bib live 16/16 (13 Crossref DOIs, 3 dataset URLs); no checked-date field; inputs hashes bound to current main.tex and refs.bib (G9)",
+     "Tectonic compile 18 pages, 0 engine warnings; figures byte-identical in figures/ and paper/figures/ and to make_figures.py regeneration",
+     "Round 1 independent adversarial verification completed 2026-12-25 (6.5/10, conditional hold): 5 major (M1-M5) and 14 minor (m1-m14) defects fixed and all gates re-run; fixes recorded in audit_response.md",
+     "Round 2 independent re-audit by a separate third-party agent that took no part in the fixes (isolated copy, 2026-12-25): 8.0/10, publishable - 0 critical, 0 major, Round 1 M1-M5 5/5 and m1-m14 14/14 resolved, 9/9 previously undetected tampers now detected, 5 new bypass probes 0/5 (non-blocking, R2-N4); independent recomputation of raw-to-processed (panel 234,360 cells, cross-section 9,982 cells) mismatch 0; 69 tests, check_numbers G1-G13 0 findings, verify_bib 16/16 live, Tectonic 18 pages 0 warnings, ZIP 94/94 byte-identical; report appended to independent_verification_report.md (Round 1 text 60074d56...92c70 unchanged)",
+     "Round 2 closing revision (R2-N1-R2-N3 closed, R2-N4 recorded as a non-blocking residual limit): README/README.ko gate range G1-G13, leftover checklist sentence removed, Korean summary editorial note rewritten and table typo fixed; ZIP rebuilt 94 entries byte-identical; pytest 69 passed, check_numbers PASS (0 findings, G1-G13); analysis_results.json SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37 unchanged"
+    ],
+    "not_run": [
+     "Third-round independent re-audit of this closing revision (separate independent agent, isolated copy) - not run; Round 1 (6.5/10 conditional hold) and Round 2 (8.0/10 publishable) were completed on 2026-12-25",
+     "Human peer review",
+     "Collection of interest payments on external debt (World Bank indicators DT.INT.DECT.CD, DT.INT.DECT.EX.ZS, DT.DOD.DECT.EX.ZS returned not-found; IMF SDMX WEO HTTP 204)"
+    ],
+    "estimate": [
+     "Observational stress scenarios (five-year debt arithmetic at 2023 medians; not causal, not a forecast)",
+     "Bootstrap 95% CI for out-of-sample AUROC (fixed seed)"
+    ]
+   },
+   "open_gaps": [
+    "Non-blocking gate gaps (R2-N4, bypass probes P1-P5): some README numbers, un-pinned sentences, causal-lint synonyms, direction wording outside the pinned pattern and Korean integers are not bound by the gates (current values are all correct).",
+    "Third-round re-audit of the closing revision and human peer review not yet performed; 4 probed sources failed (IMF SDMX WEO HTTP 204; 3 World Bank indicators not found) - recorded and unused.",
+    "Overlapping three-year early-warning windows induce serial correlation not removed by point-in-time validation.",
+    "External debt-service stress at t+3 is close to a mechanical function of debt service at t; the t+3 lagged target adds persistence rather than new signal and should be tested against a genuine crisis event (e.g. default or IMF programme) in future work.",
+    "Stress scenarios omit currency composition, maturity structure and contingent liabilities."
+   ],
+   "artefacts": [
+    "studies/2026-12-sovereign-debt-fiscal-distress/README.md",
+    "studies/2026-12-sovereign-debt-fiscal-distress/README.ko.md",
+    "studies/2026-12-sovereign-debt-fiscal-distress/manuscript_kr.md",
+    "studies/2026-12-sovereign-debt-fiscal-distress/AUDIT_CHECKLIST.md",
+    "studies/2026-12-sovereign-debt-fiscal-distress/paper/main.pdf",
+    "studies/2026-12-sovereign-debt-fiscal-distress/paper/main.tex",
+    "studies/2026-12-sovereign-debt-fiscal-distress/paper/macros.tex",
+    "studies/2026-12-sovereign-debt-fiscal-distress/results/analysis_results.json",
+    "studies/2026-12-sovereign-debt-fiscal-distress/results/macro_claims.json",
+    "studies/2026-12-sovereign-debt-fiscal-distress/data/manifest.json",
+    "studies/2026-12-sovereign-debt-fiscal-distress/src/check_numbers.py",
+    "studies/2026-12-sovereign-debt-fiscal-distress/sovereign_debt_package.zip",
+    "studies/2026-12-sovereign-debt-fiscal-distress/audit_response.md",
+    "studies/2026-12-sovereign-debt-fiscal-distress/independent_verification_report.md"
+   ],
+   "updated": "2026-12-25"
   }
  ]
 }

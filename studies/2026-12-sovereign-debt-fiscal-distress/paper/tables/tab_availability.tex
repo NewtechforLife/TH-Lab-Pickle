@@ -1,0 +1,25 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Outcome & Predictor & Outcome available & Bivariate $N$ & Adjusted model $N$ \\
+\midrule
+Government health spending (\% GDP) & Gross debt (\% GDP) & \TbAvHealthDebtOut{} & \TbAvHealthDebtBiv{} & \TbAvHealthDebtAdj{} \\
+ & Interest paid (\% GDP) & \TbAvHealthIntOut{} & \TbAvHealthIntBiv{} & \TbAvHealthIntAdj{} \\
+ & Debt service (\% exports) & \TbAvHealthDsOut{} & \TbAvHealthDsBiv{} & \TbAvHealthDsAdj{} \\
+ & Interest (\% revenue) & \TbAvHealthIntRevOut{} & \TbAvHealthIntRevBiv{} & \TbAvHealthIntRevAdj{} \\
+ & External debt (\% GNI) & \TbAvHealthExtDebtOut{} & \TbAvHealthExtDebtBiv{} & \TbAvHealthExtDebtAdj{} \\
+\midrule
+Government education spending (\% GDP) & Gross debt (\% GDP) & \TbAvEduDebtOut{} & \TbAvEduDebtBiv{} & \TbAvEduDebtAdj{} \\
+ & Interest paid (\% GDP) & \TbAvEduIntOut{} & \TbAvEduIntBiv{} & \TbAvEduIntAdj{} \\
+ & Debt service (\% exports) & \TbAvEduDsOut{} & \TbAvEduDsBiv{} & \TbAvEduDsAdj{} \\
+ & Interest (\% revenue) & \TbAvEduIntRevOut{} & \TbAvEduIntRevBiv{} & \TbAvEduIntRevAdj{} \\
+ & External debt (\% GNI) & \TbAvEduExtDebtOut{} & \TbAvEduExtDebtBiv{} & \TbAvEduExtDebtAdj{} \\
+\midrule
+Health + education spending (\% GDP) & Gross debt (\% GDP) & \TbAvSocDebtOut{} & \TbAvSocDebtBiv{} & \TbAvSocDebtAdj{} \\
+ & Interest paid (\% GDP) & \TbAvSocIntOut{} & \TbAvSocIntBiv{} & \TbAvSocIntAdj{} \\
+ & Debt service (\% exports) & \TbAvSocDsOut{} & \TbAvSocDsBiv{} & \TbAvSocDsAdj{} \\
+ & Interest (\% revenue) & \TbAvSocIntRevOut{} & \TbAvSocIntRevBiv{} & \TbAvSocIntRevAdj{} \\
+ & External debt (\% GNI) & \TbAvSocExtDebtOut{} & \TbAvSocExtDebtBiv{} & \TbAvSocExtDebtAdj{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small ``Outcome available'' counts economies with the outcome observed on or before 2023 (no predictor requirement); ``Bivariate $N$'' requires outcome and predictor; ``Adjusted model $N$'' requires outcome, predictor and all four controls (log GDP per capita, population aged 65+, trade openness, log population). The three columns are intentionally distinct: an outcome can be available for many economies while the adjusted model is estimated on far fewer.\end{minipage}

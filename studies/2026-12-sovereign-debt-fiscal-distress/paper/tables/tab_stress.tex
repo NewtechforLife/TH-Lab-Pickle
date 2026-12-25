@@ -1,0 +1,12 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Group & $N$ & Debt 2023 & $i$ & Real $g$ & $r-g$ & PB & 5y base & $+2$pp $i$ & $-1$pp $g$ & Both & $+1$pp PB & Extra int. & Stab.\ PB \\
+\midrule
+All with complete inputs & \TbStAllN{} & \TbStAllDebt{} & \TbStAllRate{} & \TbStAllGrowth{} & \TbStAllRg{} & \TbStAllPb{} & \TbStAllBase{} & \TbStAllShockRate{} & \TbStAllShockGrowth{} & \TbStAllShockBoth{} & \TbStAllShockConsol{} & \TbStAllExtraInt{} & \TbStAllStabPb{} \\
+Debt $\ge$ 90\% of GDP & \TbStHighN{} & \TbStHighDebt{} & \TbStHighRate{} & \TbStHighGrowth{} & \TbStHighRg{} & \TbStHighPb{} & \TbStHighBase{} & \TbStHighShockRate{} & \TbStHighShockGrowth{} & \TbStHighShockBoth{} & \TbStHighShockConsol{} & \TbStHighExtraInt{} & \TbStHighStabPb{} \\
+Debt 60--90\% & \TbStMidN{} & \TbStMidDebt{} & \TbStMidRate{} & \TbStMidGrowth{} & \TbStMidRg{} & \TbStMidPb{} & \TbStMidBase{} & \TbStMidShockRate{} & \TbStMidShockGrowth{} & \TbStMidShockBoth{} & \TbStMidShockConsol{} & \TbStMidExtraInt{} & \TbStMidStabPb{} \\
+Debt $<$ 60\% & \TbStLowN{} & \TbStLowDebt{} & \TbStLowRate{} & \TbStLowGrowth{} & \TbStLowRg{} & \TbStLowPb{} & \TbStLowBase{} & \TbStLowShockRate{} & \TbStLowShockGrowth{} & \TbStLowShockBoth{} & \TbStLowShockConsol{} & \TbStLowExtraInt{} & \TbStLowStabPb{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Observational accounting scenarios for 2023 (149 economies with debt, interest, growth, inflation and primary balance observed). Group columns are medians; ``5y base'' projects debt/GDP five years with $d_{t+1}=d_t(1+i)/(1+g_{nom})-pb$ holding each group's 2023 median values fixed; shock columns are the change in the 5-year debt ratio relative to the baseline (percentage points). ``Extra int.'' = 2\% of the 2023 debt stock (pp of GDP per year). ``Stab.\ PB'' = primary balance that keeps the 2023 debt ratio constant at 2023 $i$ and $g$. Arithmetic, not a causal or forecast exercise.\end{minipage}

@@ -1,0 +1,500 @@
+{
+ "DT.DOD.DECT.CD": {
+  "aggregationmethod": null,
+  "id": "DT.DOD.DECT.CD",
+  "name": "External debt stocks, total (DOD, current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total external debt is debt owed to nonresidents repayable in currency, goods, or services. Total external debt is the sum of public, publicly guaranteed, and private nonguaranteed long-term debt, use of IMF credit, and short-term debt. Short-term debt includes all debt having an original maturity of one year or less and interest in arrears on long-term debt. Data are in current U.S. dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.DOD.DECT.GN.ZS": {
+  "aggregationmethod": null,
+  "id": "DT.DOD.DECT.GN.ZS",
+  "name": "External debt stocks (% of GNI)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total external debt stocks to gross national income. Total external debt is debt owed to nonresidents repayable in currency, goods, or services. Total external debt is the sum of public, publicly guaranteed, and private nonguaranteed long-term debt, use of IMF credit, and short-term debt. Short-term debt includes all debt having an original maturity of one year or less and interest in arrears on long-term debt. GNI (formerly GNP) is the sum of value added by all resident producers plus any product taxes (less subsidies) not included in the valuation of output plus net receipts of primary income (compensation of employees and property income) from abroad.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.DOD.DSTC.CD": {
+  "aggregationmethod": null,
+  "id": "DT.DOD.DSTC.CD",
+  "name": "External debt stocks, short-term (DOD, current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Short-term external debt is defined as debt that has an original maturity of one year or less. Available data permit no distinction between public and private nonguaranteed short-term debt. Data are in current U.S. dollars.",
+  "topics": [
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.DOD.DSTC.IR.ZS": {
+  "aggregationmethod": null,
+  "id": "DT.DOD.DSTC.IR.ZS",
+  "name": "Short-term debt (% of total reserves)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Short-term debt includes all debt having an original maturity of one year or less and interest in arrears on long-term debt. Total reserves includes gold.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.DOD.DSTC.ZS": {
+  "aggregationmethod": null,
+  "id": "DT.DOD.DSTC.ZS",
+  "name": "Short-term debt (% of total external debt)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Short-term debt includes all debt having an original maturity of one year or less and interest in arrears on long-term debt. Total external debt is debt owed to nonresidents repayable in currency, goods, or services. Total external debt is the sum of public, publicly guaranteed, and private nonguaranteed long-term debt, use of IMF credit, and short-term debt.",
+  "topics": [
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.TDS.DECT.CD": {
+  "aggregationmethod": null,
+  "id": "DT.TDS.DECT.CD",
+  "name": "Debt service on external debt, total (TDS, current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total debt service is the sum of principal repayments and interest actually paid in currency, goods, or services on long-term debt, interest paid on short-term debt, and repayments (repurchases and charges) to the IMF. Data are in current U.S. dollars.",
+  "topics": [
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.TDS.DECT.EX.ZS": {
+  "aggregationmethod": null,
+  "id": "DT.TDS.DECT.EX.ZS",
+  "name": "Total debt service (% of exports of goods, services and primary income)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total debt service to exports of goods, services and primary income. Total debt service is the sum of principal repayments and interest actually paid in currency, goods, or services on long-term debt, interest paid on short-term debt, and repayments (repurchases and charges) to the IMF.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "DT.TDS.DECT.GN.ZS": {
+  "aggregationmethod": null,
+  "id": "DT.TDS.DECT.GN.ZS",
+  "name": "Total debt service (% of GNI)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total debt service is the sum of principal repayments and interest actually paid in currency, goods, or services on long-term debt, interest paid on short-term debt, and repayments (repurchases and charges) to the IMF.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "FI.RES.TOTL.CD": {
+  "aggregationmethod": null,
+  "id": "FI.RES.TOTL.CD",
+  "name": "Total reserves (includes gold, current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Reserve assets are external assets, including monetary gold, that are readily available to and controlled by monetary authorities for meeting balance of payments financing needs, for intervention in exchange markets to affect the currency exchange rate, and for other related purposes (such as maintaining confidence in the currency and the economy, and serving as a basis for foreign borrowing). Reserve assets must be denominated and settled in foreign currency. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "FI.RES.TOTL.MO": {
+  "aggregationmethod": null,
+  "id": "FI.RES.TOTL.MO",
+  "name": "Total reserves in months of imports",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Reserve assets are external assets, including monetary gold, that are readily available to and controlled by monetary authorities for meeting balance of payments financing needs, for intervention in exchange markets to affect the currency exchange rate, and for other related purposes (such as maintaining confidence in the currency and the economy, and serving as a basis for foreign borrowing). Reserve assets must be denominated and settled in foreign currency. This item is expressed in terms of the number of months of imports of goods and services they could pay for [X/(Imports/12)].",
+  "topics": [
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   },
+   {
+    "id": "20",
+    "value": "External Debt"
+   }
+  ],
+  "unit": ""
+ },
+ "FI.RES.XGLD.CD": {
+  "aggregationmethod": null,
+  "id": "FI.RES.XGLD.CD",
+  "name": "Total reserves minus gold (current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "This series includes external assets (excluding monetary gold) that are readily available to and controlled by monetary authorities for meeting balance of payments financing needs, for intervention in exchange markets to affect the currency exchange rate, and for other related purposes (such as maintaining confidence in the currency and the economy, and serving as a basis for foreign borrowing). Reserve assets must be denominated and settled in foreign currency. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "FP.CPI.TOTL.ZG": {
+  "aggregationmethod": null,
+  "id": "FP.CPI.TOTL.ZG",
+  "name": "Inflation, consumer prices (annual %)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "7",
+    "value": "Financial Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "GC.TAX.TOTL.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "GC.TAX.TOTL.GD.ZS",
+  "name": "Tax revenue (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Taxes are compulsory, unrequited payments, in cash or in kind, made by institutional\n\n\n\n\nunits to government units. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "13",
+    "value": "Public Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "GC.XPN.INTP.RV.ZS": {
+  "aggregationmethod": null,
+  "id": "GC.XPN.INTP.RV.ZS",
+  "name": "Interest payments (% of revenue)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Interest payments include interest payments on government debt (including long-term bonds, long-term loans, and other debt instruments) to domestic and foreign residents. This indicator is expressed as a percentage of revenue which includes all transactions that add to the amount of economic value of a unit or sector.",
+  "topics": [
+   {
+    "id": "13",
+    "value": "Public Sector "
+   }
+  ],
+  "unit": ""
+ },
+ "NE.TRD.GNFS.ZS": {
+  "aggregationmethod": null,
+  "id": "NE.TRD.GNFS.ZS",
+  "name": "Trade (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Trade is the sum of exports and imports of goods and services. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   },
+   {
+    "id": "21",
+    "value": "Trade"
+   }
+  ],
+  "unit": ""
+ },
+ "NY.GDP.MKTP.KD.ZG": {
+  "aggregationmethod": null,
+  "id": "NY.GDP.MKTP.KD.ZG",
+  "name": "GDP growth (annual %)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "NY.GDP.PCAP.CD": {
+  "aggregationmethod": null,
+  "id": "NY.GDP.PCAP.CD",
+  "name": "GDP per capita (current US$)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+  "topics": [
+   {
+    "id": "3",
+    "value": "Economy & Growth"
+   }
+  ],
+  "unit": ""
+ },
+ "SE.XPD.TOTL.GB.ZS": {
+  "aggregationmethod": null,
+  "id": "SE.XPD.TOTL.GB.ZS",
+  "name": "Government expenditure on education, total (% of government expenditure)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "General government expenditure on education (current, capital, and transfers) is expressed as a percentage of total general government expenditure on all sectors (including health, education, social services, etc.). It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.",
+  "topics": [
+   {
+    "id": "4",
+    "value": "Education "
+   }
+  ],
+  "unit": ""
+ },
+ "SE.XPD.TOTL.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "SE.XPD.TOTL.GD.ZS",
+  "name": "Government expenditure on education, total (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "General government expenditure on education (current, capital, and transfers) is expressed as a percentage of GDP. It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.",
+  "topics": [
+   {
+    "id": "4",
+    "value": "Education "
+   }
+  ],
+  "unit": ""
+ },
+ "SH.XPD.CHEX.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "SH.XPD.CHEX.GD.ZS",
+  "name": "Current health expenditure (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Level of current health expenditure expressed as a percentage of GDP.  Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.",
+  "topics": [
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SH.XPD.GHED.GD.ZS": {
+  "aggregationmethod": null,
+  "id": "SH.XPD.GHED.GD.ZS",
+  "name": "Domestic general government health expenditure (% of GDP)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Public expenditure on health from domestic sources as a share of the economy as measured by GDP.",
+  "topics": [
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SH.XPD.GHED.GE.ZS": {
+  "aggregationmethod": null,
+  "id": "SH.XPD.GHED.GE.ZS",
+  "name": "Domestic general government health expenditure (% of general government expenditure)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Public expenditure on health from domestic sources as a share of total public expenditure.  It indicates the priority of the government to spend on health from own domestic public resources.",
+  "topics": [
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.POP.65UP.TO.ZS": {
+  "aggregationmethod": null,
+  "id": "SP.POP.65UP.TO.ZS",
+  "name": "Population ages 65 and above (% of total population)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Population ages 65 and above as a percentage of the total population. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+  "topics": [
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.POP.GROW": {
+  "aggregationmethod": null,
+  "id": "SP.POP.GROW",
+  "name": "Population growth (annual %)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Annual population growth rate for year t is the exponential rate of growth of midyear population from year t-1 to t, expressed as a percentage. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+  "topics": [
+   {
+    "id": "19",
+    "value": "Climate Change"
+   },
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.POP.TOTL": {
+  "aggregationmethod": null,
+  "id": "SP.POP.TOTL",
+  "name": "Population, total",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+  "topics": [
+   {
+    "id": "19",
+    "value": "Climate Change"
+   },
+   {
+    "id": "8",
+    "value": "Health "
+   }
+  ],
+  "unit": ""
+ },
+ "SP.URB.TOTL.IN.ZS": {
+  "aggregationmethod": null,
+  "id": "SP.URB.TOTL.IN.ZS",
+  "name": "Urban population (% of total population)",
+  "source": {
+   "id": "2",
+   "value": "World Development Indicators"
+  },
+  "sourceNote": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+  "topics": [
+   {
+    "id": "19",
+    "value": "Climate Change"
+   },
+   {
+    "id": "16",
+    "value": "Urban Development "
+   }
+  ],
+  "unit": ""
+ }
+}

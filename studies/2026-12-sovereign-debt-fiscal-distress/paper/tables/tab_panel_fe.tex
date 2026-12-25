@@ -1,0 +1,22 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Outcome & Predictor & Two-way FE $b$ [CI] & Per 1 SD & $N$ & Countries & Lagged 1y $b$ [CI] \\
+\midrule
+Government health spending (\% GDP) & Gross debt (\% GDP) & \TbFeHealthDebtMain{} [\TbFeHealthDebtMainLo{}, \TbFeHealthDebtMainHi{}] & \TbFeHealthDebtPerSd{} & \TbFeHealthDebtN{} & \TbFeHealthDebtG{} & \TbFeHealthDebtLag{} [\TbFeHealthDebtLagLo{}, \TbFeHealthDebtLagHi{}] \\
+ & Interest paid (\% GDP) & \TbFeHealthIntMain{} [\TbFeHealthIntMainLo{}, \TbFeHealthIntMainHi{}] & \TbFeHealthIntPerSd{} & \TbFeHealthIntN{} & \TbFeHealthIntG{} & \TbFeHealthIntLag{} [\TbFeHealthIntLagLo{}, \TbFeHealthIntLagHi{}] \\
+ & Debt service (\% exports) & \TbFeHealthDsMain{} [\TbFeHealthDsMainLo{}, \TbFeHealthDsMainHi{}] & \TbFeHealthDsPerSd{} & \TbFeHealthDsN{} & \TbFeHealthDsG{} & \TbFeHealthDsLag{} [\TbFeHealthDsLagLo{}, \TbFeHealthDsLagHi{}] \\
+ & Interest (\% revenue) & \TbFeHealthIntRevMain{} [\TbFeHealthIntRevMainLo{}, \TbFeHealthIntRevMainHi{}] & \TbFeHealthIntRevPerSd{} & \TbFeHealthIntRevN{} & \TbFeHealthIntRevG{} & \TbFeHealthIntRevLag{} [\TbFeHealthIntRevLagLo{}, \TbFeHealthIntRevLagHi{}] \\
+\midrule
+Government education spending (\% GDP) & Gross debt (\% GDP) & \TbFeEduDebtMain{} [\TbFeEduDebtMainLo{}, \TbFeEduDebtMainHi{}] & \TbFeEduDebtPerSd{} & \TbFeEduDebtN{} & \TbFeEduDebtG{} & \TbFeEduDebtLag{} [\TbFeEduDebtLagLo{}, \TbFeEduDebtLagHi{}] \\
+ & Interest paid (\% GDP) & \TbFeEduIntMain{} [\TbFeEduIntMainLo{}, \TbFeEduIntMainHi{}] & \TbFeEduIntPerSd{} & \TbFeEduIntN{} & \TbFeEduIntG{} & \TbFeEduIntLag{} [\TbFeEduIntLagLo{}, \TbFeEduIntLagHi{}] \\
+ & Debt service (\% exports) & \TbFeEduDsMain{} [\TbFeEduDsMainLo{}, \TbFeEduDsMainHi{}] & \TbFeEduDsPerSd{} & \TbFeEduDsN{} & \TbFeEduDsG{} & \TbFeEduDsLag{} [\TbFeEduDsLagLo{}, \TbFeEduDsLagHi{}] \\
+ & Interest (\% revenue) & \TbFeEduIntRevMain{} [\TbFeEduIntRevMainLo{}, \TbFeEduIntRevMainHi{}] & \TbFeEduIntRevPerSd{} & \TbFeEduIntRevN{} & \TbFeEduIntRevG{} & \TbFeEduIntRevLag{} [\TbFeEduIntRevLagLo{}, \TbFeEduIntRevLagHi{}] \\
+\midrule
+Health + education spending (\% GDP) & Gross debt (\% GDP) & \TbFeSocDebtMain{} [\TbFeSocDebtMainLo{}, \TbFeSocDebtMainHi{}] & \TbFeSocDebtPerSd{} & \TbFeSocDebtN{} & \TbFeSocDebtG{} & \TbFeSocDebtLag{} [\TbFeSocDebtLagLo{}, \TbFeSocDebtLagHi{}] \\
+ & Interest paid (\% GDP) & \TbFeSocIntMain{} [\TbFeSocIntMainLo{}, \TbFeSocIntMainHi{}] & \TbFeSocIntPerSd{} & \TbFeSocIntN{} & \TbFeSocIntG{} & \TbFeSocIntLag{} [\TbFeSocIntLagLo{}, \TbFeSocIntLagHi{}] \\
+ & Debt service (\% exports) & \TbFeSocDsMain{} [\TbFeSocDsMainLo{}, \TbFeSocDsMainHi{}] & \TbFeSocDsPerSd{} & \TbFeSocDsN{} & \TbFeSocDsG{} & \TbFeSocDsLag{} [\TbFeSocDsLagLo{}, \TbFeSocDsLagHi{}] \\
+ & Interest (\% revenue) & \TbFeSocIntRevMain{} [\TbFeSocIntRevMainLo{}, \TbFeSocIntRevMainHi{}] & \TbFeSocIntRevPerSd{} & \TbFeSocIntRevN{} & \TbFeSocIntRevG{} & \TbFeSocIntRevLag{} [\TbFeSocIntRevLagLo{}, \TbFeSocIntRevLagHi{}] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Panel of 217 economies, 2000--2023; exact-year values, no imputation. All models include controls (log GDP per capita, population aged 65+, trade openness, log population) and country and year fixed effects; inference uses country-clustered CR1 standard errors ($t$ with $G-1$ df). ``Per 1 SD of $x$'' is the coefficient times the pooled SD of the predictor. Lagged models use the predictor at $t-1$. Excluding extreme-flagged country-years leaves the point estimates essentially unchanged (stored in the results file).\end{minipage}

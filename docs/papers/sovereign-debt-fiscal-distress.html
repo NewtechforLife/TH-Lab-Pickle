@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 30 · Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies · TH-Lab</title>
+<meta name="description" content="Study 30: empirical analysis of public primary data (World Bank WDI / International Debt Statistics, IMF WEO DataMapper) across 217 economies and a 5,208 country-year panel (2000–2023). In 2023 all four headline series (external debt, IMF gross debt, IMF interest paid, government health spending) are present for 91 of 217 economies (41.9%, 76.7% of their population), but only 3 of 86 high-income economies (3.5%) against 13 of 25 low-income economies (52.0%). Interest relative to revenue is associated with health spending −0.430 pp [−0.654, −0.207], education −0.492 pp and their sum −0.957 pp per 1 SD; the two-way FE panel is mostly near zero (−0.040 pp per unit for interest on combined spending). Out-of-sample AUROC: debt surge 0.551, fiscal deterioration 0.703, external debt-service stress 0.876 (simple rule 0.879). 69 tests, 1,121 macros, 10 tables, 6 figures, 18-page PDF, 16 live references, 94-entry package; Round 1 audit 6.5/10 all defects fixed, Round 2 re-audit 8.0/10 publishable (R2-N1 to R2-N3 closed); no third re-audit or human peer review.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/sovereign-debt-fiscal-distress.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/sovereign-debt-fiscal-distress.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="public debt; external debt; debt service; interest burden; health spending; education spending; data coverage; reporting lags; early warning; fiscal distress; panel fixed effects; observational association; empirical analysis">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/25">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 30 · Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies">
+<meta property="og:description" content="Empirical analysis of World Bank WDI/IDS and IMF WEO DataMapper data for 217 economies: 91 of 217 economies (41.9%) have all four headline debt and health series, but only 3 of 86 high-income economies (3.5%); interest relative to revenue is associated with health spending −0.430 pp per SD and combined social spending −0.957 pp; out-of-sample AUROC 0.551 (debt surge), 0.703 (fiscal deterioration), 0.876 (external debt-service stress, simple rule 0.879); 69 tests, 1,121 macros, 18-page PDF, 16 live references; Round 1 audit 6.5/10, Round 2 re-audit 8.0/10 publishable (R2-N1 to R2-N3 closed).">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/sovereign-debt-fiscal-distress.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/sovereign-fig1-coverage.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/sovereign-debt-fiscal-distress.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span>
+        <span class="t-ko">TH-Lab 연구</span>
+        <span class="t-en">TH-Lab Research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <details class="nav-menu">
+        <summary><span class="t-ko">연구 목록</span><span class="t-en">Studies</span><span class="nav-menu-count">31</span></summary>
+        <ul class="nav-menu-list">
+          <li><a href="r1-libero-audit.html">R1 <span class="t-ko">감사</span><span class="t-en">Audit</span></a></li>
+          <li><a href="r3-chunk-latency.html">R3 <span class="t-ko">청킹</span><span class="t-en">Chunking</span></a></li>
+          <li><a href="multi-agent-collusion.html"><span class="nav-num">S2</span> <span class="t-ko">담합</span><span class="t-en">Collusion</span></a></li>
+          <li><a href="reward-hacking-goodhart.html"><span class="nav-num">S3</span> <span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a></li>
+          <li><a href="deceptive-alignment-sandbagging.html"><span class="nav-num">S4</span> <span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a></li>
+          <li><a href="scalable-oversight-debate.html"><span class="nav-num">S5</span> <span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a></li>
+          <li><a href="sycophancy-truthfulness-collapse.html"><span class="nav-num">S6</span> <span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a></li>
+          <li><a href="delegation-chain-moral-hazard.html"><span class="nav-num">S7</span> <span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a></li>
+          <li><a href="ai-control-protocol-pareto.html"><span class="nav-num">S8</span> <span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a></li>
+          <li><a href="recursive-self-modification-collapse.html"><span class="nav-num">S9</span> <span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a></li>
+          <li><a href="test-time-compute-safety-inversion.html"><span class="nav-num">S10</span> <span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a></li>
+          <li><a href="hitl-fatigue-automation-bias.html"><span class="nav-num">S11</span> <span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a></li>
+          <li><a href="judge-capture-evaluator-collusion.html"><span class="nav-num">S12</span> <span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a></li>
+          <li><a href="agent-memory-tool-contamination.html"><span class="nav-num">S13</span> <span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a></li>
+          <li><a href="safetywashing-capability-entanglement.html"><span class="nav-num">S14</span> <span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a></li>
+          <li><a href="instruction-hierarchy-pareto.html"><span class="nav-num">S15</span> <span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a></li>
+          <li><a href="human-ai-coevolution-polarization.html"><span class="nav-num">S16</span> <span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a></li>
+          <li><a href="open-weight-tamper-resistance.html"><span class="nav-num">S17</span> <span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a></li>
+          <li><a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="nav-num">S18</span> <span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a></li>
+          <li><a href="agent-least-privilege-pareto.html"><span class="nav-num">S19</span> <span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a></li>
+          <li><a href="long-term-memory-poisoning-forgetting.html"><span class="nav-num">S20</span> <span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a></li>
+          <li><a href="ai-deskilling-error-transfer.html"><span class="nav-num">S21</span> <span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a></li>
+          <li><a href="ai-phishing-cooling-defense.html"><span class="nav-num">S22</span> <span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a></li>
+          <li><a href="deepfake-watermark-provenance.html"><span class="nav-num">S23</span> <span class="t-ko">워터마크</span><span class="t-en">Watermark</span></a></li>
+          <li><a href="ai-race-safety-standards.html"><span class="nav-num">S24</span> <span class="t-ko">배포 경쟁</span><span class="t-en">Deployment race</span></a></li>
+          <li><a href="agent-payment-escrow.html"><span class="nav-num">S25</span> <span class="t-ko">결제 보호</span><span class="t-en">Payment escrow</span></a></li>
+          <li><a href="clinical-triage-fairness.html"><span class="nav-num">S26</span> <span class="t-ko">임상 트리아지</span><span class="t-en">Clinical triage</span></a></li>
+          <li><a href="dp-budget-minority-protection.html"><span class="nav-num">S27</span> <span class="t-ko">DP 예산</span><span class="t-en">DP budget</span></a></li>
+          <li><a href="global-amr-intervention-empirical.html"><span class="nav-num">S28</span> <span class="t-ko">AMR 실증</span><span class="t-en">AMR empirical</span></a></li>
+          <li><a href="global-aging-fiscal-sustainability.html"><span class="nav-num">S29</span> <span class="t-ko">고령화 재정</span><span class="t-en">Ageing &amp; fiscal</span></a></li>
+          <li><a href="sovereign-debt-fiscal-distress.html" aria-current="page"><span class="nav-num">S30</span> <span class="t-ko">부채 사각지대</span><span class="t-en">Debt blind spots</span></a></li>
+        </ul>
+      </details>
+      <a href="../kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 30</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 30 · <span class="t-ko">실증 데이터 분석 · 공개 1차 자료</span><span class="t-en">Empirical analysis · public primary data</span></p>
+      <h1>
+        <span class="t-ko">부채 과잉일까, 데이터 사각지대일까? 217개 경제의 정부·대외 부채 부담, 재정·사회지출 연관, 조기경보 신호</span><span class="t-en">Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">공개 1차 자료로 세 가지를 묻습니다. <strong>첫째</strong>, 외채·정부 부채·이자·정부 보건지출 네 가지가 모두 있는 나라는 217개국 중 <strong>91개국(41.9%)</strong>뿐이고, 외채를 보고하지 않는 고소득국은 86개국 중 <strong>3개국(3.5%)</strong>에 그칩니다(저소득국 13/25, 52.0%). <strong>둘째</strong>, 2023년 횡단면에서 수입 대비 이자 부담 1표준편차는 정부 보건지출 <strong>−0.430%p [−0.654, −0.207]</strong>, 교육지출 <strong>−0.492%p</strong>, 합산 <strong>−0.957%p</strong>와 연관됐고, 정부 부채 수준 자체는 보건지출과 사실상 무관했습니다(−0.026%p). <strong>셋째</strong>, 표본 밖 조기경보 성적은 사건에 따라 갈렸습니다: 부채 급증 <strong>AUROC 0.551</strong>(거의 예측 불가), 재정 악화 <strong>0.703</strong>, 대외 상환 압박 <strong>0.876</strong>(단순 규칙 0.879). 원파일 40개(42.2MB), 1,121개 매크로, 10개 표, 6개 그림, 18쪽 PDF, 69개 테스트, 16개 실시간 문헌 대조, 94개 항목 패키지로 검증했습니다. 제3자 적대적 독립검증 1차 <strong>6.5/10</strong>(조건부 보류: 중대 5·경미 14)의 결함을 전건 수정하고, 별도 독립검증 에이전트의 <strong>Round 2 재감사 8.0/10</strong>(공개 가능: 치명 0·중대 0, Round 1 지적 19/19 해소)를 받았습니다. <strong>3차 재감사, 인간 동료심사, 수집 실패 출처 4건(미사용)은 하지 않았거나 확보하지 못했습니다.</strong></span><span class="t-en">Three questions answered with public primary data. <strong>First</strong>, all four headline series (external debt, gross debt, interest paid, government health spending) are present for only <strong>91 of 217 economies (41.9%)</strong>; because external debt is not reported for most advanced economies, only <strong>3 of 86 high-income economies (3.5%)</strong> are complete against 13 of 25 low-income economies (52.0%). <strong>Second</strong>, in the 2023 cross-section one SD of interest payments relative to revenue is associated with government health spending <strong>−0.430 pp [−0.654, −0.207]</strong>, education spending <strong>−0.492 pp</strong> and their sum <strong>−0.957 pp</strong>, while the gross debt level itself is essentially unrelated to health spending (−0.026 pp). <strong>Third</strong>, out-of-sample early warning depends on the event: debt surges are near-unpredictable (<strong>AUROC 0.551</strong>), fiscal deterioration reaches <strong>0.703</strong> and external debt-service stress <strong>0.876</strong> (a simple rule reaches 0.879). Checked with 40 raw files (42.2 MB), 1,121 macros, 10 tables, 6 figures, an 18-page PDF, 69 tests, 16 live-verified references and a 94-entry package. A first third-party adversarial independent verification (<strong>6.5/10</strong>: conditional hold, 5 major, 14 minor) found defects that were all fixed; a separate independent agent's <strong>Round 2 re-audit (8.0/10</strong>: publishable, 0 critical, 0 major; Round 1 findings 19/19 resolved) followed. <strong>A third-round re-audit, human peer review, and 4 sources that could not be collected (unused) have not been performed or obtained.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-25</span><span class="t-en">Preprint · 25 Dec 2026</span></span>
+        <span><span class="t-ko">18쪽 PDF</span><span class="t-en">18-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">실증 · 공개 1차 자료</span><span class="t-en">Empirical · public primary data</span></li>
+        <li><span class="t-ko">217개국 횡단면 · 5,208개 국가-연도</span><span class="t-en">217 economies · 5,208 country-years</span></li>
+        <li><span class="t-ko">제3자 감사 6.5 → Round 2 재감사 8.0/10</span><span class="t-en">Third-party audit 6.5 → re-audit 8.0/10</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 없음</span><span class="t-en">No third re-audit or peer review</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/sovereign-debt-fiscal-distress.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (18쪽)</span><span class="t-en">Download paper PDF (18 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/sovereign_debt_package.zip" download>
+          <span class="t-ko">재현 패키지 (ZIP, 94개 항목)</span><span class="t-en">Reproduction package (ZIP, 94 entries)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>정부 부채와 대외 부채는 재정 위기의 대표 숫자이지만, 나라 간 비교에 필요한 자료는 늦게 오거나 오지 않는다. 이 연구는 World Bank WDI·국제부채통계와 IMF World Economic Outlook DataMapper에서 217개 경제의 공개 1차 자료를 모아(원파일 40개, 42.2MB; 세계은행 26개 지표, IMF 11개 지표; SHA-256 매니페스트 고정) 보고 지연과 사각지대를 감사하고, 2023년 횡단면과 2000–2023년 패널(5,208개 국가-연도)에서 부채 부담과 재정·사회지출의 연관을 추정하며, 비선형성을 검정하고, 단순 규칙과 로지스틱 조기경보 신호를 표본 밖에서 평가하며, 관찰적 부채 산술 시나리오를 계산했다. 모든 추정은 관찰적이며 인과 효과는 식별하지 않는다. 세 가지 발견이 두드러진다. <strong>첫째</strong>, 사각지대는 저소득국이 아니라 고소득국 쪽으로 치우쳐 있다: 네 가지 핵심 시리즈(대외부채·정부 총부채·이자지급·정부 보건지출)가 모두 있는 나라는 91/217개국(41.9%, 217개 경제 인구의 76.7%)이며, 외채 시리즈가 대부분의 고소득국에서 보고되지 않아 고소득국은 3/86개국(3.5%)에 그친 반면 저소득국은 13/25개국(52.0%)이었다. 보고 지연이 가장 널리 퍼진 지표는 수입 대비 이자(지연 &gt;0년 46개국, &gt;2년 27개국)이고, 최대 지연은 대외 상환(최대 23년), 정부 교육지출(최대 21년), 수입 대비 이자(최대 16년)였다. <strong>둘째</strong>, 국가 간 가장 일관된 연관은 수입 대비 이자 부담과의 연관이다: 수입 대비 이자 1표준편차는 정부 보건지출 −0.430%p(95% CI −0.654 ~ −0.207), 교육지출 −0.492%p(−0.760 ~ −0.223), 합산 −0.957%p(−1.390 ~ −0.523)과 연관됐다. 정부 총부채 수준 자체는 조건부 연관이 작았다(보건 −0.026%p [−0.275, 0.222]). 교육–부채의 음의 연관은 부정확하지만(−0.232%p per SD) 같은 표준화 단위에서 극단 관측치 1개를 빼면 오히려 강해진다(−0.329%p [−0.581, −0.078]; 단위당 −0.009%p). 양방향 고정효과 패널에서는 대부분의 연관이 0에 가깝고, 수입 대비 이자와 합산 사회지출 −0.040%p [−0.075, −0.005](단위당), 1년 지연 부채와 교육 −0.005%p [−0.010, −0.001]·합산 −0.008%p [−0.015, −0.001]만 0을 벗어났다. <strong>셋째</strong>, 조기경보 성능은 사건에 따라 갈린다: 부채 급증은 표본 밖 예측력이 거의 없고(AUROC 0.551, 95% CI 0.516 ~ 0.588; 외부 지표 포함 0.472), 재정 악화는 중간 정도(0.703; 민감도 0.428, 특이도 0.815, 거짓경보율 0.185), 대외 상환 압박은 외부 지표와 함께 예측 가능했다(0.876; 단순 규칙 0.879). 관찰적 산술에서 실효이자율 +2%p 충격은 중위 경제의 5년 부채비율을 기준선보다 +4.59%p, 고부채군을 +9.55%p 올린다(중위 r−g −5.68%p, r&gt;g인 나라 8.1%, 기준선 48.4%). 조기경보의 제약은 부채 수준만이 아니라 데이터 커버리지와 상환 여력이다. 모든 수치는 저장된 결과 JSON에서 인용했고 69개 테스트, 1,121개 매크로, 10개 표, 6개 그림, 18쪽 PDF, 16개 실시간 문헌 대조로 검증했다. 제3자 적대적 독립검증 1차 6.5/10(조건부 보류)의 결함을 전건 수정하고, 별도 독립검증 에이전트의 Round 2 재감사 8.0/10(공개 가능: 치명 0·중대 0, Round 1 지적 19/19 해소; 비차단 게이트 공백 P1–P5 기록)를 받았다. 마감본 3차 재감사, 인간 동료심사, 수집 실패 출처 4건(IMF SDMX HTTP 204, 세계은행 지표 3건)은 미수행·미사용이다.</p>
+      </div>
+      <div class="only-en">
+        <p>Public debt and external debt are the headline numbers of fiscal distress, yet the data needed to compare them across countries arrive late or never. We assemble public primary data from the World Bank (WDI and International Debt Statistics series) and the IMF World Economic Outlook DataMapper for 217 economies: 40 raw files (42.2 MB) covering 26 World Bank and 11 IMF series, fixed by SHA-256 manifest. We audit reporting lags and blind spots, estimate cross-sectional and two-way fixed-effects panel associations between debt burdens and fiscal or social spending over 2023 and the 2000–2023 panel (5,208 country-years), test nonlinearities, evaluate simple-rule and logistic early-warning signals out of sample, and run observational debt-arithmetic scenarios. All estimates are observational; no causal effect is identified. Three findings stand out. <strong>First</strong>, the blind spot is income-polarised rather than concentrated in poor countries: all four headline series (external debt, gross debt, interest paid, government health spending) are available for 91 of 217 economies (41.9%; 76.7% of the population of the 217 economies), but only 3 of 86 high-income economies (3.5%) because external-debt series are not reported for most of them, against 13 of 25 low-income economies (52.0%). Reporting lags are most widespread for interest payments relative to revenue (46 economies lag &gt;0 years, 27 lag &gt;2 years); the longest lags are in debt service relative to exports (maximum 23 years), government education spending (maximum 21 years) and interest payments relative to revenue (maximum 16 years). <strong>Second</strong>, the strongest cross-sectional association is with the <em>interest</em> burden measured against revenue: one standard deviation of interest payments relative to revenue is associated with −0.430 pp of government health spending (95% CI −0.654 to −0.207), −0.492 pp of education spending (−0.760 to −0.223) and −0.957 pp of their sum (−1.390 to −0.523). Gross debt per se shows little conditional association (health −0.026 pp [−0.275, 0.222]); the negative education association is imprecise (−0.232 pp per SD, 95% CI −0.577 to 0.114) and becomes stronger once the single extreme-flagged education observation is excluded, on the same per-SD scale (−0.329 pp [−0.581, −0.078]; per unit −0.009 pp). In the two-way fixed-effects panel, most associations are close to zero, with a negative social-spending association with interest relative to revenue (−0.040 pp per unit [−0.075, −0.005]) and negative lagged associations with gross debt (education −0.005 pp [−0.010, −0.001]; combined −0.008 pp [−0.015, −0.001]). <strong>Third</strong>, early-warning performance depends on the event: debt surges are close to unpredictable out of sample (AUROC 0.551, 95% CI 0.516 to 0.588, and 0.472 with external features), fiscal deterioration is moderately predictable (0.703; sensitivity 0.428, specificity 0.815, false-alarm rate 0.185), and external debt-service stress is predictable with external indicators (0.876; a simple debt-service rule reaches 0.879). In the observational arithmetic, a +2 pp effective-interest shock leaves the median economy's five-year debt ratio 4.59 pp above baseline and the high-debt group 9.55 pp above (median r−g −5.68 pp, r&gt;g in 8.1% of economies, baseline 48.4%). Data coverage and debt-service capacity, not the debt level alone, are the binding constraints for early warning. Every number is quoted from the stored results JSON and checked with 69 tests, 1,121 macros, 10 tables, 6 figures, an 18-page PDF and 16 live-verified references. A first round of third-party adversarial independent verification (6.5/10, conditional hold) found defects that were all fixed, and a separate independent agent's Round 2 re-audit scored 8.0/10 (publishable: 0 critical, 0 major; 19/19 Round 1 findings resolved; non-blocking gate gaps P1–P5 recorded). A third-round re-audit of this closing revision, human peer review, and the 4 sources that failed (IMF SDMX HTTP 204; 3 World Bank indicators) were not performed or used.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">91 / 217 · 41.9%</span>
+          <span class="stat-note"><span class="t-ko"><strong>데이터 사각지대 [A: 측정된 커버리지].</strong> 외채·IMF 총부채·IMF 이자·정부 보건지출 네 가지가 모두 있는 나라는 217개국 중 91개국(41.9%)이고, 이들이 217개 경제 인구의 76.7%를 덮습니다. 빠진 126개국에 18억 7,200만 명(23.3%)이 삽니다. 고소득국 3/86개국(3.5%, 대부분 외채 미보고) 대 저소득국 13/25개국(52.0%), 상위중소득 69.5%, 하위중소득 72.3%. 가장 큰 결측국은 미국(336.8백만 명, 외채만 없음), 일본(124.5백만 명, 외채만 없음), 이집트(114.5백만 명, IMF 이자만 없음), 독일(83.3백만 명, 외채만 없음)입니다.</span><span class="t-en"><strong>Data blind spots [A: measured coverage].</strong> All four headline series (external debt, IMF gross debt, IMF interest paid, government health spending) are present for 91 of 217 economies (41.9%), covering 76.7% of the population of the 217 economies; the 126 incomplete economies hold 1,872 million people (23.3%). High income 3/86 economies (3.5%, mostly external debt not reported) against low income 13/25 (52.0%), upper-middle 69.5%, lower-middle 72.3%. The largest incomplete economies are the United States (336.8 million, external debt only), Japan (124.5 million, external debt only), Egypt (114.5 million, IMF interest only) and Germany (83.3 million, external debt only).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">46 · 27 · 23 yrs</span>
+          <span class="stat-note"><span class="t-ko"><strong>보고 지연 [A: 실측].</strong> 지연이 가장 널리 퍼진 지표는 수입 대비 이자입니다(값 있음 154개국, 2023년 값 108개국, 지연 &gt;0년 46개국, &gt;2년 27개국, 최대 16년). 최대 지연이 가장 긴 지표는 대외 상환(수출 대비) 23년, 정부 교육지출 21년, 수입 대비 이자 16년입니다. 단기외채는 0값 299건을 복구한 뒤 값 있음 122개국, 2023년 값 120개국, &gt;2년 0개국, 최대 지연 1년입니다.</span><span class="t-en"><strong>Reporting lags [A: measured].</strong> The most widespread lags are in interest relative to revenue (present for 154 economies, current for 108, lag &gt;0 in 46 economies, &gt;2 in 27, maximum 16 years). The longest lags are in debt service relative to exports (23 years), government education spending (21 years) and interest relative to revenue (16 years). Short-term debt, after 299 legitimate zeros were restored, is present for 122 economies, current for 120, lag &gt;2 in none, maximum lag 1 year.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−0.430 · −0.492 · −0.957</span>
+          <span class="stat-note"><span class="t-ko"><strong>2023년 횡단면, 조정 모형(1표준편차당 %p) [A: 관찰 연관].</strong> 수입 대비 이자 → 보건 −0.430 [−0.654, −0.207](N=145), 교육 −0.492 [−0.760, −0.223](N=142), 합산 −0.957 [−1.390, −0.523](N=142). 정부 총부채 → 보건 −0.026 [−0.275, 0.222](N=172), 교육 −0.232 [−0.577, 0.114](N=172; 극단 관측치 1개 제외 시 같은 표준화 단위로 −0.329 [−0.581, −0.078], N=169). 수출 대비 대외 상환 → 보건 +0.270 [0.033, 0.506](N=111). 소득·고령화·무역·인구를 통제했습니다.</span><span class="t-en"><strong>2023 cross-section, adjusted model (percentage points per 1 SD) [A: observational].</strong> Interest relative to revenue → health −0.430 [−0.654, −0.207] (N=145), education −0.492 [−0.760, −0.223] (N=142), combined −0.957 [−1.390, −0.523] (N=142). Gross debt → health −0.026 [−0.275, 0.222] (N=172), education −0.232 [−0.577, 0.114] (N=172; excluding the single extreme observation, on the same per-SD scale −0.329 [−0.581, −0.078], N=169). Debt service relative to exports → health +0.270 [0.033, 0.506] (N=111). Adjusted for income, age structure, trade and population.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−0.040 · −0.005 · −0.008</span>
+          <span class="stat-note"><span class="t-ko"><strong>양방향 고정효과 패널, 2000–2023(5,208개 국가-연도, 217개국; 단위당 %p) [A: 관찰 연관].</strong> 수입 대비 이자 → 합산 사회지출 −0.040 [−0.075, −0.005](N=2015, 135개국)만 동시점에서 0을 벗어났습니다. 부채 수준은 동시점 −0.001~−0.003으로 0에 가깝고, 1년 지연값에서 교육 −0.005 [−0.010, −0.001], 합산 −0.008 [−0.015, −0.001]이었습니다. 국가 군집 CR1 추론.</span><span class="t-en"><strong>Two-way fixed-effects panel, 2000–2023 (5,208 country-years, 217 economies; pp per unit) [A: observational].</strong> Interest relative to revenue → combined social spending −0.040 [−0.075, −0.005] (N=2015, 135 countries) is the only contemporaneous association excluding zero. Gross debt is near zero contemporaneously (−0.001 to −0.003); lagged gross debt is −0.005 [−0.010, −0.001] for education and −0.008 [−0.015, −0.001] for the combined ratio. Country-clustered CR1 inference.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.551 · 0.703 · 0.876</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본 밖 조기경보 AUROC(학습 ≤2012, 검증 2013–2020) [A: 측정된 예측 성능].</strong> 부채 급증(3년 +10%p) 핵심 0.551 [0.516, 0.588](민감도 0.833, 특이도 0.224, 거짓경보율 0.776)·확장 0.472 [0.424, 0.521]; 재정 악화 핵심 0.703 [0.671, 0.737]·확장 0.666; 대외 상환 압박 확장 0.876 [0.847, 0.906](민감도 0.801, 특이도 0.775, 거짓경보율 0.225)·단순 규칙(상환 &gt;20% 수출) 0.879(민감도 0.644, 특이도 0.893, 거짓경보율 0.107). 3년 뒤 부채 ≥90% 기준은 핵심 0.940 [0.924, 0.954]입니다.</span><span class="t-en"><strong>Out-of-sample early-warning AUROC (train ≤2012, test 2013–2020) [A: measured predictive performance].</strong> Debt surge (+10 pp over three years) core 0.551 [0.516, 0.588] (sensitivity 0.833, specificity 0.224, false-alarm rate 0.776), extended 0.472 [0.424, 0.521]; fiscal deterioration core 0.703 [0.671, 0.737], extended 0.666; external debt-service stress extended 0.876 [0.847, 0.906] (sensitivity 0.801, specificity 0.775, false-alarm rate 0.225), simple rule (debt service &gt;20% of exports) 0.879 (sensitivity 0.644, specificity 0.893, false-alarm rate 0.107). The high-debt ≥90% benchmark is highly persistent: core 0.940 [0.924, 0.954].</span></span>
+        </li>
+        <li>
+          <span class="stat-value">56.5% · −5.68 pp · +7.10 pp</span>
+          <span class="stat-note"><span class="t-ko"><strong>관찰적 부채 산술 시나리오(2023년 중위값, 149개국) [estimate: 인과·전망 아님].</strong> 중위 부채 56.5% GDP, r−g −5.68%p(r&gt;g인 나라 8.1%), 5년 기준선 48.4%. 실효이자율 +2%p면 기준선보다 +4.59%p, 실질성장 −1%p면 +2.28%p, 둘 동시면 +7.10%p, 기초수지 +1%p 개선이면 −4.53%p. 부채 90% 이상 25개국은 109.9%에서 기준선 100.0%, 둘 동시 충격 +14.79%p입니다.</span><span class="t-en"><strong>Observational debt-arithmetic scenarios (2023 medians, 149 economies) [estimate: not causal, not a forecast].</strong> Median debt 56.5% of GDP, r−g −5.68 pp (r&gt;g in 8.1% of economies), five-year baseline 48.4%. A +2 pp effective-rate shock adds 4.59 pp above baseline, a −1 pp growth shock 2.28 pp, both 7.10 pp, and a +1 pp primary-balance improvement −4.53 pp. The 25 economies with debt ≥90% start at 109.9% with a 100.0% baseline, and both shocks add 14.79 pp.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">217 · 5,208 · 40</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본과 데이터.</strong> 217개 경제, 패널 5,208개 국가-연도(2000–2023), 2023년 횡단면(2023년 이하 최신값, 보간·대체 없음). 원파일 40개(42.2MB: 세계은행 28, IMF 12)를 SHA-256 매니페스트로 고정했고, 수집 실패 출처 4건(IMF SDMX WEO HTTP 204, 세계은행 지표 DT.INT.DECT.CD·DT.INT.DECT.EX.ZS·DT.DOD.DECT.EX.ZS 응답 오류)은 기록만 하고 어느 모형에도 쓰지 않았습니다. GDP 200% 초과 세수(소말리아 2017–2023년 7건)만 결측 처리했고, 세계은행의 정상 0값 299건은 보존했습니다.</span><span class="t-en"><strong>Sample and data.</strong> 217 economies, a panel of 5,208 country-years (2000–2023) and a 2023 cross-section (latest value on or before 2023, no imputation). The 40 raw files (42.2 MB: 28 World Bank, 12 IMF) are fixed by a SHA-256 manifest; 4 sources that failed (IMF SDMX WEO HTTP 204; World Bank indicators DT.INT.DECT.CD, DT.INT.DECT.EX.ZS, DT.DOD.DECT.EX.ZS) are recorded and used in no model. Only tax revenue above 200% of GDP was set to missing (7 Somali records, 2017–2023); 299 legitimate World Bank zeros were kept.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">69 · 1,121 · 10 · 6 · 18</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증 게이트.</strong> 단위 테스트 <strong>69개 통과</strong>, 수치 감사 PASS(발견 0; G1–G13: 매크로 1,121개, 표 10개, 그림 6개, 18쪽 PDF 본문 10.0 pt, 국문 소수 221개·기록 결속 11개·린트 0, 원자료→가공 재유도 2,821+3,500셀, ZIP 94개 항목 바이트 동일, 그림 재생성 6/6, 분석 재현 1), 참고문헌 16개 실시간 대조(DOI 13, URL 3), Tectonic 18쪽·경고 0. 분석 재실행 바이트 동일(SHA-256 6e44e22e…65a37, 184,401 B).</span><span class="t-en"><strong>Validation gates.</strong> <strong>69 unit tests passed</strong>, number audit PASS (0 findings; G1–G13: 1,121 macros, 10 tables, 6 figures, 18-page PDF at 10.0 pt, 221 Korean decimals with 11 record bindings and lint 0, raw→processed re-derivation 2,821 + 3,500 cells, 94-entry ZIP byte-identical, figure regeneration 6/6, analysis reproduction 1), 16 live-verified references (13 DOIs, 3 dataset URLs), Tectonic 18 pages with 0 warnings. Deterministic rerun is byte-identical (SHA-256 6e44e22e…65a37, 184,401 B).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">6.5 → 8.0 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 적대적 독립검증 2회.</strong> Round 1(2026-12-25, 별도 독립검증 에이전트, 격리 사본): <strong>6.5/10</strong>, 조건부 보류 — 치명 0·중대 5(M1–M5)·경미 14(m1–m14), 적대적 변조 탐지 17/25(원시 10/10, 정합 7/15) → 결함 전건 수정, 변조 보강 게이트 G10–G13 신설(<code>audit_response.md</code> §1–4). Round 2 재감사(2026-12-25, 수정에 관여하지 않은 별도 독립검증 에이전트, 격리 사본): <strong>8.0/10</strong>, <strong>공개 가능</strong> — 치명 0·중대 0, Round 1 지적 19/19 해소, Round 1 미탐지 변조 9/9 탐지 전환, 연구 코드를 쓰지 않은 독립 재계산 불일치 0(원자료→가공 panel 234,360셀·횡단면 9,982셀). 새 우회 탐침 5종은 게이트 미탐지(0/5, 비차단 R2-N4)이며, R2-N1–R2-N3을 마감본에서 정비했습니다(<code>audit_response.md</code> §7). 마감본 3차 재감사·인간 동료심사·실패 출처 확인은 미수행입니다.</span><span class="t-en"><strong>Two third-party adversarial independent verifications.</strong> Round 1 (2026-12-25, separate independent verification agent, isolated copy): <strong>6.5/10</strong>, conditional hold — 0 critical, 5 major (M1–M5), 14 minor (m1–m14), tamper detection 17/25 (raw 10/10, coherent 7/15) → all defects fixed and hardening gates G10–G13 added (<code>audit_response.md</code> §1–4). Round 2 re-audit (2026-12-25, separate independent agent that took no part in the fixes, isolated copy): <strong>8.0/10</strong>, <strong>publishable</strong> — 0 critical, 0 major, 19/19 Round 1 findings resolved, 9/9 previously undetected tampers now detected, independent recomputation without the study code found 0 mismatches (raw→processed panel 234,360 cells, cross-section 9,982 cells). Five new bypass probes went undetected (0/5, non-blocking R2-N4), and R2-N1–R2-N3 were tidied in this closing revision (<code>audit_response.md</code> §7). A third-round re-audit of the closing revision, human peer review and verification of the failed sources were not run.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig1-coverage.png">
+          <img src="../assets/figures/sovereign-fig1-coverage.png" width="1556" height="604" loading="lazy"
+             alt="여덟 개 핵심 시리즈의 보고 지연 상태(A)와 소득군별 네 가지 핵심 시리즈 완비율(B), 217개 경제 / Reporting-lag status of eight headline series (A) and headline-four completeness by income group (B), 217 economies">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 보고 지연과 커버리지(표 1·2). (A) 여덟 개 시리즈의 보고 지연 상태(상호 배타·포괄: 현재, 1–2년 지연, 2년 초과, 한 번도 없음; 회색 'Never' 막대 안 숫자는 2000–2023년에 한 번도 보고하지 않은 경제 수). (B) 소득군별 네 가지 핵심 시리즈 완비율.</span><span class="t-en"><strong>Figure 1.</strong> Reporting lags and coverage (Tables 1–2). (A) Reporting-lag status of eight series (mutually exclusive and exhaustive: current, lag 1–2 years, lag &gt;2 years, never; the labels inside the grey Never segments count economies that never report the series in 2000–2023). (B) Headline-four completeness by income group.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig2-debt-profile.png">
+          <img src="../assets/figures/sovereign-fig2-debt-profile.png" width="1489" height="559" loading="lazy"
+             alt="(A) 2023년 정부 총부채 비율 분포와 60·90% 기준선; (B) 이자율–성장률 차이 r−g 분포 / (A) 2023 gross debt ratio distribution with 60% and 90% lines; (B) interest–growth differential r−g">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 부채와 r−g(표 3·4). (A) 2023년 정부 총부채(% GDP, N=191; 점선은 60%·90% 기준). (B) 이자율–성장률 차이 r−g(N=149; 표시 범위 −20~+10%p 밖, −20%p 미만 16개국은 패널 안에 주석으로 표시, 최소 −219.3%p).</span><span class="t-en"><strong>Figure 2.</strong> Debt and r−g (Tables 3–4). (A) 2023 gross debt (% of GDP, N=191; dashed lines at 60% and 90%). (B) Interest–growth differential r−g (N=149; the display range is −20 to +10 pp, the 16 economies below −20 pp are annotated inside the panel, minimum −219.3 pp).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig3-associations.png">
+          <img src="../assets/figures/sovereign-fig3-associations.png" width="1099" height="643" loading="lazy"
+             alt="예측변수 1 SD당 조정 횡단면 연관(결과의 %p, 95% 신뢰구간), 2023년 / Adjusted cross-sectional associations per 1 SD of each predictor (percentage points of the outcome, 95% CI), 2023">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 조정 횡단면 연관(표 7). 예측변수 1표준편차당 결과의 퍼센트포인트(HC1 강건 표준오차, 95% 신뢰구간), 2023년 횡단면.<br>관찰 연관입니다.</span><span class="t-en"><strong>Figure 3.</strong> Adjusted cross-sectional associations (Table 7). Percentage points of the outcome per 1 SD of each predictor (HC1 robust standard errors, 95% CI), 2023 cross-section. Observational associations.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig4-nonlinear.png">
+          <img src="../assets/figures/sovereign-fig4-nonlinear.png" width="1519" height="585" loading="lazy"
+             alt="정부 보건(A)·교육(B) 지출과 정부 총부채의 부분잔차 산점도와 단일 절점 hinge 적합, 2023년 / Partial-residual scatter and single-knot hinge fit for government health (A) and education (B) spending against gross debt, 2023">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> 비선형성(표 8). 정부 보건(A)·교육(B) 지출과 정부 총부채의 부분잔차 산점도와 단일 절점 hinge 적합(통제 포함, 2023년; 파란 선이 저장된 절점, B에 교육지출 60.4% GDP인 극단 꼬리표 관측치 짐바브웨 1점 포함).</span><span class="t-en"><strong>Figure 4.</strong> Nonlinearity (Table 8). Partial-residual scatter and single-knot hinge fit for government health (A) and education (B) spending against gross debt (controls included, 2023; the blue line is the stored knot, and panel B includes one extreme-flagged observation, Zimbabwe, with education spending at 60.4% of GDP).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig5-early-warning.png">
+          <img src="../assets/figures/sovereign-fig5-early-warning.png" width="1579" height="599" loading="lazy"
+             alt="(A) 주 시간 분할(학습 2012년 이하, 검증 2013–2020년) ROC 곡선; (B) 부트스트랩 95% 신뢰구간이 있는 AUROC / (A) ROC curves on the primary time split (train ≤2012, test 2013–2020); (B) AUROC with bootstrap 95% confidence intervals">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 5.</strong> 조기경보 성능(표 9·10). (A) 주 시간 분할(학습 ≤2012, 검증 2013–2020) ROC 곡선 — 핵심 모형 실선, 확장 모형 점선. (B) 주 분할 AUROC와 부트스트랩 95% 신뢰구간 — 유색 막대 핵심 모형, 회색 막대 확장 모형.</span><span class="t-en"><strong>Figure 5.</strong> Early-warning performance (Tables 9–10). (A) ROC curves on the primary time split (train ≤2012, test 2013–2020) for the core (solid) and extended (dashed) logistic models. (B) AUROC on the primary split with bootstrap 95% confidence intervals; coloured bars are core models and grey bars extended models.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/sovereign-fig6-panel-stress.png">
+          <img src="../assets/figures/sovereign-fig6-panel-stress.png" width="1639" height="643" loading="lazy"
+             alt="(A) 양방향 고정효과 패널 연관(1 SD당 %p, 95% 신뢰구간); (B) 네 가지 부채 산술 충격 아래 5년 부채비율 변화(기준선 대비, 2023년 부채군별 중위값) / (A) two-way fixed-effects panel associations (percentage points per 1 SD, 95% CI); (B) five-year debt-ratio change relative to baseline under four accounting shocks, by 2023 debt group (medians)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 6.</strong> 패널 연관과 스트레스 산술(표 6·11). (A) 예측변수 1표준편차당 양방향 고정효과 연관(결과의 %p, 95% 국가 군집 CR1 신뢰구간), 2000–2023년. (B) 네 가지 부채 산술 충격 아래 5년 부채비율 변화(기준선 대비, 2023년 부채군 중위값). 두 패널 모두 관찰 연관과 산술이며 인과 효과가 아닙니다.</span><span class="t-en"><strong>Figure 6.</strong> Panel associations and stress arithmetic (Tables 6 and 11). (A) Two-way fixed-effects associations per 1 SD of each predictor (percentage points of the outcome, 95% country-clustered CR1 CI), 2000–2023. (B) Observational five-year debt-ratio change relative to baseline under four accounting shocks, by 2023 debt group (medians). Both panels are associations and arithmetic, not causal effects.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">데이터 수집·매니페스트</span><span class="t-en">data retrieval and manifest</span></td><td><span class="t-ko">실측. World Bank WDI·IDS 26개 지표·국가 메타·지표 정의 28개 파일, IMF DataMapper 11개 시리즈·메타 12개 파일, 모두 40개 파일(42.2MB)을 HTTP 상태·바이트·SHA-256 매니페스트로 고정(비용 0원, 인증 없음). 보간·대체·합성 행 없음. 수집 실패 출처 4건(IMF SDMX WEO HTTP 204; 세계은행 지표 3건 응답 오류)은 기록만 하고 어느 모형에도 미사용.</span><span class="t-en">Measured. 28 World Bank files (26 WDI/IDS indicators, country metadata, indicator definitions) and 12 IMF DataMapper files (11 series, metadata), 40 files (42.2 MB) in total, pinned by an HTTP-status, byte and SHA-256 manifest (zero cost, no authentication). No imputation, interpolation or fabricated rows. Four failed sources (IMF SDMX WEO HTTP 204; 3 World Bank indicators returning an error body) are recorded and used in no model.</span></td></tr>
+          <tr><td><span class="t-ko">분석 파이프라인</span><span class="t-en">analysis pipeline</span></td><td><span class="t-ko">실측(결정적). <code>python3 src/analysis.py</code> 재실행 시 <code>results/analysis_results.json</code> 바이트 동일(SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37, 184,401 B). HC1 샌드위치, VIF, 양방향 제거, 군집 CR1, L2 로지스틱, AUROC, 부트스트랩 CI를 <code>tests/test_analysis.py</code>에서 독립 재계산.</span><span class="t-en">Measured (deterministic). <code>python3 src/analysis.py</code> reproduces <code>results/analysis_results.json</code> byte for byte (SHA-256 6e44e22eeab45bfbb0259b358835c20e99512d5daac51d3dc929680d89065a37, 184,401 B). HC1 sandwich, VIF, two-way demeaning, clustered CR1, L2 logistic, AUROC and bootstrap CI are independently recomputed in <code>tests/test_analysis.py</code>.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">실측. <code>python3 -m pytest -q tests</code> → <strong>69개 통과</strong>(0값 보존·음성 대조, 의미 pin, 그림 픽셀, ZIP, 변조 보강 회귀 포함).</span><span class="t-en">Measured. <code>python3 -m pytest -q tests</code> → <strong>69 passed</strong> (zero-value preservation and negative controls, semantic pins, figure pixels, ZIP, tamper-hardening regressions included).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 게이트 G1–G13</span><span class="t-en">number audit · gates G1–G13</span></td><td><span class="t-ko">실측. <code>python3 src/check_numbers.py --json</code> → PASS(발견 0). 매크로 1,121 · 표 10 · 그림 6 · 18쪽 PDF(본문 10.0 pt, 긴 줄 최소 7.97 pt, 게이트 7.5 pt). 국문 소수 221개·기록 결속 11개·인과 린트 0, 산문 소수 2(pin 2), 원자료→가공 재유도 2,821+3,500셀, ZIP 94개 항목 바이트 동일, 그림 재생성 6/6, README·인벤토리 결속 17+21, 분석 재현 1, 의미 pin 표 108행·문장 36·방향 8.</span><span class="t-en">Measured. <code>python3 src/check_numbers.py --json</code> → PASS (0 findings). 1,121 macros, 10 tables, 6 figures, 18-page PDF (body 10.0 pt, minimum long line 7.97 pt, gate 7.5 pt). Korean decimals 221 with 11 record bindings and causal lint 0, prose decimals 2 (pins 2), raw→processed re-derivation 2,821 + 3,500 cells, 94-entry ZIP byte-identical, figure regeneration 6/6, README/inventory binding 17 + 21, analysis reproduction 1, semantic pins: 108 table rows, 36 sentences, 8 direction pins.</span></td></tr>
+          <tr><td><span class="t-ko">참고문헌(Crossref 실시간)</span><span class="t-en">bibliography (live Crossref)</span></td><td><span class="t-ko">실측. <code>python3 src/verify_bib.py</code> live → PASS, 16/16 대조·인용(DOI 13, 데이터 URL 3), 오류 0, 기록에 생성 날짜 없음. <code>results/bib_verification.json</code>을 <code>refs.bib</code>·<code>main.tex</code> 해시에 결속(G9).</span><span class="t-en">Measured. <code>python3 src/verify_bib.py</code> live → PASS, 16/16 matched and cited (13 DOIs, 3 dataset URLs), 0 errors; the record carries no generation date. <code>results/bib_verification.json</code> is bound to the <code>refs.bib</code> and <code>main.tex</code> hashes (G9).</span></td></tr>
+          <tr><td><span class="t-ko">Tectonic PDF 빌드</span><span class="t-en">Tectonic PDF build</span></td><td><span class="t-ko">실측. <code>tectonic -X compile paper/main.tex</code> → 18쪽, 경고 0, Overfull·Underfull·정의 안 된 참조 0, 주 폰트 10.0 pt. <code>paper/main.pdf</code> SHA-256 d1147aae…3a1e5(631,631 B).</span><span class="t-en">Measured. <code>tectonic -X compile paper/main.tex</code> → 18 pages, 0 warnings, 0 overfull or underfull boxes, 0 undefined references, dominant font 10.0 pt. <code>paper/main.pdf</code> SHA-256 d1147aae…3a1e5 (631,631 B).</span></td></tr>
+          <tr><td><span class="t-ko">제3자 AI 적대적 감사 1차</span><span class="t-en">first third-party AI adversarial audit</span></td><td><span class="t-ko">2026-12-25 <strong>6.5/10</strong>, 조건부 보류 — 치명 0·중대 5(M1: World Bank 정상 0값 299건 누락, M2: 확장 모형 계수 매크로가 핵심 값 인용, M3: 교육–부채 단위 혼용, M4: 가장 큰 결측국에서 독일 등 누락, M5: 보고 지연 최대 문장이 표 1과 모순)·경미 14(m1–m14), 적대적 변조 탐지 17/25. 전건 수정(<code>audit_response.md</code> §1–4).</span><span class="t-en">2026-12-25, <strong>6.5/10</strong>, conditional hold — 0 critical, 5 major (M1: 299 legitimate World Bank zeros dropped, M2: extended-model coefficient macros quoting core values, M3: mixed per-SD and per-unit comparison in the education–debt sentence, M4: largest incomplete economies missing Germany, M5: reporting-lag sentence contradicting Table 1) and 14 minor (m1–m14), tamper detection 17/25. All fixed (<code>audit_response.md</code> §1–4).</span></td></tr>
+          <tr><td><span class="t-ko">2차 독립 재감사(Round 2)</span><span class="t-en">second-round independent re-audit (Round 2)</span></td><td><span class="t-ko">2026-12-25 <strong>8.0/10</strong>, <strong>공개 가능</strong> — 치명 0·중대 0, Round 1 지적 19/19 해소 확인, 격리 사본 전 게이트 PASS, 연구 코드를 쓰지 않은 독립 재구성·재계산 불일치 0(원자료→가공 panel 234,360셀·횡단면 9,982셀), Round 1 미탐지 변조 9/9 탐지 전환, 신규 우회 탐침 5종은 게이트 미탐지(0/5, 비차단 R2-N4). 신규 경미 R2-N1(README 게이트 범위 G1–G13 정정)·R2-N2(체크리스트 잔존 문장 삭제)·R2-N3(국문 요약 편집 메모 정비, 표 공백 오식)을 마감본에서 정비(<code>audit_response.md</code> §7; 69테스트, 18쪽, ZIP 94항목). 보고서 원문은 <code>independent_verification_report.md</code>에 보존.</span><span class="t-en">2026-12-25, <strong>8.0/10</strong>, <strong>publishable</strong> — 0 critical, 0 major; 19/19 Round 1 findings confirmed resolved; all gates PASS in an isolated copy; independent reconstruction and recomputation without the study code found 0 mismatches (raw→processed panel 234,360 cells, cross-section 9,982 cells); 9/9 previously undetected tampers now detected; five new bypass probes went undetected (0/5, non-blocking R2-N4). Three new minor items — R2-N1 (README gate range corrected to G1–G13), R2-N2 (leftover checklist sentence removed), R2-N3 (Korean summary editorial note rewritten, table typo fixed) — are tidied in this closing revision (<code>audit_response.md</code> §7; 69 tests, 18 pages, 94-entry ZIP). The report text is kept in <code>independent_verification_report.md</code>.</span></td></tr>
+          <tr><td><span class="t-ko">3차 재감사 · 인간 동료심사 · 실패 출처</span><span class="t-en">third re-audit · human peer review · failed sources</span></td><td><span class="t-ko"><strong>미수행.</strong> 마감본에 대한 추가 독립 재감사, 인간 동료심사, 비차단 게이트 공백 R2-N4(우회 탐침 P1–P5) 보강이 없습니다. 수집 실패 출처 4건(IMF SDMX HTTP 204; 세계은행 지표 3건)은 기록만 하고 분석에 쓰지 않았습니다.</span><span class="t-en"><strong>Not run.</strong> No further independent re-audit of the closing revision, no human peer review, and no hardening for the non-blocking gate gaps R2-N4 (bypass probes P1–P5). The 4 failed sources (IMF SDMX HTTP 204; 3 World Bank indicators) are recorded and not used in the analysis.</span></td></tr>
+          <tr><td><span class="t-ko">인과효과</span><span class="t-en">causal effects</span></td><td><span class="t-ko">설계상 <strong>식별 불가</strong>. 모든 추정치는 조건부 연관이며 시나리오는 부채 산술입니다.</span><span class="t-en"><strong>Not identified</strong> by design. All estimates are associations conditional on the model, and scenarios are debt arithmetic.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 World Bank WDI·국제부채통계와 IMF WEO DataMapper의 국가 수준 실측 자료에 조건화된 관찰 연관이며 인과효과가 아닙니다. 외채 시리즈는 차입국(주로 중·저소득국)만 덮으므로 외채 모형은 세계 전체를 설명하지 않습니다.</span><span class="t-en">Scope warning: every number is an observational association conditional on national data from World Bank WDI / International Debt Statistics and IMF WEO DataMapper, not a causal effect. External-debt series cover borrowing economies (mostly low- and middle-income), so external-debt models are not global.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">1차 감사(6.5/10)와 Round 2 재감사(8.0/10)에서 찾아 고친 것</span><span class="t-en">What the first audit (6.5/10) and the Round 2 re-audit (8.0/10) found and we fixed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-25 격리 사본에서 초기 판본을 감사해 <strong>6.5/10</strong>, 조건부 보류(치명 0·중대 5·경미 14)로 판정했습니다. 중대 5건은 (M1) <code>build_data.py</code>의 거짓 조건이 World Bank 정상 0값 299건을 누락한 것(단기외채 2023년 120개국, &gt;2년 0개국, 최대 1년으로 복구, 확장 대외 상환 압박 AUROC 0.878 → 0.876, 매크로 78개 값 변경), (M2) “확장 모형” 표준화 계수 문단이 핵심 모형 값을 인용한 것, (M3) 교육–부채 문장이 표준화(per SD)와 비표준화(per unit) 값을 비교한 것(같은 단위로는 짐바브웨 제외 후 −0.329로 오히려 강해짐), (M4) 가장 큰 결측 경제국 목록이 독일(4위)을 빠뜨린 것, (M5) “보고 지연 최대” 문장이 표 1의 대외 상환 23년과 모순된 것이었습니다. 경미 14건(m1–m14)과 정합 변조 미탐지 8종(인과 린트 동의어, 문장·표 행 매크로 pin 부재, 방향어 반전, 산문 리터럴 공백, 그림 재생성 부재, README·인벤토리 결속 부재, 분석 재현 부재)도 보강해 G10–G13 게이트와 음성 대조 테스트를 신설했습니다. Round 2 재감사(2026-12-25, 수정에 관여하지 않은 별도 독립검증 에이전트, 격리 사본)는 <strong>8.0/10</strong>, <strong>공개 가능</strong>으로 판정했습니다: 치명 0·중대 0, Round 1 지적 19/19 해소, Round 1에서 뚫렸던 변조 9종 9/9 탐지 전환, 연구 코드를 쓰지 않은 독립 재구성·재계산 불일치 0. 마감본에서는 남은 경미 R2-N1–R2-N3(README 게이트 범위 G1–G13, 체크리스트 잔존 문장 삭제, 국문 요약 편집 메모·표 공백 정비)을 처리하고 ZIP을 재빌드했습니다(<code>audit_response.md</code> §7; 69테스트, 18쪽 PDF, ZIP 94항목). 비차단 게이트 공백 R2-N4(우회 탐침 P1–P5)는 이번 배포에서 코드 변경 없이 잔여 한계로 기록합니다.</span><span class="t-en">A separate third-party AI verification agent audited the earlier version in an isolated copy on 2026-12-25 and scored it <strong>6.5/10</strong>, conditional hold (0 critical, 5 major, 14 minor). The five majors were (M1) a falsy check in <code>build_data.py</code> dropping 299 legitimate World Bank zeros (restored: short-term debt 120 economies current in 2023, none lag &gt;2, maximum lag 1; extended external-stress AUROC 0.878 → 0.876; 78 macro values changed), (M2) the “extended model” standardised-coefficient paragraph quoting core-model values, (M3) the education–debt sentence comparing a per-SD with a per-unit coefficient (on the same scale the association strengthens to −0.329 when Zimbabwe is excluded), (M4) the list of largest incomplete economies omitting Germany (rank 4), and (M5) the “longest reporting lag” sentence contradicting Table 1's 23-year debt-service maximum. The 14 minor items (m1–m14) and the 8 undetected coherent tampers (causal-lint synonyms, missing sentence and table-row macro pins, direction-word reversal, empty prose-literal gate, missing figure regeneration, missing README/inventory binding, missing analysis reproduction) were closed with new gates G10–G13 and negative-control tests. The Round 2 re-audit (2026-12-25, separate independent agent that took no part in the fixes, isolated copy) scored <strong>8.0/10</strong>, <strong>publishable</strong>: 0 critical, 0 major, 19/19 Round 1 findings resolved, 9/9 previously undetected tampers now detected, and 0 mismatches in an independent reconstruction and recomputation without the study code. In this closing revision the remaining minor items R2-N1–R2-N3 (README gate range G1–G13, leftover checklist sentence removed, Korean summary editorial note and table typo tidied) were handled and the ZIP was rebuilt (<code>audit_response.md</code> §7; 69 tests, 18-page PDF, 94-entry ZIP). The non-blocking gate gaps R2-N4 (bypass probes P1–P5) are recorded as a residual limit with no code change in this release.</span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">확인한 것은 데이터 출처·재현성·산술·내부 정합성·패키지 위생입니다: 원자료 40개 파일 SHA-256과 실시간 재다운로드 일치, 분석 재실행 바이트 동일, 69개 테스트, 1,121개 매크로 수치 감사 0불일치, 서지 16/16, ZIP 94개 항목 바이트 동일, 격리 사본의 독립 재구성·재계산 불일치 0. 확인하지 못한 것은 마감본에 대한 3차 독립 재감사, 인간 동료심사, 인과 식별, 그리고 수집하지 못한 출처 4건(IMF SDMX HTTP 204; 세계은행 지표 3건)입니다. 역인과, 누락 변수(제도·통화 구성·만기 구조·우발채무), 겹치는 3년 조기경보 창의 시계열 상관, 단일 데이터 빈티지, 학습기간 임계값의 검증기간 비전이(부채 급증 특이도 0.224, 거짓경보율 0.776)는 배제하지 못합니다. R2-N4 게이트 공백 5종(README 비결속 수치, 비고정 문장 매크로 교체, 인과 린트 목록 밖 동의어, 방향 산문, 국문 정수)은 비차단으로 남아 있습니다.</span><span class="t-en">What is observed is data provenance, reproducibility, arithmetic, internal consistency and package hygiene: SHA-256 of the 40 raw files matching live re-downloads, a byte-identical analysis rerun, 69 tests, a 1,121-macro number audit with 0 mismatches, 16/16 bibliography matches, 94 ZIP entries byte-identical to the folder and 0 mismatches in the isolated-copy independent reconstruction and recomputation. What is not observed is a third-round independent re-audit of the closing revision, human peer review, causal identification, and the 4 sources that could not be collected (IMF SDMX HTTP 204; 3 World Bank indicators). Reverse causality, omitted variables (institutions, currency composition, maturity structure, contingent liabilities), serial correlation from overlapping three-year early-warning windows, a single data vintage and the failure of the training-period threshold to transport (debt-surge specificity 0.224, false-alarm rate 0.776) cannot be excluded. The five non-blocking R2-N4 gate gaps (unbound README numbers, un-pinned sentence macro swap, causal-lint synonym outside the list, direction prose, Korean integers) remain open.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 재정 위기를 논할 때 쓰는 부채·이자·상환 숫자는 어느 나라에서는 오지 않거나 늦게 온다. 이 연구는 공개 1차 자료만으로 (i) 어느 나라·소득군·지역에 핵심 부채·지출 자료가 없고 그 인구가 얼마나 되는지, (ii) 부채의 수준이 아니라 어느 부담 지표(수입 대비 이자)가 보건·교육 지출과 가장 일관되게 함께 움직이는지, (iii) 단순 규칙과 로지스틱 조기경보가 어떤 사건에는 통하고 어떤 사건에는 통하지 않는지를 함께 제시합니다.</span><span class="t-en"><strong>Mechanism.</strong> The debt, interest and debt-service numbers used in fiscal-distress debates are missing or late for many economies. Using public primary data only, this study shows (i) where headline debt and spending data are missing by economy, income group and region and how many people that is, (ii) which burden measure — interest relative to revenue, not the debt level — moves most consistently with health and education spending, and (iii) which events simple rules and logistic early-warning models can predict and which they cannot.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 재정·개발금융 부처의 부채·예산 분석가, 국제기구와 통계청의 데이터 격차 담당자, 신용·위기 조기경보를 만드는 연구자, 그리고 부채·이자 부담과 사회지출을 함께 보는 정책 독자입니다.</span><span class="t-en"><strong>Who benefits.</strong> Debt and budget analysts in finance and development-finance ministries, data-gap teams in international organisations and statistics offices, researchers building credit or crisis early-warning tools, and policy readers weighing debt and interest burdens against social spending.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정한 연관 조건부).</strong> (i) “부채가 높은 나라를 조심하라”보다 “자료가 비어 있는 나라가 어디인지”를 먼저 보고(고소득국 3.5% 대 저소득국 52.0%), 결측을 회귀로 채우지 않고 통계 지원 우선순위를 정합니다. (ii) 부채 수준보다 수입 대비 이자 부담을 사회지출 위험 신호로 봅니다(보건 −0.430%p, 합산 −0.957%p per SD). (iii) 조기경보는 사건별로 성능이 다르므로 부채 급증에 AUROC 0.551짜리 모형을 쓰지 않고, 대외 상환 압박에는 단순 규칙(상환 &gt;20% 수출, AUROC 0.879)을 먼저 씁니다. (iv) 패널·시나리오 수치를 인과 정책 예측으로 쓰지 않도록 관찰 연관·부채 산술로 명시합니다.</span><span class="t-en"><strong>What decision changes (conditional on the measured associations).</strong> (i) Look at where data are missing before judging which countries are risky (3.5% of high-income against 52.0% of low-income economies are complete), and set statistical-support priorities without filling gaps by regression. (ii) Treat interest relative to revenue, not the debt level, as the social-spending risk flag (health −0.430 pp, combined −0.957 pp per SD). (iii) Because early warning differs by event, do not deploy an AUROC 0.551 model for debt surges, and use the simple rule first for external debt-service stress (debt service &gt;20% of exports, AUROC 0.879). (iv) Keep panel and scenario numbers labelled as observational associations and debt arithmetic, not causal policy forecasts.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 인과 식별을 위한 설계(부채 재구조화·금리 충격·조건부 지원 같은 자연실험), 실제 디폴트나 IMF 프로그램 같은 진짜 위기 사건에 대한 검증, 수집하지 못한 이자·상환 자료(세계은행 지표 3건, IMF SDMX), 인간 동료심사, 마감본 3차 재감사입니다.</span><span class="t-en"><strong>What this does not yet do.</strong> Designs for causal identification (natural experiments such as debt restructurings, rate shocks or conditional support), validation against a genuine crisis event (default or an IMF programme), the interest and debt-service series that could not be collected (3 World Bank indicators, IMF SDMX), human peer review and a third-round re-audit of the closing revision.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">관찰 연구다: 역인과와 누락 변수(제도, 통화 구성, 만기 구조, 우발채무)를 배제할 수 없고 모든 추정치는 조건부 연관, 시나리오는 부채 산술이다.</span><span class="t-en">Observational design: reverse causality and omitted variables (institutions, currency composition, maturity structure, contingent liabilities) cannot be excluded; all estimates are conditional associations and the scenarios are debt arithmetic.</span></li>
+        <li><span class="t-ko">외채 시리즈는 차입국(주로 중·저소득국)만 덮으므로 외채 모형은 세계 전체를 설명하지 않는다. 일부 모형의 표본이 작고(보건–대외 상환 N=111) 교육–부채 기울기는 극단 관측치 1점에 크기가 민감하다(그 점을 빼면 오히려 강해짐).</span><span class="t-en">External-debt series cover borrowing economies (mostly low- and middle-income) only, so external-debt models are not global. Some models have small samples (health–debt service N=111) and the education–debt slope is sensitive in magnitude to one extreme observation (it strengthens when that observation is dropped).</span></li>
+        <li><span class="t-ko">조기경보는 겹치는 3년 창을 사용해 시계열 상관이 남고 단일 데이터 빈티지다. 부채 급증의 학습기간 임계값은 검증기간에 전이되지 않았다(특이도 0.224, 거짓경보율 0.776). 다중검정 보정을 하지 않았다.</span><span class="t-en">Early-warning windows overlap over three years, leaving serial correlation, and use a single data vintage; the training-period threshold did not transport for debt surges (specificity 0.224, false-alarm rate 0.776). No multiple-testing correction was applied.</span></li>
+        <li><span class="t-ko">수집 실패 출처 4건(IMF SDMX HTTP 204; 세계은행 지표 DT.INT.DECT.CD·DT.INT.DECT.EX.ZS·DT.DOD.DECT.EX.ZS 응답 오류)은 기록만 하고 모형에 쓰지 않았고, 스트레스 시나리오는 우발채무·통화 구성·만기 구조를 다루지 않는다.</span><span class="t-en">Four failed sources (IMF SDMX HTTP 204; World Bank indicators DT.INT.DECT.CD, DT.INT.DECT.EX.ZS, DT.DOD.DECT.EX.ZS error bodies) are recorded and used in no model, and the stress scenarios omit contingent liabilities, currency composition and maturity structure.</span></li>
+        <li><span class="t-ko">제3자 적대적 독립검증 2회(1차 6.5/10 조건부 보류: M1–M5·m1–m14 전건 수정; Round 2 재감사 8.0/10 공개 가능: 치명 0·중대 0, 19/19 해소)를 받았으나, 마감본 3차 재감사·인간 동료심사는 받지 않았고 비차단 게이트 공백 R2-N4(우회 탐침 P1–P5)가 남아 있다.</span><span class="t-en">The study received two third-party adversarial independent verifications (Round 1 6.5/10, conditional hold: M1–M5 and m1–m14 all fixed; Round 2 re-audit 8.0/10, publishable: 0 critical, 0 major, 19/19 resolved), but no third re-audit of the closing revision and no human peer review; the non-blocking gate gaps R2-N4 (bypass probes P1–P5) remain.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies.</em> Independent Researcher, 25 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies.</em> Independent Researcher, 25 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 데이터 수집, 구현, 분석, 그림, 표, 원고 초안 작성, 수치 검증을 수행했고 저자가 결과와 한계를 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed data retrieval, implementation, analysis, figures, tables, drafting and number verification under the author’s direction; the author reviewed the results and limitations and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·공개 데이터 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, open-data only</span></p>
+  </div>
+</footer>
+</body>
+</html>

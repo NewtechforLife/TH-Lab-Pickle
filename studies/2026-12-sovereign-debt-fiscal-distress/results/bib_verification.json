@@ -1,0 +1,261 @@
+{
+ "entries": {
+  "reinhart2010": {
+   "doi": "10.1257/aer.100.2.573",
+   "title": "Growth in a Time of Debt",
+   "authors": [
+    "Carmen M Reinhart",
+    "Kenneth S Rogoff"
+   ],
+   "year": 2010,
+   "source": "crossref",
+   "container": "American Economic Review",
+   "bib_key": "reinhart2010",
+   "match": true
+  },
+  "reinhart2012": {
+   "doi": "10.1257/jep.26.3.69",
+   "title": "Public Debt Overhangs: Advanced-Economy Episodes Since 1800",
+   "authors": [
+    "Carmen M Reinhart",
+    "Vincent R Reinhart",
+    "Kenneth S Rogoff"
+   ],
+   "year": 2012,
+   "source": "crossref",
+   "container": "Journal of Economic Perspectives",
+   "bib_key": "reinhart2012",
+   "match": true
+  },
+  "reinhart2015": {
+   "doi": "10.1016/j.jinteco.2014.11.001",
+   "title": "Dealing with debt",
+   "authors": [
+    "Carmen M. Reinhart",
+    "Vincent Reinhart",
+    "Kenneth Rogoff"
+   ],
+   "year": 2015,
+   "source": "crossref",
+   "container": "Journal of International Economics",
+   "bib_key": "reinhart2015",
+   "match": true
+  },
+  "eberhardt2015": {
+   "doi": "10.1016/j.jinteco.2015.04.005",
+   "title": "Public debt and growth: Heterogeneity and non-linearity",
+   "authors": [
+    "Markus Eberhardt",
+    "Andrea F. Presbitero"
+   ],
+   "year": 2015,
+   "source": "crossref",
+   "container": "Journal of International Economics",
+   "bib_key": "eberhardt2015",
+   "match": true
+  },
+  "panizza2014": {
+   "doi": "10.1016/j.jmacro.2014.03.009",
+   "title": "Public debt and economic growth: Is there a causal effect?",
+   "authors": [
+    "Ugo Panizza",
+    "Andrea F. Presbitero"
+   ],
+   "year": 2014,
+   "source": "crossref",
+   "container": "Journal of Macroeconomics",
+   "bib_key": "panizza2014",
+   "match": true
+  },
+  "ghosh2013": {
+   "doi": "10.1111/ecoj.12010",
+   "title": "Fiscal Fatigue, Fiscal Space and Debt Sustainability in Advanced Economies",
+   "authors": [
+    "Atish R. Ghosh",
+    "Jun I. Kim",
+    "Enrique G. Mendoza",
+    "Jonathan D. Ostry",
+    "Mahvash S. Qureshi"
+   ],
+   "year": 2013,
+   "source": "crossref",
+   "container": "The Economic Journal",
+   "bib_key": "ghosh2013",
+   "match": true
+  },
+  "manasse2009": {
+   "doi": "10.1016/j.jinteco.2008.12.002",
+   "title": "“Rules of thumb” for sovereign debt crises",
+   "authors": [
+    "Paolo Manasse",
+    "Nouriel Roubini"
+   ],
+   "year": 2009,
+   "source": "crossref",
+   "container": "Journal of International Economics",
+   "bib_key": "manasse2009",
+   "match": true
+  },
+  "kose2022": {
+   "doi": "10.1016/j.jimonfin.2022.102682",
+   "title": "A cross-country database of fiscal space",
+   "authors": [
+    "M. Ayhan Kose",
+    "Sergio Kurlat",
+    "Franziska Ohnsorge",
+    "Naotaka Sugawara"
+   ],
+   "year": 2022,
+   "source": "crossref",
+   "container": "Journal of International Money and Finance",
+   "bib_key": "kose2022",
+   "match": true
+  },
+  "blanchard2019": {
+   "doi": "10.1257/aer.109.4.1197",
+   "title": "Public Debt and Low Interest Rates",
+   "authors": [
+    "Olivier Blanchard"
+   ],
+   "year": 2019,
+   "source": "crossref",
+   "container": "American Economic Review",
+   "bib_key": "blanchard2019",
+   "match": true
+  },
+  "mbaye2018": {
+   "doi": "10.5089/9781484353592.001",
+   "title": "Global Debt Database: Methodology and Sources",
+   "authors": [
+    "Samba Mbaye",
+    "Marialuz Moreno Badia",
+    "Kyungla Chae"
+   ],
+   "year": 2018,
+   "source": "crossref",
+   "container": "IMF Working Papers",
+   "bib_key": "mbaye2018",
+   "match": true
+  },
+  "berg2005": {
+   "doi": "10.2307/30035972",
+   "title": "Assessing Early Warning Systems: How Have They Worked in Practice?",
+   "authors": [
+    "Andrew Berg",
+    "Eduardo Borensztein",
+    "Catherine Pattillo"
+   ],
+   "year": 2005,
+   "source": "crossref",
+   "container": "IMF Staff Papers",
+   "bib_key": "berg2005",
+   "match": true
+  },
+  "kaminsky1998": {
+   "doi": "10.2307/3867328",
+   "title": "Leading Indicators of Currency Crises",
+   "authors": [
+    "Graciela Kaminsky",
+    "Saul Lizondo",
+    "Carmen M. Reinhart"
+   ],
+   "year": 1998,
+   "source": "crossref",
+   "container": "Staff Papers - International Monetary Fund",
+   "bib_key": "kaminsky1998",
+   "match": true
+  },
+  "frankel1996": {
+   "doi": "10.1016/s0022-1996(96)01441-9",
+   "title": "Currency crashes in emerging markets: An empirical treatment",
+   "authors": [
+    "Jeffrey A. Frankel",
+    "Andrew K. Rose"
+   ],
+   "year": 1996,
+   "source": "crossref",
+   "container": "Journal of International Economics",
+   "bib_key": "frankel1996",
+   "match": true
+  },
+  "worldbank_ids": {
+   "url": "https://www.worldbank.org/en/programs/debt-statistics/ids",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "International Debt Statistics",
+   "keyword_found": true,
+   "bytes_read": 109310,
+   "bib_key": "worldbank_ids",
+   "match": true
+  },
+  "imf_weo": {
+   "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "GGXWDG_NGDP",
+   "keyword_found": true,
+   "bytes_read": 97769,
+   "bib_key": "imf_weo",
+   "match": true
+  },
+  "wb_wdi": {
+   "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "SP.POP.TOTL",
+   "keyword_found": true,
+   "bytes_read": 1099,
+   "bib_key": "wb_wdi",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 16,
+ "n_matched": 16,
+ "n_doi": 13,
+ "n_url": 3,
+ "n_cited": 16,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "berg2005",
+  "blanchard2019",
+  "eberhardt2015",
+  "frankel1996",
+  "ghosh2013",
+  "imf_weo",
+  "kaminsky1998",
+  "kose2022",
+  "manasse2009",
+  "mbaye2018",
+  "panizza2014",
+  "reinhart2010",
+  "reinhart2012",
+  "reinhart2015",
+  "wb_wdi",
+  "worldbank_ids"
+ ],
+ "bib_keys": [
+  "berg2005",
+  "blanchard2019",
+  "eberhardt2015",
+  "frankel1996",
+  "ghosh2013",
+  "imf_weo",
+  "kaminsky1998",
+  "kose2022",
+  "manasse2009",
+  "mbaye2018",
+  "panizza2014",
+  "reinhart2010",
+  "reinhart2012",
+  "reinhart2015",
+  "wb_wdi",
+  "worldbank_ids"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "26f00370a52f71c37aab94d76dbaea8b09e840348691f9b2efebb7e88c62db2c",
+  "main_tex_sha256": "53603c177eda32e98a3a57e1f999f5d8db4de9ff16164082d9e6e491a1f63fa3"
+ }
+}

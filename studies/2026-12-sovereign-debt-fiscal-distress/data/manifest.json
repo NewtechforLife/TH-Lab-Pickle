@@ -1,0 +1,476 @@
+{
+ "license_note": "World Bank WDI / International Debt Statistics: CC BY 4.0. IMF DataMapper / World Economic Outlook: public IMF data.",
+ "probed_failures": [
+  {
+   "http_status": 204,
+   "id": "imf:sdmx_weo_dataflow",
+   "note": "The SDMX dataflow endpoint returned an empty response (HTTP 204, no content); WEO series are taken from the IMF DataMapper API instead.",
+   "title": "IMF SDMX 2.1 dataflow endpoint for the WEO database",
+   "url": "https://api.imf.org/external/sdmx/2.1/dataflow/IMF.RES_WEO/latest"
+  },
+  {
+   "http_status": 200,
+   "id": "wb:DT.INT.DECT.CD",
+   "note": "The World Bank API answered HTTP 200 with an error body: the indicator was not found (deleted or archived). No interest-payments-on-external-debt series is used; interest burden is measured with IMF WEO 'ie' (% of GDP) and World Bank GC.XPN.INTP.RV.ZS (interest payments, % of revenue).",
+   "title": "World Bank indicator DT.INT.DECT.CD (interest payments on external debt, total)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.INT.DECT.CD?format=json&date=2000:2024&per_page=10"
+  },
+  {
+   "http_status": 200,
+   "id": "wb:DT.INT.DECT.EX.ZS",
+   "note": "The World Bank API answered HTTP 200 with an error body: the indicator was not found (deleted or archived). Not used.",
+   "title": "World Bank indicator DT.INT.DECT.EX.ZS (interest payments on external debt, % of exports)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.INT.DECT.EX.ZS?format=json&date=2000:2024&per_page=10"
+  },
+  {
+   "http_status": 200,
+   "id": "wb:DT.DOD.DECT.EX.ZS",
+   "note": "The World Bank API answered HTTP 200 with an error body: the indicator was not found (deleted or archived). Not used.",
+   "title": "World Bank indicator DT.DOD.DECT.EX.ZS (external debt stocks, % of exports)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DECT.EX.ZS?format=json&date=2000:2024&per_page=10"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 104392,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/GGXCNL_NGDP.json",
+   "http_status": 200,
+   "id": "imf:GGXCNL_NGDP",
+   "note": "General government net lending/borrowing (% of GDP), IMF WEO",
+   "records": 229,
+   "sha256": "3998423e86939c0537536abb1705e2a5407624b8d8e1f963b5d75f31f45543e2",
+   "url": "https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP"
+  },
+  {
+   "bytes": 97769,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/GGXWDG_NGDP.json",
+   "http_status": 200,
+   "id": "imf:GGXWDG_NGDP",
+   "note": "General government gross debt (% of GDP), IMF WEO",
+   "records": 226,
+   "sha256": "bacd0d83be00b655c74c0953f1e72c4cbd7fcd24a9625d03993786b660bdf6a0",
+   "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP"
+  },
+  {
+   "bytes": 150778,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/LP.json",
+   "http_status": 200,
+   "id": "imf:LP",
+   "note": "Population (millions), IMF WEO",
+   "records": 229,
+   "sha256": "9ddc36efbd0d0e8166afa9d00e99526425b3c484daf83f5c230af38213410dd0",
+   "url": "https://www.imf.org/external/datamapper/api/v1/LP"
+  },
+  {
+   "bytes": 157611,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/NGDPD.json",
+   "http_status": 200,
+   "id": "imf:NGDPD",
+   "note": "GDP, current prices (current US$), IMF WEO",
+   "records": 229,
+   "sha256": "7294ac0b3013e39b131f50f3aeb23eb31bfa30a3b77199538b1e05518ecb491c",
+   "url": "https://www.imf.org/external/datamapper/api/v1/NGDPD"
+  },
+  {
+   "bytes": 121784,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/NGDP_RPCH.json",
+   "http_status": 200,
+   "id": "imf:NGDP_RPCH",
+   "note": "Real GDP growth (annual %), IMF WEO",
+   "records": 229,
+   "sha256": "5200170b0f19f025e4e0a4e7685d8d5182e11068bff6ef4c92aea400739f0148",
+   "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH"
+  },
+  {
+   "bytes": 121340,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/PCPIPCH.json",
+   "http_status": 200,
+   "id": "imf:PCPIPCH",
+   "note": "Inflation, average consumer prices (annual %), IMF WEO",
+   "records": 228,
+   "sha256": "e36fb78dc58c5b50df615add2656469d316fe0c11416559b473de78d56b9aa1d",
+   "url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH"
+  },
+  {
+   "bytes": 212196,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/exp.json",
+   "http_status": 200,
+   "id": "imf:exp",
+   "note": "Government expenditure (% of GDP), IMF WEO",
+   "records": 151,
+   "sha256": "b6dc6ee2ee772d3bbdf6cf2ac63106702d3ec644678cfaad36f2c8a56d6e5969",
+   "url": "https://www.imf.org/external/datamapper/api/v1/exp"
+  },
+  {
+   "bytes": 195726,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/ie.json",
+   "http_status": 200,
+   "id": "imf:ie",
+   "note": "Interest paid on public debt (% of GDP), IMF WEO",
+   "records": 151,
+   "sha256": "85fe1aa107c778d3ac8a3e1fceec16d470ad2443c4cc38314e37694c210c103e",
+   "url": "https://www.imf.org/external/datamapper/api/v1/ie"
+  },
+  {
+   "bytes": 48417,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/indicators_metadata.json",
+   "http_status": 200,
+   "id": "imf:indicators_metadata",
+   "note": "DataMapper indicator metadata (labels, descriptions, units)",
+   "records": 132,
+   "sha256": "0237c9006063522f2828e7ea8675ba74aea83b18fe6e7e0347c500a0414ec0a5",
+   "url": "https://www.imf.org/external/datamapper/api/v1/indicators"
+  },
+  {
+   "bytes": 198564,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/pb.json",
+   "http_status": 200,
+   "id": "imf:pb",
+   "note": "Government primary balance (% of GDP), IMF WEO",
+   "records": 151,
+   "sha256": "8b658213069f6609a263c950cb14f8e0ec9aa2b20784670e8ee0bb32d0996963",
+   "url": "https://www.imf.org/external/datamapper/api/v1/pb"
+  },
+  {
+   "bytes": 211557,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/rev.json",
+   "http_status": 200,
+   "id": "imf:rev",
+   "note": "Government revenue (% of GDP), IMF WEO",
+   "records": 151,
+   "sha256": "d258786e3bddd84c8069c11d109975c52bea2ae7a7eef28fe9fe2654f7e1135b",
+   "url": "https://www.imf.org/external/datamapper/api/v1/rev"
+  },
+  {
+   "bytes": 83636,
+   "category": "IMF DataMapper (WEO)",
+   "file": "data/raw/imf/rltir.json",
+   "http_status": 200,
+   "id": "imf:rltir",
+   "note": "Real long-term government bond yield (%), IMF WEO",
+   "records": 75,
+   "sha256": "955506a642fe4c47948c1205165815b32ad60d70e97dd0e44c356f4955613383",
+   "url": "https://www.imf.org/external/datamapper/api/v1/rltir"
+  },
+  {
+   "bytes": 1554738,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.DOD.DECT.CD.json",
+   "http_status": 200,
+   "id": "wb:DT.DOD.DECT.CD",
+   "note": "External debt stocks, total (DOD, current US$)",
+   "records": 6650,
+   "sha256": "571cbbb65cef37ef76a390424af6393c2ed118babb19f62be09acc92c1fe45e7",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DECT.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1486158,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.DOD.DECT.GN.ZS.json",
+   "http_status": 200,
+   "id": "wb:DT.DOD.DECT.GN.ZS",
+   "note": "External debt stocks, total (% of GNI)",
+   "records": 6650,
+   "sha256": "ca042a1bf982a3aafb363a98b680dfb0f305729550a28ac1f6a3589857e98285",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DECT.GN.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1580954,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.DOD.DSTC.CD.json",
+   "http_status": 200,
+   "id": "wb:DT.DOD.DSTC.CD",
+   "note": "Short-term external debt stock (current US$)",
+   "records": 6650,
+   "sha256": "cf0b618e9ea717f0e9efc703df5a5cffcf1f79aba0eea9c186d77db11fdc8e22",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DSTC.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1526837,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.DOD.DSTC.IR.ZS.json",
+   "http_status": 200,
+   "id": "wb:DT.DOD.DSTC.IR.ZS",
+   "note": "Short-term debt (% of total reserves)",
+   "records": 6650,
+   "sha256": "1463f35fcab6d77508e81d8234044ecb45604293924fd9fcba25f84ae83a2dfc",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DSTC.IR.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1511029,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.DOD.DSTC.ZS.json",
+   "http_status": 200,
+   "id": "wb:DT.DOD.DSTC.ZS",
+   "note": "Short-term debt (% of total external debt)",
+   "records": 6650,
+   "sha256": "e8863ce52e7386c236731adbbaa9265479640ca8efc427eabc7886edcbd22c9b",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.DOD.DSTC.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1610684,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.TDS.DECT.CD.json",
+   "http_status": 200,
+   "id": "wb:DT.TDS.DECT.CD",
+   "note": "Total debt service (current US$)",
+   "records": 6650,
+   "sha256": "027457fb54aedfbc4ae034c2f5b2737fbe64b5fbb91c62546b0187ed30c196d8",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.TDS.DECT.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1750185,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.TDS.DECT.EX.ZS.json",
+   "http_status": 200,
+   "id": "wb:DT.TDS.DECT.EX.ZS",
+   "note": "Total debt service (% of exports of goods, services and primary income)",
+   "records": 6650,
+   "sha256": "1fe47a1d7a8095685cd56e5d181fe686a8ac11dc2ac794359c93c9545a91de82",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.TDS.DECT.EX.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1479571,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/DT.TDS.DECT.GN.ZS.json",
+   "http_status": 200,
+   "id": "wb:DT.TDS.DECT.GN.ZS",
+   "note": "Total debt service (% of GNI)",
+   "records": 6650,
+   "sha256": "985807d797323efb35169d08ff38b1533022dccfb12f31b8240a8b53379bad4a",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/DT.TDS.DECT.GN.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1558491,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/FI.RES.TOTL.CD.json",
+   "http_status": 200,
+   "id": "wb:FI.RES.TOTL.CD",
+   "note": "Total reserves (includes gold, current US$)",
+   "records": 6650,
+   "sha256": "eafa948aabc48b3ec001727077dd601c2a3cb67421c9a2faaf8fdefb9771a9dc",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FI.RES.TOTL.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1516058,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/FI.RES.TOTL.MO.json",
+   "http_status": 200,
+   "id": "wb:FI.RES.TOTL.MO",
+   "note": "Total reserves in months of imports",
+   "records": 6650,
+   "sha256": "ace1fbbf8702182a3d93f3f88a23aa44ef5b6d401c838ff8992044b85f95805a",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FI.RES.TOTL.MO?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1531903,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/FI.RES.XGLD.CD.json",
+   "http_status": 200,
+   "id": "wb:FI.RES.XGLD.CD",
+   "note": "Total reserves minus gold (current US$)",
+   "records": 6650,
+   "sha256": "8581cafd8cb742ed666602709c9aefbe78150ea65a4c906cb25796773f07a6b1",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FI.RES.XGLD.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1536455,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/FP.CPI.TOTL.ZG.json",
+   "http_status": 200,
+   "id": "wb:FP.CPI.TOTL.ZG",
+   "note": "Inflation, consumer prices (annual %)",
+   "records": 6650,
+   "sha256": "092b1f960edb94a99a351d7164d49084f11758aac561b4bbc475086a162a4a40",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1431841,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/GC.TAX.TOTL.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:GC.TAX.TOTL.GD.ZS",
+   "note": "Tax revenue (% of GDP)",
+   "records": 6650,
+   "sha256": "267e95d04c12b740341dea6aa62656db85c2eb5a446879540dbd039059fffac5",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/GC.TAX.TOTL.GD.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1499302,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/GC.XPN.INTP.RV.ZS.json",
+   "http_status": 200,
+   "id": "wb:GC.XPN.INTP.RV.ZS",
+   "note": "Interest payments (% of revenue)",
+   "records": 6650,
+   "sha256": "0f5efbe2b61e41e5d46a953d46218fb29165e48e5fd70a37816344e1e7b0c43c",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/GC.XPN.INTP.RV.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1392223,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/NE.TRD.GNFS.ZS.json",
+   "http_status": 200,
+   "id": "wb:NE.TRD.GNFS.ZS",
+   "note": "Trade (% of GDP)",
+   "records": 6650,
+   "sha256": "84aefda136c636f0e318c089b3e2bf868348bfbebc22675c1e7dadb6f8bd6728",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1458055,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/NY.GDP.MKTP.KD.ZG.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.MKTP.KD.ZG",
+   "note": "GDP growth (annual %)",
+   "records": 6650,
+   "sha256": "8704b4229032416477799c877dbc33da3b04f027debc4f12c35c52e07438cf97",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1484067,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/NY.GDP.PCAP.CD.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.PCAP.CD",
+   "note": "GDP per capita (current US$)",
+   "records": 6650,
+   "sha256": "09e1469df0d8c91874e5189ae59c470f8780c78f49842c6935853657d1d00592",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1766296,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SE.XPD.TOTL.GB.ZS.json",
+   "http_status": 200,
+   "id": "wb:SE.XPD.TOTL.GB.ZS",
+   "note": "Government expenditure on education, total (% of government expenditure)",
+   "records": 6650,
+   "sha256": "4eecdb17e71878ef17dde6b2d6b09dd5814246bc79cb1f26cfbda8e477aaf932",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GB.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1641952,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SE.XPD.TOTL.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:SE.XPD.TOTL.GD.ZS",
+   "note": "Government expenditure on education, total (% of GDP)",
+   "records": 6650,
+   "sha256": "533506270cdafbbbdecb172424f48003940355fbbf1551446718552e556729dc",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1528379,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SH.XPD.CHEX.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.XPD.CHEX.GD.ZS",
+   "note": "Current health expenditure (% of GDP)",
+   "records": 6650,
+   "sha256": "ea0e1ccf803719b8af978606d769ed1086a8b2ff6d2e8098cfba3f5a83c8e04e",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1660984,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SH.XPD.GHED.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.XPD.GHED.GD.ZS",
+   "note": "Domestic general government health expenditure (% of GDP)",
+   "records": 6650,
+   "sha256": "7902e81adf137dbc05143ad11a9244025797fb9c49528ae32fa5b2407d9192f1",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.GHED.GD.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1833957,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SH.XPD.GHED.GE.ZS.json",
+   "http_status": 200,
+   "id": "wb:SH.XPD.GHED.GE.ZS",
+   "note": "Domestic general government health expenditure (% of general government expenditure)",
+   "records": 6650,
+   "sha256": "4815169c370200424a6676951503d894042e4cfdb4912061abba686270219877",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.GHED.GE.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1665920,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SP.POP.65UP.TO.ZS.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.65UP.TO.ZS",
+   "note": "Population ages 65 and above (% of total population)",
+   "records": 6650,
+   "sha256": "b7734d14da781a3128581bbe2882c1d15eebf6004d42615a0007c7f5e2ca3cc9",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1470300,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SP.POP.GROW.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.GROW",
+   "note": "Population growth (annual %)",
+   "records": 6650,
+   "sha256": "924e4da1450fcc84201cac4d1bc11c598a84bae4388e011e88c8b8b2336c97b4",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.GROW?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1337501,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 6650,
+   "sha256": "1c044be3b06a93e0d54aef96f1e1a2e03e9b59ec3353a214615b2251882c2273",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 1582329,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/SP.URB.TOTL.IN.ZS.json",
+   "http_status": 200,
+   "id": "wb:SP.URB.TOTL.IN.ZS",
+   "note": "Urban population (% of total population)",
+   "records": 6650,
+   "sha256": "7dc3dc5666e43e54f7a5dc04a853ccc55f6b8758ca41c468bd315504eabda8c6",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2000:2024&per_page=20000"
+  },
+  {
+   "bytes": 113954,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/country_metadata.json",
+   "http_status": 200,
+   "id": "wb:country_metadata",
+   "note": "country, region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  },
+  {
+   "bytes": 17763,
+   "category": "World Bank WDI / IDS",
+   "file": "data/raw/wb/indicator_definitions.json",
+   "http_status": 200,
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 26,
+   "sha256": "53f6df89e58366eec4821d67a07a52a618ac4d7fa2cd54b8d6c49d84c5fb1586",
+   "url": "https://api.worldbank.org/v2/indicator/{id}?format=json"
+  }
+ ],
+ "study": "S30 sovereign-debt-fiscal-distress"
+}

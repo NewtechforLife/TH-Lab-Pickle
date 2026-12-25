@@ -1,0 +1,13 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Pair ($y \sim x$) & Quad.\ $b_1$ & Quad.\ $b_2$ & $p(b_2)$ & Turn.\ pt & Knot $k$ & Slope $<k$ & Slope $>k$ [95\% CI] & $\Delta R^2$ \\
+\midrule
+Health $\sim$ Debt & \TbNlHealthDebtBOne{} & \TbNlHealthDebtBTwo{} & \TbNlHealthDebtQP{} & \TbNlHealthDebtTurn{} & \TbNlHealthDebtKnot{} & \TbNlHealthDebtBelow{} & \TbNlHealthDebtAbove{} [\TbNlHealthDebtAboveLo{}, \TbNlHealthDebtAboveHi{}] & \TbNlHealthDebtDRsq{} \\
+Education $\sim$ Debt & \TbNlEduDebtBOne{} & \TbNlEduDebtBTwo{} & \TbNlEduDebtQP{} & \TbNlEduDebtTurn{} & \TbNlEduDebtKnot{} & \TbNlEduDebtBelow{} & \TbNlEduDebtAbove{} [\TbNlEduDebtAboveLo{}, \TbNlEduDebtAboveHi{}] & \TbNlEduDebtDRsq{} \\
+Health $\sim$ Interest & \TbNlHealthIntBOne{} & \TbNlHealthIntBTwo{} & \TbNlHealthIntQP{} & \TbNlHealthIntTurn{} & \TbNlHealthIntKnot{} & \TbNlHealthIntBelow{} & \TbNlHealthIntAbove{} [\TbNlHealthIntAboveLo{}, \TbNlHealthIntAboveHi{}] & \TbNlHealthIntDRsq{} \\
+Health $\sim$ Debt service & \TbNlHealthDsBOne{} & \TbNlHealthDsBTwo{} & \TbNlHealthDsQP{} & \TbNlHealthDsTurn{} & \TbNlHealthDsKnot{} & \TbNlHealthDsBelow{} & \TbNlHealthDsAbove{} [\TbNlHealthDsAboveLo{}, \TbNlHealthDsAboveHi{}] & \TbNlHealthDsDRsq{} \\
+Health+edu $\sim$ Debt & \TbNlSocDebtBOne{} & \TbNlSocDebtBTwo{} & \TbNlSocDebtQP{} & \TbNlSocDebtTurn{} & \TbNlSocDebtKnot{} & \TbNlSocDebtBelow{} & \TbNlSocDebtAbove{} [\TbNlSocDebtAboveLo{}, \TbNlSocDebtAboveHi{}] & \TbNlSocDebtDRsq{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small 2023 cross-section with controls, robust (HC1) inference. Quadratic: $y = a + b_1 x + b_2 x^2 + \text{controls}$; turning point $-b_1/(2b_2)$. Hinge: $y = a + b_1 x + b_2 \max(x-k,0) + \text{controls}$, knot $k$ chosen on a 33-point grid from the 10th to the 90th percentile to minimise RSS; slope below $= b_1$, slope above $= b_1 + b_2$ (delta-method CI). $\Delta R^2$ is the hinge $R^2$ minus the linear $R^2$. Exploratory: no causal threshold claim.\end{minipage}

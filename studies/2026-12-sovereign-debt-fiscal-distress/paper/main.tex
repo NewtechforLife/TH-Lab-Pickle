@@ -1,0 +1,606 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{rotating}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Debt overhang or data blind spots? Public and external debt burdens, fiscal and social spending associations, and early-warning signals across 217 economies\\[2pt]
+\large An empirical study of public primary data (Study 30, S30)}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}{\large\bfseries Abstract}\end{center}
+\noindent
+Public debt and external debt are the headline numbers of fiscal distress, yet the data needed to
+compare them across countries arrive late or never. We assemble public primary data from the
+World Bank (WDI and International Debt Statistics series) and the IMF World Economic Outlook
+DataMapper for \SdEconN{} economies: \SdRawFiles{} raw files (\SdRawMB{} MB) covering \SdWbSeries{}
+World Bank and \SdImfSeries{} IMF series, fixed by SHA-256 manifest. We audit reporting lags and
+blind spots, estimate cross-sectional and two-way fixed-effects panel associations between
+debt burdens and fiscal or social spending over \SdRefYear{} and the 2000--2023 panel
+(\SdPanelN{} country-years), test nonlinearities, evaluate simple-rule and logistic early-warning
+signals out of sample, and run observational debt-arithmetic scenarios. All estimates are
+observational; no causal effect is identified.
+
+Three findings stand out. First, the blind spot is income-polarised rather than concentrated in
+poor countries: all four headline series (external debt, gross debt, interest paid, government
+health spending) are available for \SdHeadFourN{} of \SdEconN{} economies (\SdHeadFourPct\%;
+\SdHeadFourPopPct\% of the population of the \SdEconN{} economies), but only \SdHighIncCompN{} of \SdHighIncN{} high-income
+economies (\SdHighIncCompPct\%) because external-debt series are not reported for most of them,
+against \SdLowIncCompN{} of \SdLowIncN{} low-income economies (\SdLowIncCompPct\%). Reporting lags
+are most widespread for interest payments relative to revenue (\SdIntRevLagGtZeroN{} economies lag $>0$ years,
+\SdIntRevLagGtTwoN{} lag $>2$ years); the longest lags are in debt service relative to exports
+(maximum \SdDsMaxLag{} years), government education spending (maximum \SdEduMaxLag{} years) and
+interest payments relative to revenue (maximum \SdIntRevMaxLag{} years). Second, the strongest cross-sectional association is
+with the \emph{interest} burden measured against revenue: one standard deviation of interest
+payments relative to revenue is associated with \SdXHealthIntRevStd{} pp of government health
+spending (95\% CI \SdXHealthIntRevStdLo{} to \SdXHealthIntRevStdHi{}), \SdXEduIntRevStd{} pp of
+education spending (\SdXEduIntRevStdLo{} to \SdXEduIntRevStdHi) and \SdXSocIntRevStd{} pp of their
+sum (\SdXSocIntRevStdLo{} to \SdXSocIntRevStdHi). Gross debt per se shows little conditional
+association; the negative education association is imprecise (\SdXEduDebtStd{} pp per SD, 95\% CI
+\SdXEduDebtStdLo{} to \SdXEduDebtStdHi) and becomes stronger once the single extreme-flagged
+education observation is excluded, on the same per-SD scale (\SdXcEduDebtStd{} pp
+[\SdXcEduDebtStdLo, \SdXcEduDebtStdHi]; per unit, \SdXEduDebt{} to \SdXcEduDebt{} pp). In the two-way fixed-effects panel, most associations are close
+to zero, with a negative social-spending association with interest relative to revenue
+(\SdPSocIntRev{} pp per unit [\SdPSocIntRevLo, \SdPSocIntRevHi]) and negative lagged associations
+with gross debt. Third, early-warning performance depends on the event: debt surges are close to
+unpredictable out of sample (AUROC \SdEwSurgeCoreAuroc, 95\% CI \SdEwSurgeCoreLo{} to
+\SdEwSurgeCoreHi, and \SdEwSurgeExtAuroc{} with external features), fiscal deterioration is
+moderately predictable (AUROC \SdEwFiscalCoreAuroc; sensitivity \SdEwFiscalCoreSens, specificity
+\SdEwFiscalCoreSpec, false-alarm rate \SdEwFiscalCoreFar), and external debt-service stress is
+predictable with external indicators (AUROC \SdEwExtStressExtAuroc; a simple debt-service rule
+reaches \SdEwExtStressRuleDsAuroc). In the observational arithmetic, a +2 pp effective-interest
+shock leaves the median economy's five-year debt ratio \SdStAllRateShock{} pp above baseline and
+the high-debt group \SdStHighRateShock{} pp above; for the median economy $r-g$ is \SdStAllRg{} pp
+and only \SdRgPosPct\% of economies had $r>g$ in \SdRefYear{}. Data coverage and debt-service
+capacity, not the debt level alone, are the binding constraints for early warning.
+
+\bigskip
+
+\section{Introduction}
+
+Sovereign debt is back at the centre of economic policy. After the 2008 financial crisis, the
+2020 pandemic and the 2022--2023 inflation shock, gross public debt hovered near historic peaks
+in advanced economies while external debt burdens rose across low- and middle-income borrowers
+\citep{mbaye2018,worldbank_ids}. A large literature has asked whether high debt drags on
+growth, whether the relation is nonlinear, and whether debt crises can be predicted
+\citep{reinhart2010,reinhart2012,reinhart2015,eberhardt2015,panizza2014,ghosh2013,blanchard2019}.
+Early-warning research has a long record of leading indicators of currency and debt crises that
+work better in sample than out of sample \citep{kaminsky1998,frankel1996,berg2005}. That literature
+also carries a methodological warning: debt ratios are measured with lag, revised often, and
+observed for an uneven set of countries, so that conclusions can be driven by who reports rather
+than by who borrows \citep{manasse2009,kose2022}.
+
+This study approaches the question from the measurement side. We assemble a reproducible
+dataset of public primary sources --- World Bank World Development Indicators and International
+Debt Statistics series, IMF World Economic Outlook public-debt and fiscal series, and World Bank
+country metadata --- for \SdEconN{} economies over 2000--2023, and we ask four questions.
+(i)~Where are the blind spots in the national accounts of debt? We count, for eight headline
+series, the reporting lag ($2023$ minus the latest observed year) and the economies that never
+report; we report country counts and population-weighted coverage side by side, because the two
+answer different questions (L-204). (ii)~How strongly are debt levels, debt service and the
+interest burden associated with fiscal space, proxied by government health and education
+spending, in the 2023 cross-section and within countries over 2000--2023? We report bivariate and
+adjusted associations, the adjusted model $N$ separately from outcome availability
+(Table~\ref{tab:availability}), and standardised magnitudes in percentage points of the outcome
+per one standard deviation (SD) of the predictor. (iii)~Are there nonlinearities or thresholds in
+the debt--spending association? (iv)~How well do simple thresholds and a small logistic model
+predict three forward-looking events --- a debt surge, a fiscal deterioration and external
+debt-service stress --- when trained on early years and tested on later years?
+
+The paper contributes a transparent and fully reproducible empirical record rather than a new
+estimator. Every number in the text and in every table cell is bound to a stored result by a
+macro claim, the panel and cross-section tables separate outcome availability from model $N$, and
+the early-warning evaluation is strictly out of sample in time. The main findings are sobering:
+the debt \emph{level} carries little conditional information for social spending; the
+\emph{interest} burden relative to revenue is the most consistent correlate; and debt surges
+themselves resist prediction, whereas external-service stress and fiscal deterioration are
+partly predictable from lagged observables.
+
+Section~2 describes data and measurement. Section~3 audits coverage and reporting lags.
+Section~4 reports cross-sectional associations, Section~5 the panel, Section~6 nonlinearities,
+Section~7 early-warning signals and Section~8 the observational stress arithmetic. Section~9
+lists limitations and Section~10 concludes.
+
+\section{Data and measurement}
+
+\subsection{Sources and retrieval}
+All data are public, zero-cost and were downloaded directly from provider APIs
+(\SdRawFiles{} files, \SdRawMB{} MB) \citep{wb_wdi,imf_weo,worldbank_ids}. The World Bank API
+supplied \SdWbSeries{} indicators
+for 2000--2024 (raw files; the analysis window is 2000--2023): external debt, debt service, short-term debt and reserves (International Debt
+Statistics series, indicator codes DT.DOD.*, DT.TDS.*, DT.DOD.DSTC.*, FI.RES.*), interest
+payments as a share of revenue (GC.XPN.INTP.RV.ZS), government health spending
+(SH.XPD.GHED.GD.ZS, SH.XPD.CHEX.GD.ZS, SH.XPD.GHED.GE.ZS), government education spending
+(SE.XPD.TOTL.GD.ZS, SE.XPD.TOTL.GB.ZS), tax revenue, GDP per capita, growth, inflation, trade
+openness, population growth, urbanisation, the 65+ population share and total population, plus
+country and income-group metadata and indicator definitions. The IMF DataMapper API supplied
+\SdImfSeries{} WEO series: general government gross debt (\texttt{GGXWDG\_NGDP}), net
+lending/borrowing (\texttt{GGXCNL\_NGDP}), revenue, expenditure, interest paid on public debt
+(\texttt{ie}), primary balance, real GDP growth, average inflation, GDP, population and the
+real long-term government bond yield. The manifest records the URL, HTTP status, bytes, SHA-256
+and record count of every file and contains no timestamp; the manifest is a pure function of the
+downloaded bytes.
+
+Four probed endpoints could not supply a usable series and are recorded verbatim in the
+inventory rather than silently replaced. The IMF SDMX 2.1 dataflow endpoint for the WEO database
+returned HTTP 204 (no content); the World Bank indicators \texttt{DT.INT.DECT.CD},
+\texttt{DT.INT.DECT.EX.ZS} and \texttt{DT.DOD.DECT.EX.ZS} (interest payments on external debt and
+external debt relative to exports) returned HTTP 200 with an ``indicator not found (deleted or
+archived)'' body from the API. No value is imputed from any of them; the interest burden is
+therefore measured with IMF \texttt{ie} (interest paid, \% of GDP) and World Bank
+\texttt{GC.XPN.INTP.RV.ZS} (interest payments, \% of revenue).
+
+\subsection{Reference year, panel, and derived variables}
+The analysis population is the \SdEconN{} World Bank economies with a region and an income group.
+The panel is 2000--2023 with exact-year values (\SdPanelN{} country-years, no interpolation and
+no imputation). The cross-section uses \SdRefYear{} as the reference year and takes, for each
+economy and variable, the latest available value on or before \SdRefYear{}. We chose \SdRefYear{}
+after tabulating per-year coverage: 2024 health-spending values exist for only a handful of
+economies and 2024 education values for a minority, and 2024 IMF WEO values are estimates, so
+2024 is retained in the raw files but excluded from the cross-section and the panel. The lag of
+every headline series is kept, so the cross-section is used together with its time stamps.
+
+Derived variables are documented in the inventory: reserves as a share of external debt
+(100~$\times$ reserves / external debt stock); the effective nominal interest rate on gross debt
+(100~$\times$ interest paid / gross debt); nominal GDP growth built from real growth and
+inflation; the interest--growth differential $r-g$ (effective nominal rate minus nominal growth);
+a combined social-spending ratio (government health plus education spending, defined only when
+both are observed); the public share of health spending; and log GDP per capita and log
+population.
+
+\subsection{Reporting lag, coverage and quality rules}
+For each of eight headline series we define the lag as $2023$ minus the latest year with a value
+in 2000--2023. Each economy--series receives one of four mutually exclusive and exhaustive
+status labels: current (lag 0), lag 1--2, stale ($>2$ years), and never. We define the
+\emph{headline four} as external debt (\% GNI), IMF gross debt (\% GDP), IMF interest paid
+(\% GDP) and government health spending (\% GDP); an economy is ``complete'' if all four are
+observed at least once in 2000--2023 and ``current'' if all four are observed in 2023. Quality
+rules are explicit and only set impossible values to missing: negative values on non-negative
+ratios (none occurred), shares bounded by construction above 100\% (none occurred), and tax
+revenue above 200\% of GDP (seven Somali records, 2017--2023, which the WDI extract reports at
+41,304--54,486\% of GDP). Extreme but possible observations are kept and flagged with a single
+exclusive label (ordered: extreme education spending $>30$\% of GDP; inflation $>1000$\%;
+short-term debt $>1000$\% of reserves; gross debt or external debt $>400$\% of GDP/GNI; growth
+above 50\% in absolute value; otherwise ``none''). None of the quality rules alters a value; they
+only set it to missing.
+
+\section{The reporting landscape: blind spots and reporting lags}
+
+Table~\ref{tab:coverage} and Figure~\ref{fig:coverage} summarise coverage and reporting lags, and
+Table~\ref{tab:income_coverage} breaks coverage down by income group. External debt is available
+for \SdExtPresentN{} economies (\SdExtCurrN{} in \SdRefYear{}), with \SdExtNeverN{} economies never
+reporting over 2000--2023; debt service and short-term debt have almost identical footprints
+(\SdDsPresentN{} and \SdShortTermPresentN{} present; \SdDsNeverN{} and \SdShortTermNeverN{} never).
+Gross debt is available for \SdGovDebtPresentN{} economies, interest paid for \SdIntPresentN{} and
+government health spending for \SdHealthPresentN. Coverage of education spending is broader
+(\SdEduPresentN) but less current: \SdEduLagGtZeroN{} economies have a lag above zero and
+\SdEduLagGtTwoN{} above two years, with a maximum lag of \SdEduMaxLag{} years. Reporting lags
+are most widespread in interest payments relative to revenue: \SdIntRevLagGtZeroN{} economies have
+lag $>0$, \SdIntRevLagGtTwoN{} have lag $>2$, and the maximum is \SdIntRevMaxLag{} years
+(Table~\ref{tab:coverage}). The longest lags overall are in debt service relative to exports
+(maximum \SdDsMaxLag{} years), government education spending (maximum \SdEduMaxLag{} years) and
+interest payments relative to revenue (maximum \SdIntRevMaxLag{} years).
+
+The blind spot is income-polarised. Among high-income economies, only \SdHighIncCompN{} of
+\SdHighIncN{} have all four headline series (\SdHighIncCompPct\%), covering \SdHighIncPopCompPct\%
+of the high-income population --- not because their public finances are unmeasured, but because
+the International Debt Statistics do not report external debt for most advanced economies. Among
+low-income economies, \SdLowIncCompN{} of \SdLowIncN{} are complete (\SdLowIncCompPct\%); the
+coverage rate is \SdLmcCompPct\% in lower-middle and \SdUmcCompPct\% in upper-middle income
+economies. Regionally, completeness is lowest in North America (\SdNaCompPct\%, \SdNaN{} economies)
+and, among larger regions, in Europe and Central Asia (\SdEcaCompPct\%); it is highest in South
+Asia (\SdSasCompPct\%), followed by Sub-Saharan Africa (\SdSsaCompPct\%) and
+Latin America and the Caribbean (\SdLacCompPct\%). Overall, the headline four are all present for
+\SdHeadFourN{} of \SdEconN{} economies (\SdHeadFourPct\%), home to \SdHeadFourPopPct\% of the
+population of the \SdEconN{} economies; the \SdHeadFourMissN{} incomplete economies hold the
+remaining \SdHeadFourMissPopM{} million people (\SdHeadFourMissPopPct\%). The largest incomplete
+economies are the United States (\SdUsaPopM{} million, external debt only), Japan (\SdJpnPopM{} million,
+external debt only), Egypt (\SdEgyPopM{} million, IMF interest only) and Germany (\SdDeuPopM{} million,
+external debt only). The pattern of missingness is dominated by
+one series at a time: \SdMissOnlyExtN{} economies lack only external debt and \SdMissOnlyIntN{}
+lack only IMF interest paid, while \SdMissAllFourN{} lack all four (Table~\ref{tab:income_coverage}).
+Two consequences follow for the rest of the paper. First, any cross-country statistic involving
+external debt describes mainly low- and middle-income borrowers. Second, the interest-burden
+models draw on a smaller sample than the debt-level models, which is why
+Table~\ref{tab:availability} prints outcome availability, bivariate $N$ and adjusted model $N$
+separately.
+
+\begin{table}[htbp]
+\centering
+\caption{Reporting lag and coverage of eight headline series, 217 economies, 2000--2023.}
+\label{tab:coverage}
+\footnotesize
+\input{tables/tab_coverage.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Headline-four coverage by World Bank income group, 2023 reference year.}
+\label{tab:income_coverage}
+\footnotesize
+\input{tables/tab_income_coverage.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_coverage.png}
+\caption{Reporting-lag status by series (A) and headline-four completeness by income group (B).
+Status categories in (A) are mutually exclusive and exhaustive; the labels inside the grey (Never)
+segments count economies that never report the series in 2000--2023.}
+\label{fig:coverage}
+\end{figure}
+
+\section{Cross-sectional associations with fiscal and social spending, 2023}
+
+Table~\ref{tab:descriptives} reports the 2023 cross-section (\SdDebtN{} economies with gross debt;
+\SdExtN{} with external debt). Median gross debt is \SdDebtMed\% of GDP (interquartile range
+\SdDebtPTwentyFive{} to \SdDebtPSeventyFive), mean \SdDebtMean\% with SD \SdDebtSd; median
+external debt is \SdExtMed\% of GNI, median external debt service \SdDsMed\% of exports, median
+interest payments \SdIntRevMed\% of revenue and median interest paid \SdIntMed\% of GDP. Median
+government health spending is \SdHealthMed\% of GDP, education \SdEduMed\% and their sum
+\SdSocMed\%; the median effective nominal interest rate is \SdEffRateMed\% and the median $r-g$
+is \SdRgMed{} pp (interquartile range \SdRgPTwentyFive{} to \SdRgPSeventyFive). Figure~\ref{fig:profile}
+shows the debt distribution and the $r-g$ distribution: $r$ exceeded $g$ for only \SdRgPosPct\% of
+the \SdStAllN{} economies with complete stress inputs in \SdRefYear{}.
+
+Table~\ref{tab:availability} makes explicit how sample sizes are built. Government health
+spending is observed for 193 economies, but the adjusted model with gross debt uses 172, and
+with external debt only 112; for interest payments relative to revenue the adjusted model uses
+145 for health spending and 142 for the combined social-spending ratio. These differences are
+themselves a result: the external-debt models speak for the borrowing economies, not for the
+world.
+
+Table~\ref{tab:cross_section} and Figure~\ref{fig:associations} report the bivariate and adjusted
+associations, and the adjusted coefficient per one SD of the predictor. Four patterns stand out.
+First, the \emph{interest burden relative to revenue} is negatively associated with all three
+spending outcomes: \SdXHealthIntRevStd{} pp of government health spending per SD (95\% CI
+\SdXHealthIntRevStdLo{} to \SdXHealthIntRevStdHi; $N=\SdXHealthIntRevN$), \SdXEduIntRevStd{} pp of
+education spending (\SdXEduIntRevStdLo{} to \SdXEduIntRevStdHi; $N=\SdXEduIntRevN$) and
+\SdXSocIntRevStd{} pp of the combined ratio (\SdXSocIntRevStdLo{} to \SdXSocIntRevStdHi;
+$N=\SdXSocIntRevN$). The bivariate gradients are larger in absolute value for health
+(\SdXHealthIntRevBiv{} vs \SdXHealthIntRev{} pp per unit) and the combined ratio
+(\SdXSocIntRevBiv{} vs \SdXSocIntRev) but slightly smaller for education (\SdXEduIntRevBiv{} vs
+\SdXEduIntRev), consistent with income and state capacity being shared by both variables (L-205).
+Second, gross debt shows
+no conditional association with health spending (\SdXHealthDebtStd{} pp per SD
+[\SdXHealthDebtStdLo, \SdXHealthDebtStdHi]; $N=\SdXHealthDebtN$) and a negative but imprecise
+association with education spending (\SdXEduDebtStd{} pp per SD [\SdXEduDebtStdLo, \SdXEduDebtStdHi];
+$N=\SdXEduDebtN$). Dropping the single extreme-flagged education observation (Zimbabwe, education
+spending 60.4\% of GDP) strengthens that association and makes it precise on the same per-SD
+scale: \SdXcEduDebtStd{} pp per SD [\SdXcEduDebtStdLo, \SdXcEduDebtStdHi] (per unit of gross debt,
+\SdXEduDebt{} to \SdXcEduDebt{} pp; $N=\SdXcEduDebtN$). The association is therefore sensitive to
+one observation in magnitude, not in sign, and remains conditional and observational.
+Third, external debt service relative to exports carries a positive
+association with health spending (\SdXHealthDsStd{} pp per SD [\SdXHealthDsStdLo, \SdXHealthDsStdHi];
+$N=\SdXHealthDsN$), while interest paid as a share of GDP (\SdXHealthIntStd) and external debt
+relative to GNI (\SdXHealthExtDebtStd) are near zero and imprecise. Fourth, none of the
+associations survives as a large, precisely estimated gradient once income, age structure, trade
+openness and population size are held fixed; the focal-predictor variance inflation factors are
+all close to one (Table~\ref{tab:cross_section}). We read these as conditional associations, not
+as effects of debt on spending.
+
+\begin{table}[htbp]
+\centering
+\caption{Outcome availability, bivariate sample and adjusted model $N$, by outcome and predictor (2023 cross-section).}
+\label{tab:availability}
+\footnotesize
+\input{tables/tab_availability.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics of the 2023 cross-section (latest value on or before 2023).}
+\label{tab:descriptives}
+\small
+\input{tables/tab_descriptives.tex}
+\end{table}
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Cross-sectional associations between debt-burden measures and fiscal/social spending, 2023.}
+\label{tab:cross_section}
+\input{tables/tab_cross_section.tex}
+\end{sidewaystable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_associations.png}
+\caption{Adjusted cross-sectional associations per one SD of each predictor (percentage points of
+the outcome, 95\% CI), 2023 cross-section with HC1 robust standard errors. Coefficients are
+\emph{estimate}~$\times$~sample SD of the predictor; points are estimates and whiskers the 95\%
+confidence intervals derived from HC1 covariance.}
+\label{fig:associations}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_debt_profile.png}
+\caption{Gross debt (A) and the interest--growth differential $r-g$ (B) in 2023. Dashed lines mark
+60\% and 90\% of GDP and $r=g$; the $r-g$ histogram is truncated at $-20$ and $+10$ pp for
+display, with economies below $-20$ pp annotated inside panel B and all \SdStAllN{} economies in the stored results.}
+\label{fig:profile}
+\end{figure}
+
+\section{Within-country evidence, 2000--2023}
+
+The cross-section cannot separate debt from persistent country characteristics. Table~\ref{tab:panel_fe}
+therefore reports two-way fixed-effects models: for each outcome and predictor, a panel regression
+with country and year fixed effects, the same controls as in the cross-section, and
+country-clustered CR1 standard errors. It also reports three sensitivity variants: the predictor
+lagged one year, country fixed effects only, and the exclusion of extreme-flagged country-years.
+
+Most two-way fixed-effects coefficients are small and include zero. The largest is the
+association between interest payments relative to revenue and the combined social-spending ratio:
+\SdPSocIntRev{} pp per unit [\SdPSocIntRevLo, \SdPSocIntRevHi] ($N=\SdPSocIntRevN$,
+\SdPSocIntRevG{} countries; \SdPSocIntRevPerSd{} pp per SD of the predictor). Interest payments
+relative to revenue carry a similarly signed but imprecise coefficient for education
+(\SdPEduIntRev{} pp [\SdPEduIntRevLo, \SdPEduIntRevHi]) and for health (\SdPHealthIntRev{} pp
+[\SdPHealthIntRevLo, \SdPHealthIntRevHi]). Gross debt is essentially orthogonal to health and
+social spending in the contemporaneous two-way model (\SdPHealthDebt{} and \SdPSocDebt) but
+negative when lagged: \SdPEduDebtLag{} pp for education [\SdPEduDebtLagLo, \SdPEduDebtLagHi] and
+\SdPSocDebtLag{} pp for the combined ratio [\SdPSocDebtLagLo, \SdPSocDebtLagHi], with the
+lagged health coefficient \SdPHealthDebtLag. Because the contemporaneous coefficients are near
+zero and the lagged coefficients are small, we do not interpret these as evidence that higher
+debt reduces spending; the pattern is consistent with slow-moving composition effects (debt
+service absorbing a rising share of revenue) that a two-way model with country-specific levels
+only partially captures (Figure~\ref{fig:panel_stress}, panel A).
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Two-way fixed-effects panel associations, 2000--2023 (217 economies; country-clustered CR1 inference).}
+\label{tab:panel_fe}
+\input{tables/tab_panel_fe.tex}
+\end{sidewaystable}
+
+\section{Nonlinearity and thresholds}
+
+Quadratic terms and single-knot continuous hinges give the same message as the linear models
+(Table~\ref{tab:nonlinear}, Figure~\ref{fig:nonlinear}). For government health spending on gross
+debt, the quadratic term is indistinguishable from zero ($p=\SdNlHealthDebtQuadP$) and the
+best-fitting knot sits at \SdNlHealthDebtKnot\% of GDP (the \SdNlHealthDebtKnotPct{}th percentile
+of the estimation sample); the slope above the knot is \SdNlHealthDebtAbove{} pp per point
+[\SdNlHealthDebtAboveLo, \SdNlHealthDebtAboveHi], and the hinge adds only \SdNlHealthDebtDeltaRsq{}
+to the linear $R^2$. For education spending on gross debt the knot is at \SdNlEduDebtKnot\% and
+the slope above is \SdNlEduDebtAbove{} pp [\SdNlEduDebtAboveLo, \SdNlEduDebtAboveHi]
+(quadratic $p=\SdNlEduDebtQuadP$; $\Delta R^2=\SdNlEduDebtDeltaRsq$). The one nonlinear pattern
+worth flagging is external debt service: for health spending on debt service relative to exports,
+the best knot lies at \SdNlHealthDsKnot\% of exports (the \SdNlHealthDsKnotPct{}th percentile),
+with slope below \SdNlHealthDsBelow{} and slope above \SdNlHealthDsAbove{} pp per point
+[\SdNlHealthDsAboveLo, \SdNlHealthDsAboveHi] ($\Delta R^2=\SdNlHealthDsDeltaRsq$,
+$N=\SdNlHealthDsN$). The quadratic term for the same pair is also the closest to conventional
+significance ($p=\SdNlHealthDsQuadP$). Given the small samples and the exploratory nature of
+grid-searched knots, we report these as descriptive shapes rather than as causal thresholds
+(L-214). Quartile-specific slopes in the stored results show no monotone pattern for any pair.
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Quadratic and single-knot hinge fits (2023 cross-section with controls, HC1 inference).}
+\label{tab:nonlinear}
+\input{tables/tab_nonlinear.tex}
+\end{sidewaystable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_nonlinear.png}
+\caption{Partial-residual scatter and single-knot hinge fit for government health (A) and
+education (B) spending against gross debt, 2023 cross-section with controls. Dots are economies,
+orange dots are octile means of the partial residuals, the blue line is the hinge at the stored
+knot (dashed vertical line). The y-axis is the partial residual after removing the controls and
+the intercept; panel B includes one extreme-flagged observation (Zimbabwe) with education spending
+at 60.4\% of GDP.}
+\label{fig:nonlinear}
+\end{figure}
+
+\section{Early-warning signals: simple rules and logistic models}
+
+We define three forward-looking events from $t$ to $t+3$, with $t=2000,\dots,2020$ so that the
+outcome lies within the panel: a \emph{debt surge} (gross debt rises by at least 10 pp of GDP
+over three years; \SdEwSurgeEvents{} events among \SdEwSurgeObs{} country-years,
+\SdEwSurgeRate\%), \emph{fiscal deterioration} (net lending/borrowing worsens by at least 3 pp;
+\SdEwFiscalEvents{} events among \SdEwFiscalObs, \SdEwFiscalRate\%) and \emph{external
+debt-service stress} (debt service reaches at least 20\% of exports at $t+3$;
+\SdEwExtStressEvents{} events among \SdEwExtStressObs, \SdEwExtStressRate\%). A fourth,
+mechanically persistent outcome --- gross debt at or above 90\% of GDP at $t+3$
+(\SdEwHighDebtEvents{} of \SdEwHighDebtObs, \SdEwHighDebtRate\%) --- serves as a benchmark for a
+target that a slow-moving level predicts well.
+
+\emph{Simple rules.} Table~\ref{tab:rules} applies five fixed thresholds without training on the
+test period $t=2013$--2020. For external-service stress, the debt-service rule ($>20$\% of
+exports) performs well: AUROC \SdEwExtStressRuleDsAuroc, sensitivity \SdEwExtStressRuleDsSens,
+specificity \SdEwExtStressRuleDsSpec, false-alarm rate \SdEwExtStressRuleDsFar{} and precision
+\SdEwExtStressRuleDsPrec{} ($N=\SdEwExtStressRuleDsN$); the external-debt rule ($>60$\% of GNI)
+reaches AUROC \SdEwExtStressRuleExtAuroc. For debt surges, no rule reaches an AUROC above
+\SdEwSurgeRuleIntRevAuroc{} (the best, interest payments above 10\% of revenue, with sensitivity
+\SdEwSurgeRuleIntRevSens{} and false-alarm rate \SdEwSurgeRuleIntRevFar), and for fiscal
+deterioration the rules rank country-years \emph{below} chance (AUROC \SdEwFiscalRuleSurgeAuroc{}
+for the debt-surge rule; \SdEwFiscalRuleDsAuroc{} for debt service), a signal that debt-burden
+indicators do not track subsequent fiscal-balance deteriorations in the expected direction.
+
+\emph{Logistic models.} Table~\ref{tab:logistic} and Figure~\ref{fig:early_warning} report an
+L2-penalised logistic model with a primary time split (train $t\le 2012$, test $t=2013$--2020)
+and a pooled out-of-sample evaluation over three rolling-origin folds (train through 2008, 2012
+and 2016). The core model uses six features available for most economies (gross debt, three-year
+debt change, fiscal balance, interest paid, GDP growth and inflation); the extended model adds
+four external-sector features (debt service relative to exports, external debt relative to GNI,
+reserves relative to external debt and the short-term debt share).
+
+For debt surges, the core model's test-period AUROC is \SdEwSurgeCoreAuroc{} (95\% CI
+\SdEwSurgeCoreLo{} to \SdEwSurgeCoreHi; test $N=\SdEwSurgeCoreNTest$, \SdEwSurgeCoreEvTest{}
+events) and the pooled out-of-sample AUROC is \SdEwSurgeCorePooled{} [\SdEwSurgeCorePooledLo,
+\SdEwSurgeCorePooledHi]; fold AUROCs are \SdEwSurgeCoreFoldZero, \SdEwSurgeCoreFoldOne{} and
+\SdEwSurgeCoreFoldTwo{} (training through 2008, 2012 and 2016).
+The extended model is not better out of sample (AUROC \SdEwSurgeExtAuroc, 95\% CI
+\SdEwSurgeExtLo{} to \SdEwSurgeExtHi; pooled \SdEwSurgeExtPooled). Note also that the training
+threshold did not transport for the core model: sensitivity \SdEwSurgeCoreSens, specificity
+\SdEwSurgeCoreSpec, false-alarm rate \SdEwSurgeCoreFar. For fiscal deterioration the core model
+reaches AUROC \SdEwFiscalCoreAuroc{} [\SdEwFiscalCoreLo, \SdEwFiscalCoreHi] (sensitivity
+\SdEwFiscalCoreSens, specificity \SdEwFiscalCoreSpec, false-alarm rate \SdEwFiscalCoreFar,
+Brier score \SdEwFiscalCoreBrier) and pooled out-of-sample AUROC \SdEwFiscalCorePooled
+[\SdEwFiscalCorePooledLo, \SdEwFiscalCorePooledHi]; the extended model gives \SdEwFiscalExtAuroc.
+For external-service stress the core model reaches \SdEwExtStressCoreAuroc{} [\SdEwExtStressCoreLo,
+\SdEwExtStressCoreHi] and the extended model \SdEwExtStressExtAuroc{} [\SdEwExtStressExtLo,
+\SdEwExtStressExtHi], with sensitivity \SdEwExtStressExtSens, specificity \SdEwExtStressExtSpec,
+false-alarm rate \SdEwExtStressExtFar{} and pooled AUROC \SdEwExtStressExtPooled
+[\SdEwExtStressExtPooledLo, \SdEwExtStressExtPooledHi] (folds \SdEwExtStressExtFoldZero,
+\SdEwExtStressExtFoldOne, \SdEwExtStressExtFoldTwo). The high-debt benchmark is, as expected,
+highly predictable (core AUROC \SdEwHighDebtCoreAuroc, pooled \SdEwHighDebtCorePooled), which
+underscores that persistence of the debt level is easy to forecast whereas the \emph{change} in
+debt is not.
+
+The standardised coefficients of the extended models are informative about which signals carry
+the weight. For external-service stress the largest contributions in absolute value come from the
+debt level (\SdEwExtStressExtCoefDebtLevel), interest paid (\SdEwExtStressExtCoefInt) and reserves
+relative to external debt (\SdEwExtStressExtCoefReserves), followed by debt service relative to
+exports (\SdEwExtStressExtCoefDs) and external debt relative to GNI (\SdEwExtStressExtCoefExtDebt).
+For fiscal deterioration, the fiscal balance itself dominates (\SdEwFiscalExtCoefFiscalBal), with
+smaller contributions from interest paid (\SdEwFiscalExtCoefInt), the debt level
+(\SdEwFiscalExtCoefDebtLevel), debt service (\SdEwFiscalExtCoefDs) and reserves
+(\SdEwFiscalExtCoefReserves). For debt surges the two largest extended-model coefficients are
+reserves relative to external debt (\SdEwSurgeExtCoefReserves) and the debt level
+(\SdEwSurgeExtCoefDebtLevel), followed by external debt relative to GNI (\SdEwSurgeExtCoefExtDebt)
+and debt service (\SdEwSurgeExtCoefDs); the 3-year debt change contributes little
+(\SdEwSurgeExtCoefDebtChange), and the extended feature set does not improve out-of-sample
+discrimination over the core model. All metrics are predictive performance on observational data; none is a
+causal estimate, and overlapping three-year windows induce serial correlation that the
+point-in-time evaluation does not remove.
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Simple threshold rules for the three events, test period $t=2013$--2020.}
+\label{tab:rules}
+\input{tables/tab_rules.tex}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Out-of-sample performance of L2 logistic early-warning models.}
+\label{tab:logistic}
+\input{tables/tab_logistic.tex}
+\end{sidewaystable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_early_warning.png}
+\caption{Early-warning performance. (A) ROC curves on the primary time split (train $t\le2012$,
+test $t=2013$--2020) for the core (solid) and extended (dashed) logistic models. (B) AUROC on
+the primary split with bootstrap 95\% confidence intervals; coloured bars are core models and
+grey bars extended models.}
+\label{fig:early_warning}
+\end{figure}
+
+\section{Observational stress scenarios: debt arithmetic}
+
+This section is accounting arithmetic, not a forecast and not a causal exercise. For the
+\SdStAllN{} economies with gross debt, interest paid, real growth, inflation and primary balance
+observed for 2023, we compute each economy's effective nominal interest rate $i$ (interest paid
+divided by gross debt), nominal growth $g$ and $r-g$, and project debt five years with
+$d_{t+1} = d_t (1+i)/(1+g_{nom}) - pb$, holding each group's 2023 medians fixed. Table~\ref{tab:stress}
+and Figure~\ref{fig:panel_stress} (panel B) report the baseline path and four shocks: a $+2$ pp
+effective-interest shock, a $-1$ pp real-growth shock, both together, and a $+1$ pp primary-balance
+consolidation.
+
+For the median economy with complete inputs (debt \SdStAllDebt\% of GDP in 2023; $i=\SdStAllRate$\%,
+real growth \SdStAllGrowth\%, inflation \SdStAllInfl\%, so nominal growth \SdStAllNg\%, $r-g=\SdStAllRg$ pp,
+primary balance \SdStAllPb\% of GDP), the baseline five-year debt ratio is \SdStAllBase\% of GDP.
+A $+2$ pp interest shock leaves the five-year ratio \SdStAllRateShock{} pp above baseline; a
+$-1$ pp real-growth shock \SdStAllGrowthShock{} pp; both together \SdStAllBoth{} pp; and a
+$+1$ pp primary-balance consolidation \SdStAllConsol{} pp. The annual extra interest bill of the
+$+2$ pp shock at the 2023 debt stock is \SdStAllExtraInt{} pp of GDP, and the primary balance that
+would hold the 2023 debt ratio constant at 2023 values of $i$ and $g$ is \SdStAllStabPb\% of GDP.
+
+The high-debt group (debt at or above 90\% of GDP; $N=\SdStHighN$; median debt \SdStHighDebt\%)
+faces the same arithmetic at larger scale: median $r-g=\SdStHighRg$ pp, baseline five-year debt
+\SdStHighBase\% of GDP, $+2$ pp interest shock \SdStHighRateShock{} pp above baseline, $-1$ pp
+growth shock \SdStHighGrowthShock{} pp, both \SdStHighBoth{} pp, consolidation \SdStHighConsol{} pp,
+extra annual interest \SdStHighExtraInt{} pp of GDP, and a debt-stabilising primary balance of
+\SdStHighStabPb\% of GDP. The moderate (60--90\%; $N=\SdStMidN$) and low ($<60\%$; $N=\SdStLowN$)
+groups show proportionally smaller effects (both-shock change \SdStMidBoth{} pp and
+\SdStLowBoth{} pp). In $\SdRefYear{}$ the arithmetic was unusually favourable because inflation
+(median \SdStAllInfl\%) kept nominal growth above the effective interest rate for most economies
+($r>g$ for only \SdRgPosPct\%); the scenarios show how quickly a moderate interest-rate or
+growth shock changes that picture for the high-debt group.
+
+\begin{sidewaystable}[p]
+\centering
+\caption{Observational five-year debt-arithmetic scenarios, 2023 medians by debt group.}
+\label{tab:stress}
+\input{tables/tab_stress.tex}
+\end{sidewaystable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_panel_stress.png}
+\caption{(A) Two-way fixed-effects associations per one SD of each predictor (percentage points
+of the outcome, 95\% CI), 2000--2023; whiskers are country-clustered CR1 intervals. (B)
+Observational five-year debt-ratio change relative to baseline under four accounting shocks, by
+2023 debt group (medians). Both panels are associations and arithmetic, not causal effects.}
+\label{fig:panel_stress}
+\end{figure}
+
+\section{Limitations}
+
+Five limitations bound what these data support. First, the study is observational: the
+cross-section and panel associations are conditional correlations, and the scenario arithmetic
+holds behaviour fixed. No causal effect of debt on spending is identified, and the language
+throughout is deliberately non-causal. Second, coverage defines the estimand. External-debt
+series are not reported for most high-income economies, so external-debt models describe
+borrowing economies; IMF interest paid is observed for \SdIntPresentN{} economies, and the
+interest-relative-to-revenue series is both narrower and staler. Third, the number of
+economies in some models is small (for example, the health--debt-service model uses
+\SdXHealthDsN{} economies), and the education--debt slope is sensitive to one extreme education
+observation (it grows stronger when that observation is dropped). Fourth, the early-warning evaluation uses overlapping three-year windows
+and a single data vintage; later data revisions and overlapping outcomes would change the
+metrics, and the training-period threshold did not transport for debt surges. Fifth, the
+stress scenarios use effective interest rates on total public debt from the WEO and a single
+2023 primary balance; they are not a debt-sustainability analysis and say nothing about
+contingent liabilities, currency composition, maturity structure or growth trajectories. A
+direct replication with higher-frequency market yields and borrower-level debt data is left for
+future work.
+
+\section{Conclusion}
+
+Across \SdEconN{} economies, the statistical record on debt is incomplete in a way that matters
+for how we judge fiscal distress. External-debt data describe borrowing low- and middle-income
+economies and leave out most high-income ones; interest-burden data arrive up to
+\SdIntRevMaxLag{} years late and debt-service data up to \SdDsMaxLag{} years late; and the headline four series are simultaneously available for
+\SdHeadFourN{} economies covering \SdHeadFourPopPct\% of the population. Where the data exist,
+the debt \emph{level} is a weak conditional correlate of social spending; the \emph{interest}
+burden relative to revenue is the measure most consistently associated with smaller health,
+education and combined spending in the cross-section, and the only one with a negative
+two-way fixed-effects association for the combined ratio. Early-warning signals behave in a
+policy-relevant hierarchy: debt surges are near-unpredictable out of sample, fiscal
+deterioration is moderately predictable, and external debt-service stress is predictable with
+external-sector indicators, with a simple debt-service rule performing close to a logistic model.
+The practical implication is that fiscal surveillance should be built on service-capacity
+indicators and faster reporting of interest flows, rather than on the debt level alone.
+
+\section*{Data and code availability}
+All raw files, the SHA-256 manifest, processed tables, analysis code, figure and table scripts,
+tests and the number-audit gate are included in the reproducibility package
+(\texttt{sovereign\_debt\_package.zip}). The study uses only public primary data and CPU-only
+computations.
+
+\bibliography{refs}
+
+\end{document}

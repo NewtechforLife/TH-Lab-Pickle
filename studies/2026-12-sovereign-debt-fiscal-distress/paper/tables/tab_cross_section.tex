@@ -1,0 +1,28 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Predictor & Bivariate $b$ & Adjusted $b$ [95\% CI] & Per 1 SD of $x$ [95\% CI] & $N$ & VIF \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Government health spending (\% GDP)}} \\
+\quad Gross debt (\% GDP) & \TbXsHealthDebtBiv{} [\TbXsHealthDebtBivLo{}, \TbXsHealthDebtBivHi{}] & \TbXsHealthDebtAdj{} [\TbXsHealthDebtAdjLo{}, \TbXsHealthDebtAdjHi{}] & \TbXsHealthDebtStd{} [\TbXsHealthDebtStdLo{}, \TbXsHealthDebtStdHi{}] & \TbXsHealthDebtN{} & \TbXsHealthDebtVif{} \\
+\quad Interest paid (\% GDP) & \TbXsHealthIntBiv{} [\TbXsHealthIntBivLo{}, \TbXsHealthIntBivHi{}] & \TbXsHealthIntAdj{} [\TbXsHealthIntAdjLo{}, \TbXsHealthIntAdjHi{}] & \TbXsHealthIntStd{} [\TbXsHealthIntStdLo{}, \TbXsHealthIntStdHi{}] & \TbXsHealthIntN{} & \TbXsHealthIntVif{} \\
+\quad Debt service (\% exports) & \TbXsHealthDsBiv{} [\TbXsHealthDsBivLo{}, \TbXsHealthDsBivHi{}] & \TbXsHealthDsAdj{} [\TbXsHealthDsAdjLo{}, \TbXsHealthDsAdjHi{}] & \TbXsHealthDsStd{} [\TbXsHealthDsStdLo{}, \TbXsHealthDsStdHi{}] & \TbXsHealthDsN{} & \TbXsHealthDsVif{} \\
+\quad Interest (\% revenue) & \TbXsHealthIntRevBiv{} [\TbXsHealthIntRevBivLo{}, \TbXsHealthIntRevBivHi{}] & \TbXsHealthIntRevAdj{} [\TbXsHealthIntRevAdjLo{}, \TbXsHealthIntRevAdjHi{}] & \TbXsHealthIntRevStd{} [\TbXsHealthIntRevStdLo{}, \TbXsHealthIntRevStdHi{}] & \TbXsHealthIntRevN{} & \TbXsHealthIntRevVif{} \\
+\quad External debt (\% GNI) & \TbXsHealthExtDebtBiv{} [\TbXsHealthExtDebtBivLo{}, \TbXsHealthExtDebtBivHi{}] & \TbXsHealthExtDebtAdj{} [\TbXsHealthExtDebtAdjLo{}, \TbXsHealthExtDebtAdjHi{}] & \TbXsHealthExtDebtStd{} [\TbXsHealthExtDebtStdLo{}, \TbXsHealthExtDebtStdHi{}] & \TbXsHealthExtDebtN{} & \TbXsHealthExtDebtVif{} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Government education spending (\% GDP)}} \\
+\quad Gross debt (\% GDP) & \TbXsEduDebtBiv{} [\TbXsEduDebtBivLo{}, \TbXsEduDebtBivHi{}] & \TbXsEduDebtAdj{} [\TbXsEduDebtAdjLo{}, \TbXsEduDebtAdjHi{}] & \TbXsEduDebtStd{} [\TbXsEduDebtStdLo{}, \TbXsEduDebtStdHi{}] & \TbXsEduDebtN{} & \TbXsEduDebtVif{} \\
+\quad Interest paid (\% GDP) & \TbXsEduIntBiv{} [\TbXsEduIntBivLo{}, \TbXsEduIntBivHi{}] & \TbXsEduIntAdj{} [\TbXsEduIntAdjLo{}, \TbXsEduIntAdjHi{}] & \TbXsEduIntStd{} [\TbXsEduIntStdLo{}, \TbXsEduIntStdHi{}] & \TbXsEduIntN{} & \TbXsEduIntVif{} \\
+\quad Debt service (\% exports) & \TbXsEduDsBiv{} [\TbXsEduDsBivLo{}, \TbXsEduDsBivHi{}] & \TbXsEduDsAdj{} [\TbXsEduDsAdjLo{}, \TbXsEduDsAdjHi{}] & \TbXsEduDsStd{} [\TbXsEduDsStdLo{}, \TbXsEduDsStdHi{}] & \TbXsEduDsN{} & \TbXsEduDsVif{} \\
+\quad Interest (\% revenue) & \TbXsEduIntRevBiv{} [\TbXsEduIntRevBivLo{}, \TbXsEduIntRevBivHi{}] & \TbXsEduIntRevAdj{} [\TbXsEduIntRevAdjLo{}, \TbXsEduIntRevAdjHi{}] & \TbXsEduIntRevStd{} [\TbXsEduIntRevStdLo{}, \TbXsEduIntRevStdHi{}] & \TbXsEduIntRevN{} & \TbXsEduIntRevVif{} \\
+\quad External debt (\% GNI) & \TbXsEduExtDebtBiv{} [\TbXsEduExtDebtBivLo{}, \TbXsEduExtDebtBivHi{}] & \TbXsEduExtDebtAdj{} [\TbXsEduExtDebtAdjLo{}, \TbXsEduExtDebtAdjHi{}] & \TbXsEduExtDebtStd{} [\TbXsEduExtDebtStdLo{}, \TbXsEduExtDebtStdHi{}] & \TbXsEduExtDebtN{} & \TbXsEduExtDebtVif{} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Health + education spending (\% GDP)}} \\
+\quad Gross debt (\% GDP) & \TbXsSocDebtBiv{} [\TbXsSocDebtBivLo{}, \TbXsSocDebtBivHi{}] & \TbXsSocDebtAdj{} [\TbXsSocDebtAdjLo{}, \TbXsSocDebtAdjHi{}] & \TbXsSocDebtStd{} [\TbXsSocDebtStdLo{}, \TbXsSocDebtStdHi{}] & \TbXsSocDebtN{} & \TbXsSocDebtVif{} \\
+\quad Interest paid (\% GDP) & \TbXsSocIntBiv{} [\TbXsSocIntBivLo{}, \TbXsSocIntBivHi{}] & \TbXsSocIntAdj{} [\TbXsSocIntAdjLo{}, \TbXsSocIntAdjHi{}] & \TbXsSocIntStd{} [\TbXsSocIntStdLo{}, \TbXsSocIntStdHi{}] & \TbXsSocIntN{} & \TbXsSocIntVif{} \\
+\quad Debt service (\% exports) & \TbXsSocDsBiv{} [\TbXsSocDsBivLo{}, \TbXsSocDsBivHi{}] & \TbXsSocDsAdj{} [\TbXsSocDsAdjLo{}, \TbXsSocDsAdjHi{}] & \TbXsSocDsStd{} [\TbXsSocDsStdLo{}, \TbXsSocDsStdHi{}] & \TbXsSocDsN{} & \TbXsSocDsVif{} \\
+\quad Interest (\% revenue) & \TbXsSocIntRevBiv{} [\TbXsSocIntRevBivLo{}, \TbXsSocIntRevBivHi{}] & \TbXsSocIntRevAdj{} [\TbXsSocIntRevAdjLo{}, \TbXsSocIntRevAdjHi{}] & \TbXsSocIntRevStd{} [\TbXsSocIntRevStdLo{}, \TbXsSocIntRevStdHi{}] & \TbXsSocIntRevN{} & \TbXsSocIntRevVif{} \\
+\quad External debt (\% GNI) & \TbXsSocExtDebtBiv{} [\TbXsSocExtDebtBivLo{}, \TbXsSocExtDebtBivHi{}] & \TbXsSocExtDebtAdj{} [\TbXsSocExtDebtAdjLo{}, \TbXsSocExtDebtAdjHi{}] & \TbXsSocExtDebtStd{} [\TbXsSocExtDebtStdLo{}, \TbXsSocExtDebtStdHi{}] & \TbXsSocExtDebtN{} & \TbXsSocExtDebtVif{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small 2023 cross-section, OLS with HC1 robust standard errors. Adjusted models control for log GDP per capita, population aged 65+, trade openness and log population. ``Per 1 SD of $x$'' multiplies the adjusted coefficient and its CI by the sample SD of the predictor (percentage points of the outcome per one SD of the predictor). The text reports a further sensitivity that drops extreme-flagged observations. VIF is the variance inflation factor of the focal predictor. All entries are observational associations, not causal effects.\end{minipage}

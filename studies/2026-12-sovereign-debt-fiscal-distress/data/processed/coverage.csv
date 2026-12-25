@@ -1,0 +1,218 @@
+iso3,country,region,income_group,population_ref,ext_debt_gni_last_year,ext_debt_gni_lag,ext_debt_gni_status,gov_debt_gdp_last_year,gov_debt_gdp_lag,gov_debt_gdp_status,interest_gdp_last_year,interest_gdp_lag,interest_gdp_status,debt_service_exports_last_year,debt_service_exports_lag,debt_service_exports_status,interest_rev_pct_last_year,interest_rev_pct_lag,interest_rev_pct_status,gov_health_gdp_last_year,gov_health_gdp_lag,gov_health_gdp_status,edu_gdp_last_year,edu_gdp_lag,edu_gdp_status,short_term_share_last_year,short_term_share_lag,short_term_share_status,headline4_complete,headline4_current,missing_headline4
+ABW,Aruba,Latin America & Caribbean,High income,107359.0,,,never,2023,0,current,2023,0,current,,,never,,,never,,,never,2021,2,lag1_2,,,never,False,False,True
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,41454761.0,2023,0,current,2023,0,current,,,never,2020,3,stale_gt2,2017,6,stale_gt2,2023,0,current,2017,6,stale_gt2,2023,0,current,False,False,True
+AGO,Angola,Sub-Saharan Africa,Lower middle income,36749906.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+ALB,Albania,Europe & Central Asia,Upper middle income,2411658.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+AND,Andorra,Europe & Central Asia,High income,80856.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,10483751.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2021,2,lag1_2,,,never,False,False,True
+ARG,Argentina,Latin America & Caribbean,Upper middle income,45538401.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+ARM,Armenia,Europe & Central Asia,Upper middle income,2964300.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+ASM,American Samoa,East Asia & Pacific,High income,47521.0,,,never,,,never,,,never,,,never,,,never,,,never,2006,17,stale_gt2,,,never,False,False,True
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,93316.0,,,never,2023,0,current,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+AUS,Australia,East Asia & Pacific,High income,26659922.0,,,never,2023,0,current,2023,0,current,,,never,2022,1,lag1_2,2023,0,current,2023,0,current,,,never,False,False,True
+AUT,Austria,Europe & Central Asia,High income,9131761.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,10153958.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BDI,Burundi,Sub-Saharan Africa,Low income,13689450.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BEL,Belgium,Europe & Central Asia,High income,11779946.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+BEN,Benin,Sub-Saharan Africa,Lower middle income,14111034.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,23025776.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BGD,Bangladesh,South Asia,Lower middle income,171466990.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BGR,Bulgaria,Europe & Central Asia,High income,6446596.0,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,True,False,False
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,1577059.0,,,never,2023,0,current,2023,0,current,,,never,2020,3,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+BHS,"Bahamas, The",Latin America & Caribbean,High income,399440.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,3185073.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BLR,Belarus,Europe & Central Asia,Upper middle income,9178298.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+BLZ,Belize,Latin America & Caribbean,Upper middle income,411106.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2017,6,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BMU,Bermuda,North America,High income,64698.0,,,never,,,never,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,12244159.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2007,16,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BRA,Brazil,Latin America & Caribbean,Upper middle income,211140729.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BRB,Barbados,Latin America & Caribbean,High income,282336.0,,,never,2023,0,current,2023,0,current,,,never,2016,7,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+BRN,Brunei Darussalam,East Asia & Pacific,High income,458949.0,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,2016,7,stale_gt2,,,never,False,False,True
+BTN,Bhutan,South Asia,Lower middle income,786385.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,2480244.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,False,False,True
+CAF,Central African Republic,Sub-Saharan Africa,Low income,5152421.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+CAN,Canada,North America,High income,40049088.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+CHE,Switzerland,Europe & Central Asia,High income,8888822.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+CHI,Channel Islands,Europe & Central Asia,High income,167691.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+CHL,Chile,Latin America & Caribbean,High income,19658835.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+CHN,China,East Asia & Pacific,Upper middle income,1410710000.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,31165654.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,28372687.0,2023,0,current,2023,0,current,,,never,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,False,False,True
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,105789731.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,6182885.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+COL,Colombia,Latin America & Caribbean,Upper middle income,52321152.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,True,True,False
+COM,Comoros,Sub-Saharan Africa,Lower middle income,850387.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,522331.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+CRI,Costa Rica,Latin America & Caribbean,High income,5105525.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+CUB,Cuba,Latin America & Caribbean,Upper middle income,11019931.0,,,never,,,never,,,never,,,never,,,never,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+CUW,Curacao,Latin America & Caribbean,High income,154654.0,,,never,,,never,,,never,,,never,,,never,,,never,2022,1,lag1_2,,,never,False,False,True
+CYM,Cayman Islands,Latin America & Caribbean,High income,73038.0,,,never,,,never,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+CYP,Cyprus,Europe & Central Asia,High income,1344976.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+CZE,Czechia,Europe & Central Asia,High income,10864042.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+DEU,Germany,Europe & Central Asia,High income,83287273.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,1152944.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2018,5,stale_gt2,2023,0,current,True,True,False
+DMA,Dominica,Latin America & Caribbean,Upper middle income,66510.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+DNK,Denmark,Europe & Central Asia,High income,5946952.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,11331265.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,46164219.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,17980083.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,114535772.0,2023,0,current,2023,0,current,,,never,2023,0,current,2015,8,stale_gt2,2023,0,current,2008,15,stale_gt2,2023,0,current,False,False,True
+ERI,Eritrea,Sub-Saharan Africa,Low income,3470390.0,2011,12,stale_gt2,2019,4,stale_gt2,,,never,2000,23,stale_gt2,,,never,2023,0,current,2006,17,stale_gt2,2023,0,current,False,False,True
+ESP,Spain,Europe & Central Asia,High income,48352528.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+EST,Estonia,Europe & Central Asia,High income,1370286.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+ETH,Ethiopia,Sub-Saharan Africa,Low income,128691692.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+FIN,Finland,Europe & Central Asia,High income,5583911.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+FJI,Fiji,East Asia & Pacific,Upper middle income,924145.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+FRA,France,Europe & Central Asia,High income,68552653.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+FRO,Faroe Islands,Europe & Central Asia,High income,54394.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,112630.0,,,never,2023,0,current,2023,0,current,,,never,2020,3,stale_gt2,2023,0,current,2020,3,stale_gt2,,,never,False,False,True
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,2484789.0,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+GBR,United Kingdom,Europe & Central Asia,High income,68526000.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+GEO,Georgia,Europe & Central Asia,Upper middle income,3868779.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,33787914.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+GIB,Gibraltar,Europe & Central Asia,High income,38471.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,14405468.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,2697845.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,2153339.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2013,10,stale_gt2,2023,0,current,True,True,False
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,1847549.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,,,never,2023,0,current,True,True,False
+GRC,Greece,Europe & Central Asia,High income,10388816.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+GRD,Grenada,Latin America & Caribbean,Upper middle income,117081.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+GRL,Greenland,Europe & Central Asia,High income,56865.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,18124838.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+GUM,Guam,East Asia & Pacific,High income,166506.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+GUY,Guyana,Latin America & Caribbean,High income,826353.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,7536100.0,,,never,2023,0,current,2023,0,current,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+HND,Honduras,Latin America & Caribbean,Lower middle income,10644851.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+HRV,Croatia,Europe & Central Asia,High income,3859686.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+HTI,Haiti,Latin America & Caribbean,Lower middle income,11637398.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+HUN,Hungary,Europe & Central Asia,High income,9592186.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+IDN,Indonesia,East Asia & Pacific,Upper middle income,281190067.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2009,14,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+IMN,Isle of Man,Europe & Central Asia,High income,84165.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+IND,India,South Asia,Lower middle income,1438069596.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+IRL,Ireland,Europe & Central Asia,High income,5311538.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2021,2,lag1_2,,,never,False,False,True
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,90608707.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2009,14,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,45074049.0,2023,0,current,2023,0,current,,,never,2023,0,current,2019,4,stale_gt2,2023,0,current,,,never,2023,0,current,False,False,True
+ISL,Iceland,Europe & Central Asia,High income,385663.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,9849000.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+ITA,Italy,Europe & Central Asia,High income,58984216.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,2839786.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,11439213.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+JPN,Japan,East Asia & Pacific,High income,124516650.0,,,never,2023,0,current,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,20330104.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,55339003.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,7099750.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+KHM,Cambodia,East Asia & Pacific,Lower middle income,17423880.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+KIR,Kiribati,East Asia & Pacific,Lower middle income,132530.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,46758.0,,,never,2023,0,current,2023,0,current,,,never,2020,3,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+KOR,"Korea, Rep.",East Asia & Pacific,High income,51712619.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,4853420.0,,,never,2023,0,current,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,7664993.0,2023,0,current,2023,0,current,,,never,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,False,False,True
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,5773493.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+LBR,Liberia,Sub-Saharan Africa,Low income,5493031.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,7305659.0,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,,,never,,,never,False,False,True
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,179285.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2017,6,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+LIE,Liechtenstein,Europe & Central Asia,High income,39846.0,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,2011,12,stale_gt2,,,never,False,False,True
+LKA,Sri Lanka,South Asia,Upper middle income,22037000.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,2311472.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+LTU,Lithuania,Europe & Central Asia,High income,2871585.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+LUX,Luxembourg,Europe & Central Asia,High income,666430.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+LVA,Latvia,Europe & Central Asia,High income,1886907.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+MAC,"Macao SAR, China",East Asia & Pacific,High income,678800.0,,,never,2023,0,current,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+MAF,St. Martin (French part),Latin America & Caribbean,High income,27515.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,37712505.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MCO,Monaco,Europe & Central Asia,High income,38956.0,,,never,,,never,,,never,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+MDA,Moldova,Europe & Central Asia,Upper middle income,2429352.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MDG,Madagascar,Sub-Saharan Africa,Low income,31195932.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MDV,Maldives,South Asia,Upper middle income,525994.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MEX,Mexico,Latin America & Caribbean,Upper middle income,129739759.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,38827.0,,,never,2023,0,current,2023,0,current,,,never,2020,3,stale_gt2,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,1827816.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2002,21,stale_gt2,2023,0,current,True,True,False
+MLI,Mali,Sub-Saharan Africa,Low income,23769127.0,2023,0,current,2023,0,current,,,never,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2023,0,current,False,False,True
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,552747.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+MMR,Myanmar,East Asia & Pacific,Lower middle income,54133798.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2019,4,stale_gt2,2023,0,current,2019,4,stale_gt2,2023,0,current,True,True,False
+MNE,Montenegro,Europe & Central Asia,Upper middle income,623529.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,False,False,True
+MNG,Mongolia,East Asia & Pacific,Upper middle income,3490859.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,45143.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+MOZ,Mozambique,Sub-Saharan Africa,Low income,33635160.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,5022441.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,1248647.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+MWI,Malawi,Sub-Saharan Africa,Low income,21104482.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+MYS,Malaysia,East Asia & Pacific,Upper middle income,35126298.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,2963095.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+NCL,New Caledonia,East Asia & Pacific,High income,289870.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+NER,Niger,Sub-Saharan Africa,Low income,26159867.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,227882945.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,6823613.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+NLD,Netherlands,Europe & Central Asia,High income,17877117.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+NOR,Norway,Europe & Central Asia,High income,5519594.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+NPL,Nepal,South Asia,Lower middle income,29694614.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+NRU,Naoero,East Asia & Pacific,High income,11875.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+NZL,New Zealand,East Asia & Pacific,High income,5200000.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,5049269.0,,,never,2023,0,current,2023,0,current,,,never,,,never,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,247504495.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+PAN,Panama,Latin America & Caribbean,High income,4458759.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+PER,Peru,Latin America & Caribbean,Upper middle income,33845617.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+PHL,Philippines,East Asia & Pacific,Upper middle income,114891199.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+PLW,Palau,East Asia & Pacific,High income,17727.0,,,never,2023,0,current,,,never,,,never,2020,3,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,10389635.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+POL,Poland,Europe & Central Asia,High income,36687353.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,3203794.0,,,never,2023,0,current,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,26418204.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+PRT,Portugal,Europe & Central Asia,High income,11067026.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,6844146.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,5165775.0,,,never,,,never,,,never,,,never,,,never,2023,0,current,2021,2,lag1_2,,,never,False,False,True
+PYF,French Polynesia,East Asia & Pacific,High income,281118.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,3063005.0,,,never,2023,0,current,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+ROU,Romania,Europe & Central Asia,High income,19061402.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+RUS,Russian Federation,Europe & Central Asia,High income,143826130.0,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,2020,3,stale_gt2,2023,0,current,2023,0,current,2022,1,lag1_2,True,False,False
+RWA,Rwanda,Sub-Saharan Africa,Low income,13954471.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,33702731.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SDN,Sudan,Sub-Saharan Africa,Low income,50042791.0,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2016,7,stale_gt2,2023,0,current,2009,14,stale_gt2,2023,0,current,True,True,False
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,18077573.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SGP,Singapore,East Asia & Pacific,High income,5917648.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,800005.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,8460512.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,6309624.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SMR,San Marino,Europe & Central Asia,High income,33860.0,,,never,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,18358615.0,2023,0,current,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,False,False,True
+SRB,Serbia,Europe & Central Asia,Upper middle income,6623183.0,2023,0,current,2023,0,current,,,never,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,False,False,True
+SSD,South Sudan,Sub-Saharan Africa,Low income,11483374.0,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,2016,7,stale_gt2,,,never,False,False,True
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,230871.0,2023,0,current,2023,0,current,,,never,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+SUR,Suriname,Latin America & Caribbean,Upper middle income,628886.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SVK,Slovak Republic,Europe & Central Asia,High income,5426740.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SVN,Slovenia,Europe & Central Asia,High income,2120461.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SWE,Sweden,Europe & Central Asia,High income,10536632.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,1230506.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,42749.0,,,never,,,never,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+SYC,Seychelles,Sub-Saharan Africa,High income,119773.0,,,never,2023,0,current,2023,0,current,,,never,2008,15,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,23594623.0,2022,1,lag1_2,2010,13,stale_gt2,,,never,2010,13,stale_gt2,,,never,2023,0,current,2009,14,stale_gt2,2023,0,current,False,False,True
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,46198.0,,,never,,,never,,,never,,,never,,,never,,,never,2023,0,current,,,never,False,False,True
+TCD,Chad,Sub-Saharan Africa,Low income,19319064.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,True,True,False
+TGO,Togo,Sub-Saharan Africa,Lower middle income,8223850.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+THA,Thailand,East Asia & Pacific,Upper middle income,71702435.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,10389799.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,7364438.0,2023,0,current,2023,0,current,,,never,,,never,,,never,2023,0,current,2023,0,current,2023,0,current,False,False,True
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,1384286.0,2023,0,current,2023,0,current,,,never,2023,0,current,2022,1,lag1_2,2023,0,current,2023,0,current,2023,0,current,False,False,True
+TON,Tonga,East Asia & Pacific,Upper middle income,104597.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,1367510.0,,,never,2023,0,current,2023,0,current,,,never,2019,4,stale_gt2,2023,0,current,2023,0,current,,,never,False,False,True
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,12200431.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2012,11,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+TUR,Turkiye,Europe & Central Asia,Upper middle income,85325965.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,9816.0,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,2023,0,current,,,never,False,False,True
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,66617606.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+UGA,Uganda,Sub-Saharan Africa,Low income,48656601.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+UKR,Ukraine,Europe & Central Asia,Upper middle income,37732836.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2021,2,lag1_2,2021,2,lag1_2,2023,0,current,True,False,False
+URY,Uruguay,Latin America & Caribbean,High income,3388081.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,,,never,False,False,True
+USA,United States,North America,High income,336755052.0,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2022,1,lag1_2,,,never,False,False,True
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,35652307.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,101323.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2017,6,stale_gt2,2023,0,current,2023,0,current,2023,0,current,True,True,False
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,28300854.0,,,never,,,never,2023,0,current,,,never,,,never,2023,0,current,,,never,,,never,False,False,True
+VGB,British Virgin Islands,Latin America & Caribbean,High income,38985.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,104917.0,,,never,,,never,,,never,,,never,,,never,,,never,,,never,,,never,False,False,True
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,100352192.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,,,never,2023,0,current,2022,1,lag1_2,2023,0,current,True,True,False
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,320409.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+WSM,Samoa,East Asia & Pacific,Upper middle income,216663.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+XKX,Kosovo,Europe & Central Asia,Upper middle income,1682668.0,2023,0,current,,,never,,,never,2023,0,current,,,never,,,never,,,never,2023,0,current,False,False,True
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,39390799.0,2018,5,stale_gt2,,,never,2023,0,current,2023,0,current,,,never,2023,0,current,2008,15,stale_gt2,2023,0,current,False,False,True
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,63212384.0,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,True,True,False
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,20723965.0,2023,0,current,2023,0,current,,,never,2023,0,current,2023,0,current,2023,0,current,2023,0,current,2023,0,current,False,False,True
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,16340822.0,2023,0,current,2023,0,current,,,never,2023,0,current,2018,5,stale_gt2,2023,0,current,2020,3,stale_gt2,2023,0,current,False,False,True
