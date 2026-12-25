@@ -1,0 +1,263 @@
+{
+ "license_note": "World Bank Global Findex 2025 and World Development Indicators: CC BY 4.0. World Bank country metadata: public.",
+ "probed_failures": [
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.SAV.TOTL.ZS",
+   "note": "The World Bank API answers HTTP 200 with an 'Invalid value' body: the legacy FX.* saving/borrowing indicator is not served by the current API. The official Global Findex 2025 country-level CSV (sourced from the publication page) is used instead for saving, borrowing and emergency-fund indicators.",
+   "title": "World Bank API legacy Findex indicator FX.SAV.TOTL.ZS (saved any money)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.SAV.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  },
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.BOR.TOTL.ZS",
+   "note": "Same API behaviour as FX.SAV.TOTL.ZS: HTTP 200 with an 'Invalid value' body. Not used.",
+   "title": "World Bank API legacy Findex indicator FX.BOR.TOTL.ZS (borrowed any money)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.BOR.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  },
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.EMER.TOTL.ZS",
+   "note": "Same API behaviour: HTTP 200 with an 'Invalid value' body. Not used.",
+   "title": "World Bank API legacy Findex indicator FX.EMER.TOTL.ZS (emergency funds)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.EMER.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 118379,
+   "category": "World Bank Global Findex 2025",
+   "file": "data/raw/findex/Findex-English.pdf",
+   "http_status": 200,
+   "id": "findex:file:Findex-English.pdf",
+   "note": "Global Findex 2025 questionnaire (English)",
+   "records": 20,
+   "sha256": "0986a0c7eb5d580d0aaa3d8e4fdee06822814b11de6306959a7b89b137299116",
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Findex-English.pdf"
+  },
+  {
+   "bytes": 26841,
+   "category": "World Bank Global Findex 2025",
+   "file": "data/raw/findex/GlobalFindexDatabase2025-glossary.xlsx",
+   "http_status": 200,
+   "id": "findex:file:GlobalFindexDatabase2025-glossary.xlsx",
+   "note": "Global Findex 2025 official indicator glossary (XLSX)",
+   "records": 0,
+   "sha256": "8eb99754e6e18d6831c133cc743d8207cc657baedc3447588a574fd3d935f923",
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/GlobalFindex2025-glossary.xlsx"
+  },
+  {
+   "bytes": 17643094,
+   "category": "World Bank Global Findex 2025",
+   "file": "data/raw/findex/GlobalFindexDatabase2025.csv",
+   "http_status": 200,
+   "id": "findex:file:GlobalFindexDatabase2025.csv",
+   "note": "Global Findex 2025 country-level indicator database (CSV)",
+   "records": 8577,
+   "sha256": "dce89f60a9aceaf60a7be62b56b6a52e4d47405ee48fe2e2227da60f2a9d51cd",
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/GlobalFindexDatabase2025.csv"
+  },
+  {
+   "bytes": 1516040,
+   "category": "World Bank Global Findex 2025",
+   "file": "data/raw/findex/Little-Data-Book-2025-Web.pdf",
+   "http_status": 200,
+   "id": "findex:file:Little-Data-Book-2025-Web.pdf",
+   "note": "The Little Data Book on Financial Inclusion 2025",
+   "records": 173,
+   "sha256": "5441820f1f5de5c6b64d751294c7bb3dd6e8398e771b58e8130682a165db9e90",
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Little-Data-Book-2025-Web.pdf"
+  },
+  {
+   "bytes": 894678,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/EG.ELC.ACCS.ZS.json",
+   "http_status": 200,
+   "id": "wb:EG.ELC.ACCS.ZS",
+   "note": "Access to electricity (% of population)",
+   "records": 3990,
+   "sha256": "7088d204e91781b69f60ab526e7e3406a7f5fea839acb5161317baf6357efd06",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 922647,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/FP.CPI.TOTL.ZG.json",
+   "http_status": 200,
+   "id": "wb:FP.CPI.TOTL.ZG",
+   "note": "Inflation, consumer prices (annual %)",
+   "records": 3990,
+   "sha256": "04b4627af9ec89601081e4418f4c61212834675bff87ef676cf5dfc8499bb370",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 958699,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/FS.AST.PRVT.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:FS.AST.PRVT.GD.ZS",
+   "note": "Domestic credit to private sector (% of GDP)",
+   "records": 3990,
+   "sha256": "c26e641d424b37950f56201f475f2e3b099d0bc718315cd74fc6b6f53364479b",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FS.AST.PRVT.GD.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 956042,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IT.CEL.SETS.P2.json",
+   "http_status": 200,
+   "id": "wb:IT.CEL.SETS.P2",
+   "note": "Mobile cellular subscriptions (per 100 people)",
+   "records": 3990,
+   "sha256": "987f4d1d290aa560026ecdc2cc013697c7599ead89a5cdaebff8d6006ade0d82",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IT.CEL.SETS.P2?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 955472,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IT.NET.BBND.P2.json",
+   "http_status": 200,
+   "id": "wb:IT.NET.BBND.P2",
+   "note": "Fixed broadband subscriptions (per 100 people)",
+   "records": 3990,
+   "sha256": "ec612fe242c6bfbcd97f7fb489dfdfdc4e1fc839874f49c9a76fb303e11461c1",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.BBND.P2?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 940383,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IT.NET.USER.ZS.json",
+   "http_status": 200,
+   "id": "wb:IT.NET.USER.ZS",
+   "note": "Individuals using the Internet (% of population)",
+   "records": 3990,
+   "sha256": "d2f329c9b04751e10f630543887b3b6f039e98bcdd47287ab2b6e1ec663578e6",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 875286,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NY.GDP.MKTP.KD.ZG.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.MKTP.KD.ZG",
+   "note": "GDP growth (annual %)",
+   "records": 3990,
+   "sha256": "faea5b0b139fd290c8f13f4f8cb7cf986e9b618eacddbbe36b430c34f6a71ba6",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 992078,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NY.GDP.PCAP.PP.KD.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.PCAP.PP.KD",
+   "note": "GDP per capita, PPP (constant 2021 international $)",
+   "records": 3990,
+   "sha256": "cec90a3db5e3d54172147714af482fdb1bc8ec0610d8d19e93e68896b615c7ff",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 891342,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SE.SEC.ENRR.json",
+   "http_status": 200,
+   "id": "wb:SE.SEC.ENRR",
+   "note": "School enrollment, secondary (% gross)",
+   "records": 3990,
+   "sha256": "64f67d71029d94bd16fecfaa7f91f1416b3ddffe4cdc2029b4019f0d12eb5369",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.ENRR?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 986778,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SI.POV.DDAY.json",
+   "http_status": 200,
+   "id": "wb:SI.POV.DDAY",
+   "note": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+   "records": 3990,
+   "sha256": "940edababe689d2e86b4eab12e3aa2ff4ef0b816f300e7a15add4d249be92e9f",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.DDAY?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 760581,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SI.POV.GINI.json",
+   "http_status": 200,
+   "id": "wb:SI.POV.GINI",
+   "note": "Gini index",
+   "records": 3990,
+   "sha256": "8da696e48f7f7bfa0bbf6748efdf3591c7a0cd338e45c56a30452806354f1506",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 1137689,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SL.TLF.CACT.FE.ZS.json",
+   "http_status": 200,
+   "id": "wb:SL.TLF.CACT.FE.ZS",
+   "note": "Labor force participation rate, female (% of female population ages 15+)",
+   "records": 3990,
+   "sha256": "f49bd8c65fbf4e62df850140cf38b8189a9a82b4f87bc384ed992e6e02a8b8c8",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.CACT.FE.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 971654,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.1564.TO.ZS.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.1564.TO.ZS",
+   "note": "Population ages 15-64 (% of total population)",
+   "records": 3990,
+   "sha256": "89140a057d4b16fc56102ec5a543173c602f6857d329f12a7950ce8c2ccdebad",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.1564.TO.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 802674,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 3990,
+   "sha256": "ffbf41eb1811ebf9f7bf34c0c2218902aecf96ff94b07c11cd9306508ec91c2f",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 949337,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.URB.TOTL.IN.ZS.json",
+   "http_status": 200,
+   "id": "wb:SP.URB.TOTL.IN.ZS",
+   "note": "Urban population (% of total population)",
+   "records": 3990,
+   "sha256": "fc1d6596f4d958a59190556094d2b65359e01d600630aa31dfda8f0001a21462",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2010:2024&per_page=20000"
+  },
+  {
+   "bytes": 113954,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/country_metadata.json",
+   "http_status": 200,
+   "id": "wb:country_metadata",
+   "note": "country, geographic region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  },
+  {
+   "bytes": 12844,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/indicator_definitions.json",
+   "http_status": 200,
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 16,
+   "sha256": "658e20b081d3a377c739be6ecb78f6d26433fe9cefb585cd499bedecb2712dd2",
+   "url": "https://api.worldbank.org/v2/indicator/{id}?format=json"
+  }
+ ],
+ "study": "S31 global-financial-inclusion-resilience"
+}

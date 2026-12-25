@@ -1,0 +1,163 @@
+iso3,country,region,income_group,latest_findex_year,latest_findex_wave,findex_lag_years,has_2024,has_detail_2024,latest_detail_year,adult_pop,adult_pop_year
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2021,2021,3,False,False,2021,21791072.0,2021
+AGO,Angola,Sub-Saharan Africa,Lower middle income,2014,2014,10,False,False,2014,14342950.0,2014
+ALB,Albania,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,2278004.0,2024
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,False,2021,8770817.0,2024
+ARG,Argentina,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,35433130.0,2024
+ARM,Armenia,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,2406318.0,2024
+AUS,Australia,East Asia & Pacific,High income,2024,2024,0,True,False,2021,21852264.0,2024
+AUT,Austria,Europe & Central Asia,High income,2024,2024,0,True,False,2021,7825678.0,2024
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,7885113.0,2024
+BDI,Burundi,Sub-Saharan Africa,Low income,2014,2014,10,False,False,2014,5630929.0,2014
+BEL,Belgium,Europe & Central Asia,High income,2024,2024,0,True,False,2021,9867164.0,2024
+BEN,Benin,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,8207504.0,2024
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,13262560.0,2024
+BGD,Bangladesh,South Asia,Lower middle income,2024,2024,0,True,True,2024,122837439.0,2024
+BGR,Bulgaria,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,5509377.0,2024
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,False,2017,1277545.0,2024
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,2764009.0,2024
+BLR,Belarus,Europe & Central Asia,Upper middle income,2017,2017,7,False,False,2017,7909969.0,2017
+BLZ,Belize,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,300138.0,2024
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,2024,2024,0,True,True,2024,8553476.0,2024
+BRA,Brazil,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,169047814.0,2024
+BTN,Bhutan,South Asia,Lower middle income,2014,2014,10,False,False,2014,523289.0,2014
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,2024,2024,0,True,True,2024,1679590.0,2024
+CAF,Central African Republic,Sub-Saharan Africa,Low income,2017,2017,7,False,False,2017,2404000.0,2017
+CAN,Canada,North America,High income,2024,2024,0,True,False,2021,33960981.0,2024
+CHE,Switzerland,Europe & Central Asia,High income,2024,2024,0,True,False,2021,7553903.0,2024
+CHL,Chile,Latin America & Caribbean,High income,2024,2024,0,True,False,2021,16241277.0,2024
+CHN,China,East Asia & Pacific,Upper middle income,2024,2024,0,True,True,2024,1176678702.0,2024
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,18301587.0,2024
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,16524096.0,2024
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,57033055.0,2024
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,3655093.0,2024
+COL,Colombia,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,41544122.0,2024
+COM,Comoros,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,532331.0,2024
+CRI,Costa Rica,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,4118576.0,2024
+CYP,Cyprus,Europe & Central Asia,High income,2024,2024,0,True,False,2021,1129055.0,2024
+CZE,Czechia,Europe & Central Asia,High income,2024,2024,0,True,False,2021,9161251.0,2024
+DEU,Germany,Europe & Central Asia,High income,2024,2024,0,True,False,2021,71691113.0,2024
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2011,2011,13,False,False,,591971.0,2011
+DNK,Denmark,Europe & Central Asia,High income,2024,2024,0,True,False,2021,5003352.0,2024
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,8281568.0,2024
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,32019804.0,2024
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,13484219.0,2024
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,77385958.0,2024
+ESP,Spain,Europe & Central Asia,High income,2024,2024,0,True,False,2021,41937630.0,2024
+EST,Estonia,Europe & Central Asia,High income,2024,2024,0,True,False,2021,1151475.0,2024
+ETH,Ethiopia,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,78031387.0,2024
+FIN,Finland,Europe & Central Asia,High income,2024,2024,0,True,False,2021,4749954.0,2024
+FRA,France,Europe & Central Asia,High income,2024,2024,0,True,False,2021,56825584.0,2024
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,2024,2024,0,True,True,2024,1573811.0,2024
+GBR,United Kingdom,Europe & Central Asia,High income,2024,2024,0,True,False,2021,56450851.0,2024
+GEO,Georgia,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,2933716.0,2024
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,21563813.0,2024
+GIN,Guinea,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,8464230.0,2024
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,1598990.0,2024
+GRC,Greece,Europe & Central Asia,High income,2024,2024,0,True,False,2021,8991800.0,2024
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,12299923.0,2024
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,2024,2024,0,True,False,2021,6729811.0,2024
+HND,Honduras,Latin America & Caribbean,Lower middle income,2024,2024,0,True,True,2024,7345357.0,2024
+HRV,Croatia,Europe & Central Asia,High income,2024,2024,0,True,True,2024,3313982.0,2024
+HTI,Haiti,Latin America & Caribbean,Lower middle income,2017,2017,7,False,False,2017,7048972.0,2017
+HUN,Hungary,Europe & Central Asia,High income,2024,2024,0,True,False,2021,8202714.0,2024
+IDN,Indonesia,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,211076339.0,2024
+IND,India,South Asia,Lower middle income,2024,2024,0,True,True,2024,1077731602.0,2024
+IRL,Ireland,Europe & Central Asia,High income,2024,2024,0,True,False,2021,4298252.0,2024
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,69914781.0,2024
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2024,0,True,True,2024,28355455.0,2024
+ISL,Iceland,Europe & Central Asia,High income,2024,2024,0,True,False,2021,322325.0,2024
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,False,2021,7062352.0,2024
+ITA,Italy,Europe & Central Asia,High income,2024,2024,0,True,False,2021,51829051.0,2024
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,2021,2021,3,False,False,2021,2248537.0,2021
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2024,0,True,True,2024,7867178.0,2024
+JPN,Japan,East Asia & Pacific,High income,2024,2024,0,True,False,2021,110011344.0,2024
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,14324777.0,2024
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,34616135.0,2024
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,2024,2024,0,True,True,2024,4780143.0,2024
+KHM,Cambodia,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,12177453.0,2024
+KOR,"Korea, Rep.",East Asia & Pacific,High income,2024,2024,0,True,False,2021,46039322.0,2024
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,False,2017,3950546.0,2024
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,5322750.0,2024
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,4231057.0,2024
+LBR,Liberia,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,3295997.0,2024
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2024,2024,0,True,True,2024,5262910.0,2024
+LKA,Sri Lanka,South Asia,Lower middle income,2024,2024,0,True,True,2024,17109247.0,2024
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,1504222.0,2024
+LTU,Lithuania,Europe & Central Asia,High income,2024,2024,0,True,False,2021,2444088.0,2024
+LUX,Luxembourg,Europe & Central Asia,High income,2017,2017,7,False,False,2017,486845.0,2017
+LVA,Latvia,Europe & Central Asia,High income,2024,2024,0,True,False,2021,1582835.0,2024
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,27893979.0,2024
+MDA,Moldova,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,1966418.0,2024
+MDG,Madagascar,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,18851036.0,2024
+MDV,Maldives,South Asia,Upper middle income,2017,2017,7,False,False,2017,342024.0,2017
+MEX,Mexico,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,97411242.0,2024
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,1515847.0,2024
+MLI,Mali,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,12725942.0,2024
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,False,2021,480050.0,2024
+MMR,Myanmar,East Asia & Pacific,Lower middle income,2021,2021,3,False,False,2021,39685121.0,2021
+MNE,Montenegro,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,503215.0,2024
+MNG,Mongolia,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,2344987.0,2024
+MOZ,Mozambique,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,18581790.0,2024
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,2860979.0,2024
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,2024,2024,0,True,True,2024,1070318.0,2024
+MWI,Malawi,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,12384937.0,2024
+MYS,Malaysia,East Asia & Pacific,Upper middle income,2024,2024,0,True,True,2024,27297352.0,2024
+NAM,Namibia,Sub-Saharan Africa,Upper middle income,2024,2024,0,True,True,2024,1858089.0,2024
+NER,Niger,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,13873697.0,2024
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,133329232.0,2024
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,2024,2024,0,True,True,2024,4830854.0,2024
+NLD,Netherlands,Europe & Central Asia,High income,2024,2024,0,True,False,2021,15164931.0,2024
+NOR,Norway,Europe & Central Asia,High income,2024,2024,0,True,False,2021,4608487.0,2024
+NPL,Nepal,South Asia,Lower middle income,2024,2024,0,True,True,2024,21168213.0,2024
+NZL,New Zealand,East Asia & Pacific,High income,2024,2024,0,True,False,2021,4263369.0,2024
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,True,2024,3775451.0,2024
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,155833628.0,2024
+PAN,Panama,Latin America & Caribbean,High income,2024,2024,0,True,True,2024,3331755.0,2024
+PER,Peru,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,25601447.0,2024
+PHL,Philippines,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,82023644.0,2024
+POL,Poland,Europe & Central Asia,High income,2024,2024,0,True,True,2024,31148749.0,2024
+PRI,Puerto Rico,Latin America & Caribbean,High income,2014,2014,10,False,False,2014,2955855.0,2014
+PRT,Portugal,Europe & Central Asia,High income,2024,2024,0,True,False,2021,9214262.0,2024
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,4874331.0,2024
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,3183655.0,2024
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,2011,2011,13,False,False,,1392286.0,2011
+ROU,Romania,Europe & Central Asia,High income,2024,2024,0,True,True,2024,16033507.0,2024
+RUS,Russian Federation,Europe & Central Asia,Upper middle income,2024,2024,0,True,False,2021,118635010.0,2024
+RWA,Rwanda,Sub-Saharan Africa,Low income,2017,2017,7,False,False,2017,7050113.0,2017
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,2024,2024,0,True,True,2024,25248449.0,2024
+SDN,Sudan,Sub-Saharan Africa,Low income,2014,2014,10,False,False,2014,21021157.0,2014
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,11094279.0,2024
+SGP,Singapore,East Asia & Pacific,High income,2024,2024,0,True,False,2021,5220107.0,2024
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,5200533.0,2024
+SLV,El Salvador,Latin America & Caribbean,Lower middle income,2024,2024,0,True,True,2024,4718943.0,2024
+SOM,Somalia,Sub-Saharan Africa,Low income,2014,2014,10,False,False,2014,6719620.0,2014
+SRB,Serbia,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,5672737.0,2024
+SSD,South Sudan,Sub-Saharan Africa,Low income,2021,2021,3,False,False,2021,6159568.0,2021
+SVK,Slovak Republic,Europe & Central Asia,High income,2024,2024,0,True,False,2021,4563499.0,2024
+SVN,Slovenia,Europe & Central Asia,High income,2024,2024,0,True,False,2021,1803880.0,2024
+SWE,Sweden,Europe & Central Asia,High income,2024,2024,0,True,False,2021,8719085.0,2024
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,816208.0,2024
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,2011,2011,13,False,False,,14356499.0,2011
+TCD,Chad,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,10289880.0,2024
+TGO,Togo,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,5593530.0,2024
+THA,Thailand,East Asia & Pacific,Upper middle income,2024,2024,0,True,True,2024,60882768.0,2024
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,2024,2024,0,True,True,2024,6596875.0,2024
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,2017,2017,7,False,False,2017,4458186.0,2017
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,2024,2024,0,True,False,2017,1120989.0,2024
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2024,2024,0,True,True,2024,9219268.0,2024
+TUR,Turkiye,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,66691005.0,2024
+TWN,"Taiwan, China",East Asia & Pacific,High income,2024,2024,0,True,False,2021,20437095.0,2024
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,38155970.0,2024
+UGA,Uganda,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,27277834.0,2024
+UKR,Ukraine,Europe & Central Asia,Lower middle income,2024,2024,0,True,True,2024,32338724.0,2024
+URY,Uruguay,Latin America & Caribbean,High income,2024,2024,0,True,False,2021,2755004.0,2024
+USA,United States,North America,High income,2024,2024,0,True,False,2021,275987833.0,2024
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,2024,2024,0,True,True,2024,24646062.0,2024
+VEN,"Venezuela, RB",Latin America & Caribbean,Upper middle income,2024,2024,0,True,True,2024,20899114.0,2024
+VNM,Viet Nam,East Asia & Pacific,Lower middle income,2024,2024,0,True,True,2024,76663207.0,2024
+XKX,Kosovo,Europe & Central Asia,Upper middle income,2024,2024,0,True,True,2024,1382360.0,2024
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,2022,2021,2,False,False,2022,21192335.0,2022
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,2024,2024,0,True,True,2024,46723498.0,2024
+ZMB,Zambia,Sub-Saharan Africa,Low income,2024,2024,0,True,True,2024,12029200.0,2024
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,2024,2024,0,True,True,2024,9588258.0,2024

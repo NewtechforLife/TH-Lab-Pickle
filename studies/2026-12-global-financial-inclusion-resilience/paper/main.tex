@@ -1,0 +1,936 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{rotating}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies\\[2pt]
+\large An empirical study of public primary data (Study 31, S31)}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}{\large\bfseries Abstract}\end{center}
+\noindent
+The Global Findex Database 2025 makes it possible to compare account ownership, saving, borrowing and
+emergency-fund resilience across economies and population groups, and for the first time to set them
+beside mobile-phone ownership and internet use. We assemble public primary data from the World Bank:
+the Findex 2025 country-level database, its glossary and questionnaire, the Little Data Book on
+Financial Inclusion 2025, and fifteen World Development Indicators (WDI) series for \SfEconN{}
+economies, fixed by SHA-256 manifest (\SfRawFiles{} raw files, \SfRawMB{} MB). We audit coverage and
+reporting lags, measure within-country gaps by gender, income, education, residence, age and
+labour-force status, estimate cross-sectional and two-way fixed-effects panel associations between
+mobile-money or digital-payment diffusion and emergency-fund, saving and borrowing indicators, test
+quadratic and hinge nonlinearities, compare mobile money with traditional bank accounts in the same
+economies, and account for the low-income and gender gaps. Every estimate is observational; no causal
+effect is identified.
+
+Three findings stand out. First, the data blind spot runs in two directions. Findex 2024 account data
+cover \SfLagHasTwoZeroTwoFour{} of \SfEconN{} economies (\SfLagHasTwoZeroTwoFourShare\%, and
+\SfLagPopShareTwoZeroTwoFour\% of their adult population), while \SfLagGtTwo{} economies
+(\SfLagGtTwoShare\%) lag more than two years, concentrated in low-income economies (\SfLagLowHasShare\%
+have 2024 account data). By contrast, the 2024 detailed saving/borrowing/emergency-fund module is
+available for only \SfModDetail{} of \SfModTotal{} economies: \SfModHighDetail{} of \SfModHighN{}
+high-income economies (\SfModHighDetailShare\%), against \SfModLowDetail{} of \SfModLowN{}
+low-income and \SfModLmcDetail{} of \SfModLmcN{} lower-middle-income economies. The mobile-money
+indicator is missing for \SfModMobileMissing{} economies, mostly high-income ones. Population-weighted
+account ownership is \SfAccPopW\% in 2024 (country mean \SfAccMean\%), leaving \SfUnbankedM{} million
+adults without an account; \SfAccLmcUnbankedShare\% of unbanked adults live in lower-middle-income
+economies and \SfAccSsaUnbankedShare\% in Sub-Saharan Africa. Mean within-country account gaps are
+\SfGapAccGen{} pp for gender, \SfGapAccInc{} pp for the richest--poorest contrast and \SfGapAccEdu{} pp
+for secondary versus primary education.
+
+Second, digital diffusion is strongly associated with saving and borrowing, but much less so with
+emergency-fund resilience once income and telecom penetration are controlled. In the 2024
+cross-section, one SD of mobile-money account ownership is associated with \SfXSavedMobAdj{} SD of
+saving any money (95\% CI \SfXSavedMobAdjLo{} to \SfXSavedMobAdjHi) and \SfXFormalSaveMobAdj{} SD of
+formal saving (\SfXFormalSaveMobAdjLo{} to \SfXFormalSaveMobAdjHi) after controls; the corresponding
+associations for a digitally enabled account are \SfXSavedDigAdj{} SD of saving any money and
+\SfXFormalSaveDigAdj{} SD of formal saving. Emergency-fund ease (possible and not difficult or somewhat
+difficult) is associated mainly with digital merchant payments (\SfXEasyMerchantAdj{} SD, 95\% CI
+\SfXEasyMerchantAdjLo{} to \SfXEasyMerchantAdjHi), while the mobile-money and digital-account
+associations are small and imprecise (\SfXEasyMobAdj{} and \SfXEasyDigAdj{} SD). In the 2014--2024
+two-way fixed-effects panel, digital payment is associated with \SfPEmPosDigPayMain{} pp of emergency
+possibility per pp (\SfPEmPosDigPayMainLo{} to \SfPEmPosDigPayMainHi; \SfPEmPosDigPayMainPerSd{} pp per
+SD) and with \SfPSavedDigPayMain{} pp of saving any money; mobile money shows \SfPSavedMobMain{} pp for
+saving any money and \SfPFormalSaveMobMain{} pp for formal saving.
+
+Third, the nonlinear and decomposition results locate the associations. The digital-account association
+with formal borrowing is convex: the squared term is \SfNlFbDigQuadBTwo{} (p \SfNlFbDigQuadP), the
+hinge slope change at the median (\SfNlFbDigKnot\%) is \SfNlFbDigChange{} pp per pp (p
+\SfNlFbDigChangeP), and the slope above the knot is \SfNlFbDigAbove{} (\SfNlFbDigAboveLo{} to
+\SfNlFbDigAboveHi). In the same 76 economies, mobile money has a stronger conditional association with
+saving any money than a bank account (difference \SfMbSavedDiff{} SD, p \SfMbSavedDiffP) and with formal
+saving (difference \SfMbFormalSaveDiff{} SD, p \SfMbFormalSaveDiffP); the two are statistically
+indistinguishable for formal borrowing (difference \SfMbFormalBorrowDiff{} SD, p
+\SfMbFormalBorrowDiffP). The high-income minus low-income account-ownership gap is \SfDecHLGap{} pp;
+log GDP per capita accounts for \SfDecHLLogGdpContrib{} pp (95\% CI \SfDecHLExplLo{} to
+\SfDecHLExplHi{} for the full endowment component). Gender gaps in account ownership and emergency ease
+(\SfGapAccGen{} and \SfGapEmEasyGen{} pp) align mainly with gender gaps in internet use and mobile-phone
+ownership: these account for \SfGenAccMainShare\% (with same-country controls) and \SfGenAccSimpleShare\%
+(without them) of the account gap, and \SfGenResMainShare\% and \SfGenResSimpleShare\% of the emergency
+gap. Connectivity, not the account in isolation, is the common thread.
+
+\bigskip
+
+\section{Introduction}
+
+Financial inclusion is now a mainstream development objective: over the past decade the share of
+adults with an account at a financial institution or a mobile-money provider rose from roughly half the
+world adult population in 2011 to nearly four-fifths in 2024 \citep{findex2025,findex2021,
+little_data_book2025}. A large literature links access to financial services with household saving,
+consumption smoothing, enterprise investment and women's economic agency \citep{beck2009,
+beck_demirguc2008,demirguc_kunt_klapper2012,demirguc_kunt2017,demirguc_levine2009,duflo2012}. Field
+experiments show that reducing transaction costs or barriers to saving changes household behaviour
+\citep{jack_suri2014,suri_jack2016,dupas_robinson2013,prina2015,burgess_pande2005}, and that shifting
+government transfers to electronic or mobile channels can change how recipients receive and use money
+\citep{aker2016,muralidharan2016}. Reviews of the inclusion--stability nexus and of inclusive-growth
+evidence caution that the links depend on the measure and the country context \citep{cihak2016,
+demirguc_kunt2017}. Yet the macro evidence base has two recurring weaknesses: the
+coverage of the underlying surveys is uneven across income groups and regions, and the indicators
+available for the same economies are not always the same.
+
+The 2025 edition of the Global Findex database is a substantial measurement advance. It reports a
+2024 wave for about 140 economies and adds digital-connectivity questions on mobile-phone ownership and
+internet use \citep{findex2025}; the 2017 edition had already documented the fintech turn in saving,
+borrowing and payments \citep{findex2017}. It also makes explicit that not all indicators are available for all
+economies: high-income economies receive a shorter module, and the mobile-money account indicator is
+not defined where the GSMA tracker identifies no mobile-money provider. These gaps are not random
+noise; they follow the design of the survey and the structure of the industry. A study that simply
+averages the available numbers, or that treats missing values as zeros, can therefore mistake a
+reporting rule for a development fact.
+
+This paper takes the measurement architecture as its first object and the associations as its second.
+We ask four questions. (i)~Where are the blind spots in financial-inclusion data, how long are reporting
+lags, and how do unbanked adults, account ownership and group gaps concentrate across income groups,
+regions and population characteristics? (ii)~Before and after controls for income and telecom
+penetration, how are mobile-money and digital-payment diffusion associated with emergency-fund
+resilience, saving and borrowing, both across economies in 2024 and within economies over the
+2014--2024 Findex waves? (iii)~Are there nonlinearities, and is the association with mobile money
+different from that with a traditional bank account in the same economies? (iv)~How much of the
+low-income and gender gaps in account ownership and emergency-fund ease can be accounted for by
+observable covariates, especially connectivity?
+
+Our design is deliberately transparent. All data are public, zero-cost and fixed by SHA-256 manifest.
+The Findex country-level CSV is used directly, with its official glossary and questionnaire, and
+fifteen World Bank WDI series provide income, internet, mobile-subscription, urbanisation, population,
+gender, education, poverty, inequality, electricity and credit controls. We keep the raw Findex wave
+structure (2011, 2014, 2017, 2021 with 16 economies surveyed in 2022, and 2024) rather than forcing an
+annual panel. We treat one Findex sentinel-zero pattern explicitly: in 2024 the CSV records
+\texttt{fin24aP} and \texttt{fin24aN} as zero for 43 economies that did not receive the detailed
+module. Those zeros are set to missing only when the same economy-year also lacks the detailed saving
+indicator; every other zero, including genuine zeros in mobile-money coverage, is retained
+\citep{findex2025,findex_data2025}.
+
+The main results are as follows. The 2024 Findex account series covers \SfLagHasTwoZeroTwoFour{} of
+\SfEconN{} economies and \SfLagPopShareTwoZeroTwoFour\% of their adult population, but the detailed
+module covers only \SfModDetail{} economies, and the missing detail is concentrated in high-income
+economies. WDI poverty and Gini series are the stalest controls: about half of economies have no
+observation within two years of 2024. Population-weighted account ownership is \SfAccPopW\%, and
+\SfUnbankedM{} million adults remain unbanked; the largest income-group share of unbanked adults is in \SfRankUnbankedIncName{}
+(\SfRankUnbankedIncShare\%), and the largest regional share is in \SfRankUnbankedRegName{}
+(\SfRankUnbankedRegShare\%). Within-country account gaps are widest by \SfRankGapAccOneName{}
+(\SfRankGapAccOneVal{} pp) and \SfRankGapAccTwoName{} (\SfRankGapAccTwoVal{} pp).
+
+On associations, mobile money and digital accounts are strongly positively associated with saving and
+borrowing, both across economies and within economies over time. The emergency-fund associations are
+weaker and more selective: digital merchant payments are the consistent cross-sectional correlate of
+emergency-fund ease and lower emergency-fund difficulty, whereas mobile money and digital accounts are
+not statistically distinguishable from zero once income and telecom controls are included. The panel
+shows a positive within-country association between digital payments and emergency possibility, driven
+partly by the lower-middle-income economies, and a negative but imprecise association between mobile
+money and ``very difficult'' emergency fundraising. Nonlinear fits show convexity for formal borrowing
+and for the bank/digital-account association with emergency ease, but approximately linear associations
+for saving. In the same economies, mobile money has a larger conditional association with saving than
+bank accounts do, while formal borrowing is similar for the two channels.
+
+The gap accounting is descriptive, not causal. The high-income versus low-income account gap is almost
+entirely accounted for by the covariates in our pooled specification, with log GDP per capita carrying
+the bulk of the weight; this is a statement about the cross-country income gradient, not a policy effect.
+Gender gaps in account ownership and emergency ease align with gender gaps in internet use and
+mobile-phone ownership, which account for roughly one-third to nearly two-thirds of the raw or
+adjusted gaps (\SfGenAccMainShare\% with same-country controls, \SfGenAccSimpleShare\% without).
+The residual gender gap remains large,
+which points to factors not measured in the Findex group tables. Throughout, we report associations
+and confidence intervals, never causal effects.
+
+The rest of the paper is organised as follows. Section~2 describes the data, definitions and quality
+rules. Section~3 audits coverage, reporting lags and group gaps. Section~4 reports cross-sectional
+associations, Section~5 the panel, Section~6 nonlinearities, Section~7 the mobile-versus-bank
+comparison and Section~8 the gap accounting. Section~9 lists limitations and Section~10 concludes.
+An appendix describes the replication package.
+
+\section{Data and measurement}
+
+\subsection{Sources and retrieval}
+All data are public, zero-cost and were downloaded directly from World Bank endpoints
+(\SfRawFiles{} files, \SfRawMB{} MB). The Global Findex 2025 country-level indicator database is the
+primary source for account, saving, borrowing, emergency-fund, digital-payment, internet and
+mobile-phone indicators \citep{findex_data2025}. We also retrieve the official Findex 2025 indicator
+glossary \citep{findex_glossary2025}, the English questionnaire \citep{findex_questionnaire2025} and
+the Little Data Book on Financial Inclusion 2025 \citep{little_data_book2025}, which supplies the
+official definitions used for composite indicators such as the digitally enabled account and the
+published World aggregates against which we sanity-check our population weighting. The World Bank
+Indicators API provides fifteen WDI series for 2010--2024: GDP per capita in PPP constant 2021
+international dollars, internet users, mobile cellular subscriptions, urban population share,
+population, female labour-force participation, secondary school enrolment, the \SfRefYear{} poverty
+headcount at \$3.00 a day (2021 PPP), the Gini index, access to electricity, domestic credit to the
+private sector, GDP growth, inflation, fixed broadband subscriptions and the population aged 15--64,
+plus country metadata \citep{wb_wdi,wb_country_metadata}. Every file's URL, HTTP status, byte size,
+record count and SHA-256 are recorded in \texttt{data/manifest.json}, which contains no timestamp and is
+a pure function of the downloaded bytes.
+
+Three World Bank API endpoints probed during data collection could not supply a usable series and are
+recorded verbatim in \texttt{data/data\_inventory.json}. The legacy Findex indicators
+\texttt{FX.SAV.TOTL.ZS}, \texttt{FX.BOR.TOTL.ZS} and \texttt{FX.EMER.TOTL.ZS} answer HTTP 200 with an
+``Invalid value'' body; the saving, borrowing and emergency indicators are therefore taken from the
+official Findex 2025 country-level CSV instead. No value is imputed from a failed endpoint.
+
+\subsection{Analysis population, waves and units}
+The raw Findex CSV has \SfRawFiles{} companion files including \SfPanelN{} processed economy-wave rows
+for \SfEconN{} real economies over five waves: 2011, 2014, 2017, 2021 (including 16 economies surveyed
+in 2022) and 2024. ``Real economies'' means World Bank economies with a geographic region plus Taiwan,
+China (TWN), which the Findex CSV reports with an income group but the World Bank metadata file omits;
+aggregates such as world, income-group and regional codes are excluded. The 2024 cross-section has
+\SfEconTwoZeroTwoFourN{} economies, of which \SfDetailTwoZeroTwoFourN{} received the detailed module and \SfModMobile{}
+have a mobile-money indicator. The 2024 group file has \SfGroupN{} economy-group rows covering women
+and men, the poorest and richest 40/60\%, primary-or-less and secondary-or-more education, rural and
+urban residents, younger and older adults, and labour-force participants and non-participants.
+
+All Findex shares are converted from proportions to percentages by multiplying by 100, without
+rounding. WDI shares are in percent; GDP per capita is in constant 2021 international dollars;
+population is in persons; logs are natural logs. For each Findex survey year, a WDI control is the
+latest observation on or before that year within two years (five years for secondary enrolment,
+poverty and Gini, which are low-frequency). The source year and lag are stored for every cell; there is
+no interpolation or extrapolation. This rule is recorded in \texttt{data/data\_inventory.json} and
+checked by the number audit.
+
+\subsection{Definitions of the core indicators}
+The glossary of the Findex 2025 publication defines the core variables as follows
+\citep{findex_glossary2025,findex2025}. \emph{Account} is the percentage of adults who report having an
+account, alone or jointly, at a bank or similar financial institution, or personally using a
+mobile-money service in the past year. \emph{Bank account} is the share with an account at a bank or
+similar financial institution. \emph{Mobile money account} is the share personally using a mobile-money
+service in the past year. \emph{Digitally enabled account} is the share with a mobile-money account or
+a bank account that allows the owner to make or receive payments using a card or phone
+\citep{little_data_book2025}. \emph{Saved any money} is the share personally saving or setting aside any
+money for any reason and using any mode of saving; \emph{formal saving} is saving at a bank or similar
+financial institution or using a mobile-money account. \emph{Borrowed any money} is borrowing for any
+reason from any source; \emph{formal borrowing} is borrowing from a bank or similar financial
+institution or using a credit card or a mobile-money account. \emph{Emergency possible} is the share
+reporting that it is possible to come up with emergency funds within 30 days; \emph{emergency easy} is
+the share reporting that it is possible and not difficult at all or somewhat difficult; \emph{emergency
+very difficult} is the share reporting that it is possible but very difficult. \emph{Digital payment}
+is the share reporting using mobile money, a debit or credit card, or a mobile phone to make a payment
+from an account, or using the internet to pay bills or buy something online or in a store, in the past
+year. \emph{Digital merchant payment} is the share reporting using a debit or credit card or mobile
+phone for an in-store purchase or paying online for an internet purchase. \emph{Mobile-phone ownership}
+and \emph{internet use} are the shares reporting owning a mobile phone for personal calls and using the
+internet in the past three months.
+
+\subsection{Sentinel zeros, quality rules and extreme values}
+One missing-data pattern needs explicit handling. In the 2024 wave, the detailed module on saving, borrowing and emergency funds is not administered to 43 economies, and the country-level CSV
+records \texttt{fin24aP} and \texttt{fin24aN} as zero for them. We set those two zeros to missing only
+when the same economy-year has a missing \texttt{save\_any\_t\_d} and both values are exactly zero
+(\SfSentinelRemoved{} records). All other zero values are kept, including the three genuine zero
+mobile-money cells in 2014 and 2021 (zero mobile-money accounts in Afghanistan, Peru and Tajikistan).
+This order of operations matters: a statement such as ``if not value: skip'' would drop a legitimate
+zero and silently narrow both coverage and estimates (a failure documented in an earlier TH-Lab study).
+
+Three quality rules are applied only to set impossible values to missing, never to alter a value:
+Findex percentages outside $[0,100]$; WDI percent-bounded series outside $[0,100]$ for internet users,
+urban share, electricity access, female labour-force participation, poverty and Gini; and
+positive-only series at or below zero for GDP per capita and population. Non-negative series such as
+mobile subscriptions per 100, gross secondary enrolment and credit-to-GDP may legitimately exceed 100
+and are not capped. No record was removed by these bounds in the present data.
+
+For extreme-but-valid sensitivity, each model refits after excluding observations in which its outcome,
+focal predictor or control exceeds an explicit threshold stored in the inventory: mobile subscriptions
+above 200 per 100, mobile-money account above 80\%, digital account above 90\%, digital merchant
+payment above 90\%, emergency ease above 80\%, emergency very difficult above 70\%, saved any or
+borrowed any above 80--85\%, formal saving above 60\%, formal borrowing above 40\%, internet users above
+98\%, urban share above 95\%, GDP per capita above \$100,000, poverty above 75\%, Gini above 50,
+inflation above 100\%, secondary enrolment above 115\% and credit-to-GDP above 150\%. These thresholds
+flag a small number of high-income or fast-digitalising economies; the number excluded is reported in
+each specification.
+
+\subsection{Reporting lags}
+For each economy and series we define the reporting lag as 2024 minus the latest year with a value in
+the raw 2010--2024 extract. A lag of 0 is ``current'', 1--2 years is ``lag 1--2'', more than two years
+is ``stale'' and no observation is ``never''. The same definition is applied to the Findex account
+series, the Findex detailed-module series and every WDI indicator used in this study. The measure is a
+property of the public data vintage, not of the underlying statistical capacity alone: the Findex 2025
+edition is based on 2024 interviews and released in 2025, so a 2024 observation has a one-year
+publication lag even when its reporting lag is zero. We keep the reference year and the data vintage
+explicit throughout.
+
+\section{Coverage, reporting lags and group gaps}
+
+\subsection{Findex wave coverage and the detailed-module gap}
+Table~\ref{tab:coverage} reports the five Findex waves. Account coverage rises from \SfWTwoZeroOneOneN{}
+economies and a population-weighted rate of \SfWTwoZeroOneOnePopW\% in 2011, to
+\SfWTwoZeroOneFourN{} economies and \SfWTwoZeroOneFourPopW\% in 2014, \SfWTwoZeroOneSevenN{} and
+\SfWTwoZeroOneSevenPopW\% in 2017, \SfWTwoZeroTwoOneN{} and \SfWTwoZeroTwoOnePopW\% in 2021, and
+\SfWTwoZeroTwoFourN{} and \SfWTwoZeroTwoFourPopW\% in 2024. The unweighted economy mean is lower at
+\SfWTwoZeroTwoFourMean\% in 2024, reflecting small high-income economies near universal coverage and
+large lower-income economies below the mean. The detailed module exists for every economy in 2014,
+2017 and 2021 but for only \SfWTwoZeroTwoFourDetailN{} in 2024. That single column is a consequential
+coverage break in the file: the 2024 detailed sample is not the 2024 account sample.
+
+\begin{table}[htbp]
+\centering
+\caption{Findex wave coverage, 2011--2024}
+\label{tab:coverage}
+\input{tables/tab_coverage.tex}
+\end{table}
+
+Table~\ref{tab:module} makes the direction of the 2024 gap explicit. Of \SfModTotal{} economies with a
+2024 account observation, \SfModDetail{} have the detailed module and \SfModMissing{} do not. The gap
+is concentrated in high-income economies: \SfModHighDetail{} of \SfModHighN{} have the detailed module
+(\SfModHighDetailShare\%), against \SfModUmcDetail{} of \SfModUmcN{} upper-middle-income
+(\SfModUmcDetailShare\%), \SfModLmcDetail{} of \SfModLmcN{} lower-middle-income (\SfModLmcDetailShare\%)
+and \SfModLowDetail{} of \SfModLowN{} low-income (\SfModLowDetailShare\%). The mobile-money account
+indicator is available for \SfModMobile{} of \SfModTotal{} economies; the \SfModMobileMissing{} missing
+economies are mainly high-income ones, where the GSMA tracker identifies no mobile-money provider. This
+is the opposite of a poor-country blind spot: the richer the economy, the less likely the detailed
+saving, borrowing, emergency and mobile-money indicators are to exist at all. Any global statement
+about saving or resilience from Findex 2024 is therefore a statement about low- and middle-income
+economies plus six high-income economies, and any statement about mobile money is a statement about
+the \SfModMobile{} economies where the indicator is defined.
+
+\begin{table}[htbp]
+\centering
+\caption{2024 detailed-module coverage and Findex reporting lag by income group}
+\label{tab:module}
+\input{tables/tab_module_income.tex}
+\end{table}
+
+The Findex account reporting lag runs the other way. Among \SfLagEconN{} real economies in the Findex
+file, \SfLagHasTwoZeroTwoFour{} (\SfLagHasTwoZeroTwoFourShare\%) have a 2024 account observation;
+\SfLagNoTwoZeroTwoFour{} do not. \SfLagGtTwo{} (\SfLagGtTwoShare\%) have a latest observation older than
+2022, and \SfLagPopShareTwoZeroTwoFour\% of the adult population of the \SfLagEconN{} economies lives in
+an economy with a 2024 account observation. The lag is concentrated in low-income economies:
+\SfLagLowHas{} of \SfLagLowN{} low-income economies (\SfLagLowHasShare\%) have a 2024 account
+observation, against \SfLagHighHas{} of \SfLagHighN{} high-income economies (\SfLagHighHasShare\%);
+\SfLagLowGtTwo{} low-income economies lag more than two years. Population weighting makes the gap
+starker: only \SfLagLowPopShare\% of the low-income group's adult population is covered by a 2024
+account observation, against \SfLagHighPopShare\% in the high-income group. Figure~\ref{fig:coverage}
+shows the same pattern graphically: low-income economies carry the oldest account waves, while
+high-income economies carry the missing detailed module.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_coverage.png}
+\caption{Coverage and reporting lags. (a) Latest Findex wave by income group. (b) Share of economies
+with the 2024 detailed saving/borrowing/emergency-fund module; labels give economies with the
+module over economies with a 2024 account observation. (c) Share of economies whose WDI value is stale
+(more than two years old) or never observed, 2024 reference year.}
+\label{fig:coverage}
+\end{figure}
+
+Table~\ref{tab:lags} reports reporting lags for the Findex series and the WDI controls. The Findex
+account series is current for \SfWdiFaccCur{} of \SfWdiFaccN{} economies (\SfWdiFaccCurShare\%) and
+stale for \SfWdiFaccStale{} (\SfWdiFaccStaleShare\%); the Findex account lag extends to
+\SfWdiFaccMaxLag{} years. The detailed-module series is current for \SfWdiFdetCur{} economies
+(\SfWdiFdetCurShare\%), stale for \SfWdiFdetStale{} (\SfWdiFdetStaleShare\%), and never observed for
+\SfWdiFdetNever{}. Among the WDI controls, poverty and Gini are the weakest: \SfWdiPovCur{} of
+\SfWdiPovN{} economies are current (\SfWdiPovCurShare\%), \SfWdiPovStale{} are stale
+(\SfWdiPovStaleShare\%), \SfWdiPovNever{} are never observed, the median lag is \SfWdiPovMedLag{} years
+and the lag reaches \SfWdiPovMaxLag{} years. GDP per capita is current for \SfWdiGdpCur{} of
+\SfWdiGdpN{} (\SfWdiGdpCurShare\%), internet users for \SfWdiNetCur{} (\SfWdiNetCurShare\%) and mobile
+subscriptions for \SfWdiMobCur{} (\SfWdiMobCurShare\%). The practical implication is that income and
+telecom controls are available for almost all economies in 2024, whereas poverty and inequality
+controls are available for a selected subset and must be treated as a sensitivity, not as the main
+adjustment set.
+
+\begin{table}[htbp]
+\centering
+\caption{Reporting lag by series, 2024 reference year}
+\label{tab:lags}
+\input{tables/tab_lags.tex}
+\end{table}
+
+\subsection{Account ownership, unbanked adults and the mobile-only margin}
+In the 2024 cross-section, the mean account ownership across \SfAccN{} economies is \SfAccMean\%
+(SD \SfAccSd), and the adult-population-weighted mean is \SfAccPopW\%. The adult population of these
+economies is \SfAdultPopB{} billion, and the implied number of unbanked adults is \SfUnbankedM{}
+million, or \SfUnbankedShare\% of the covered adult population. For comparison, the Little Data Book
+2025 publishes a World account share of \SfLitWorldTwoZeroTwoFour\% in 2024, \SfLitWorldTwoZeroTwoOne\%
+in 2021 and \SfLitWorldTwoZeroOneOne\% in 2011 \citep{little_data_book2025}; our 141-economy
+population-weighted values are \SfAccPopW\%, \SfWTwoZeroTwoOnePopW\% and \SfWTwoZeroOneOnePopW\% over the
+same years using the Findex population weights. The close correspondence validates the weighting, and
+the small differences reflect economy coverage, the treatment of Taiwan, China, and the World Bank's
+own aggregate weights and rounding. Table~\ref{tab:unbanked} decomposes unbanked adults by income group
+and region.
+
+\begin{table}[htbp]
+\centering
+\caption{Account ownership and unbanked adults by income group and region, 2024}
+\label{tab:unbanked}
+\input{tables/tab_unbanked.tex}
+\end{table}
+
+The income decomposition shows that the unbanked are not only a low-income phenomenon.
+\SfAccLmcUnbankedM{} million unbanked adults (\SfAccLmcUnbankedShare\% of the total) live in
+lower-middle-income economies, against \SfAccLowUnbankedM{} million (\SfAccLowUnbankedShare\%) in
+low-income economies; upper-middle-income economies account for \SfAccUmcUnbankedM{} million
+(\SfAccUmcUnbankedShare\%) and high-income economies for \SfAccHighUnbankedM{} million
+(\SfAccHighUnbankedShare\%). Population-weighted account ownership rises from \SfAccLowPopW\% in low
+income to \SfAccLmcPopW\% in lower-middle, \SfAccUmcPopW\% in upper-middle and \SfAccHighPopW\% in high
+income. Regionally, East Asia \& Pacific carries \SfAccEapUnbankedM{} million unbanked adults
+(\SfAccEapUnbankedShare\%), Sub-Saharan Africa \SfAccSsaUnbankedM{} million (\SfAccSsaUnbankedShare\%)
+and the Middle East, North Africa, Afghanistan \& Pakistan region \SfAccMenaUnbankedM{} million
+(\SfAccMenaUnbankedShare\%); South Asia, with only \SfAccSasN{} Findex economies, carries
+\SfAccSasUnbankedM{} million (\SfAccSasUnbankedShare\%). The population-weighted account rate is lowest among regions in
+\SfRankAccPopWtRegLowName{} (\SfRankAccPopWtRegLowVal\%), and ranges from \SfRankAccPopWtIncLowVal\% in
+\SfRankAccPopWtIncLowName{} to \SfRankAccPopWtIncHighVal\% in \SfRankAccPopWtIncHighName{}.
+
+The gap between any account and a bank account is a descriptive proxy for the mobile-only margin. On
+average across \SfMoN{} economies the gap is \SfMoMean{} pp (median \SfMoMedian{} pp), but the
+population-weighted mean is only \SfMoPopW{} pp, because mobile-only accounts are concentrated in
+relatively sparsely populated economies. No economy has a negative gap (\SfMoNeg{} negative values).
+The contrast by income group is large: the population-weighted gap is \SfMoIncLowPopW{} pp in
+low-income economies, \SfMoIncLmcPopW{} pp in lower-middle-income economies, \SfMoIncUmcPopW{} pp in
+upper-middle-income economies and \SfMoIncHighPopW{} pp in high-income economies. Mobile money is
+essentially a low- and lower-middle-income phenomenon in the 2024 cross-section, which is also why
+mobile-money models have a smaller sample and a different geography from bank-account models.
+
+\subsection{Group gaps}
+Table~\ref{tab:group_levels} reports 2024 group means and Table~\ref{tab:gaps} the mean
+within-country gaps; Figure~\ref{fig:gaps} plots both. For account ownership, the mean gap is
+\SfGapAccGen{} pp between men and women (population-weighted \SfGapAccGenPopW{} pp), \SfGapAccInc{} pp
+between the richest 60\% and poorest 40\% (\SfGapAccIncPopW{} pp weighted), \SfGapAccEdu{} pp between
+secondary-or-more and primary-or-less education (\SfGapAccEduPopW{} pp), \SfGapAccUrb{} pp between
+urban and rural residents (\SfGapAccUrbPopW{} pp), \SfGapAccAge{} pp between adults aged 25+ and
+15--24 (\SfGapAccAgePopW{} pp) and \SfGapAccLab{} pp between labour-force participants and
+non-participants (\SfGapAccLabPopW{} pp). The widest account gaps are by \SfRankGapAccOneName{} (\SfRankGapAccOneVal{} pp) and
+\SfRankGapAccTwoName{} (\SfRankGapAccTwoVal{} pp); income follows at \SfGapAccInc{} pp. The age gap is positive in unweighted terms
+but smaller once population weights are applied.
+
+\begin{table}[htbp]
+\centering
+\caption{2024 group means for account ownership and emergency-fund ease}
+\label{tab:group_levels}
+\input{tables/tab_group_levels.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Mean within-country gaps in account ownership, emergency-fund ease and mobile money, 2024}
+\label{tab:gaps}
+\input{tables/tab_gaps.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_gaps.png}
+\caption{Group means and within-country gaps, 2024. (a) Mean account ownership and emergency-fund ease
+across the Findex group rows; ``Emergency easy'' means possible and not difficult or somewhat
+difficult to raise emergency funds in 30 days. (b) Mean within-country gap (higher minus lower group)
+in percentage points; the mobile-money gap uses economies with gender-disaggregated mobile-money data.}
+\label{fig:gaps}
+\end{figure}
+
+Emergency-fund ease shows a similar but wider pattern. The mean gap is \SfGapEmEasyGen{} pp for gender
+(\SfGapEmEasyGenPopW{} pp weighted), \SfGapEmEasyInc{} pp for the richest--poorest contrast
+(\SfGapEmEasyIncPopW{} pp), \SfGapEmEasyEdu{} pp for education (\SfGapEmEasyEduPopW{} pp) and
+\SfGapEmEasyUrb{} pp for urban--rural (\SfGapEmEasyUrbPopW{} pp). The age gap is essentially zero and
+slightly negative in unweighted terms (\SfGapEmEasyAge{} pp), unlike the account gap, and the
+labour-force gap is \SfGapEmEasyLab{} pp. The level differences are equally large: in the detailed
+sample, \SfLvlEmEasyPoorFourZeroMean\% of the poorest 40\% report emergency ease against
+\SfLvlEmEasyRichSixZeroMean\% of the richest 60\%, and \SfLvlEmEasyPrimMean\% of adults with primary
+education or less against \SfLvlEmEasySecMean\% with secondary education or more. Mobile-money gaps are
+wider still: \SfGapMobEdu{} pp between secondary and primary education and \SfGapMobInc{} pp between the
+richest and poorest groups, with a small negative age gap (\SfGapMobAge{} pp), meaning that in the
+economies with mobile money the young are not disadvantaged relative to older adults on that margin.
+The same is not true for account ownership or emergency ease. Table~\ref{tab:descriptives} summarises
+the variables used in the models.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics, 2024 detailed-module sample}
+\label{tab:descriptives}
+\input{tables/tab_descriptives.tex}
+\end{table}
+
+\section{Cross-sectional associations, 2024}
+\label{sec:cross}
+
+We estimate OLS models of each outcome on one focal predictor and controls, with outcome and all
+right-hand variables z-scored within the estimation sample and HC1 robust standard errors. The focal
+predictor is one of mobile-money account ownership, digitally enabled account ownership, bank-account
+ownership or digital merchant-payment diffusion. The main controls are log GDP per capita (PPP), WDI
+internet users and WDI mobile subscriptions; we also report a bivariate model, an income-only model, an
+extended model (adding urban share, electricity access and female labour-force participation) and a
+poverty-and-Gini model. Table~\ref{tab:cs_main} reports the adjusted standardised coefficients for all
+24 outcome--predictor pairs; Table~\ref{tab:cs_controls} shows the before/after controls for selected
+pairs; Figure~\ref{fig:associations} plots the adjusted coefficients and confidence intervals. All
+entries are associations; no causal effect is identified.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-sectional associations, 2024: standardised coefficients by outcome and predictor}
+\label{tab:cs_main}
+\input{tables/tab_cs_main.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Before and after controls: selected cross-sectional associations}
+\label{tab:cs_controls}
+\input{tables/tab_cs_controls.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig3_associations.png}
+\caption{Adjusted cross-sectional associations, 2024. Points are standardised coefficients (SD of
+outcome per 1 SD of predictor) with HC1 95\% confidence intervals; all models control for log GDP per
+capita, internet users and mobile subscriptions. Associations only.}
+\label{fig:associations}
+\end{figure}
+
+\paragraph{Emergency-fund resilience.} The emergency-fund outcomes are only weakly associated
+with the account indicators. For emergency-fund ease, the adjusted coefficient is \SfXEasyMobAdj{} SD
+for mobile money (95\% CI \SfXEasyMobAdjLo{} to \SfXEasyMobAdjHi, $N=\SfXEasyMobAdjN$),
+\SfXEasyDigAdj{} for a digital account (\SfXEasyDigAdjLo{} to \SfXEasyDigAdjHi,
+$N=\SfXEasyDigAdjN$) and \SfXEasyBankAdj{} for a bank account (\SfXEasyBankAdjLo{} to
+\SfXEasyBankAdjHi, $N=\SfXEasyBankAdjN$). None of the three confidence intervals excludes zero. Digital
+merchant payments are the exception: \SfXEasyMerchantAdj{} SD (\SfXEasyMerchantAdjLo{} to
+\SfXEasyMerchantAdjHi, $p=\SfXEasyMerchantAdjP$, $N=\SfXEasyMerchantAdjN$), and the association survives
+the extreme-value exclusion (\SfXEasyMerchantXc{} SD, \SfXEasyMerchantXcLo{} to \SfXEasyMerchantXcHi,
+with \SfXEasyMerchantXcExcl{} economies excluded). For emergency-fund difficulty, the pattern is
+mirrored: digital merchant payments are associated with \SfXVeryDiffMerchantAdj{} SD (\SfXVeryDiffMerchantAdjLo{}
+to \SfXVeryDiffMerchantAdjHi), while mobile money and digital accounts are not distinguishable from
+zero. In other words, the cross-section does not support a claim that owning a mobile-money or digital
+account is associated with easier emergency fundraising once income and telecom penetration are held
+constant; using digital merchant payments is the stronger correlate.
+
+\paragraph{Saving.} Saving shows strong and consistent associations. Saving any money is
+associated with \SfXSavedMobAdj{} SD of mobile-money account ownership (\SfXSavedMobAdjLo{} to
+\SfXSavedMobAdjHi, $N=\SfXSavedMobAdjN$), \SfXSavedDigAdj{} SD of digital-account ownership
+(\SfXSavedDigAdjLo{} to \SfXSavedDigAdjHi), \SfXSavedMerchantAdj{} SD of digital merchant payments
+(\SfXSavedMerchantAdjLo{} to \SfXSavedMerchantAdjHi) and \SfXSavedBankAdj{} SD of bank-account ownership
+(\SfXSavedBankAdjLo{} to \SfXSavedBankAdjHi). Formal saving is even stronger: \SfXFormalSaveMobAdj{} SD
+for mobile money (\SfXFormalSaveMobAdjLo{} to \SfXFormalSaveMobAdjHi), \SfXFormalSaveDigAdj{} for a
+digital account (\SfXFormalSaveDigAdjLo{} to \SfXFormalSaveDigAdjHi), \SfXFormalSaveMerchantAdj{} for
+digital merchant payments (\SfXFormalSaveMerchantAdjLo{} to \SfXFormalSaveMerchantAdjHi) and
+\SfXFormalSaveBankAdj{} for a bank account (\SfXFormalSaveBankAdjLo{} to \SfXFormalSaveBankAdjHi). The
+before/after comparison in Table~\ref{tab:cs_controls} shows that the saving associations are not an
+artefact of income: the bivariate coefficient for saving any money is \SfXSavedMobBiv{} for mobile
+money, \SfXSavedMobInc{} with income control and \SfXSavedMobAdj{} with income and telecom controls; for
+digital accounts the corresponding values are \SfXSavedDigBiv{}, \SfXSavedDigInc{} and
+\SfXSavedDigAdj{}. The extended controls give \SfXSavedMobExt{} for mobile money and the poverty-and-Gini
+specification gives \SfXSavedMobPov{} (mobile money) and \SfXSavedDigPov{} (digital account), all on
+the same scale and all positive. Excluding extreme values reduces the mobile-money coefficient to
+\SfXSavedMobXc{} (\SfXSavedMobXcLo{} to \SfXSavedMobXcHi, \SfXSavedMobXcExcl{} excluded) but leaves it
+large and clearly positive.
+
+\paragraph{Borrowing.} Borrowing any money is associated with \SfXBorrowedMobAdj{} SD of mobile money
+(\SfXBorrowedMobAdjLo{} to \SfXBorrowedMobAdjHi), \SfXBorrowedDigAdj{} SD of digital accounts
+(\SfXBorrowedDigAdjLo{} to \SfXBorrowedDigAdjHi) and \SfXBorrowedMerchantAdj{} SD of digital merchant
+payments (\SfXBorrowedMerchantAdjLo{} to \SfXBorrowedMerchantAdjHi); the bank-account association is
+\SfXBorrowedBankAdj{} SD and its confidence interval includes zero (\SfXBorrowedBankAdjLo{} to
+\SfXBorrowedBankAdjHi). Formal borrowing is strongly associated with all four: \SfXFormalBorrowMobAdj{}
+for mobile money (\SfXFormalBorrowMobAdjLo{} to \SfXFormalBorrowMobAdjHi), \SfXFormalBorrowDigAdj{} for
+digital accounts (\SfXFormalBorrowDigAdjLo{} to \SfXFormalBorrowDigAdjHi), \SfXFormalBorrowBankAdj{} for
+bank accounts (\SfXFormalBorrowBankAdjLo{} to \SfXFormalBorrowBankAdjHi) and \SfXFormalBorrowMerchantAdj{}
+for digital merchant payments (\SfXFormalBorrowMerchantAdjLo{} to \SfXFormalBorrowMerchantAdjHi). The
+bank-account result for formal borrowing is the one place where the traditional-bank association is as
+large as the digital ones, which anticipates the horse-race result in Section~\ref{sec:mobilebank}.
+
+\paragraph{Controls, collinearity and interpretation.} The variance inflation factor of the focal
+predictor is modest: \SfXSavedBankAdjVif{} for bank accounts, \SfXSavedDigAdjVif{} for digital accounts
+and \SfXSavedMobAdjVif{} for mobile money in the saving-any model (Table~\ref{tab:cs_main} reports the
+value for every row). The saving associations change little across control sets, while the
+emergency-fund associations change more: for digital accounts, emergency ease moves from
+\SfXEasyDigBiv{} bivariate to \SfXEasyDigInc{} with income control and \SfXEasyDigAdj{} with income and
+telecom controls; for mobile money it moves from \SfXEasyMobBiv{} to \SfXEasyMobInc{} to
+\SfXEasyMobAdj{}. Conditioning therefore weakens the resilience association relative to the bivariate
+correlation, consistent with income and connectivity confounding the raw pattern. The poverty-and-Gini
+specification is restricted to \SfXEasyDigPovN{} economies for the emergency-ease digital-account model
+and is reported in Table~\ref{tab:cs_controls}; it is a sensitivity, not the main specification.
+
+\section{Panel associations, 2014--2024}
+\label{sec:panel}
+
+The Findex panel has four waves from 2014 to 2024. We estimate two-way fixed-effects models with
+country and wave fixed effects and country-clustered CR1 standard errors; the main controls are log
+GDP per capita, internet users and mobile subscriptions. Because the 2024 detailed module excludes
+many high-income economies, the panel is unbalanced: an economy that has 2014, 2017 and 2021 values
+but no 2024 value still contributes to the wave fixed effects. We therefore also report a balanced
+panel restricted to economies observed in every wave available for the outcome and a sensitivity that
+excludes extreme values. Table~\ref{tab:panel} reports all 28 outcome--predictor pairs.
+
+\begin{table}[htbp]
+\centering
+\caption{Two-way fixed-effects panel associations, 2014--2024}
+\label{tab:panel}
+\input{tables/tab_panel_fe.tex}
+\end{table}
+
+For emergency-fund possibility, digital payment has a positive within-country association of
+\SfPEmPosDigPayMain{} pp per pp (95\% CI \SfPEmPosDigPayMainLo{} to \SfPEmPosDigPayMainHi,
+$N=\SfPEmPosDigPayMainN$ across \SfPEmPosDigPayMainG{} economies), or \SfPEmPosDigPayMainPerSd{} pp per
+1 pooled SD of digital payment. Any account has a similar coefficient (\SfPEmPosAccMain{} pp,
+\SfPEmPosAccMainLo{} to \SfPEmPosAccMainHi, \SfPEmPosAccMainPerSd{} pp per SD); mobile money has
+\SfPEmPosMobMain{} pp (\SfPEmPosMobMainLo{} to \SfPEmPosMobMainHi, $p=\SfPEmPosMobMainP$,
+$N=\SfPEmPosMobMainN$) and bank accounts have \SfPEmPosBankMain{} pp (\SfPEmPosBankMainLo{} to
+\SfPEmPosBankMainHi). The balanced panel is smaller but points in the same direction:
+\SfPEmPosDigPayBal{} pp (\SfPEmPosDigPayBalN{} observations, \SfPEmPosDigPayBalG{} economies) for digital
+payments and \SfPEmPosMobBal{} pp (\SfPEmPosMobBalN{} observations, \SfPEmPosMobBalG{} economies) for
+mobile money. Excluding extreme values leaves the digital-payment coefficient at
+\SfPEmPosDigPayXc{} (\SfPEmPosDigPayXcN{} observations). Emergency-fund ease is observed in only two
+waves (2021 and 2024), and none of its panel coefficients is precise: bank accounts \SfPEasyBankMain{} pp
+(\SfPEasyBankMainLo{} to \SfPEasyBankMainHi), digital payments \SfPEasyDigPayMain{} pp
+(\SfPEasyDigPayMainLo{} to \SfPEasyDigPayMainHi), mobile money \SfPEasyMobMain{} pp (\SfPEasyMobMainLo{}
+to \SfPEasyMobMainHi) and any account \SfPEasyAccMain{} pp. The extreme-excluded estimates are similar
+(\SfPEasyBankXc{} for bank accounts, \SfPEasyDigPayXc{} for digital payments). For emergency-fund
+difficulty, mobile money has a negative point estimate of \SfPVeryDiffMobMain{} pp
+(\SfPVeryDiffMobMainLo{} to \SfPVeryDiffMobMainHi, $p=\SfPVeryDiffMobMainP$), while the other predictors
+are near zero.
+
+Saving and borrowing show the same robust within-country pattern as in the cross-section. Saving any
+money is associated with \SfPSavedMobMain{} pp of mobile money (\SfPSavedMobMainLo{} to
+\SfPSavedMobMainHi, \SfPSavedMobMainPerSd{} pp per SD), \SfPSavedDigPayMain{} pp of digital payments
+(\SfPSavedDigPayMainLo{} to \SfPSavedDigPayMainHi, \SfPSavedDigPayMainPerSd{} pp per SD),
+\SfPSavedBankMain{} pp of bank accounts (\SfPSavedBankMainLo{} to \SfPSavedBankMainHi) and
+\SfPSavedAccMain{} pp of any account (\SfPSavedAccMainLo{} to \SfPSavedAccMainHi). The balanced-panel
+coefficients are \SfPSavedDigPayBal{} pp for digital payments (\SfPSavedDigPayBalN{} observations) and
+\SfPSavedMobBal{} pp for mobile money (\SfPSavedMobBalN{} observations), and the extreme-excluded
+digital-payment coefficient is \SfPSavedDigPayXc{} (\SfPSavedDigPayXcN{} observations). Formal saving is
+associated with \SfPFormalSaveMobMain{} pp of mobile money (\SfPFormalSaveMobMainLo{} to
+\SfPFormalSaveMobMainHi, \SfPFormalSaveMobMainPerSd{} pp per SD), \SfPFormalSaveDigPayMain{} pp of
+digital payments (\SfPFormalSaveDigPayMainLo{} to \SfPFormalSaveDigPayMainHi),
+\SfPFormalSaveAccMain{} pp of any account (\SfPFormalSaveAccMainLo{} to \SfPFormalSaveAccMainHi) and
+\SfPFormalSaveBankMain{} pp of bank accounts (\SfPFormalSaveBankMainLo{} to \SfPFormalSaveBankMainHi,
+$p=\SfPFormalSaveBankMainP$). Borrowing any money is associated with \SfPBorrowedMobMain{} pp of mobile
+money (\SfPBorrowedMobMainLo{} to \SfPBorrowedMobMainHi), \SfPBorrowedDigPayMain{} pp of digital
+payments (\SfPBorrowedDigPayMainLo{} to \SfPBorrowedDigPayMainHi), \SfPBorrowedBankMain{} pp of bank
+accounts (\SfPBorrowedBankMainLo{} to \SfPBorrowedBankMainHi) and \SfPBorrowedAccMain{} pp of any account
+(\SfPBorrowedAccMainLo{} to \SfPBorrowedAccMainHi). Formal borrowing is associated with
+\SfPFormalBorrowMobMain{} pp of mobile money (\SfPFormalBorrowMobMainLo{} to \SfPFormalBorrowMobMainHi),
+\SfPFormalBorrowDigPayMain{} pp of digital payments (\SfPFormalBorrowDigPayMainLo{} to
+\SfPFormalBorrowDigPayMainHi), \SfPFormalBorrowAccMain{} pp of any account (\SfPFormalBorrowAccMainLo{}
+to \SfPFormalBorrowAccMainHi) and \SfPFormalBorrowBankMain{} pp of bank accounts
+(\SfPFormalBorrowBankMainLo{} to \SfPFormalBorrowBankMainHi, $p=\SfPFormalBorrowBankMainP$).
+
+Two cautions are important. First, the 2024 detailed module is a smaller and poorer sample than the
+2014--2021 detail; wave fixed effects absorb the common change across economies but cannot absorb a
+composition change that differs by economy size. The balanced-panel coefficients are therefore the
+preferred robustness check, and they are generally smaller than the unbalanced estimates (for example,
+digital payment and emergency possibility falls from \SfPEmPosDigPayMain{} to \SfPEmPosDigPayBal{} pp)
+but keep the same sign. Second, the two-wave emergency-ease and emergency-difficulty outcomes have wide
+confidence intervals; we do not interpret their signs as evidence of an association.
+
+\section{Nonlinearities}
+\label{sec:nonlinear}
+
+We test two flexible forms for the 2024 cross-section, each with the main controls. The quadratic
+model regresses the outcome on the centred predictor and its square; we report the squared coefficient
+and the implied turning point (the value of the predictor where the fitted slope is zero). The hinge
+model uses a knot at the sample median of the predictor, with design $(x-k)$ and $\max(x-k,0)$: the
+coefficient on $(x-k)$ is the slope below the knot, the coefficient on the second term is the change in
+slope at the knot, and the slope above the knot is the sum of the two coefficients with a delta-method
+confidence interval. Table~\ref{tab:nonlinear}
+reports the ten pairs; Figure~\ref{fig:nonlinear} plots the two clearest cases.
+
+\begin{sidewaystable}
+\centering
+\caption{Quadratic and hinge nonlinearities in the 2024 cross-section}
+\label{tab:nonlinear}
+\input{tables/tab_nonlinear.tex}
+\end{sidewaystable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_nonlinear.png}
+\caption{Nonlinear fits for digital-account ownership. Points are quartile means of the outcome
+against the quartile mean of the predictor; the solid line is the quadratic fit and the dashed line the
+hinge fit with a knot at the median of the predictor, both evaluated at the mean of the controls.}
+\label{fig:nonlinear}
+\end{figure}
+
+A clear convexity appears for formal borrowing. With a digital-account predictor, the squared term
+is \SfNlFbDigQuadBTwo{} (95\% CI \SfNlFbDigQuadBTwoLo{} to \SfNlFbDigQuadBTwoHi; $p=\SfNlFbDigQuadP$),
+the quadratic turning point is \SfNlFbDigTurn{} (95\% CI \SfNlFbDigTurnLo{} to \SfNlFbDigTurnHi), the
+hinge knot is \SfNlFbDigKnot\%, the slope below the knot is \SfNlFbDigBelow{} pp per pp, the slope
+change is \SfNlFbDigChange{} pp per pp (\SfNlFbDigChangeLo{} to \SfNlFbDigChangeHi, $p=\SfNlFbDigChangeP$)
+and the slope above the knot is \SfNlFbDigAbove{} pp per pp (\SfNlFbDigAboveLo{} to
+\SfNlFbDigAboveHi). The curve is flat at low digital-account coverage and steepens above roughly half
+of adults. Emergency-fund ease is also convex with respect to digital accounts, but more weakly:
+\SfNlEasyDigQuadBTwo{} ($p=\SfNlEasyDigQuadP$) with a turning point at \SfNlEasyDigTurn\% (\SfNlEasyDigTurnLo{}
+to \SfNlEasyDigTurnHi), a slope below the median of \SfNlEasyDigBelow{} pp, a change of
+\SfNlEasyDigChange{} pp ($p=\SfNlEasyDigChangeP$) and a slope above the median of \SfNlEasyDigAbove{} pp
+(\SfNlEasyDigAboveLo{} to \SfNlEasyDigAboveHi). The bank-account pattern is similar: the hinge knot is
+\SfNlEasyBankKnot\%, the slope change is \SfNlEasyBankChange{} pp ($p=\SfNlEasyBankChangeP$) and the
+slope above is \SfNlEasyBankAbove{} (\SfNlEasyBankAboveLo{} to \SfNlEasyBankAboveHi). For clarity, the
+quadratic turning point for emergency ease, \SfNlEasyDigTurn\%, lies inside the observed range of
+digital-account ownership, so the fitted curve is decreasing below that point and increasing above it;
+the quartile means in Figure~\ref{fig:nonlinear} show the same shallow U-shape.
+
+Saving is much closer to linear. For saving any money, the digital-account squared term is
+\SfNlSavedDigQuadBTwo{} ($p=\SfNlSavedDigQuadP$), the hinge slope change at \SfNlSavedDigKnot\% is
+\SfNlSavedDigChange{} pp ($p=\SfNlSavedDigChangeP$), and the slope above the knot is
+\SfNlSavedDigAbove{} pp (\SfNlSavedDigAboveLo{} to \SfNlSavedDigAboveHi). For mobile money, the squared
+term is \SfNlSavedMobQuadBTwo{} ($p=\SfNlSavedMobQuadP$), the hinge change is \SfNlSavedMobChange{} pp
+($p=\SfNlSavedMobChangeP$) and the slope above the knot is \SfNlSavedMobAbove{} pp
+(\SfNlSavedMobAboveLo{} to \SfNlSavedMobAboveHi). Neither saving curve shows a significant change in
+slope at the median; the evidence is consistent with a positive, approximately constant association
+across the observed range. Emergency-fund difficulty is flat and negative above the median
+(\SfNlVdDigAbove{} pp, 95\% CI \SfNlVdDigAboveLo{} to \SfNlVdDigAboveHi) with a negative squared term
+(\SfNlVdDigQuadBTwo{}, $p=\SfNlVdDigQuadP$). These patterns are descriptive; the turning points are
+sample-specific summaries, not policy thresholds.
+
+\section{Mobile money versus traditional bank accounts}
+\label{sec:mobilebank}
+
+The mobile-money and bank-account indicators are measured in the same 2024 survey for a subset of
+economies. To compare them on equal footing, we restrict the sample to the 76 economies with an
+outcome, mobile-money account, bank account and the main controls, z-score both predictors and the
+outcome, and enter them in one model. Table~\ref{tab:mobilebank} and Figure~\ref{fig:mobilebank} report
+the results.
+
+\begin{table}[htbp]
+\centering
+\caption{Mobile money and bank account in the same model, 2024}
+\label{tab:mobilebank}
+\input{tables/tab_mobile_vs_bank.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_mobile_vs_bank.png}
+\caption{(a) Standardised coefficients from a joint model of the outcome on mobile-money and
+bank-account ownership plus controls, same economies. (b) Account minus bank-account share (a
+descriptive mobile-only proxy) by income group, country mean and population-weighted mean.}
+\label{fig:mobilebank}
+\end{figure}
+
+For saving any money, the mobile-money coefficient is \SfMbSavedMob{} SD (\SfMbSavedMobLo{} to
+\SfMbSavedMobHi), against \SfMbSavedBank{} SD for a bank account (\SfMbSavedBankLo{} to
+\SfMbSavedBankHi); the difference is \SfMbSavedDiff{} SD (95\% CI \SfMbSavedDiffLo{} to
+\SfMbSavedDiffHi, $p=\SfMbSavedDiffP$). Formal saving shows the same ordering: mobile money
+\SfMbFormalSaveMob{} (\SfMbFormalSaveMobLo{} to \SfMbFormalSaveMobHi), bank account
+\SfMbFormalSaveBank{} (\SfMbFormalSaveBankLo{} to \SfMbFormalSaveBankHi), difference
+\SfMbFormalSaveDiff{} (\SfMbFormalSaveDiffLo{} to \SfMbFormalSaveDiffHi, $p=\SfMbFormalSaveDiffP$). For
+borrowing any money the point estimates again favour mobile money (\SfMbBorrowedMob{} vs
+\SfMbBorrowedBank{}; difference \SfMbBorrowedDiff{}, $p=\SfMbBorrowedDiffP$), though the difference is
+only marginal. Formal borrowing is the exception: mobile money \SfMbFormalBorrowMob{} (\SfMbFormalBorrowMobLo{}
+to \SfMbFormalBorrowMobHi) and bank account \SfMbFormalBorrowBank{} (\SfMbFormalBorrowBankLo{} to
+\SfMbFormalBorrowBankHi) are statistically indistinguishable, with difference \SfMbFormalBorrowDiff{}
+(\SfMbFormalBorrowDiffLo{} to \SfMbFormalBorrowDiffHi, $p=\SfMbFormalBorrowDiffP$). The emergency
+outcomes show no advantage for either channel: emergency ease is \SfMbEasyMob{} for mobile money and
+\SfMbEasyBank{} for bank accounts (difference \SfMbEasyDiff{}, $p=\SfMbEasyDiffP$), and emergency
+difficulty has a small positive mobile-money point estimate. The joint-model results therefore locate
+the mobile-money advantage in saving, not in emergency-fund resilience or formal credit.
+
+The second panel of Figure~\ref{fig:mobilebank} explains why the mobile-money sample is different: the
+account-minus-bank-account gap is \SfMoIncLowPopW{} pp population-weighted in low-income economies and
+\SfMoIncHighPopW{} pp in high-income economies. Mobile money is not a uniform global technology; it is
+concentrated where the traditional bank-account margin is thin. The horse race is therefore best read
+as a comparison within the economies where both channels are present, not as a global ranking.
+
+\section{Low-income and gender gap accounting}
+\label{sec:decomp}
+
+\subsection{The high-income versus low-income account gap}
+We next ask how much of the \SfDecHLGap{} pp gap in account ownership between high-income and low-income
+economies (mean \SfDecHLMeanHigh\% versus \SfDecHLMeanLow\%, \SfDecHLNHigh{} and \SfDecHLLowN{}
+economies) is accounted for by the covariates in a pooled OLS model with log GDP per capita, internet
+users, mobile subscriptions and urban share. Table~\ref{tab:decomp_country} reports the descriptive
+Oaxaca--Blinder accounting. The endowment component is \SfDecHLExpl{} pp (95\% CI
+\SfDecHLExplLo{} to \SfDecHLExplHi), or \SfDecHLShare\% of the observed gap; the unexplained component
+is \SfDecHLUnexpl{} pp (\SfDecHLUnexplLo{} to \SfDecHLUnexplHi). Log GDP per capita carries
+\SfDecHLLogGdpContrib{} pp (\SfDecHLLogGdpShare\%), internet users \SfDecHLInternetContrib{} pp
+(\SfDecHLInternetShare\%), mobile subscriptions \SfDecHLMobileContrib{} pp (\SfDecHLMobileShare\%) and
+urban share \SfDecHLUrbanContrib{} pp (\SfDecHLUrbanShare\%). The confidence interval on the endowment
+component is wide because the covariates are correlated across economies; the accounting is a
+description of the income gradient, not a causal decomposition and not a policy counterfactual.
+
+\begin{table}[htbp]
+\centering
+\caption{Account-ownership gap between high-income and low-income economies: descriptive accounting}
+\label{tab:decomp_country}
+\input{tables/tab_decomp_country.tex}
+\end{table}
+
+\subsection{Gender gaps in account ownership and emergency ease}
+The within-country gender gap in account ownership is \SfGapAccGen{} pp unweighted and
+\SfGapAccGenPopW{} pp population-weighted; for emergency-fund ease it is \SfGapEmEasyGen{} pp and
+\SfGapEmEasyGenPopW{} pp. Table~\ref{tab:decomp_gender} and Figure~\ref{fig:decomp} account for these
+gaps with two specifications. The ``covariates only'' specification uses the Findex group indicators
+that vary by gender: internet use and mobile-phone ownership for the account gap, plus account
+ownership for the emergency-ease gap. The ``same-country controls'' specification adds the economy-level
+log GDP per capita, WDI internet users, mobile subscriptions and urban share; because these are shared
+by women and men in the same economy, their own mean difference is zero, but they change the slopes of
+the gender-varying covariates. The contribution of a covariate is its pooled coefficient times the
+men-minus-women difference in its mean.
+
+\begin{table}[htbp]
+\centering
+\caption{Gender-gap accounting for account ownership and emergency-fund ease, 2024}
+\label{tab:decomp_gender}
+\input{tables/tab_decomp_gender.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_decomposition.png}
+\caption{(a) Unbanked adults by region, 2024 (millions; share of total unbanked in parentheses).
+(b) Gender-gap accounting (men minus women, same-country controls): contributions of Findex
+covariates and the unexplained remainder, with the total gap shown as an outline.}
+\label{fig:decomp}
+\end{figure}
+
+For account ownership, internet use and mobile-phone ownership together account for
+\SfGenAccMainExpl{} pp of the \SfGenAccMainGap{} pp same-country-controlled gap
+(\SfGenAccMainShare\%; 95\% CI \SfGenAccMainExplLo{} to \SfGenAccMainExplHi; \SfGenAccMainCountries{}
+economies): internet use contributes \SfGenAccMainInternetContrib{} pp (\SfGenAccMainInternetShare\%)
+and mobile-phone ownership \SfGenAccMainMobileContrib{} pp (\SfGenAccMainMobileShare\%). Without the
+country controls, the same two covariates account for \SfGenAccSimpleExpl{} pp of the
+\SfGenAccSimpleGap{} pp gap (\SfGenAccSimpleShare\%; \SfGenAccSimpleInternetShare\% internet and
+\SfGenAccSimpleMobileShare\% mobile phone). The range between the two specifications is informative:
+the raw gender gap in account ownership is largely aligned with the gender gap in connectivity, but
+part of that alignment reflects the country-level correlation between connectivity and income.
+
+For emergency-fund ease, the covariates-only specification accounts for \SfGenResSimpleExpl{} pp of
+the \SfGenResSimpleGap{} pp gap (\SfGenResSimpleShare\%; account \SfGenResSimpleAccShare\%,
+internet \SfGenResSimpleInternetShare\%, mobile phone \SfGenResSimpleMobileShare\%). With the
+same-country controls, the accounted share rises to \SfGenResMainShare\% (\SfGenResMainExpl{} pp,
+95\% CI \SfGenResMainExplLo{} to \SfGenResMainExplHi): account ownership contributes
+\SfGenResMainAccContrib{} pp (\SfGenResMainAccShare\%), internet use \SfGenResMainInternetContrib{} pp
+(\SfGenResMainInternetShare\%) and mobile-phone ownership \SfGenResMainMobileContrib{} pp
+(\SfGenResMainMobileShare\%). In both account and resilience panels, internet use and mobile-phone
+ownership dominate the covariates that the group tables provide. The unexplained remainder is
+\SfGenResMainUnexpl{} pp for emergency ease and \SfGenAccMainUnexpl{} pp for account ownership, so
+connectivity does not close the gender gap; it accounts for a substantial part of it.
+
+\section{Limitations}
+
+This study has several limitations that bound its claims. First, all estimates are observational
+associations. Digital-payment adoption, saving, borrowing and emergency-fund resilience are jointly
+determined by income, trust, financial literacy, family networks, geography and policy; the controls
+available at the country level are coarse and may leave omitted-variable and reverse-causality
+concerns. We do not identify causal effects, and the panel fixed effects absorb only time-invariant
+country differences and common wave shocks, not time-varying confounders.
+
+Second, the Findex country-level data are self-reported survey estimates, not administrative records.
+The 2025 edition is based on nationally representative samples of about 145,000 adults in 141
+economies; sampling error, questionnaire wording and survey-mode differences (including the abridged
+telephone questionnaires in several economies) all enter the data. We use country-level estimates as
+published and do not re-weight by survey margins of error. Third, the detailed module is missing for
+42 of 48 high-income economies in 2024. Saving, borrowing, emergency-fund and digital-account results
+therefore describe the 98 economies with the detailed module, and mobile-money results describe the
+81 economies where the indicator is defined; they are not global averages over all 141 economies with
+a 2024 account observation. The Findex 2024 account series itself is unavailable for 21 of the 162
+real economies, mostly low-income ones, so account coverage is also a selected sample. Fourth, WDI
+poverty and Gini series are available for only part of the sample and with a median lag of two years;
+the poverty-and-Gini specification is a sensitivity, not the main model. Fifth, the extreme-value
+thresholds are explicit but somewhat judgemental; we report both the main and extreme-excluded
+estimates, and the substantive conclusions do not depend on the exclusion.
+
+Sixth, the gap accounting is descriptive. The Oaxaca--Blinder and gender-gap decompositions attribute
+gaps to covariate differences using pooled coefficients; they do not identify the causal contribution
+of any covariate, and the covariates are correlated (log GDP per capita carries the bulk of the
+high-versus-low-income gap). The gender decomposition uses group-level indicators that are not
+individual-level; it cannot separate, for example, education from age within gender. Finally, this
+study has not undergone third-party independent adversarial verification at the time of writing; the
+study is self-contained and reproducible from the raw public files, but independent evaluation is a
+separate protocol step.
+
+\section{Conclusion}
+
+The Global Findex 2025 database shows a world in which account ownership has risen to
+\SfAccPopW\% of adults in the covered economies, but also one in which \SfUnbankedM{} million adults
+still lack an account and the data needed to monitor saving, borrowing and resilience are missing for
+many high-income economies, while survey waves lag for many low-income ones. The first contribution of
+this study is to make those complementary blind spots visible and countable: the 2024 detailed module
+covers \SfModDetail{} of \SfModTotal{} economies, with \SfModHighDetail{} of \SfModHighN{} high-income
+economies, and the mobile-money indicator exists for \SfModMobile{} economies. The second is to show
+that the data quality constraints differ by series: poverty and Gini lag by a median of
+\SfWdiPovMedLag{} years and are stale or missing for half of the economies, while income and telecom
+controls are current for a large majority.
+
+The second contribution is empirical. Mobile-money and digital-payment diffusion is strongly
+associated with saving and borrowing, both across economies and within economies over the 2014--2024
+waves. The association is large for formal saving and formal borrowing and survives income,
+telecom, urbanisation and extreme-value adjustments. Emergency-fund resilience is different:
+cross-sectionally, digital merchant payments are the only predictor with a consistent positive
+association with emergency ease and a negative association with emergency difficulty; mobile money
+and digital accounts are not distinguishable from zero once income and telecom penetration are
+controlled. Within countries, digital payments have a positive association with emergency possibility,
+but the two-wave emergency-ease panel is imprecise. This is a warning against reading a global
+mobile-money expansion as an automatic resilience gain: the saving and resilience margins move
+differently.
+
+The third contribution is the gap accounting. The high-income versus low-income account gap is
+almost entirely accounted for by income and the other covariates in a pooled specification, with log
+GDP per capita carrying the bulk of the weight. Gender gaps in account ownership and emergency ease align
+with gender gaps in internet use and mobile-phone ownership: these account for roughly one-third to
+nearly two-thirds of the gap (\SfGenAccMainShare\% with same-country controls, \SfGenAccSimpleShare\%
+without). Mobile money has a
+stronger conditional association with saving than a bank account in the same 76 economies, but not
+with emergency ease or formal borrowing. If the goal is to lift saving and formal credit among
+the excluded, the evidence points to connectivity and digital payment rails as well as accounts; if
+the goal is emergency resilience, the evidence points more to the conditions under which people can
+use digital payments to buy, sell and smooth consumption, not to account ownership alone.
+
+Future work should use the Findex individual-level microdata to separate within-household mechanisms,
+link the country panel to administrative transaction data, and evaluate quasi-experimental rollouts of
+mobile-money and digital-payment infrastructure. The public data and the code for this study are
+available in the replication package, and every reported estimate and headline number is bound to a
+stored result; a few prose integers (such as sample counts) are narrative.
+
+\appendix
+
+\section{Replication package}
+The package contains the raw public files (Findex CSV, glossary, questionnaire, Little Data Book and
+fifteen WDI series plus country metadata), the SHA-256 manifest and data inventory, the processed
+economy-wave panel, 2024 cross-section, 2024 group rows and coverage-lag table, the analysis script
+and its stored results JSON, the table and figure generators, the number-audit script, the
+bibliography verifier, the test suite and the compiled PDF. To reproduce from the study folder:
+\begin{itemize}
+\item \texttt{python3 src/fetch\_data.py --force}
+\item \texttt{python3 src/build\_data.py}
+\item \texttt{python3 src/analysis.py}
+\item \texttt{python3 src/build\_tables.py}
+\item \texttt{python3 src/make\_figures.py}
+\item \texttt{python3 -m pytest -q tests}
+\item \texttt{python3 src/check\_numbers.py --json}
+\end{itemize}
+The number audit re-resolves every macro claim against the results JSON, re-checks raw-to-processed values,
+runs the static pre-audit gates (vacuous tests, manuscript-status binding, figure regeneration,
+privacy paths, falsy-zero scan, causal-language lint and Korean-decimal pool) and verifies the
+package ZIP byte for byte.
+
+\paragraph{AI use disclosure.} This study was carried out under the author's direction with the
+assistance of an AI agent (model formulation, implementation, analysis, figures, tables, drafting and
+number verification). The author reviewed the results and limitations and takes full responsibility
+for the content.
+
+\begingroup
+\raggedright
+\bibliography{refs}
+\endgroup
+
+\end{document}

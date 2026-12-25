@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 31 · Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies · TH-Lab</title>
+<meta name="description" content="Study 31: empirical analysis of public World Bank Global Findex 2025 and 15 WDI series (21 raw files, 33.4 MB) across 162 real economies, the 2024 cross-section (141 economies), the 2024 detailed module (98) and the 2011-2024 panel (712 economy-waves). 2024 account data cover 141 of 162 economies (87.0%; 96.8% of their adult population), but the detailed saving/borrowing/emergency module exists for only 98 of 141 and 42 of 48 high-income economies lack it; population-weighted account ownership is 78.0% with 1269.0 million unbanked adults. With income and telecom controls, mobile money is associated with 0.670 SD of saving any money and 0.777 SD of formal saving (digital account 0.717 and 0.803 SD); emergency-fund ease is associated only with digital merchant payments (0.303 SD [0.101, 0.505]). In the 2014-2024 two-way FE panel digital payment is associated with 0.214 pp of emergency possibility (0.050-0.378) and 0.371 pp of saving any money; in the same 76 economies mobile money has a 0.502 SD stronger association with saving any money than a bank account. 42 tests, 1,180 macros, 14 tables, 6 figures, 21-page PDF, 23 live references, 86-entry package; first-round third-party independent verification 8.5/10 publishable (0 critical, 0 major, 10 minor m1-m10 closed); no second-round re-audit, human peer review or reinforcement of the remaining 15 sealed-tamper gate gaps.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/global-financial-inclusion-resilience.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-financial-inclusion-resilience.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="financial inclusion; Global Findex; mobile money; digital payments; account ownership; saving; borrowing; emergency-fund resilience; reporting lags; data coverage; Oaxaca-Blinder decomposition; gender gap; panel fixed effects; observational association; empirical analysis">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/25">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 31 · Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies">
+<meta property="og:description" content="Public World Bank Global Findex 2025 and WDI data for 162 real economies: 2024 account data cover 141 economies (87.0%, 96.8% of their adult population), the detailed module only 98 of 141 (42 of 48 high-income economies lack it), population-weighted account ownership is 78.0% with 1269.0 million unbanked adults; mobile money is associated with 0.670 SD of saving any money and 0.777 SD of formal saving, emergency ease only with digital merchant payments (0.303 SD); panel digital payment 0.214 pp for emergency possibility; same-economy mobile-vs-bank gap 0.502 SD; 42 tests, 1,180 macros, 21-page PDF, 23 live references; first-round independent verification 8.5/10 publishable (m1-m10 closed), no second-round re-audit or human peer review.">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-financial-inclusion-resilience.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/inclusion-fig1-coverage.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-financial-inclusion-resilience.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span>
+        <span class="t-ko">TH-Lab 연구</span>
+        <span class="t-en">TH-Lab Research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <details class="nav-menu">
+        <summary><span class="t-ko">연구 목록</span><span class="t-en">Studies</span><span class="nav-menu-count">32</span></summary>
+        <ul class="nav-menu-list">
+          <li><a href="r1-libero-audit.html">R1 <span class="t-ko">감사</span><span class="t-en">Audit</span></a></li>
+          <li><a href="r3-chunk-latency.html">R3 <span class="t-ko">청킹</span><span class="t-en">Chunking</span></a></li>
+          <li><a href="multi-agent-collusion.html"><span class="nav-num">S2</span> <span class="t-ko">담합</span><span class="t-en">Collusion</span></a></li>
+          <li><a href="reward-hacking-goodhart.html"><span class="nav-num">S3</span> <span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a></li>
+          <li><a href="deceptive-alignment-sandbagging.html"><span class="nav-num">S4</span> <span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a></li>
+          <li><a href="scalable-oversight-debate.html"><span class="nav-num">S5</span> <span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a></li>
+          <li><a href="sycophancy-truthfulness-collapse.html"><span class="nav-num">S6</span> <span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a></li>
+          <li><a href="delegation-chain-moral-hazard.html"><span class="nav-num">S7</span> <span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a></li>
+          <li><a href="ai-control-protocol-pareto.html"><span class="nav-num">S8</span> <span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a></li>
+          <li><a href="recursive-self-modification-collapse.html"><span class="nav-num">S9</span> <span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a></li>
+          <li><a href="test-time-compute-safety-inversion.html"><span class="nav-num">S10</span> <span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a></li>
+          <li><a href="hitl-fatigue-automation-bias.html"><span class="nav-num">S11</span> <span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a></li>
+          <li><a href="judge-capture-evaluator-collusion.html"><span class="nav-num">S12</span> <span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a></li>
+          <li><a href="agent-memory-tool-contamination.html"><span class="nav-num">S13</span> <span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a></li>
+          <li><a href="safetywashing-capability-entanglement.html"><span class="nav-num">S14</span> <span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a></li>
+          <li><a href="instruction-hierarchy-pareto.html"><span class="nav-num">S15</span> <span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a></li>
+          <li><a href="human-ai-coevolution-polarization.html"><span class="nav-num">S16</span> <span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a></li>
+          <li><a href="open-weight-tamper-resistance.html"><span class="nav-num">S17</span> <span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a></li>
+          <li><a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="nav-num">S18</span> <span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a></li>
+          <li><a href="agent-least-privilege-pareto.html"><span class="nav-num">S19</span> <span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a></li>
+          <li><a href="long-term-memory-poisoning-forgetting.html"><span class="nav-num">S20</span> <span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a></li>
+          <li><a href="ai-deskilling-error-transfer.html"><span class="nav-num">S21</span> <span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a></li>
+          <li><a href="ai-phishing-cooling-defense.html"><span class="nav-num">S22</span> <span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a></li>
+          <li><a href="deepfake-watermark-provenance.html"><span class="nav-num">S23</span> <span class="t-ko">워터마크</span><span class="t-en">Watermark</span></a></li>
+          <li><a href="ai-race-safety-standards.html"><span class="nav-num">S24</span> <span class="t-ko">배포 경쟁</span><span class="t-en">Deployment race</span></a></li>
+          <li><a href="agent-payment-escrow.html"><span class="nav-num">S25</span> <span class="t-ko">결제 보호</span><span class="t-en">Payment escrow</span></a></li>
+          <li><a href="clinical-triage-fairness.html"><span class="nav-num">S26</span> <span class="t-ko">임상 트리아지</span><span class="t-en">Clinical triage</span></a></li>
+          <li><a href="dp-budget-minority-protection.html"><span class="nav-num">S27</span> <span class="t-ko">DP 예산</span><span class="t-en">DP budget</span></a></li>
+          <li><a href="global-amr-intervention-empirical.html"><span class="nav-num">S28</span> <span class="t-ko">AMR 실증</span><span class="t-en">AMR empirical</span></a></li>
+          <li><a href="global-aging-fiscal-sustainability.html"><span class="nav-num">S29</span> <span class="t-ko">고령화 재정</span><span class="t-en">Ageing &amp; fiscal</span></a></li>
+          <li><a href="sovereign-debt-fiscal-distress.html"><span class="nav-num">S30</span> <span class="t-ko">부채 사각지대</span><span class="t-en">Debt blind spots</span></a></li>
+          <li><a href="global-financial-inclusion-resilience.html" aria-current="page"><span class="nav-num">S31</span> <span class="t-ko">금융포용</span><span class="t-en">Financial inclusion</span></a></li>
+        </ul>
+      </details>
+      <a href="../kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 31</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 31 · <span class="t-ko">실증 데이터 분석 · 공개 1차 자료</span><span class="t-en">Empirical analysis · public primary data</span></p>
+      <h1>
+        <span class="t-ko">배제된 사람들의 은행, 연결되지 않은 사람들의 연결: 금융포용 사각지대, 디지털 결제 연관, 가계 회복탄력성</span><span class="t-en">Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">공개 1차 자료로 금융포용의 빈칸과 연관을 실측합니다. <strong>첫째</strong>, 2024년 Findex 계좌 값이 있는 나라는 실경제 162개국 중 <strong>141개국(87.0%, 성인 인구 96.8%)</strong>이고, 저축·차입·비상금 상세모듈은 141개국 중 <strong>98개국</strong>에만 있고 빠진 43개국 중 42개국이 고소득국입니다. <strong>둘째</strong>, 성인 인구 가중 계좌 보유율은 <strong>78.0%</strong>, 계좌 없는 성인은 <strong>1269.0백만 명</strong>이며, 소득·통신을 통제하면 모바일 머니는 ‘지난해 저축함’과 <strong>0.670표준편차</strong>, ‘공식 저축’과 <strong>0.777표준편차</strong> 연관되지만 ‘비상금 여유’는 디지털 상인결제(<strong>0.303표준편차</strong>)만 유의합니다. <strong>셋째</strong>, 2014~2024년 패널에서 디지털 결제는 ‘비상금 마련 가능’과 <strong>0.214퍼센트포인트</strong>, ‘저축함’과 0.371퍼센트포인트 연관되고, 같은 76개국에서 모바일 머니가 은행 계좌보다 ‘저축함’과 <strong>0.502표준편차</strong> 더 강하게 연관됩니다. 원파일 21개(33.4MB), 1,180개 매크로, 14개 표, 6개 그림, 21쪽 PDF, 42개 테스트, 23개 실시간 문헌 대조, 86개 항목 패키지로 검증했습니다. 제3자 독립검증(2026-12-25) <strong>1차 감사 8.5/10, 공개 가능</strong>(치명 0·중대 0·경미 10건 m1–m10 마감)을 받았습니다. <strong>2차 재감사, 인간 동료심사, 정합 변조 게이트 15종 보강, 수집 실패 출처 3건(미사용)은 하지 않았거나 확보하지 못했습니다.</strong></span><span class="t-en">Three questions answered with public primary data (World Bank Global Findex 2025 and 15 WDI series). <strong>First</strong>, 2024 Findex account data cover <strong>141 of 162</strong> real economies (87.0%; 96.8% of their adult population), while the detailed saving/borrowing/emergency module exists for only <strong>98 of 141</strong> economies and 42 of the 48 high-income economies lack it. <strong>Second</strong>, population-weighted account ownership is <strong>78.0%</strong>, leaving <strong>1269.0 million</strong> unbanked adults; with income and telecom controls mobile money is associated with <strong>0.670 SD</strong> of saving any money and <strong>0.777 SD</strong> of formal saving, while emergency-fund ease is associated only with digital merchant payments (<strong>0.303 SD</strong>). <strong>Third</strong>, in the 2014–2024 two-way FE panel digital payment is associated with <strong>0.214 pp</strong> of emergency possibility and 0.371 pp of saving any money, and in the same 76 economies mobile money has a stronger association with saving any money than a bank account (<strong>0.502 SD</strong> difference). Checked with 21 raw files (33.4 MB), 1,180 macros, 14 tables, 6 figures, a 21-page PDF, 42 tests, 23 live-verified references and an 86-entry package. A first-round third-party independent verification (2026-12-25) scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 10 minor m1–m10 closed). <strong>A second-round re-audit, human peer review, reinforcement of the remaining 15 sealed-tamper gate gaps and 3 sources that could not be collected (unused) have not been performed or obtained.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-25</span><span class="t-en">Preprint · 25 Dec 2026</span></span>
+        <span><span class="t-ko">21쪽 PDF</span><span class="t-en">21-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">실증 · 공개 1차 자료</span><span class="t-en">Empirical · public primary data</span></li>
+        <li><span class="t-ko">162개국 · 712개 경제-웨이브</span><span class="t-en">162 economies · 712 economy-waves</span></li>
+        <li><span class="t-ko">제3자 독립검증 8.5/10 공개 가능</span><span class="t-en">Third-party verification 8.5/10 publishable</span></li>
+        <li class="is-warn"><span class="t-ko">2차 재감사 · 인간 동료심사 없음</span><span class="t-en">No second re-audit or peer review</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/global-financial-inclusion-resilience.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (21쪽)</span><span class="t-en">Download paper PDF (21 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/global_financial_inclusion_package.zip" download>
+          <span class="t-ko">재현 패키지 (ZIP, 86개 항목)</span><span class="t-en">Reproduction package (ZIP, 86 entries)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>전 세계 성인의 계좌 보유, 저축, 차입, 비상금 조달 능력은 어디에서 비어 있고, 모바일 머니·디지털 결제 확산은 이런 지표와 어떻게 연관되는가? 이 연구는 세계은행 Global Findex 2025 국가별 데이터(2024년 조사)와 15개 세계개발지표(WDI, 2010~2024년)를 공개 1차 자료로 모아(원파일 21개, 33.4MB; SHA-256 매니페스트 고정) 실경제 162개국의 5개 웨이브 패널(712개 경제-웨이브), 2024년 횡단면(141개국), 2024년 상세모듈(98개국)에서 데이터 사각지대와 보고 지연을 감사하고, 모바일 머니·디지털 결제와 회복탄력성·저축·차입의 횡단면·패널 연관, 비선형성, 같은 나라 안 모바일 머니와 은행 계좌의 비교, 소득·성별 격차 분해를 실측했다. 모든 추정은 관측적 연관이며 인과효과를 식별하지 않는다. 세 가지 발견이 두드러진다. <strong>첫째</strong>, 사각지대는 양방향이다. 2024년 계좌 지표는 162개국 중 141개국(87.0%, 성인 인구 96.8%)에 있고 저소득국은 25개국 중 16개국(64.0%)에 그치지만, 저축·차입·비상금 상세모듈은 141개국 중 98개국에만 있고 빠진 43개국 중 42개국이 고소득국(고소득국 48개국 중 6개국=12.5%)이며 모바일 머니 지표도 60개국에서 빠져 있다. 성인 인구 가중 계좌 보유율은 78.0%(국가 평균 70.6%)이고 계좌 없는 성인은 1,269.0백만 명이며, 56.1%가 중하위소득국, 21.5%가 사하라 이남 아프리카에 산다. 국가 내 평균 계좌 격차는 성별 6.24, 소득 11.62, 교육 18.44퍼센트포인트다. <strong>둘째</strong>, 소득·통신을 통제한 2024년 횡단면에서 모바일 머니는 ‘지난해 저축함’과 0.670표준편차(HC1 95% CI 0.509~0.830), ‘공식 저축’과 0.777표준편차(0.617~0.938), 디지털 계좌는 0.717(0.532~0.902)·0.803(0.627~0.980)표준편차와 연관되지만, ‘비상금 여유’는 디지털 상인결제 0.303표준편차(0.101~0.505)만 유의하고 모바일 머니(−0.028)와 디지털 계좌(0.113)는 0을 포함한다. <strong>셋째</strong>, 2014~2024년 2원 고정효과 패널(국가 군집 CR1)에서 디지털 결제는 ‘비상금 마련 가능’과 0.214퍼센트포인트(0.050~0.378; 1표준편차당 6.05퍼센트포인트), ‘지난해 저축함’과 0.371퍼센트포인트 연관되고, ‘공식 차입’과 디지털 계좌의 관계는 볼록하며(이차항 0.0040, p&lt;0.001; 매듭 47.5%에서 기울기 변화 0.3161, p=0.002), 같은 76개국에서 모바일 머니는 은행 계좌보다 ‘지난해 저축함’과 0.502표준편차(p&lt;0.001) 더 강하게 연관된다. 고소득국−저소득국 계좌 격차 46.11퍼센트포인트 중 1인당 GDP가 43.96퍼센트포인트(95.3%)를 차지하고, 성별 격차 분해에서 인터넷·휴대폰 보유는 같은 나라 통제 시(138개국, 격차 6.32) 33.7%, 통제 없이(141개국, 격차 6.24) 62.6%를 설명한다. 모든 수치는 저장된 결과 JSON에서 인용했고 42개 테스트, 1,180개 매크로, 14개 표, 6개 그림, 21쪽 PDF, 23개 실시간 문헌 대조로 검증했다. 제3자 독립검증 1차 감사는 8.5/10, 공개 가능(치명 0·중대 0·경미 10건 m1–m10 마감)으로 판정했으며, 2차 재감사·인간 동료심사·잔여 정합 변조 게이트 보강(15종)은 미수행이다.</p>
+      </div>
+      <div class="only-en">
+        <p>Where are the gaps in global data on account ownership, saving, borrowing and emergency-fund resilience, and how are mobile-money and digital-payment diffusion associated with these outcomes? We assemble public primary data from the World Bank Global Findex 2025 country file (2024 survey) and 15 World Development Indicators series (2010–2024): 21 raw files (33.4 MB) fixed by SHA-256 manifest. Across 162 real economies, a five-wave panel (712 economy-waves), the 2024 cross-section (141 economies) and the 2024 detailed module (98 economies), we audit coverage blind spots and reporting lags, estimate cross-sectional and two-way fixed-effects panel associations, test nonlinearities and a same-economy mobile-money versus bank-account comparison, and account for income and gender gaps. All estimates are observational; no causal effect is identified. Three findings stand out. <strong>First</strong>, the blind spot is two-sided: 2024 account data cover 141 of 162 real economies (87.0%; 96.8% of their adult population) and only 16 of 25 low-income economies (64.0%), while the detailed saving/borrowing/emergency module exists for only 98 of 141 economies and 42 of the 43 missing are high-income (6 of 48 high-income economies, 12.5%); the mobile-money indicator is missing for 60 economies. Population-weighted account ownership is 78.0% (country mean 70.6%), leaving 1,269.0 million unbanked adults, 56.1% of them in lower-middle-income economies and 21.5% in Sub-Saharan Africa; mean within-country account gaps are 6.24 pp (gender), 11.62 pp (income) and 18.44 pp (education). <strong>Second</strong>, with income and telecom controls the 2024 cross-section associates mobile money with 0.670 SD of saving any money (HC1 95% CI 0.509–0.830) and 0.777 SD of formal saving (0.617–0.938), and digital accounts with 0.717 (0.532–0.902) and 0.803 (0.627–0.980) SD; emergency-fund ease is significant only for digital merchant payments (0.303 SD, 0.101–0.505) and indistinguishable from zero for mobile money (−0.028) and digital accounts (0.113). <strong>Third</strong>, in the 2014–2024 two-way FE panel (country-clustered CR1) digital payment is associated with 0.214 pp of emergency possibility (0.050–0.378; 6.05 pp per SD) and 0.371 pp of saving any money; formal borrowing versus digital account is convex (quadratic 0.0040, p&lt;0.001; hinge slope change 0.3161 at the 47.5% median, p=0.002); and in the same 76 economies mobile money has a 0.502 SD (p&lt;0.001) stronger association with saving any money than a bank account. Log GDP per capita carries 43.96 pp (95.3%) of the 46.11 pp high-income minus low-income account gap; internet and mobile-phone gaps account for 33.7% of the gender account gap with same-country controls (138 economies, gap 6.32 pp) and 62.6% without them (141 economies, gap 6.24 pp). Every number is quoted from the stored results JSON and checked with 42 tests, 1,180 macros, 14 tables, 6 figures, a 21-page PDF and 23 live-verified references. A first-round third-party independent verification scored 8.5/10, publishable (0 critical, 0 major, 10 minor m1–m10 closed); a second-round re-audit, human peer review and reinforcement of the remaining 15 sealed-tamper gate gaps have not been performed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">141 / 162 · 87.0%</span>
+          <span class="stat-note"><span class="t-ko"><strong>양방향 데이터 사각지대 [A: 측정된 커버리지].</strong> 2024년 Findex 계좌 값이 있는 나라는 실경제 162개국 중 141개국(87.0%, 성인 인구 96.8%)이고, 20개국(12.3%)은 2년 넘게 지연됐으며 저소득국은 25개국 중 16개국(64.0%)만 2024년 값이 있습니다. 2024년 저축·차입·비상금 상세모듈은 141개국 중 98개국에만 있고 빠진 43개국 중 42개국이 고소득국입니다(고소득국 48개국 중 6개국=12.5%; 저소득국 16/16, 중하위소득국 40/40). 모바일 머니 지표는 81개국에 있고 60개국에서 빠졌습니다(주로 고소득국).</span><span class="t-en"><strong>Two-sided data blind spot [A: measured coverage].</strong> 2024 Findex account data cover 141 of 162 real economies (87.0%; 96.8% of their adult population); 20 economies (12.3%) lag more than two years and low-income coverage is 16 of 25 (64.0%). The 2024 detailed saving/borrowing/emergency module exists for only 98 of 141 economies, and 42 of the 43 missing are high-income (6 of 48 high-income economies, 12.5%; low-income 16/16, lower-middle-income 40/40). Mobile money is available for 81 economies and missing for 60, mostly high-income.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">78.0% · 1269.0m</span>
+          <span class="stat-note"><span class="t-ko"><strong>계좌 없는 성인 [A: 실측].</strong> 2024년 성인 인구 가중 계좌 보유율은 78.0%(국가 평균 70.6%)이고 계좌 없는 성인은 1,269.0백만 명(가중 22.0%)입니다. 56.1%가 중하위소득국, 21.5%가 사하라 이남 아프리카에 삽니다. 국가 내 평균 격차는 계좌 보유에서 성별 6.24, 소득 11.62, 교육 18.44퍼센트포인트, 비상금 여유에서 성별 8.14, 소득 20.26, 교육 20.50퍼센트포인트입니다. ‘모바일만 있는 비율’은 국가 평균 7.1퍼센트포인트, 인구 가중 3.7퍼센트포인트(저소득국 가중 20.7)입니다.</span><span class="t-en"><strong>Unbanked adults [A: measured].</strong> Population-weighted account ownership is 78.0% in 2024 (country mean 70.6%), leaving 1,269.0 million unbanked adults (22.0% weighted). 56.1% live in lower-middle-income economies and 21.5% in Sub-Saharan Africa. Mean within-country gaps are 6.24 pp (gender), 11.62 pp (income) and 18.44 pp (education) for account ownership, and 8.14 pp, 20.26 pp and 20.50 pp for emergency-fund ease. The mobile-only share (account minus bank account) averages 7.1 pp by country and 3.7 pp population-weighted (20.7 pp weighted in low-income economies).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.670 · 0.777 · 0.303</span>
+          <span class="stat-note"><span class="t-ko"><strong>2024년 횡단면, 조정 표준화 계수(HC1) [A: 관찰 연관].</strong> 소득·인터넷·휴대폰을 통제하면 모바일 머니는 ‘지난해 저축함’ 0.670 [0.509, 0.830], ‘공식 저축’ 0.777 [0.617, 0.938], 디지털 계좌는 0.717 [0.532, 0.902]·0.803 [0.627, 0.980]과 연관됩니다. ‘비상금 여유’는 디지털 상인결제 0.303 [0.101, 0.505]만 유의하고 모바일 머니 −0.028 [−0.213, 0.157], 디지털 계좌 0.113 [−0.071, 0.297], 은행 계좌 0.251 [−0.056, 0.558]은 0을 포함합니다. 24개 모형, 극단값 제외 민감도 포함.</span><span class="t-en"><strong>2024 cross-section, adjusted standardised coefficients (HC1) [A: observational].</strong> With income, internet and mobile-phone controls, mobile money is associated with saving any money 0.670 [0.509, 0.830] and formal saving 0.777 [0.617, 0.938], and digital accounts with 0.717 [0.532, 0.902] and 0.803 [0.627, 0.980]. Emergency-fund ease is significant only for digital merchant payments 0.303 [0.101, 0.505]; mobile money −0.028 [−0.213, 0.157], digital accounts 0.113 [−0.071, 0.297] and bank accounts 0.251 [−0.056, 0.558] include zero. 24 models, with an extreme-excluded sensitivity.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.214 pp · 0.371 · 0.471</span>
+          <span class="stat-note"><span class="t-ko"><strong>2014~2024년 2원 고정효과 패널(국가 군집 CR1, 단위당 %p) [A: 관찰 연관].</strong> 디지털 결제는 ‘비상금 마련 가능’과 0.214 [0.050, 0.378](1표준편차당 6.05%p), ‘지난해 저축함’과 0.371 [0.235, 0.506], ‘공식 저축’과 0.408 [0.293, 0.523] 연관됩니다. 모바일 머니는 ‘지난해 저축함’ 0.355 [0.209, 0.501], ‘공식 저축’ 0.471 [0.341, 0.600]입니다. 28개 모형, 균형패널 민감도 포함.</span><span class="t-en"><strong>2014–2024 two-way fixed-effects panel (country-clustered CR1, pp per unit) [A: observational].</strong> Digital payment is associated with emergency possibility 0.214 [0.050, 0.378] (6.05 pp per SD), saving any money 0.371 [0.235, 0.506] and formal saving 0.408 [0.293, 0.523]. Mobile money: saving any money 0.355 [0.209, 0.501] and formal saving 0.471 [0.341, 0.600]. 28 models, with a balanced-panel sensitivity.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.0040 · 0.3161 · 0.4575</span>
+          <span class="stat-note"><span class="t-ko"><strong>비선형과 모바일 대 은행 비교 [A: 관찰 연관].</strong> ‘공식 차입’과 디지털 계좌는 볼록합니다: 이차항 0.0040(p&lt;0.001), 꼭짓점 10.8%, hinge 매듭 47.5%에서 기울기 변화 0.3161%p(p=0.002), 매듭 위 기울기 0.4575(0.3245~0.5906). 같은 76개국에서 모바일 머니는 은행 계좌보다 ‘지난해 저축함’과 0.502표준편차(p&lt;0.001), ‘공식 저축’과 0.326표준편차(p=0.004) 더 강하게 연관되지만 ‘공식 차입’은 차이 −0.067표준편차(p=0.667)로 구분되지 않습니다.</span><span class="t-en"><strong>Nonlinearity and mobile-versus-bank comparison [A: observational].</strong> Formal borrowing versus digital account is convex: quadratic 0.0040 (p&lt;0.001), turning point 10.8%, hinge slope change 0.3161 pp at the 47.5% median (p=0.002) and slope above 0.4575 (0.3245–0.5906). In the same 76 economies mobile money has a stronger association than a bank account with saving any money (difference 0.502 SD, p&lt;0.001) and formal saving (0.326 SD, p=0.004), but not with formal borrowing (−0.067 SD, p=0.667).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">46.11 pp · 95.3% · 33.7% / 62.6%</span>
+          <span class="stat-note"><span class="t-ko"><strong>격차 분해(서술적) [B: 서술적 분해].</strong> 고소득국−저소득국 계좌 격차 46.11퍼센트포인트 중 1인당 GDP가 43.96퍼센트포인트(95.3%)를 차지하고 설명분은 45.86퍼센트포인트(99.5%, 95% CI 37.26~54.46)입니다. 성별 계좌 격차(국가 내 평균 6.24퍼센트포인트)의 분해에서 인터넷·휴대폰 보유는 같은 나라 통제 시(138개국, 격차 6.32) 2.13퍼센트포인트(33.7%: 인터넷 14.0%, 휴대폰 19.7%), 통제 없이(141개국, 격차 6.24) 3.90퍼센트포인트(62.6%: 인터넷 26.3%, 휴대폰 36.3%)를 설명합니다. 성별 비상금 격차 8.14퍼센트포인트는 통제 시 56.4%, 통제 없이 37.9%입니다. 인과 분해가 아닙니다.</span><span class="t-en"><strong>Gap accounting (descriptive) [B: descriptive decomposition].</strong> Of the 46.11 pp high-income minus low-income account gap, log GDP per capita carries 43.96 pp (95.3%) and the endowment component 45.86 pp (99.5%, 95% CI 37.26–54.46). For the gender account gap (mean within-country 6.24 pp), internet and mobile-phone gaps account for 2.13 pp (33.7%: internet 14.0%, mobile phone 19.7%) with same-country controls (138 economies, gap 6.32 pp) and 3.90 pp (62.6%: internet 26.3%, mobile phone 36.3%) without them (141 economies, gap 6.24 pp). The 8.14 pp gender emergency-ease gap is 56.4% accounted with controls and 37.9% without. Not a causal decomposition.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">162 · 141 · 98 · 81 · 712</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본과 데이터.</strong> 실경제 162개국, 2024년 횡단면 141개국, 2024년 상세모듈 98개국, 모바일 머니 지표 81개국, 2011·2014·2017·2021(2022년 조사 16개국 포함)·2024년 5개 웨이브의 패널 712개 경제-웨이브. 원파일 21개(33.4MB: Findex CSV·용어집·설문지·Little Data Book 2025, WDI 15개 지표, 국가 메타데이터, 지표 정의)를 SHA-256 매니페스트로 고정했습니다. 구 Findex API 지표 3개(FX.SAV/BOR/EMER.TOTL.ZS)는 HTTP 200 “Invalid value” 응답이어서 기록만 하고 쓰지 않았으며 공식 CSV를 사용했습니다. Q1 규칙으로 센티널 0 43건을 결측 처리했고 정상 0 셀 4건(모바일 머니 3건 + AFG 2021 디지털 상인결제)을 보존했습니다.</span><span class="t-en"><strong>Sample and data.</strong> 162 real economies, the 2024 cross-section (141 economies), the 2024 detailed module (98), the mobile-money indicator (81) and a 712 economy-wave panel over five waves (2011, 2014, 2017, 2021 including 16 economies surveyed in 2022, and 2024). The 21 raw files (33.4 MB: Findex CSV, glossary, questionnaire, Little Data Book 2025, 15 WDI series, country metadata and indicator definitions) are fixed by a SHA-256 manifest. Three legacy Findex API indicators (FX.SAV/BOR/EMER.TOTL.ZS) answered HTTP 200 “Invalid value”; they are recorded and unused, and the official CSV is used. The Q1 rule removes 43 sentinel zeros and keeps 4 legitimate zero cells (3 mobile-money cells and AFG 2021 digital merchant payment).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">42 · 1,180 · 14 · 6 · 21</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증 게이트.</strong> 단위 테스트 <strong>42개 통과</strong>, 수치 감사 PASS(발견 0; G1–G11: 매크로 1,180개, 표 14개, 그림 6개, 21쪽 PDF 본문 10.0 pt, 국문 소수 357개·린트 0, 원자료→가공 재유도 Findex 14,952셀·WDI 10,680셀·그룹 8,425셀·지연 2,754행, ZIP 86개 항목 바이트 동일, 그림 재생성 6/6, 분석 재현 1, G11 문맥 고정 문서 토큰 전 출현 검사), 참고문헌 23개 실시간 대조(DOI 17, URL 6), Tectonic 21쪽·경고 0(SOURCE_DATE_EPOCH=1798174391로 PDF 바이트 재현). 분석 재실행 바이트 동일(SHA-256 ecc7ce4f…4b29).</span><span class="t-en"><strong>Validation gates.</strong> <strong>42 unit tests passed</strong>, number audit PASS (0 findings; G1–G11: 1,180 macros, 14 tables, 6 figures, 21-page PDF at 10.0 pt, 357 Korean decimals with lint 0, raw→processed re-derivation Findex 14,952 cells, WDI 10,680, group 8,425 and lag 2,754 rows, 86-entry ZIP byte-identical, figure regeneration 6/6, analysis reproduction 1, G11 context-pinned document tokens with every occurrence covered), 23 live-verified references (17 DOIs, 6 dataset URLs), Tectonic 21 pages with 0 warnings (SOURCE_DATE_EPOCH=1798174391 reproduces the PDF bytes). Deterministic rerun is byte-identical (SHA-256 ecc7ce4f…4b29).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">8.5 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 독립검증 1차(2026-12-25).</strong> 별도 독립검증 에이전트가 격리 사본에서 감사해 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·경미 10건 m1–m10)으로 판정했습니다. 연구 코드를 쓰지 않은 독립 재계산 2,702개 대조항목 불일치 0(최대 상대차 5.1e-15), 실시간 원자료 재다운로드 21/21 바이트 일치, WDI 15/15 일치, 실패 출처 3건 재현·미사용 확인, 41개 테스트, 수치 감사 0 findings, 서지 23/23, Tectonic 21쪽, ZIP 86/86 바이트 동일. 변조 탐지는 원시 9/9(100%), 정합 13/28(46.4%)이었고, 미탐지 15종은 게이트 공백으로 보고서에 기록했습니다. 경미 10건(m1–m10)은 마감본에서 모두 고쳤습니다(국문 CI 소수 2건, 체크리스트 수치 2건, 원고 문구 2건, SOURCE_DATE_EPOCH 안내, 죽은 코드 정리, G11 보강, 성별 격차 표본 명시). 2차 재감사·인간 동료심사·잔여 정합 변조 게이트 15종 보강은 미수행입니다.</span><span class="t-en"><strong>First-round third-party independent verification (2026-12-25).</strong> A separate independent verification agent audited an isolated copy and scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 10 minor m1–m10). Independent recomputation without the study code matched 2,702 checks with 0 mismatches (max relative difference 5.1e-15); live raw re-download matched 21/21 files byte for byte, WDI 15/15 identical; the 3 failed probes were reproduced and confirmed unused; 41 tests, number audit 0 findings, bibliography 23/23, Tectonic 21 pages, ZIP 86/86 byte-identical. Tamper detection was raw 9/9 (100%) and sealed 13/28 (46.4%); the 15 undetected types are recorded as gate gaps in the report. All ten minor findings (m1–m10) are closed in this revision (two Korean CI decimals, two checklist numbers, two paper wording fixes, SOURCE_DATE_EPOCH guidance, dead-code removal, G11 hardening, stated gender-gap sample). A second-round re-audit, human peer review and reinforcement of the remaining 15 sealed-tamper gate gaps have not been performed.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig1-coverage.png">
+          <img src="../assets/figures/inclusion-fig1-coverage.png" width="1819" height="553" loading="lazy"
+             alt="소득군별 최신 Findex 웨이브(A), 2024년 상세모듈 보유 비율(B), 2024년 기준 WDI 값의 2년 초과 지연 또는 미관측 비율(C) / Latest Findex wave by income group (A), share of economies with the 2024 detailed module (B) and share with stale or never-observed WDI values (C), 162 economies">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 커버리지와 보고 지연. (A) 소득군별 최신 Findex 웨이브. (B) 2024년 저축·차입·비상금 상세모듈 보유 경제 비율(라벨은 2024년 계좌 값이 있는 경제 중 상세모듈 보유 수). (C) 2024년 기준 WDI 값이 2년을 넘겨 오래됐거나 한 번도 관측되지 않은 경제 비율.</span><span class="t-en"><strong>Figure 1.</strong> Coverage and reporting lags. (A) Latest Findex wave by income group. (B) Share of economies with the 2024 detailed saving/borrowing/emergency-fund module (labels give economies with the module over economies with a 2024 account observation). (C) Share of economies whose WDI value is stale (more than two years old) or never observed, 2024 reference year.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig2-gaps.png">
+          <img src="../assets/figures/inclusion-fig2-gaps.png" width="1819" height="704" loading="lazy"
+             alt="Findex 그룹별 계좌 보유·비상금 여유 평균(A)과 성별·소득·교육·도농·연령별 국가 내 평균 격차(B), 2024년 / Mean account ownership and emergency-fund ease across Findex group rows (A) and mean within-country gaps by gender, income, education, urban-rural and age (B), 2024">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 그룹 평균과 국가 내 격차. (A) Findex 그룹 행별 계좌 보유와 비상금 여유 평균. (B) 국가 내 평균 격차(상위 집단−하위 집단, 퍼센트포인트); 모바일 머니 격차는 성별 분리 모바일 머니 값이 있는 경제를 사용합니다.</span><span class="t-en"><strong>Figure 2.</strong> Group means and within-country gaps. (A) Mean account ownership and emergency-fund ease across the Findex group rows. (B) Mean within-country gap (higher minus lower group) in percentage points; the mobile-money gap uses economies with gender-disaggregated mobile-money data.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig3-associations.png">
+          <img src="../assets/figures/inclusion-fig3-associations.png" width="1279" height="666" loading="lazy"
+             alt="2024년 횡단면 조정 표준화 연관(예측변수 1표준편차당 결과의 표준편차, HC1 95% 신뢰구간) / Adjusted cross-sectional associations, 2024: standardised coefficients (SD of outcome per 1 SD of predictor) with HC1 95% confidence intervals">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 2024년 조정 횡단면 연관. 점은 표준화 계수(예측변수 1표준편차당 결과의 표준편차)와 HC1 95% 신뢰구간이며, 모든 모형이 1인당 GDP·인터넷 이용률·휴대폰 가입 수를 통제합니다. 관찰 연관입니다.</span><span class="t-en"><strong>Figure 3.</strong> Adjusted cross-sectional associations, 2024. Points are standardised coefficients (SD of outcome per 1 SD of predictor) with HC1 95% confidence intervals; all models control for log GDP per capita, internet users and mobile subscriptions. Associations only.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig4-nonlinear.png">
+          <img src="../assets/figures/inclusion-fig4-nonlinear.png" width="1639" height="577" loading="lazy"
+             alt="디지털 계좌 보유율에 대한 비선형 적합: 분위평균 점, 이차식(실선)과 중앙값 매듭 hinge(점선) / Nonlinear fits for digital-account ownership: quartile-mean points, quadratic fit (solid) and median-knot hinge fit (dashed)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> 디지털 계좌 보유율의 비선형 적합. 점은 예측변수의 분위평균에 대한 결과의 분위평균이고, 실선은 이차식, 점선은 예측변수 중앙값을 매듭으로 한 hinge 적합이며 모두 통제변수 평균에서 평가했습니다.</span><span class="t-en"><strong>Figure 4.</strong> Nonlinear fits for digital-account ownership. Points are quartile means of the outcome against the quartile mean of the predictor; the solid line is the quadratic fit and the dashed line the hinge fit with a knot at the median of the predictor, both evaluated at the mean of the controls.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig5-mobile-vs-bank.png">
+          <img src="../assets/figures/inclusion-fig5-mobile-vs-bank.png" width="1789" height="625" loading="lazy"
+             alt="같은 76개국 결합 모형의 모바일 머니·은행 계좌 표준화 계수(A)와 소득군별 ‘계좌−은행 계좌’ 비율(B) / Standardised coefficients from a joint mobile-money and bank-account model in the same 76 economies (A) and account minus bank-account share by income group (B)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 5.</strong> 모바일 머니와 은행 계좌 비교. (A) 같은 경제에서 두 변수를 함께 넣은 모형의 표준화 계수(통제 포함). (B) 소득군별 ‘계좌−은행 계좌’ 비율(서술적 모바일만 프록시)의 국가 평균과 인구 가중 평균.</span><span class="t-en"><strong>Figure 5.</strong> Mobile money versus bank account. (A) Standardised coefficients from a joint model of the outcome on mobile-money and bank-account ownership plus controls, same economies. (B) Account minus bank-account share (a descriptive mobile-only proxy) by income group, country mean and population-weighted mean.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/inclusion-fig6-decomposition.png">
+          <img src="../assets/figures/inclusion-fig6-decomposition.png" width="1789" height="616" loading="lazy"
+             alt="지역별 계좌 없는 성인 수(A)와 성별 격차 분해(같은 나라 통제, 인터넷·휴대폰·계좌 기여와 미설명분)(B), 2024년 / Unbanked adults by region (A) and gender-gap accounting with same-country controls (B), 2024">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 6.</strong> 계좌 없는 성인의 지역 분포와 성별 격차 분해. (A) 지역별 계좌 없는 성인(백만 명; 괄호는 전체 비중). (B) 성별 격차 분해(남성−여성, 같은 나라 통제): Findex 공변량의 기여와 미설명 잔여분, 외곽선은 총격차.</span><span class="t-en"><strong>Figure 6.</strong> Unbanked adults by region and gender-gap accounting. (A) Unbanked adults by region, 2024 (millions; share of total unbanked in parentheses). (B) Gender-gap accounting (men minus women, same-country controls): contributions of Findex covariates and the unexplained remainder, with the total gap shown as an outline.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">데이터 수집·매니페스트</span><span class="t-en">data retrieval and manifest</span></td><td><span class="t-ko">실측. World Bank Global Findex 2025 CSV·용어집·설문지·Little Data Book 2025, WDI 15개 지표(2010~2024), 국가 메타데이터, 지표 정의 21개 파일(33.4MB)을 SHA-256 매니페스트로 고정(비용 0원, 인증 없음). 보간·대체 없음. 구 Findex API 3개(FX.SAV/BOR/EMER.TOTL.ZS)는 HTTP 200 “Invalid value” 응답이어서 실패 3건으로 기록하고 어느 모형에도 쓰지 않았습니다.</span><span class="t-en">Measured. 21 files (33.4 MB: World Bank Global Findex 2025 CSV, glossary, questionnaire, Little Data Book 2025, 15 WDI series 2010–2024, country metadata, indicator definitions) pinned by a SHA-256 manifest (zero cost, no authentication). No imputation or interpolation. Three legacy Findex API indicators (FX.SAV/BOR/EMER.TOTL.ZS) answered HTTP 200 with an “Invalid value” body; recorded as 3 failed probes and used in no model.</span></td></tr>
+          <tr><td><span class="t-ko">분석 파이프라인</span><span class="t-en">analysis pipeline</span></td><td><span class="t-ko">실측(결정적). <code>python3 src/analysis.py</code> 재실행 시 <code>results/analysis_results.json</code> 바이트 동일(SHA-256 ecc7ce4f0917266e92e223c6223357c962d23c363a6d6acf62bf413f14bd4b29, 670,014 B). 횡단면 OLS(HC1) 24모형, 2원 고정효과 패널(군집 CR1) 28모형, 이차·hinge 10쌍, 모바일 대 은행 6결과, 격차 분해 3종을 <code>tests/test_analysis.py</code>에서 독립 재계산.</span><span class="t-en">Measured (deterministic). <code>python3 src/analysis.py</code> reproduces <code>results/analysis_results.json</code> byte for byte (SHA-256 ecc7ce4f0917266e92e223c6223357c962d23c363a6d6acf62bf413f14bd4b29, 670,014 B). Cross-sectional OLS (HC1) 24 models, two-way FE panel (cluster CR1) 28 models, 10 quadratic and hinge pairs, 6 mobile-vs-bank outcomes and 3 gap decompositions are independently recomputed in <code>tests/test_analysis.py</code>.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">실측. <code>python3 -m pytest -q tests</code> → <strong>42개 통과</strong>(통계·0값/센티널 불변식, 분석 재계산, 표·매크로 결속과 행 pin, 의미 pin과 변조 음성 대조, G11 단일 출현 변조 대조 포함).</span><span class="t-en">Measured. <code>python3 -m pytest -q tests</code> → <strong>42 passed</strong> (stats, zero/sentinel invariants, analysis recomputation, table/macro binding and row pins, semantic pins with mutation controls including G11 single-occurrence controls).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 게이트 G1–G11</span><span class="t-en">number audit · gates G1–G11</span></td><td><span class="t-ko">실측. <code>python3 src/check_numbers.py --json</code> → PASS(발견 0). 매크로 1,180 · 표 14 · 그림 6 · 21쪽 PDF(본문 10.0 pt, 긴 줄 최소 7.97 pt, 표 지배 3쪽). 국문 소수 357개·기록 문구·인과 린트 0, 원자료→가공 재유도 Findex 14,952셀·WDI 10,680셀·그룹 8,425셀·지연 2,754행, 센티널 0 43건·정상 0 4건, ZIP 86개 항목 바이트 동일, 그림 재생성 6/6, 분석 재현 1, G11 문맥 고정 문서 토큰 전 출현 검사(m9 보강).</span><span class="t-en">Measured. <code>python3 src/check_numbers.py --json</code> → PASS (0 findings). 1,180 macros, 14 tables, 6 figures, 21-page PDF (body 10.0 pt, minimum long line 7.97 pt, 3 table-dominated pages). 357 Korean decimals with record phrases and causal lint 0, raw→processed re-derivation 14,952 Findex cells, 10,680 WDI cells, 8,425 group cells and 2,754 lag rows, 43 sentinel zeros and 4 legitimate zeros, 86-entry ZIP byte-identical, figure regeneration 6/6, analysis reproduction 1, G11 context-pinned document tokens with every occurrence covered (m9 hardening).</span></td></tr>
+          <tr><td><span class="t-ko">참고문헌(Crossref 실시간)</span><span class="t-en">bibliography (live Crossref)</span></td><td><span class="t-ko">실측. <code>python3 src/verify_bib.py</code> live → PASS, 23/23 대조·인용(DOI 17, 데이터 URL 6), 오류 0, 기록에 생성 날짜 없음. <code>results/bib_verification.json</code>(SHA-256 8e5655ad…)을 <code>refs.bib</code>·<code>main.tex</code> 해시에 결속(G10).</span><span class="t-en">Measured. <code>python3 src/verify_bib.py</code> live → PASS, 23/23 matched and cited (17 DOIs, 6 dataset URLs), 0 errors; no generation date in the record. <code>results/bib_verification.json</code> (SHA-256 8e5655ad…) is bound to the <code>refs.bib</code> and <code>main.tex</code> hashes (G10).</span></td></tr>
+          <tr><td><span class="t-ko">Tectonic PDF 빌드</span><span class="t-en">Tectonic PDF build</span></td><td><span class="t-ko">실측. Tectonic 0.17.0으로 <code>paper/main.tex</code> → 21쪽, TeX 경고 0, 주 폰트 10.0 pt. <code>SOURCE_DATE_EPOCH=1798174391</code>(2026-12-25 04:53:11 UTC)로 <code>paper/main.pdf</code> 바이트 재현(SHA-256 0ff8ac00…9863); <code>main.tex</code> 543bb28d…f7a2.</span><span class="t-en">Measured. Tectonic 0.17.0 compiles <code>paper/main.tex</code> → 21 pages, 0 TeX warnings, dominant font 10.0 pt. <code>SOURCE_DATE_EPOCH=1798174391</code> (2026-12-25 04:53:11 UTC) reproduces the <code>paper/main.pdf</code> bytes (SHA-256 0ff8ac00…9863); <code>main.tex</code> 543bb28d…f7a2.</span></td></tr>
+          <tr><td><span class="t-ko">제3자 독립검증 1차</span><span class="t-en">first third-party independent verification</span></td><td><span class="t-ko">2026-12-25, 별도 독립검증 에이전트, 격리 사본, <strong>8.5/10, 공개 가능</strong> — 치명 0·중대 0, 경미 10건(m1–m10; 국문 CI 소수 2건, 체크리스트 수치 2건, 원고 문구 2건, SOURCE_DATE_EPOCH 안내, 죽은 코드, G11 보강, 성별 격차 표본 명시). 독립 원자료→가공 재구성 불일치 0, 독립 재계산 2,702개 대조 불일치 0(최대 상대차 5.1e-15), 실시간 원자료 재다운로드 21/21 바이트 일치, 41개 테스트, 수치 감사 0 findings, 서지 23/23, Tectonic 21쪽, ZIP 86/86 바이트 동일, 저장소 감사 PASS(개인정보 0건); 변조 탐지 원시 9/9, 정합 13/28. 경미 10건은 마감본에서 전건 마감. 보고서는 <code>independent_verification_report.md</code>.</span><span class="t-en">2026-12-25, separate independent verification agent, isolated copy, <strong>8.5/10, publishable</strong> — 0 critical, 0 major, 10 minor (m1–m10: two Korean CI decimals, two checklist numbers, two paper wording fixes, SOURCE_DATE_EPOCH guidance, dead code, G11 hardening, stated gender-gap sample). Independent raw→processed reconstruction 0 mismatches, independent recomputation 2,702 checks 0 mismatches (max relative difference 5.1e-15), live raw re-download 21/21 byte-identical, 41 tests, number audit 0 findings, bibliography 23/23, Tectonic 21 pages, ZIP 86/86 byte-identical, repository audit PASS (0 privacy hits); tamper detection raw 9/9, sealed 13/28. All ten minor items are closed in this revision. The report is <code>independent_verification_report.md</code>.</span></td></tr>
+          <tr><td><span class="t-ko">미수행 · 잔여</span><span class="t-en">not performed · residual</span></td><td><span class="t-ko"><strong>미수행.</strong> 마감본에 대한 2차 독립 재감사, 인간 동료심사, 정합 변조 게이트 15종 보강(보고서 §7.3: <code>cross_section.csv</code> 재유도, 문장·표 행 의미 pin, 국문 방향어·한영 인과 린트 어휘, 산문 정수·문서 비헤드라인 수치)이 없습니다. 수집 실패 출처 3건(구 Findex API)은 기록만 하고 쓰지 않았습니다.</span><span class="t-en"><strong>Not run.</strong> No second-round independent re-audit of the closing revision, no human peer review, and no reinforcement of the remaining 15 sealed-tamper gate gaps (report §7.3: <code>cross_section.csv</code> re-derivation, sentence and table-row semantic pins, Korean direction and causal-lint vocabulary, prose integers and non-headline document numbers). The 3 failed sources (legacy Findex API) are recorded and unused.</span></td></tr>
+          <tr><td><span class="t-ko">인과효과</span><span class="t-en">causal effects</span></td><td><span class="t-ko">설계상 <strong>식별 불가</strong>. 모든 추정치는 조건부 연관이며 격차 분해는 서술적입니다.</span><span class="t-en"><strong>Not identified</strong> by design. All estimates are conditional associations and the gap accounting is descriptive.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 World Bank Global Findex 2025와 WDI의 국가 수준 실측 자료에 조건화된 관찰 연관이며 인과효과가 아닙니다. 2024년 상세모듈은 고소득국 48개국 중 42개국에서 빠져 있어 저축·차입·비상금 결과는 98개국, 모바일 머니 결과는 81개국에 대한 것이고, 162개국 중 21개국은 2024년 계좌 값이 없어 전 세계 평균이 아닙니다.</span><span class="t-en">Scope warning: every number is an observational association conditional on national data from World Bank Global Findex 2025 and WDI, not a causal effect. The 2024 detailed module excludes 42 of 48 high-income economies, so saving, borrowing and emergency-fund results cover 98 economies and mobile-money results 81; 21 of 162 economies lack a 2024 account observation, so results are not a global average.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">1차 독립검증(8.5/10)에서 확인하고 마감한 것</span><span class="t-en">What the first-round independent verification (8.5/10) confirmed and what was closed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-25 격리 사본에서 연구를 감사해 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0, 경미 10건 m1–m10)으로 판정했습니다. 보고된 수치·정의·방향을 훼손하는 치명·중대 결함은 없었고, 연구 코드를 쓰지 않은 독립 재구성·재계산은 2,702개 대조항목에서 불일치 0이었습니다. 경미 10건은 이 마감본에서 모두 고쳤습니다: (m1) 국문 요약 ‘공식 저축’ 디지털 결제 CI 하한 0.294 → <strong>0.293</strong>, (m2) ‘지난해 차입함’ 모바일−은행 CI 상한 0.600 → <strong>0.602</strong>, (m3) 체크리스트의 Findex 패널 재유도 필드 712×23 → <strong>712×21</strong>, (m4) 정상 0 셀 3건 → <strong>4건</strong>(AFG 2021 디지털 상인결제 포함), (m5) 원고 “between one-third and three-fifths” → “roughly one-third to nearly two-thirds”(33.7%·62.6% 매크로 결속), (m6) 결론의 “every number … bound”를 “every reported estimate and headline number … a few prose integers (such as sample counts) are narrative”로 완화, (m7) <code>SOURCE_DATE_EPOCH</code> 재현 안내를 README·README.ko·체크리스트에 추가, (m8) <code>analysis.py</code>의 죽은 코드 제거와 결과 JSON 해시 불변 확인, (m9) G11 문서 결속을 문맥 고정·전 출현 검사로 보강하고 단일 출현 변조 음성 대조 테스트 추가, (m10) 국문 성별 격차 문장에 같은 나라 통제 표본(138개국, 격차 6.32)을 구분해 명시했습니다. 보고서에는 정합 변조 28건 중 15건을 게이트가 놓치는 공백(§7.3)이 기록되어 있으며, G11 보강 외 나머지 게이트 보강은 하지 않았습니다.</span><span class="t-en">A separate third-party AI verification agent audited the study in an isolated copy on 2026-12-25 and scored it <strong>8.5/10, publishable</strong> (0 critical, 0 major, 10 minor m1–m10). No critical or major defect affected the reported numbers, definitions or directions, and independent reconstruction and recomputation without the study code found 0 mismatches across 2,702 checks. All ten minor items are closed in this revision: (m1) Korean summary formal-save digital-payment CI low 0.294 → <strong>0.293</strong>, (m2) mobile-minus-bank borrowed-any CI high 0.600 → <strong>0.602</strong>, (m3) checklist Findex panel re-derivation fields 712×23 → <strong>712×21</strong>, (m4) legitimate zero cells 3 → <strong>4</strong> (including AFG 2021 digital merchant payment), (m5) paper “between one-third and three-fifths” → “roughly one-third to nearly two-thirds” (bound to the 33.7% and 62.6% macros), (m6) the conclusion's “every number … bound” softened to “every reported estimate and headline number … a few prose integers (such as sample counts) are narrative”, (m7) <code>SOURCE_DATE_EPOCH</code> reproduction guidance added to README, README.ko and the checklist, (m8) dead code removed from <code>analysis.py</code> with the results JSON hash unchanged, (m9) G11 document binding hardened to context-pinned, all-occurrence checks with a single-occurrence negative-control test, and (m10) the Korean gender-gap sentence now separates the same-country-control sample (138 economies, gap 6.32 pp). The report records that 15 of 28 sealed tampers went undetected as gate gaps (§7.3); apart from G11, those gates were not reinforced here.</span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">확인한 것은 데이터 출처·재현성·산술·내부 정합성·패키지 위생입니다: 원자료 21개 파일 SHA-256과 실시간 재다운로드 일치, 분석 재실행 바이트 동일, 42개 테스트, 1,180개 매크로 수치 감사 0불일치, 서지 23/23, ZIP 86개 항목 바이트 동일, 격리 사본의 독립 재구성·재계산 불일치 0. 확인하지 못한 것은 마감본에 대한 2차 독립 재감사, 인간 동료심사, 인과 식별, 수집하지 못한 출처 3건(구 Findex API)입니다. 역인과, 누락 변수(신뢰·금융이해력·가족 네트워크·정책), Findex 자기보고 표본오차와 조사방식 차이, 고소득국 상세모듈 결측과 60개국의 모바일 머니 미정의, WDI 빈곤·지니의 2년 지연, 판단이 들어간 극단값 임계값, 서술적 격차 분해의 공변량 상관은 배제하지 못합니다. 정합 변조 게이트 공백 15종도 비차단 잔여 한계로 남아 있습니다.</span><span class="t-en">What is observed is data provenance, reproducibility, arithmetic, internal consistency and package hygiene: SHA-256 of the 21 raw files matching live re-downloads, a byte-identical analysis rerun, 42 tests, a 1,180-macro number audit with 0 mismatches, 23/23 bibliography matches, 86 ZIP entries byte-identical to the folder and 0 mismatches in isolated-copy independent reconstruction and recomputation. What is not observed is a second-round independent re-audit of the closing revision, human peer review, causal identification and the 3 sources that could not be collected (legacy Findex API). Reverse causality, omitted variables (trust, financial literacy, family networks, policy), Findex self-report sampling error and survey-mode differences, the high-income detailed-module gap and 60 economies without mobile money, the two-year median lag in WDI poverty and Gini, judgemental extreme-value thresholds and correlated covariate contributions in the descriptive gap accounting cannot be excluded. The 15 sealed-tamper gate gaps also remain as a non-blocking residual limit.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 금융포용을 논할 때 쓰는 계좌·저축·차입·비상금 숫자는 어느 나라에서는 오지 않거나 늦게 온다. 이 연구는 공개 1차 자료만으로 (i) 어느 나라·소득군·지역에 자료가 없고 그 사람이 몇 명인지, (ii) 모바일 머니와 디지털 결제가 저축·차입·비상금 회복탄력성과 얼마나 다르게 함께 움직이는지, (iii) 같은 나라 안에서 모바일 머니가 은행 계좌와 어떤 면에서 다른지, (iv) 고소득–저소득 격차와 성별 격차가 무엇과 함께 움직이는지를 함께 제시합니다.</span><span class="t-en"><strong>Mechanism.</strong> The account, saving, borrowing and emergency-fund numbers used in financial-inclusion debates are missing or late for many economies. Using public primary data only, this study shows (i) where data are missing by economy, income group and region and how many people that is, (ii) how differently mobile money and digital payments move with saving, borrowing and emergency-fund resilience, (iii) how mobile money compares with a bank account in the same economies, and (iv) what the high-income–low-income and gender gaps move with.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 중앙은행·재무부의 금융포용 정책 분석가, 개발금융과 국제기구의 데이터 격차 담당자, 모바일 머니·디지털 결제 확산을 평가하는 연구자, 그리고 계좌 보유와 사회경제적 격차를 함께 보는 정책 독자입니다.</span><span class="t-en"><strong>Who benefits.</strong> Financial-inclusion policy analysts in central banks and finance ministries, data-gap teams in development finance and international organisations, researchers evaluating mobile-money and digital-payment rollouts, and policy readers weighing account ownership against socio-economic gaps.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정한 연관 조건부).</strong> (i) “계좌 보유율이 몇 %인가”보다 “어느 나라의 어떤 지표가 비어 있는가”를 먼저 보고(고소득국 상세모듈 12.5% 대 저소득국 100%), 결측을 회귀로 채우지 않고 조사·통계 지원 우선순위를 정합니다. (ii) 저축·차입은 디지털 확산과 강하게 연관되지만 비상금 회복탄력성은 소득·통신 통제 후 디지털 상인결제에서만 유의하므로, 계좌 수 자체를 회복탄력성의 대리지표로 쓰지 않습니다. (iii) 같은 나라 비교에서 모바일 머니는 저축과의 연관이 은행 계좌보다 강하므로, 저축 촉진 개입의 채널을 설계할 때 모바일 머니의 역할을 별도로 봅니다. (iv) 성별·소득 격차 분해를 인과 정책 예측으로 쓰지 않도록 서술적 분해로 명시합니다.</span><span class="t-en"><strong>What decision changes (conditional on the measured associations).</strong> (i) Look at which countries and indicators are missing before quoting an account-ownership percentage (12.5% of high-income against 100% of low-income economies have the detailed module), and set survey and statistical-support priorities without filling gaps by regression. (ii) Because saving and borrowing move strongly with digital diffusion while emergency-fund resilience is significant only for digital merchant payments after income and telecom controls, do not use the account count itself as a proxy for resilience. (iii) Since mobile money has a stronger within-country saving association than a bank account, treat mobile money as a distinct channel when designing saving interventions. (iv) Keep the gap accounting labelled descriptive, not a causal policy forecast.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 인과 식별을 위한 설계(모바일 머니·디지털 결제 인프라의 준자연실험), Findex 개인 수준 마이크로데이터로 가구 내 기전 분리, 실제 거래·사업자 수준 자료와의 연결, 수집하지 못한 구 Findex API 3개, 인간 동료심사, 마감본 2차 재감사입니다.</span><span class="t-en"><strong>What this does not yet do.</strong> Designs for causal identification (quasi-experimental rollouts of mobile-money and digital-payment infrastructure), individual-level Findex microdata to separate within-household mechanisms, linking to administrative transaction or provider data, the 3 legacy Findex API indicators that could not be collected, human peer review and a second-round re-audit of the closing revision.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">관찰 연구다: 누락변수, 역인과, 측정오차를 배제할 수 없고 모든 추정치는 조건부 연관이며 격차 분해는 서술적이다.</span><span class="t-en">Observational design: omitted variables, reverse causality and measurement error cannot be excluded; all estimates are conditional associations and the gap accounting is descriptive.</span></li>
+        <li><span class="t-ko">Findex는 자기보고 설문이다: 표본오차와 조사방식 차이(일부 국가의 축약 전화조사 포함)를 모형화하지 않았다.</span><span class="t-en">Findex is self-reported survey data: sampling error and survey-mode differences (including abridged telephone questionnaires in some economies) are not modelled.</span></li>
+        <li><span class="t-ko">2024년 상세모듈이 고소득국 48개국 중 42개국에서 빠져 있고 모바일 머니는 60개국에서 정의되지 않아, 저축·차입·비상금 결과는 98개국, 모바일 머니 결과는 81개국에 대한 것이다. 162개국 중 21개국은 2024년 계좌 값이 없다.</span><span class="t-en">The 2024 detailed module excludes 42 of 48 high-income economies and mobile money is undefined in 60 economies, so saving, borrowing and resilience results cover 98 economies and mobile-money results 81; 21 of 162 economies lack a 2024 account observation.</span></li>
+        <li><span class="t-ko">WDI 빈곤·지니는 중앙값 2년 지연이고 일부 국가만 있어 민감도 분석으로만 썼으며, 극단값 임계값은 명시적이지만 판단이 들어가고 본문과 민감도 결과를 함께 제시했다.</span><span class="t-en">WDI poverty and Gini are stale or missing for about half of economies (median lag 2 years) and are used only as sensitivities; extreme-value thresholds are explicit but judgemental, and both main and extreme-excluded estimates are reported.</span></li>
+        <li><span class="t-ko">Oaxaca–Blinder 및 성별 분해는 서술적이며 공변량 기여도는 서로 상관돼 있고, 성별 분해는 개인 수준이 아닌 그룹 수준 지표를 쓴다.</span><span class="t-en">Oaxaca–Blinder and gender-gap accounting are descriptive, covariate contributions are correlated and the gender decomposition uses group-level, not individual-level, indicators.</span></li>
+        <li><span class="t-ko">제3자 독립검증 1차(8.5/10, 공개 가능; 치명 0·중대 0·경미 10건 m1–m10 마감)를 받았으나, 마감본 2차 재감사·인간 동료심사·잔여 정합 변조 게이트 15종 보강은 하지 않았고 수집 실패 출처 3건은 기록만 하고 쓰지 않았다.</span><span class="t-en">A first round of third-party independent verification (8.5/10, publishable; 0 critical, 0 major; 10 minor m1–m10 closed) was received, but no second-round re-audit of the closing revision, no human peer review and no reinforcement of the remaining 15 sealed-tamper gate gaps were performed; the 3 failed sources are recorded and unused.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies.</em> Independent Researcher, 25 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies.</em> Independent Researcher, 25 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 데이터 수집, 구현, 분석, 그림, 표, 원고 초안 작성, 수치 검증을 수행했고 저자가 결과와 한계를 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed data retrieval, implementation, analysis, figures, tables, drafting and number verification under the author’s direction; the author reviewed the results and limitations and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·공개 데이터 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, open-data only</span></p>
+  </div>
+</footer>
+</body>
+</html>

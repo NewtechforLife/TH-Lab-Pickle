@@ -1,0 +1,17 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Component & Mean high & Mean low & Contribution (pp) & Share of gap (\%) \\
+\midrule
+Log GDP per capita & \SfDecHLLogGdpMeanHigh{} & \SfDecHLLogGdpMeanLow{} & \SfDecHLLogGdpContrib{} & \SfDecHLLogGdpShare{} \\
+Internet users (\%) & \SfDecHLInternetMeanHigh{} & \SfDecHLInternetMeanLow{} & \SfDecHLInternetContrib{} & \SfDecHLInternetShare{} \\
+Mobile subscriptions per 100 & \SfDecHLMobileMeanHigh{} & \SfDecHLMobileMeanLow{} & \SfDecHLMobileContrib{} & \SfDecHLMobileShare{} \\
+Urban share (\%) & \SfDecHLUrbanMeanHigh{} & \SfDecHLUrbanMeanLow{} & \SfDecHLUrbanContrib{} & \SfDecHLUrbanShare{} \\
+\midrule
+Mean account (\%) & \SfDecHLMeanHigh{} & \SfDecHLMeanLow{} & & \\
+Observed gap (pp) & & & \SfDecHLGap{} & \\
+Explained [95\% CI] & & & \SfDecHLExpl{} [\SfDecHLExplLo{}, \SfDecHLExplHi{}] & \SfDecHLShare{} \\
+Unexplained [95\% CI] & & & \SfDecHLUnexpl{} [\SfDecHLUnexplLo{}, \SfDecHLUnexplHi{}] & \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Descriptive Oaxaca--Blinder accounting of the 2024 high-income minus low-income account-ownership gap ($N_{\text{high}} = \SfDecHLNHigh{}$, $N_{\text{low}} = \SfDecHLLowN{}$). Pooled OLS coefficients multiply the high-minus-low covariate differences; component rows show the covariate means (log GDP per capita or percent) and their contributions. The CI is conditional on the observed covariate means; contributions are descriptive and correlated. Not a causal decomposition.\end{minipage}

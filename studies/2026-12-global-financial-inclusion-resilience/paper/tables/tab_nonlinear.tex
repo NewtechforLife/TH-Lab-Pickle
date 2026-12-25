@@ -1,0 +1,19 @@
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Outcome & Predictor & $N$ & Quad. $b_2$ ($p$) & Turning pt & Hinge knot & Slope below & Slope above [95\% CI] ($p$ change) \\
+\midrule
+Emergency easy & Digital account & \SfNlEasyDigN{} & \SfNlEasyDigQuadBTwo{} (\SfNlEasyDigQuadP{}) & \SfNlEasyDigTurn{} & \SfNlEasyDigKnot{} & \SfNlEasyDigBelow{} & \SfNlEasyDigAbove{} [\SfNlEasyDigAboveLo{}, \SfNlEasyDigAboveHi{}] (\SfNlEasyDigChangeP{}) \\
+Emergency very difficult & Digital account & \SfNlVdDigN{} & \SfNlVdDigQuadBTwo{} (\SfNlVdDigQuadP{}) & \SfNlVdDigTurn{} & \SfNlVdDigKnot{} & \SfNlVdDigBelow{} & \SfNlVdDigAbove{} [\SfNlVdDigAboveLo{}, \SfNlVdDigAboveHi{}] (\SfNlVdDigChangeP{}) \\
+Saved any & Digital account & \SfNlSavedDigN{} & \SfNlSavedDigQuadBTwo{} (\SfNlSavedDigQuadP{}) & \SfNlSavedDigTurn{} & \SfNlSavedDigKnot{} & \SfNlSavedDigBelow{} & \SfNlSavedDigAbove{} [\SfNlSavedDigAboveLo{}, \SfNlSavedDigAboveHi{}] (\SfNlSavedDigChangeP{}) \\
+Formal save & Digital account & \SfNlFsDigN{} & \SfNlFsDigQuadBTwo{} (\SfNlFsDigQuadP{}) & \SfNlFsDigTurn{} & \SfNlFsDigKnot{} & \SfNlFsDigBelow{} & \SfNlFsDigAbove{} [\SfNlFsDigAboveLo{}, \SfNlFsDigAboveHi{}] (\SfNlFsDigChangeP{}) \\
+Formal borrow & Digital account & \SfNlFbDigN{} & \SfNlFbDigQuadBTwo{} (\SfNlFbDigQuadP{}) & \SfNlFbDigTurn{} & \SfNlFbDigKnot{} & \SfNlFbDigBelow{} & \SfNlFbDigAbove{} [\SfNlFbDigAboveLo{}, \SfNlFbDigAboveHi{}] (\SfNlFbDigChangeP{}) \\
+Borrowed any & Digital account & \SfNlBorDigN{} & \SfNlBorDigQuadBTwo{} (\SfNlBorDigQuadP{}) & \SfNlBorDigTurn{} & \SfNlBorDigKnot{} & \SfNlBorDigBelow{} & \SfNlBorDigAbove{} [\SfNlBorDigAboveLo{}, \SfNlBorDigAboveHi{}] (\SfNlBorDigChangeP{}) \\
+Emergency easy & Mobile money & \SfNlEasyMobN{} & \SfNlEasyMobQuadBTwo{} (\SfNlEasyMobQuadP{}) & \SfNlEasyMobTurn{} & \SfNlEasyMobKnot{} & \SfNlEasyMobBelow{} & \SfNlEasyMobAbove{} [\SfNlEasyMobAboveLo{}, \SfNlEasyMobAboveHi{}] (\SfNlEasyMobChangeP{}) \\
+Saved any & Mobile money & \SfNlSavedMobN{} & \SfNlSavedMobQuadBTwo{} (\SfNlSavedMobQuadP{}) & \SfNlSavedMobTurn{} & \SfNlSavedMobKnot{} & \SfNlSavedMobBelow{} & \SfNlSavedMobAbove{} [\SfNlSavedMobAboveLo{}, \SfNlSavedMobAboveHi{}] (\SfNlSavedMobChangeP{}) \\
+Emergency easy & Bank account & \SfNlEasyBankN{} & \SfNlEasyBankQuadBTwo{} (\SfNlEasyBankQuadP{}) & \SfNlEasyBankTurn{} & \SfNlEasyBankKnot{} & \SfNlEasyBankBelow{} & \SfNlEasyBankAbove{} [\SfNlEasyBankAboveLo{}, \SfNlEasyBankAboveHi{}] (\SfNlEasyBankChangeP{}) \\
+Saved any & Bank account & \SfNlSavedBankN{} & \SfNlSavedBankQuadBTwo{} (\SfNlSavedBankQuadP{}) & \SfNlSavedBankTurn{} & \SfNlSavedBankKnot{} & \SfNlSavedBankBelow{} & \SfNlSavedBankAbove{} [\SfNlSavedBankAboveLo{}, \SfNlSavedBankAboveHi{}] (\SfNlSavedBankChangeP{}) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Nonlinear cross-section fits with controls (log GDP per capita, internet users, mobile subscriptions; HC1 standard errors). Quadratic: outcome on centred predictor and its square; $b_2$ is the squared-term coefficient (pp per pp$^2$) and turning point is the implied minimum/maximum in percentage points. Hinge: piecewise linear with a knot at the sample median of the predictor, slope below = coefficient on $(x-k)$, slope above = the sum of the two piecewise coefficients (delta-method CI), and $p$ change tests the slope change. All entries are associations.\end{minipage}

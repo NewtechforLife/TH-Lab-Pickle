@@ -4795,6 +4795,114 @@
     "studies/2026-12-sovereign-debt-fiscal-distress/independent_verification_report.md"
    ],
    "updated": "2026-12-25"
+  },
+  {
+   "id": "S31",
+   "study_group": "2026-12-global-financial-inclusion-resilience",
+   "title": "Banking the excluded, connecting the unconnected: financial-inclusion blind spots, digital-payment associations and household resilience across economies",
+   "title_ko": "배제된 사람들의 은행, 연결되지 않은 사람들의 연결: 금융포용 사각지대, 디지털 결제 연관, 가계 회복탄력성 (Study 31, S31)",
+   "folder": "studies/2026-12-global-financial-inclusion-resilience/",
+   "landing_page": "studies/2026-12-global-financial-inclusion-resilience/README.md",
+   "pdf": "studies/2026-12-global-financial-inclusion-resilience/paper/main.pdf",
+   "package": "studies/2026-12-global-financial-inclusion-resilience/global_financial_inclusion_package.zip",
+   "question": "Where are the blind spots and reporting lags in global financial-inclusion data, how are mobile-money and digital-payment diffusion associated with emergency-fund resilience, saving and borrowing across economies (2024) and within economies (2014-2024), are there nonlinearities, how do mobile money and bank accounts compare in the same economies, and what accounts for low-income and gender gaps?",
+   "method": "Empirical analysis of public primary data (zero cost, CPU only): World Bank Global Findex 2025 country-level CSV, glossary, questionnaire and Little Data Book 2025 plus 15 WDI series 2010-2024 and country metadata; 21 raw files 33.4 MB fixed by SHA-256 manifest; 3 legacy World Bank Findex API endpoints returned HTTP 200 'Invalid value' and are recorded as failed probes (unused). 162 real economies (World Bank real economies + TWN), Findex waves 2011/2014/2017/2021(2022)/2024, 2024 cross-section 141 economies, 2024 detailed module 98, mobile-money indicator 81; Q1 sentinel-zero rule removes 43 fin24aP/fin24aN zeros when save_any_t_d is missing, while 3 genuine zero mobile-money cells are kept. Coverage and reporting-lag audit (Findex and WDI, statuses current/lag 1-2/stale >2/never); cross-sectional OLS with HC1 SE, standardized outcome and regressors, bivariate/income/income+telecom/extended/poverty+Gini specs and explicit-threshold extreme-excluded sensitivity, 24 models; two-way country+wave fixed-effects panel with country-clustered CR1 SE, balanced-panel and extreme-excluded sensitivity, 28 models; quadratic and median-knot hinge (slope below/change/above with delta CI), 10 pairs; joint mobile-money vs bank-account horse race in 76 economies; descriptive Oaxaca-Blinder high-vs-low-income account gap and gender-gap accounting (covariates-only and same-country controls). Observational associations only; no causal claim. Deterministic pipeline results/analysis_results.json SHA-256 ecc7ce4f0917266e92e223c6223357c962d23c363a6d6acf62bf413f14bd4b29; 1,180 bound macros, 14 tables, 6 figures, 21-page PDF; 23 live-verified references (17 Crossref DOIs + 6 dataset URLs); raw-to-processed re-derivation of Findex cells, WDI merge cells, coverage lags and group cells; Korean decimal gate + record phrases; English/Korean causal lint; gates G1-G11 incl. table-row/sentence/direction pins, context-pinned document claims (G11, every token occurrence covered, m9 hardening), figure regeneration bytes, bib main_tex/refs hashes, analysis rerun byte-identical and ZIP byte identity.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 로컬 완결 패키지, 미게시. Findex 실경제 162개, 2024 횡단면 141개(87.0%, 성인 인구 96.8%), 2024 상세모듈 98개(고소득국 48개 중 6개=12.5%), 모바일 머니 지표 81개. 성인 인구 가중 계좌 78.0%, 계좌 없는 성인 1269.0백만 명(가중 22.0%), 중하위소득국 56.1%·사하라 이남 21.5%; 국가 내 평균 격차 성별 6.24pp·소득 11.62pp·교육 18.44pp. 횡단면(표준화 β, HC1): 모바일 머니 저축함 0.670[0.509,0.830], 공식저축 0.777[0.617,0.938]; 디지털 계좌 0.717[0.532,0.902], 0.803[0.627,0.980]; 비상금 여유는 디지털 상인결제 0.303[0.101,0.505], 모바일 머니 -0.028[-0.213,0.157], 디지털 계좌 0.113[-0.071,0.297]. 패널(2원 FE, 국가 군집 CR1): 디지털 결제→비상금 가능 0.214pp[0.050,0.378](1SD당 6.05pp), 저축함 0.371pp[0.235,0.506], 모바일 머니→저축함 0.355pp[0.209,0.501], 공식저축 0.471pp[0.341,0.600]. 비선형: 공식차입~디지털계좌 이차항 0.0040(p<0.001), hinge 매듭 47.5%에서 기울기 변화 0.3161pp(p=0.002), 위 0.4575pp. 같은 76개국 모바일vs은행: 저축함 차이 0.502SD(p<0.001), 공식저축 차이 0.326SD(p=0.004), 공식차입 차이 -0.067SD(p=0.667). 고소득-저소득 계좌 격차 46.11pp 중 1인당 GDP 43.96pp(95.3%), 설명분 45.86pp(99.5%); 성별 계좌 격차 6.24pp(같은 나라 통제 표본 138개국 격차 6.32pp에서 인터넷·휴대폰 설명 33.7%, 통제 없이 62.6%), 비상금 격차 8.14pp(56.4%/37.9%). 게이트: pytest 42개 통과, check_numbers G1-G11 PASS(발견 0; 매크로 1,180개·표 14개·그림 6개·PDF 21쪽·ZIP 86개 항목; G11 문맥 고정 토큰 전 출현 검사 보강), verify_bib 23/23 실시간 대조, Tectonic 21쪽 TeX 경고 0(SOURCE_DATE_EPOCH=1798174391로 PDF 바이트 재현), 분석 재실행 동일(SHA-256 ecc7ce4f0917266e92e223c6223357c962d23c363a6d6acf62bf413f14bd4b29), ZIP SHA-256 0dcd851fb8520688287aea1ed78eb4548df7ddba889311346f704aba7368a230. 제1차 제3자 독립검증(규칙 5, 별도 에이전트, 격리 사본, 2026-12-25): 8.5/10, 공개 가능(치명 0·중대 0·경미 10건 m1–m10 마감; 독립 재계산 2,702개 대조 불일치 0, 실시간 원자료 재다운로드 21/21 일치, 변조 탐지 원시 9/9·정합 13/28). 잔여: 2차 재감사·인간 동료검토·정합 변조 게이트 15종 보강 미수행, 게시 미수행(measured), 수집 실패 3건은 기록만 하고 미사용. PDF SHA-256 0ff8ac005d348d8ddc188ff54b1c59306af7347ed97731c222293af2548c9863.",
+   "key_numbers": [
+    {
+     "label": "2024 account coverage and unbanked adults",
+     "value": "141 of 162 real economies have a 2024 Findex account observation (87.0%; 96.8% of their adult population); 20 economies (12.3%) lag more than two years; low-income 16 of 25 (64.0%). Population-weighted account ownership 78.0% (country mean 70.6%), 1269.0 million unbanked adults; 56.1% of unbanked adults in lower-middle-income economies and 21.5% in Sub-Saharan Africa.",
+     "grade": "A"
+    },
+    {
+     "label": "2024 detailed-module and mobile-money blind spots",
+     "value": "2024 detailed saving/borrowing/emergency module exists for 98 of 141 economies (43 missing); high-income 6 of 48 (12.5%) versus low-income 16 of 16 and lower-middle-income 40 of 40; mobile-money indicator available for 81, missing for 60 (mostly high income).",
+     "grade": "A"
+    },
+    {
+     "label": "Within-country gaps, 2024",
+     "value": "Mean account gaps: gender 6.24 pp, richest 60% vs poorest 40% 11.62 pp, secondary vs primary education 18.44 pp, urban vs rural 6.62 pp, age 25+ vs 15-24 9.12 pp. Emergency-ease gaps: gender 8.14 pp, income 20.26 pp, education 20.50 pp.",
+     "grade": "A"
+    },
+    {
+     "label": "Cross-sectional associations, 2024",
+     "value": "Adjusted standardised beta (HC1): mobile money -> saved any 0.670 [0.509,0.830], formal save 0.777 [0.617,0.938]; digital account -> saved any 0.717 [0.532,0.902], formal save 0.803 [0.627,0.980]; emergency easy -> digital merchant payment 0.303 [0.101,0.505], mobile money -0.028 [-0.213,0.157], digital account 0.113 [-0.071,0.297].",
+     "grade": "A"
+    },
+    {
+     "label": "Panel two-way fixed effects, 2014-2024",
+     "value": "Digital payment -> emergency possible 0.214 pp [0.050,0.378] (6.05 pp per SD), saved any 0.371 pp [0.235,0.506], formal save 0.408 pp [0.294,0.523]; mobile money -> saved any 0.355 pp [0.209,0.501], formal save 0.471 pp [0.341,0.600]. Balanced-panel digital payment -> emergency possible 0.140 pp.",
+     "grade": "A"
+    },
+    {
+     "label": "Nonlinearity and mobile-vs-bank horse race",
+     "value": "Formal borrow ~ digital account quadratic b2 0.0040 (p<0.001), hinge slope change 0.3161 pp at 47.5% median (p=0.002), slope above 0.4575 pp. Same 76 economies: mobile money minus bank account = 0.502 SD for saved any (p<0.001), 0.326 SD for formal save (p=0.004), -0.067 SD for formal borrow (p=0.667).",
+     "grade": "A"
+    },
+    {
+     "label": "Gap accounting (descriptive)",
+     "value": "High-vs-low-income account gap 46.11 pp; log GDP pc contributes 43.96 pp (95.3%), endowment component 45.86 pp (99.5%, 95% CI 37.26-54.46). Gender account gap 6.24 pp; internet + mobile-phone gaps account for 33.7% with same-country controls and 62.6% covariates-only; emergency-ease gap 8.14 pp, 56.4% and 37.9%.",
+     "grade": "B"
+    }
+   ],
+   "limitations": [
+    "Observational associations only; no causal identification, no policy counterfactual; omitted variables, reverse causality and measurement error remain.",
+    "Findex is self-reported survey data; sampling error and survey-mode differences (including abridged telephone questionnaires) are not modelled.",
+    "The 2024 detailed module excludes 42 of 48 high-income economies, and mobile money is undefined in 60 economies; saving/borrowing/resilience results describe 98 economies and mobile-money results 81, not the global 141.",
+    "21 of 162 real economies lack a 2024 account observation, mostly low-income.",
+    "WDI poverty and Gini are stale or missing for about half of economies (median lag 2 years); poverty+Gini models are sensitivities.",
+    "Extreme-value thresholds are explicit but judgemental; main and extreme-excluded estimates are both reported.",
+    "Oaxaca-Blinder and gender-gap accounting are descriptive; covariate contributions are correlated and gender decomposition uses group-level, not individual-level, indicators.",
+    "Third-party verification is a single round (2026-12-25, 8.5/10 publishable; 0 critical, 0 major, 10 minor m1-m10 closed): no second-round re-audit of the closing revision and no human peer review; the remaining sealed-tamper gate gaps (15 tamper types, report section 7.3) are documented and not reinforced."
+   ],
+   "validation": {
+    "measured": [
+     "Deterministic pipeline results/analysis_results.json SHA-256 ecc7ce4f0917266e92e223c6223357c962d23c363a6d6acf62bf413f14bd4b29 (670,014 B), unchanged after the m8 analysis.py dead-code removal and byte-identical on rerun (gate G10 re-runs analysis.py)",
+     "check_numbers G1-G11 PASS (0 findings): 1,180 bound macros, 14 tables, 6 figures, 21-page PDF at 10 pt dominant (min long-line >= 7.5 pt, table-dominated pages <= 6), Korean decimal gate + record phrases, English/Korean causal lint 0, raw-to-processed re-derivation, ZIP byte identity 86 entries, figure regeneration bytes, bibliography inputs bound to current refs.bib and main.tex, analysis reproduction, G11 context-pinned document claims with every token occurrence covered (m9 hardening)",
+     "pytest 42 passed (stats, data zero/sentinel invariants, independent analysis recomputation, table/macro binding and row pins, semantic pins with mutation controls including G11 single-occurrence and unpinned-mention negative controls, tamper-hardening negative controls)",
+     "verify_bib live 23/23 (17 Crossref DOIs + 6 World Bank/API URLs); no checked-date field; inputs hashes bound to main.tex 543bb28d... and refs.bib be82360b...; results/bib_verification.json SHA-256 8e5655ad4f0fa20a83db1e604a08610fd219f90ac2e51bda28a2bdef06286ab3",
+     "Tectonic compile 21 pages, 0 TeX warnings (container Fontconfig notice is not a document warning) with SOURCE_DATE_EPOCH=1798174391 reproducing paper/main.pdf bytes; figures byte-identical in figures/ and paper/figures/ and to make_figures.py regeneration",
+     "ZIP global_financial_inclusion_package.zip 86 entries, 7.96 MB, SHA-256 0dcd851fb8520688287aea1ed78eb4548df7ddba889311346f704aba7368a230, testzip clean and every entry byte-identical to folder",
+     "paper/main.pdf SHA-256 0ff8ac005d348d8ddc188ff54b1c59306af7347ed97731c222293af2548c9863; paper/main.tex SHA-256 543bb28df260fb0a200b2d8a523dfb10897dcaf00a220186d60dbdbe871af7a2; paper/refs.bib SHA-256 be82360bbc70c0c35441e9e212db83c1d5fd43e4fde050cddb3cd78e109d248d",
+     "Round 1 third-party independent adversarial verification (TH-Lab rule 5) by a separate agent in an isolated copy, 2026-12-25: 8.5/10, publishable - 0 critical, 0 major, 10 minor (m1-m10); independent raw-to-processed re-derivation mismatch 0, independent recomputation 2,702 checks (max relative difference 5.1e-15), live raw re-download 21/21 byte-identical, WDI 15/15 identical, failed probes 3 reproduced and unused, 41 tests, check_numbers 0 findings, verify_bib 23/23 live, Tectonic 21 pages 0 warnings, ZIP 86/86 byte-identical, audit_repo PASS (0 privacy hits); tamper detection raw 9/9, sealed 13/28 (22/37); report independent_verification_report.md (text c4de6e76e4c2d3df5c26628d9096c9f4bd86dd9e0da1318cb6f2711c941fab94)",
+     "Round 1 closing revision (m1-m10 closed): m1/manuscript_kr CI low 0.293, m2 CI high 0.602, m3 712 x 21 fields, m4 legitimate zero cells kept 4, m5/m6 paper wording corrected, m7 SOURCE_DATE_EPOCH=1798174391 documented in README/README.ko/AUDIT_CHECKLIST, m8 dead code removed from analysis.py with results JSON SHA-256 unchanged, m9 G11 context-pinned document claims with every occurrence covered, m10 Korean gender-gap sample (138 economies, 6.32 pp) stated; PDF recompiled (21 pages, 0 warnings), bib re-verified live, ZIP rebuilt 86 entries byte-identical; pytest 42 passed, check_numbers PASS (0 findings)"
+    ],
+    "not_run": [
+     "Second-round independent re-audit of this closing revision (separate independent agent, isolated copy) - not run; Round 1 verification (2026-12-25) was completed at 8.5/10 publishable",
+     "Sealed-tamper gate reinforcement for the remaining 15 tamper types documented in report section 7.3 (cross_section.csv re-derivation in G7, sentence/table-row semantic pins, Korean direction and causal-lint vocabulary, prose integers and non-headline document numbers)",
+     "Human peer review and journal/conference submission",
+     "Publication or public indexing (status is measured, not published)"
+    ],
+    "estimate": [
+     "No policy counterfactual or causal estimate is made; Oaxaca-Blinder and gender-gap accounting are descriptive covariate decompositions",
+     "Nonlinear turning points and hinge knots are sample-specific descriptive summaries, not policy thresholds"
+    ]
+   },
+   "open_gaps": [
+    "First-round independent adversarial verification (2026-12-25) scored 8.5/10 publishable (0 critical, 0 major) and the 10 minor findings are closed; no second-round re-audit of the closing revision, no human peer review, and the remaining sealed-tamper gate reinforcement (15 tamper types, report section 7.3) has not been performed.",
+    "The 2024 detailed-module gap in high-income economies and the missing mobile-money indicator in 60 economies limit global coverage; future work should use the Findex microdata and provider-level data.",
+    "Some README/summary narrative numbers outside the bound macro claims are not individually macro-bound; headline tokens in README.md, README.ko.md, manuscript_kr.md and AUDIT_CHECKLIST.md are context-pinned by G11 (every occurrence covered) and all decimal tokens in manuscript_kr.md by G7.",
+    "Three legacy World Bank Findex API endpoints failed with HTTP 200 'Invalid value' and are recorded as unused; the official CSV is used instead.",
+    "Panel emergency-ease and emergency-difficulty outcomes have only two waves (2021, 2024), so their panel estimates are imprecise; 2024 detailed-module coverage is smaller and tilted toward low- and middle-income economies."
+   ],
+   "artefacts": [
+    "studies/2026-12-global-financial-inclusion-resilience/README.md",
+    "studies/2026-12-global-financial-inclusion-resilience/README.ko.md",
+    "studies/2026-12-global-financial-inclusion-resilience/manuscript_kr.md",
+    "studies/2026-12-global-financial-inclusion-resilience/AUDIT_CHECKLIST.md",
+    "studies/2026-12-global-financial-inclusion-resilience/independent_verification_report.md",
+    "studies/2026-12-global-financial-inclusion-resilience/paper/main.pdf",
+    "studies/2026-12-global-financial-inclusion-resilience/paper/main.tex",
+    "studies/2026-12-global-financial-inclusion-resilience/paper/macros.tex",
+    "studies/2026-12-global-financial-inclusion-resilience/results/analysis_results.json",
+    "studies/2026-12-global-financial-inclusion-resilience/results/macro_claims.json",
+    "studies/2026-12-global-financial-inclusion-resilience/results/bib_verification.json",
+    "studies/2026-12-global-financial-inclusion-resilience/data/manifest.json",
+    "studies/2026-12-global-financial-inclusion-resilience/src/check_numbers.py",
+    "studies/2026-12-global-financial-inclusion-resilience/global_financial_inclusion_package.zip"
+   ],
+   "updated": "2026-12-25"
   }
  ]
 }

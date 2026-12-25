@@ -1,0 +1,593 @@
+{
+ "extreme_sensitivity_rule": "In each estimated model, a country observation is extreme-flagged when the outcome, focal predictor or a control in that model exceeds its explicit threshold (data_inventory.json extreme_thresholds; e.g. mobile subscriptions > 200 per 100, mobile money account > 80%, digital account > 90%, internet users > 98%). The sensitivity refit excludes flagged observations and stores the count. This is a fixed threshold rule, not a z-score rule.",
+ "extreme_thresholds": {
+  "borrowed_any": {
+   "op": ">",
+   "value": 85
+  },
+  "credit_private": {
+   "op": ">",
+   "value": 150
+  },
+  "digital_account": {
+   "op": ">",
+   "value": 90
+  },
+  "digital_merchant_payment": {
+   "op": ">",
+   "value": 90
+  },
+  "emergency_easy": {
+   "op": ">",
+   "value": 80
+  },
+  "emergency_very_difficult": {
+   "op": ">",
+   "value": 70
+  },
+  "formal_borrow": {
+   "op": ">",
+   "value": 40
+  },
+  "formal_save": {
+   "op": ">",
+   "value": 60
+  },
+  "gdp_pc_ppp": {
+   "op": ">",
+   "value": 100000
+  },
+  "gini": {
+   "op": ">",
+   "value": 50
+  },
+  "inflation": {
+   "op": ">",
+   "value": 100
+  },
+  "internet_users": {
+   "op": ">",
+   "value": 98
+  },
+  "mobile_money": {
+   "op": ">",
+   "value": 80
+  },
+  "mobile_subs": {
+   "op": ">",
+   "value": 200
+  },
+  "poverty_3usd": {
+   "op": ">",
+   "value": 75
+  },
+  "saved_any": {
+   "op": ">",
+   "value": 80
+  },
+  "secondary_enroll": {
+   "op": ">",
+   "value": 115
+  },
+  "urban_share": {
+   "op": ">",
+   "value": 95
+  }
+ },
+ "findex": {
+  "coverage_lag_rows": 2754,
+  "cross_section_rows": 141,
+  "detail_module_rows_by_wave": {
+   "2014": 142,
+   "2017": 146,
+   "2021": 139,
+   "2024": 98
+  },
+  "economy_coverage_rows": 162,
+  "group_rows_2024": 1685,
+  "module_2024_by_income": {
+   "High income": {
+    "detail": 6,
+    "mobile": 5,
+    "n": 48
+   },
+   "Low income": {
+    "detail": 16,
+    "mobile": 16,
+    "n": 16
+   },
+   "Lower middle income": {
+    "detail": 40,
+    "mobile": 36,
+    "n": 40
+   },
+   "Upper middle income": {
+    "detail": 36,
+    "mobile": 24,
+    "n": 37
+   }
+  },
+  "non_real_codes_excluded": [
+   "EAP",
+   "ECA",
+   "HIC",
+   "LAC",
+   "LIC",
+   "LMC",
+   "LMY",
+   "MNA",
+   "SAS",
+   "SSA",
+   "UMC",
+   "WLD"
+  ],
+  "panel_rows": 712,
+  "raw_rows": 8577,
+  "real_economies": 162,
+  "real_rows": 7893,
+  "rows_by_wave": {
+   "2011": 144,
+   "2014": 142,
+   "2017": 146,
+   "2021": 139,
+   "2024": 141
+  },
+  "survey_note": "The 2021 edition includes 16 economies surveyed in 2022; 2021 and 2022 observations form one wave (no economy has both years).",
+  "waves": [
+   2011,
+   2014,
+   2017,
+   2021,
+   2024
+  ],
+  "wb_real_economies": 217
+ },
+ "license_note": "World Bank Global Findex 2025 and World Development Indicators: CC BY 4.0. World Bank country metadata: public.",
+ "probed_failures": [
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.SAV.TOTL.ZS",
+   "note": "The World Bank API answers HTTP 200 with an 'Invalid value' body: the legacy FX.* saving/borrowing indicator is not served by the current API. The official Global Findex 2025 country-level CSV (sourced from the publication page) is used instead for saving, borrowing and emergency-fund indicators.",
+   "title": "World Bank API legacy Findex indicator FX.SAV.TOTL.ZS (saved any money)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.SAV.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  },
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.BOR.TOTL.ZS",
+   "note": "Same API behaviour as FX.SAV.TOTL.ZS: HTTP 200 with an 'Invalid value' body. Not used.",
+   "title": "World Bank API legacy Findex indicator FX.BOR.TOTL.ZS (borrowed any money)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.BOR.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  },
+  {
+   "body_excerpt": "[{\"message\":[{\"id\":\"120\",\"key\":\"Invalid value\",\"value\":\"The provided parameter value is not valid\"}]}]",
+   "http_status": 200,
+   "id": "wb:FX.EMER.TOTL.ZS",
+   "note": "Same API behaviour: HTTP 200 with an 'Invalid value' body. Not used.",
+   "title": "World Bank API legacy Findex indicator FX.EMER.TOTL.ZS (emergency funds)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/FX.EMER.TOTL.ZS?format=json&date=2014:2024&per_page=5"
+  }
+ ],
+ "raw_bytes": 33426492,
+ "raw_files": 21,
+ "raw_manifest": "data/manifest.json",
+ "reference_year": 2024,
+ "rules": {
+  "Q1_sentinel_zero_emergency_2024": {
+   "records_set_missing": 43,
+   "rule": "In the 2024 wave, when save_any_t_d is missing AND fin24aP == fin24aN == 0, the two zeros are set to missing (the detailed module was not administered). All other 0 values are kept."
+  },
+  "Q2_findex_percent_bounds": {
+   "records_set_missing": 0,
+   "rule": "Findex indicator percentages outside [0, 100] set to missing."
+  },
+  "Q3_wdi_bounds": {
+   "records_set_missing": {},
+   "rule": "Percent-bounded WDI series outside [0, 100] set to missing; positive-only series <= 0 set to missing; non-negative series < 0 set to missing. Gross secondary enrollment, mobile subscriptions per 100 and credit/GDP may legitimately exceed 100 and are not capped."
+  },
+  "Q4_wdi_lag_window": {
+   "core_max_lag": 2,
+   "rule": "For each Findex survey year, a WDI control is the latest observation on or before that year within 2 years (5 years for secondary enrollment, poverty and Gini). Source year and lag are stored; no interpolation or extrapolation.",
+   "slow_max_lag": 5
+  },
+  "Q5_real_economies": {
+   "n": 162,
+   "rule": "World Bank economies with a region plus Taiwan, China (TWN); the Findex CSV reports TWN with income group High income but sector/region label High income; geographic region is mapped to East Asia & Pacific for the region breakdown."
+  },
+  "Q6_percent_scaling": {
+   "rule": "Findex country-level proportions are multiplied by 100 to percentages; no rounding in processed files."
+  }
+ },
+ "sources": [
+  {
+   "bytes": 118379,
+   "file": "data/raw/findex/Findex-English.pdf",
+   "id": "findex:file:Findex-English.pdf",
+   "note": "Global Findex 2025 questionnaire (English)",
+   "records": 20,
+   "sha256": "0986a0c7eb5d580d0aaa3d8e4fdee06822814b11de6306959a7b89b137299116"
+  },
+  {
+   "bytes": 26841,
+   "file": "data/raw/findex/GlobalFindexDatabase2025-glossary.xlsx",
+   "id": "findex:file:GlobalFindexDatabase2025-glossary.xlsx",
+   "note": "Global Findex 2025 official indicator glossary (XLSX)",
+   "records": 0,
+   "sha256": "8eb99754e6e18d6831c133cc743d8207cc657baedc3447588a574fd3d935f923"
+  },
+  {
+   "bytes": 17643094,
+   "file": "data/raw/findex/GlobalFindexDatabase2025.csv",
+   "id": "findex:file:GlobalFindexDatabase2025.csv",
+   "note": "Global Findex 2025 country-level indicator database (CSV)",
+   "records": 8577,
+   "sha256": "dce89f60a9aceaf60a7be62b56b6a52e4d47405ee48fe2e2227da60f2a9d51cd"
+  },
+  {
+   "bytes": 1516040,
+   "file": "data/raw/findex/Little-Data-Book-2025-Web.pdf",
+   "id": "findex:file:Little-Data-Book-2025-Web.pdf",
+   "note": "The Little Data Book on Financial Inclusion 2025",
+   "records": 173,
+   "sha256": "5441820f1f5de5c6b64d751294c7bb3dd6e8398e771b58e8130682a165db9e90"
+  },
+  {
+   "bytes": 894678,
+   "file": "data/raw/wb/EG.ELC.ACCS.ZS.json",
+   "id": "wb:EG.ELC.ACCS.ZS",
+   "note": "Access to electricity (% of population)",
+   "records": 3990,
+   "sha256": "7088d204e91781b69f60ab526e7e3406a7f5fea839acb5161317baf6357efd06"
+  },
+  {
+   "bytes": 922647,
+   "file": "data/raw/wb/FP.CPI.TOTL.ZG.json",
+   "id": "wb:FP.CPI.TOTL.ZG",
+   "note": "Inflation, consumer prices (annual %)",
+   "records": 3990,
+   "sha256": "04b4627af9ec89601081e4418f4c61212834675bff87ef676cf5dfc8499bb370"
+  },
+  {
+   "bytes": 958699,
+   "file": "data/raw/wb/FS.AST.PRVT.GD.ZS.json",
+   "id": "wb:FS.AST.PRVT.GD.ZS",
+   "note": "Domestic credit to private sector (% of GDP)",
+   "records": 3990,
+   "sha256": "c26e641d424b37950f56201f475f2e3b099d0bc718315cd74fc6b6f53364479b"
+  },
+  {
+   "bytes": 956042,
+   "file": "data/raw/wb/IT.CEL.SETS.P2.json",
+   "id": "wb:IT.CEL.SETS.P2",
+   "note": "Mobile cellular subscriptions (per 100 people)",
+   "records": 3990,
+   "sha256": "987f4d1d290aa560026ecdc2cc013697c7599ead89a5cdaebff8d6006ade0d82"
+  },
+  {
+   "bytes": 955472,
+   "file": "data/raw/wb/IT.NET.BBND.P2.json",
+   "id": "wb:IT.NET.BBND.P2",
+   "note": "Fixed broadband subscriptions (per 100 people)",
+   "records": 3990,
+   "sha256": "ec612fe242c6bfbcd97f7fb489dfdfdc4e1fc839874f49c9a76fb303e11461c1"
+  },
+  {
+   "bytes": 940383,
+   "file": "data/raw/wb/IT.NET.USER.ZS.json",
+   "id": "wb:IT.NET.USER.ZS",
+   "note": "Individuals using the Internet (% of population)",
+   "records": 3990,
+   "sha256": "d2f329c9b04751e10f630543887b3b6f039e98bcdd47287ab2b6e1ec663578e6"
+  },
+  {
+   "bytes": 875286,
+   "file": "data/raw/wb/NY.GDP.MKTP.KD.ZG.json",
+   "id": "wb:NY.GDP.MKTP.KD.ZG",
+   "note": "GDP growth (annual %)",
+   "records": 3990,
+   "sha256": "faea5b0b139fd290c8f13f4f8cb7cf986e9b618eacddbbe36b430c34f6a71ba6"
+  },
+  {
+   "bytes": 992078,
+   "file": "data/raw/wb/NY.GDP.PCAP.PP.KD.json",
+   "id": "wb:NY.GDP.PCAP.PP.KD",
+   "note": "GDP per capita, PPP (constant 2021 international $)",
+   "records": 3990,
+   "sha256": "cec90a3db5e3d54172147714af482fdb1bc8ec0610d8d19e93e68896b615c7ff"
+  },
+  {
+   "bytes": 891342,
+   "file": "data/raw/wb/SE.SEC.ENRR.json",
+   "id": "wb:SE.SEC.ENRR",
+   "note": "School enrollment, secondary (% gross)",
+   "records": 3990,
+   "sha256": "64f67d71029d94bd16fecfaa7f91f1416b3ddffe4cdc2029b4019f0d12eb5369"
+  },
+  {
+   "bytes": 986778,
+   "file": "data/raw/wb/SI.POV.DDAY.json",
+   "id": "wb:SI.POV.DDAY",
+   "note": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+   "records": 3990,
+   "sha256": "940edababe689d2e86b4eab12e3aa2ff4ef0b816f300e7a15add4d249be92e9f"
+  },
+  {
+   "bytes": 760581,
+   "file": "data/raw/wb/SI.POV.GINI.json",
+   "id": "wb:SI.POV.GINI",
+   "note": "Gini index",
+   "records": 3990,
+   "sha256": "8da696e48f7f7bfa0bbf6748efdf3591c7a0cd338e45c56a30452806354f1506"
+  },
+  {
+   "bytes": 1137689,
+   "file": "data/raw/wb/SL.TLF.CACT.FE.ZS.json",
+   "id": "wb:SL.TLF.CACT.FE.ZS",
+   "note": "Labor force participation rate, female (% of female population ages 15+)",
+   "records": 3990,
+   "sha256": "f49bd8c65fbf4e62df850140cf38b8189a9a82b4f87bc384ed992e6e02a8b8c8"
+  },
+  {
+   "bytes": 971654,
+   "file": "data/raw/wb/SP.POP.1564.TO.ZS.json",
+   "id": "wb:SP.POP.1564.TO.ZS",
+   "note": "Population ages 15-64 (% of total population)",
+   "records": 3990,
+   "sha256": "89140a057d4b16fc56102ec5a543173c602f6857d329f12a7950ce8c2ccdebad"
+  },
+  {
+   "bytes": 802674,
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 3990,
+   "sha256": "ffbf41eb1811ebf9f7bf34c0c2218902aecf96ff94b07c11cd9306508ec91c2f"
+  },
+  {
+   "bytes": 949337,
+   "file": "data/raw/wb/SP.URB.TOTL.IN.ZS.json",
+   "id": "wb:SP.URB.TOTL.IN.ZS",
+   "note": "Urban population (% of total population)",
+   "records": 3990,
+   "sha256": "fc1d6596f4d958a59190556094d2b65359e01d600630aa31dfda8f0001a21462"
+  },
+  {
+   "bytes": 113954,
+   "file": "data/raw/wb/country_metadata.json",
+   "id": "wb:country_metadata",
+   "note": "country, geographic region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+  },
+  {
+   "bytes": 12844,
+   "file": "data/raw/wb/indicator_definitions.json",
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 16,
+   "sha256": "658e20b081d3a377c739be6ecb78f6d26433fe9cefb585cd499bedecb2712dd2"
+  }
+ ],
+ "study": "S31 global-financial-inclusion-resilience",
+ "units": {
+  "findex_indicators": "percent of adults age 15+ (0-100)",
+  "gdp_pc_ppp": "constant 2021 international $",
+  "log_gdp_pc": "natural log of GDP per capita PPP",
+  "log_pop": "natural log of population",
+  "pop_total": "persons",
+  "wdi_shares": "percent"
+ },
+ "variable_definitions": {
+  "account": {
+   "definition": "The percentage of respondents who report having an account (by themselves or together with someone else) at a bank or similar financial institution (see the definition for \"bank or similar financial institution account\") or report personally using a mobile money service in the past year (see the definition for \"mobile money account\").",
+   "name": "Account (%, age 15+)",
+   "series": "account.t.d"
+  },
+  "bank_account": {
+   "definition": "The percentage of respondents who report having an account (by themselves or together with someone else) at a bank or another similar financial institution.",
+   "name": "Bank or similar financial institution account (%, age 15+)",
+   "series": "fiaccount.t.d"
+  },
+  "borrowed_any": {
+   "definition": "The percentage of respondents who report borrowing any money (by themselves or together with someone else) for any reason and from any source in the past year.",
+   "name": "Borrowed any money (%, age 15+)",
+   "series": "borrow.any.t.d"
+  },
+  "broadband": {
+   "bound_rule": "nonneg",
+   "definition": "Fixed broadband subscriptions refers to fixed subscriptions to high-speed access to the public Internet (a TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s. This includes cable modem, DSL, fiber-to-the-home/building, other fixed (wired)-broadband subscriptions, satellite broadband and terrestrial fixed wireless broadband. This total is measured irrespective of the method of payment. It excludes subscriptions that have access to data communications (including the Internet) via mobile-cellular networks. It should include fixed WiMAX and any other fixed wireless technologies. It includes both residential subscriptions and subscriptions for organizations.",
+   "max_lag_years": 2,
+   "name": "Fixed broadband subscriptions (per 100 people)",
+   "series": "IT.NET.BBND.P2"
+  },
+  "credit_private": {
+   "bound_rule": "nonneg",
+   "definition": "Domestic credit to private sector refers to financial resources provided to the private sector by financial corporations, such as through loans, purchases of nonequity securities, and trade credits and other accounts receivable, that establish a claim for repayment. For some countries these claims include credit to public enterprises. The financial corporations include monetary authorities and deposit money banks, as well as other financial corporations where data are available (including corporations that do not accept transferable deposits but do incur such liabilities as time and savings deposits). Examples of other financial corporations are finance and leasing companies, money lenders, insurance corporations, pension funds, and foreign exchange companies. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "max_lag_years": 2,
+   "name": "Domestic credit to private sector (% of GDP)",
+   "series": "FS.AST.PRVT.GD.ZS"
+  },
+  "digital_account": {
+   "definition": "The percentage of adults who report having a mobile money account or an account at a bank or similar financial institution that allows the account owner to make or receive payments using a card or phone (Little Data Book on Financial Inclusion 2025 glossary; Findex 2025 microdata codebook variable dig_account).",
+   "name": "Digitally enabled account (%, age 15+)",
+   "series": "dig_acc"
+  },
+  "digital_merchant_payment": {
+   "definition": "The percentage of respondents who report using a debit or credit card, or a mobile phone, to make a purchase in-store or to pay online for an internet purchase.",
+   "name": "Made a digital merchant payment (%, age 15+)",
+   "series": "merchant.pay"
+  },
+  "digital_payment": {
+   "definition": "The percentage of respondents who report using mobile money, a debit or credit card, or a mobile phone to make a payment from an account--or report using the internet to pay bills or to buy something online or in a store--in the past year. This includes respondents who report paying bills, sending or receiving remittances, receiving payments for agricultural products, receiving government transfers, receiving wages, or receiving a public sector pension directly from or into a bank or similar financial institution account or through a mobile money account in the past year.",
+   "name": "Made or received a digital payment (%, age 15+)",
+   "series": "g20.any"
+  },
+  "electricity": {
+   "bound_rule": "percent",
+   "definition": "Access to electricity is the percentage of population with access to electricity. Electrification data are collected from industry, national surveys and international sources.",
+   "max_lag_years": 2,
+   "name": "Access to electricity (% of population)",
+   "series": "EG.ELC.ACCS.ZS"
+  },
+  "emergency_easy": {
+   "definition": "The percentage of respondents who say it is possible and not difficult at all or somewhat difficult to come up with the funds in 30 days.",
+   "name": "Coming up with emergency funds in 30 days: possible and not difficult or somewhat difficult (%, age 15+)",
+   "series": "fin24aSD_ND"
+  },
+  "emergency_not_possible": {
+   "definition": "The percentage of respondents who say it is not possible for them to come up with the emergency funds in 30 days. This includes people who say do not know or refused.",
+   "name": "Coming up with emergency funds in 30 days: not possible (%, age 15+)",
+   "series": "fin24aN"
+  },
+  "emergency_possible": {
+   "definition": "The percentage of respondents who say it is possible--whether\"difficult,\"\"somewhat difficult,\"or\"not very difficult\"--for them to come up with the emergency funds in 30 days.",
+   "name": "Coming up with emergency funds in 30 days: possible (%, age 15+)",
+   "series": "fin24aP"
+  },
+  "emergency_source_assets": {
+   "definition": "The percentage of respondents who say it is possible for them to come up with emergency funds in 30 days and list selling assets as their main source of emergency funds.",
+   "name": "Main source of emergency funds in 30 days: sale of assets (%, age 15+)",
+   "series": "fin24sell"
+  },
+  "emergency_source_borrow": {
+   "definition": "The percentage of respondents who say it is possible for them to come up with emergency funds in 30 days and list borrowing from a bank, employer, or private lender as their main source of emergency funds.",
+   "name": "Main source of emergency funds in 30 days: loan from a bank, employer, or private lender (%, age 15+)",
+   "series": "fin24bor"
+  },
+  "emergency_source_family": {
+   "definition": "The percentage of respondents who say it is possible for them to come up with emergency funds in 30 days and list family, relatives, or friends as their main source of emergency funds.",
+   "name": "Main source of emergency funds in 30 days: family or friends (%, age 15+)",
+   "series": "fin24fam"
+  },
+  "emergency_source_savings": {
+   "definition": "The percentage of respondents who say it is possible for them to come up with emergency funds in 30 days and list savings as their main source of emergency funds.",
+   "name": "Main source of emergency funds in 30 days: savings (%, age 15+)",
+   "series": "fin24sav"
+  },
+  "emergency_source_work": {
+   "definition": "The percentage of respondents who say it is possible for them to come up with emergency funds in 30 days and list money from working as their main source of emergency funds.",
+   "name": "Main source of emergency funds in 30 days: work (%, age 15+)",
+   "series": "fin24work"
+  },
+  "emergency_very_difficult": {
+   "definition": "The percentage of respondents who say it is possible and very difficult for them to come up with the emergency funds in 30 days.",
+   "name": "Coming up with emergency funds in 30 days: possible and very difficult (%, age 15+)",
+   "series": "fin24aVD"
+  },
+  "female_lfp": {
+   "bound_rule": "percent",
+   "definition": "The labor force participation rate is the labor force as a percent of the population ages 15 and older. The labor force is the sum of all persons of working age who are employed and those who are unemployed.",
+   "max_lag_years": 2,
+   "name": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+   "series": "SL.TLF.CACT.FE.ZS"
+  },
+  "formal_borrow": {
+   "definition": "The percentage of respondents who report borrowing any money from a bank or similar financial institution, or using a credit card, or using a mobile money account in the past year.",
+   "name": "Borrowed any money from a formal bank or similar financial institution or using a mobile money account (%, age 15+)",
+   "series": "fin22a.22a1.22g.d"
+  },
+  "formal_save": {
+   "definition": "The percentage of respondents who report saving or setting aside any money at a bank or similar financial institution or using a mobile money account to save in the past year.",
+   "name": "Saved at a bank or similar financial institution or using a mobile money account (%, age 15+)",
+   "series": "fin17a.17a1.d"
+  },
+  "gdp_growth": {
+   "bound_rule": "signed",
+   "definition": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+   "max_lag_years": 2,
+   "name": "GDP growth (annual %)",
+   "series": "NY.GDP.MKTP.KD.ZG"
+  },
+  "gdp_pc_ppp": {
+   "bound_rule": "positive",
+   "definition": "This indicator provides values for gross domestic product (GDP) per person expressed in constant international dollars, converted by purchasing power parities (PPPs). PPPs account for the different price levels across countries and thus PPP-based comparisons of economic output are more appropriate for comparing the output of economies and the average material well-being of their inhabitants than exchange-rate based comparisons. \n\nGross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate. This indicator is expressed in constant prices, meaning the series has been adjusted to account for price changes over time. The reference year for this adjustment is 2021. The PPP conversion factor is a currency conversion factor and a spatial price deflator. PPPs convert different currencies to a common currency and, in the process of conversion, equalize their purchasing power by eliminating the differences in price levels between countries, thereby allowing volume or output comparisons of GDP and its expenditure components.",
+   "max_lag_years": 2,
+   "name": "GDP per capita, PPP (constant 2021 international $)",
+   "series": "NY.GDP.PCAP.PP.KD"
+  },
+  "gini": {
+   "bound_rule": "percent",
+   "definition": "Gini index measures the extent to which the distribution of income (or, in some cases, consumption expenditure) among individuals or households within an economy deviates from a perfectly equal distribution. A Lorenz curve plots the cumulative percentages of total income received against the cumulative number of recipients, starting with the poorest individual or household. The Gini index measures the area between the Lorenz curve and a hypothetical line of absolute equality, expressed as a percentage of the maximum area under the line. Thus a Gini index of 0 represents perfect equality, while an index of 100 implies perfect inequality.",
+   "max_lag_years": 5,
+   "name": "Gini index",
+   "series": "SI.POV.GINI"
+  },
+  "inflation": {
+   "bound_rule": "signed",
+   "definition": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+   "max_lag_years": 2,
+   "name": "Inflation, consumer prices (annual %)",
+   "series": "FP.CPI.TOTL.ZG"
+  },
+  "internet_findex": {
+   "definition": "The percentage of respondents who report that they used the internet in the past three months.",
+   "name": "Used the internet in the past three months (%, age 15+)",
+   "series": "internet"
+  },
+  "internet_users": {
+   "bound_rule": "percent",
+   "definition": "Internet users are individuals who have used the Internet (from any location) in the last 3 months. The Internet can be used via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.",
+   "max_lag_years": 2,
+   "name": "Individuals using the Internet (% of population)",
+   "series": "IT.NET.USER.ZS"
+  },
+  "mobile_money": {
+   "definition": "The percentage of respondents who report personally using a mobile money service in the past year.",
+   "name": "Mobile money account (%, age 15+)",
+   "series": "mobileaccount.t.d"
+  },
+  "mobile_phone": {
+   "definition": "The percentage of respondents who report owning a mobile phone that they use to make and receive personal calls.",
+   "name": "Own a mobile phone (%, age 15+)",
+   "series": "con1"
+  },
+  "mobile_subs": {
+   "bound_rule": "nonneg",
+   "definition": "Mobile cellular telephone subscriptions are subscriptions to a public mobile telephone service that provide access to the PSTN using cellular technology. The indicator includes (and is split into) the number of postpaid subscriptions, and the number of active prepaid accounts (i.e. that have been used during the last three months). The indicator applies to all mobile cellular subscriptions that offer voice communications. It excludes subscriptions via data cards or USB modems, subscriptions to public mobile data services, private trunked mobile radio, telepoint, radio paging and telemetry services.",
+   "max_lag_years": 2,
+   "name": "Mobile cellular subscriptions (per 100 people)",
+   "series": "IT.CEL.SETS.P2"
+  },
+  "pop_1564": {
+   "bound_rule": "percent",
+   "definition": "Total population between the ages 15 to 64 as a percentage of the total population. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+   "max_lag_years": 2,
+   "name": "Population ages 15-64 (% of total population)",
+   "series": "SP.POP.1564.TO.ZS"
+  },
+  "pop_total": {
+   "bound_rule": "positive",
+   "definition": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+   "max_lag_years": 2,
+   "name": "Population, total",
+   "series": "SP.POP.TOTL"
+  },
+  "poverty_3usd": {
+   "bound_rule": "percent",
+   "definition": "Poverty headcount ratio at $3.00 a day is the percentage of the population living on less than $3.00 a day at 2021 purchasing power adjusted prices. As a result of revisions in PPP exchange rates, poverty rates for individual countries cannot be compared with poverty rates reported in earlier editions.",
+   "max_lag_years": 5,
+   "name": "Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+   "series": "SI.POV.DDAY"
+  },
+  "saved_any": {
+   "definition": "The percentage of respondents who report personally saving or setting aside any money for any reason and using any mode of saving in the past year.",
+   "name": "Saved any money (%, age 15+)",
+   "series": "save.any.t.d"
+  },
+  "secondary_enroll": {
+   "bound_rule": "nonneg",
+   "definition": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Secondary education completes the provision of basic education that began at the primary level, and aims at laying the foundations for lifelong learning and human development, by offering more subject- or skill-oriented instruction using more specialized teachers.",
+   "max_lag_years": 5,
+   "name": "School enrollment, secondary (% gross)",
+   "series": "SE.SEC.ENRR"
+  },
+  "urban_share": {
+   "bound_rule": "percent",
+   "definition": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+   "max_lag_years": 2,
+   "name": "Urban population (% of total population)",
+   "series": "SP.URB.TOTL.IN.ZS"
+  }
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "entries": {
+  "findex2025": {
+   "doi": "10.1596/978-1-4648-2204-9",
+   "source": "crossref",
+   "title": "The Global Findex Database 2025: Connectivity and Financial Inclusion in the Digital Economy",
+   "authors": [
+    [
+     "klapper",
+     "l"
+    ],
+    [
+     "singer",
+     "d"
+    ],
+    [
+     "starita",
+     "l"
+    ],
+    [
+     "norris",
+     "a"
+    ]
+   ],
+   "year": 2025,
+   "container": "",
+   "bib_key": "findex2025",
+   "match": true
+  },
+  "findex2021": {
+   "doi": "10.1596/978-1-4648-1897-4",
+   "source": "crossref",
+   "title": "The Global Findex Database 2021",
+   "authors": [
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "klapper",
+     "l"
+    ],
+    [
+     "singer",
+     "d"
+    ],
+    [
+     "ansar",
+     "s"
+    ]
+   ],
+   "year": 2022,
+   "container": "",
+   "bib_key": "findex2021",
+   "match": true
+  },
+  "findex2017": {
+   "doi": "10.1596/978-1-4648-1259-0",
+   "source": "crossref",
+   "title": "The Global Findex Database 2017: Measuring Financial Inclusion and the Fintech Revolution",
+   "authors": [
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "klapper",
+     "l"
+    ],
+    [
+     "singer",
+     "d"
+    ],
+    [
+     "ansar",
+     "s"
+    ],
+    [
+     "hess",
+     "j"
+    ]
+   ],
+   "year": 2018,
+   "container": "",
+   "bib_key": "findex2017",
+   "match": true
+  },
+  "demirguc_kunt_klapper2012": {
+   "doi": "10.1596/1813-9450-6025",
+   "source": "crossref",
+   "title": "Measuring Financial Inclusion: The Global Findex Database",
+   "authors": [
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "klapper",
+     "l"
+    ]
+   ],
+   "year": 2012,
+   "container": "",
+   "bib_key": "demirguc_kunt_klapper2012",
+   "match": true
+  },
+  "jack_suri2014": {
+   "doi": "10.1257/aer.104.1.183",
+   "source": "crossref",
+   "title": "Risk Sharing and Transactions Costs: Evidence from Kenya's Mobile Money Revolution",
+   "authors": [
+    [
+     "jack",
+     "w"
+    ],
+    [
+     "suri",
+     "t"
+    ]
+   ],
+   "year": 2014,
+   "container": "American Economic Review",
+   "bib_key": "jack_suri2014",
+   "match": true
+  },
+  "suri_jack2016": {
+   "doi": "10.1126/science.aah5309",
+   "source": "crossref",
+   "title": "The long-run poverty and gender impacts of mobile money",
+   "authors": [
+    [
+     "suri",
+     "t"
+    ],
+    [
+     "jack",
+     "w"
+    ]
+   ],
+   "year": 2016,
+   "container": "Science",
+   "bib_key": "suri_jack2016",
+   "match": true
+  },
+  "aker2016": {
+   "doi": "10.1086/687578",
+   "source": "crossref",
+   "title": "Payment Mechanisms and Antipoverty Programs: Evidence from a Mobile Money Cash Transfer Experiment in Niger",
+   "authors": [
+    [
+     "aker",
+     "j"
+    ],
+    [
+     "boumnijel",
+     "r"
+    ],
+    [
+     "mcclelland",
+     "a"
+    ],
+    [
+     "tierney",
+     "n"
+    ]
+   ],
+   "year": 2016,
+   "container": "Economic Development and Cultural Change",
+   "bib_key": "aker2016",
+   "match": true
+  },
+  "beck2009": {
+   "doi": "10.1093/wbro/lkn008",
+   "source": "crossref",
+   "title": "Access to Financial Services: Measurement, Impact, and Policies",
+   "authors": [
+    [
+     "beck",
+     "t"
+    ],
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "honohan",
+     "p"
+    ]
+   ],
+   "year": 2009,
+   "container": "The World Bank Research Observer",
+   "bib_key": "beck2009",
+   "match": true
+  },
+  "beck_demirguc2008": {
+   "doi": "10.1093/wber/lhn021",
+   "source": "crossref",
+   "title": "Access to Finance: An Unfinished Agenda",
+   "authors": [
+    [
+     "beck",
+     "t"
+    ],
+    [
+     "demirguckunt",
+     "a"
+    ]
+   ],
+   "year": 2008,
+   "container": "The World Bank Economic Review",
+   "bib_key": "beck_demirguc2008",
+   "match": true
+  },
+  "dupas_robinson2013": {
+   "doi": "10.1257/app.5.1.163",
+   "source": "crossref",
+   "title": "Savings Constraints and Microenterprise Development: Evidence from a Field Experiment in Kenya",
+   "authors": [
+    [
+     "dupas",
+     "p"
+    ],
+    [
+     "robinson",
+     "j"
+    ]
+   ],
+   "year": 2013,
+   "container": "American Economic Journal: Applied Economics",
+   "bib_key": "dupas_robinson2013",
+   "match": true
+  },
+  "muralidharan2016": {
+   "doi": "10.1257/aer.20141346",
+   "source": "crossref",
+   "title": "Building State Capacity: Evidence from Biometric Smartcards in India",
+   "authors": [
+    [
+     "muralidharan",
+     "k"
+    ],
+    [
+     "niehaus",
+     "p"
+    ],
+    [
+     "sukhtankar",
+     "s"
+    ]
+   ],
+   "year": 2016,
+   "container": "American Economic Review",
+   "bib_key": "muralidharan2016",
+   "match": true
+  },
+  "duflo2012": {
+   "doi": "10.1257/jel.50.4.1051",
+   "source": "crossref",
+   "title": "Women Empowerment and Economic Development",
+   "authors": [
+    [
+     "duflo",
+     "e"
+    ]
+   ],
+   "year": 2012,
+   "container": "Journal of Economic Literature",
+   "bib_key": "duflo2012",
+   "match": true
+  },
+  "demirguc_levine2009": {
+   "doi": "10.1146/annurev.financial.050808.114334",
+   "source": "crossref",
+   "title": "Finance and Inequality: Theory and Evidence",
+   "authors": [
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "levine",
+     "r"
+    ]
+   ],
+   "year": 2009,
+   "container": "Annual Review of Financial Economics",
+   "bib_key": "demirguc_levine2009",
+   "match": true
+  },
+  "cihak2016": {
+   "doi": "10.1596/1813-9450-7722",
+   "source": "crossref",
+   "title": "The Nexus of Financial Inclusion and Financial Stability: A Study of Trade-Offs and Synergies",
+   "authors": [
+    [
+     "cihak",
+     "m"
+    ],
+    [
+     "melecky",
+     "m"
+    ],
+    [
+     "mare",
+     "d"
+    ]
+   ],
+   "year": 2016,
+   "container": "",
+   "bib_key": "cihak2016",
+   "match": true
+  },
+  "demirguc_kunt2017": {
+   "doi": "10.1596/1813-9450-8040",
+   "source": "crossref",
+   "title": "Financial Inclusion and Inclusive Growth: A Review of Recent Empirical Evidence",
+   "authors": [
+    [
+     "demirguckunt",
+     "a"
+    ],
+    [
+     "klapper",
+     "l"
+    ],
+    [
+     "singer",
+     "d"
+    ]
+   ],
+   "year": 2017,
+   "container": "",
+   "bib_key": "demirguc_kunt2017",
+   "match": true
+  },
+  "prina2015": {
+   "doi": "10.1016/j.jdeveco.2015.01.004",
+   "source": "crossref",
+   "title": "Banking the poor via savings accounts: Evidence from a field experiment",
+   "authors": [
+    [
+     "prina",
+     "s"
+    ]
+   ],
+   "year": 2015,
+   "container": "Journal of Development Economics",
+   "bib_key": "prina2015",
+   "match": true
+  },
+  "burgess_pande2005": {
+   "doi": "10.1257/0002828054201242",
+   "source": "crossref",
+   "title": "Do Rural Banks Matter? Evidence from the Indian Social Banking Experiment",
+   "authors": [
+    [
+     "burgess",
+     "r"
+    ],
+    [
+     "pande",
+     "r"
+    ]
+   ],
+   "year": 2005,
+   "container": "American Economic Review",
+   "bib_key": "burgess_pande2005",
+   "match": true
+  },
+  "findex_data2025": {
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/GlobalFindexDatabase2025.csv",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "account_t_d",
+   "keyword_found": true,
+   "bytes_read": 600000,
+   "bib_key": "findex_data2025",
+   "match": true
+  },
+  "findex_glossary2025": {
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/GlobalFindex2025-glossary.xlsx",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "PK",
+   "keyword_found": true,
+   "bytes_read": 26841,
+   "bib_key": "findex_glossary2025",
+   "match": true
+  },
+  "findex_questionnaire2025": {
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Findex-English.pdf",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "%PDF",
+   "keyword_found": true,
+   "bytes_read": 118379,
+   "bib_key": "findex_questionnaire2025",
+   "match": true
+  },
+  "little_data_book2025": {
+   "url": "https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/Little-Data-Book-2025-Web.pdf",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "%PDF",
+   "keyword_found": true,
+   "bytes_read": 600000,
+   "bib_key": "little_data_book2025",
+   "match": true
+  },
+  "wb_wdi": {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "NY.GDP.PCAP.PP.KD",
+   "keyword_found": true,
+   "bytes_read": 1415,
+   "bib_key": "wb_wdi",
+   "match": true
+  },
+  "wb_country_metadata": {
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "incomeLevel",
+   "keyword_found": true,
+   "bytes_read": 1886,
+   "bib_key": "wb_country_metadata",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 23,
+ "n_matched": 23,
+ "n_doi": 17,
+ "n_url": 6,
+ "n_cited": 23,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "aker2016",
+  "beck2009",
+  "beck_demirguc2008",
+  "burgess_pande2005",
+  "cihak2016",
+  "demirguc_kunt2017",
+  "demirguc_kunt_klapper2012",
+  "demirguc_levine2009",
+  "duflo2012",
+  "dupas_robinson2013",
+  "findex2017",
+  "findex2021",
+  "findex2025",
+  "findex_data2025",
+  "findex_glossary2025",
+  "findex_questionnaire2025",
+  "jack_suri2014",
+  "little_data_book2025",
+  "muralidharan2016",
+  "prina2015",
+  "suri_jack2016",
+  "wb_country_metadata",
+  "wb_wdi"
+ ],
+ "bib_keys": [
+  "aker2016",
+  "beck2009",
+  "beck_demirguc2008",
+  "burgess_pande2005",
+  "cihak2016",
+  "demirguc_kunt2017",
+  "demirguc_kunt_klapper2012",
+  "demirguc_levine2009",
+  "duflo2012",
+  "dupas_robinson2013",
+  "findex2017",
+  "findex2021",
+  "findex2025",
+  "findex_data2025",
+  "findex_glossary2025",
+  "findex_questionnaire2025",
+  "jack_suri2014",
+  "little_data_book2025",
+  "muralidharan2016",
+  "prina2015",
+  "suri_jack2016",
+  "wb_country_metadata",
+  "wb_wdi"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "be82360bbc70c0c35441e9e212db83c1d5fd43e4fde050cddb3cd78e109d248d",
+  "main_tex_sha256": "543bb28df260fb0a200b2d8a523dfb10897dcaf00a220186d60dbdbe871af7a2"
+ }
+}

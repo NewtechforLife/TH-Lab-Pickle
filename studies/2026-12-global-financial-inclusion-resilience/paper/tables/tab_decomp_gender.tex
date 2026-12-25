@@ -1,0 +1,13 @@
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Panel & $N$ & Gap (pp) & Expl. (pp) [95\% CI] & Share (\%) & Unexpl. (pp) \\
+\midrule
+Account ownership: with country controls & \SfGenAccMainN{} & \SfGenAccMainGap{} & \SfGenAccMainExpl{} [\SfGenAccMainExplLo{}, \SfGenAccMainExplHi{}] & \SfGenAccMainShare{} & \SfGenAccMainUnexpl{} \\
+Account ownership: covariates only & \SfGenAccSimpleN{} & \SfGenAccSimpleGap{} & \SfGenAccSimpleExpl{} [\SfGenAccSimpleExplLo{}, \SfGenAccSimpleExplHi{}] & \SfGenAccSimpleShare{} & \SfGenAccSimpleUnexpl{} \\
+Emergency easy: with country controls & \SfGenResMainN{} & \SfGenResMainGap{} & \SfGenResMainExpl{} [\SfGenResMainExplLo{}, \SfGenResMainExplHi{}] & \SfGenResMainShare{} & \SfGenResMainUnexpl{} \\
+Emergency easy: covariates only & \SfGenResSimpleN{} & \SfGenResSimpleGap{} & \SfGenResSimpleExpl{} [\SfGenResSimpleExplLo{}, \SfGenResSimpleExplHi{}] & \SfGenResSimpleShare{} & \SfGenResSimpleUnexpl{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Descriptive accounting of the 2024 within-country gender gap (men minus women) in account ownership and emergency-fund ease. Account panel covariates: internet use and mobile-phone ownership (Findex, gender group); emergency-ease panel adds account ownership. Same-country controls are log GDP per capita, WDI internet users, mobile subscriptions and urban share; they do not differ between women and men in the same country, so their own contributions are zero but they change the covariate slopes. Contributions are descriptive associations, not causal mediation.\end{minipage}
