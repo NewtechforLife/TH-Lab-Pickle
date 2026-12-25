@@ -533,9 +533,13 @@ def plan_hub_sync(text: str, root: Path, data: dict, topic_ko: str = "",
                 changes.append({"kind": "hub_counts",
                                 "detail": f"update hub counts to {studies} studies / {strands} strands"})
 
-    # ---- study-list status sentence (measured entries, new ones appended)
-    measured = [display_label(st) for st in entries
-                if st.get("status") == "measured" and not _is_kit_entry(st)]
+    # ---- study-list status sentence (measured entries whose paper page is published,
+    # new ones appended). Only published papers count: a measured entry added to
+    # RESEARCH_INDEX.json before its docs/ paper page exists must not force a hub edit
+    # that would break the up-to-date plan of every published study (same rule as the
+    # byline date, 2026-12-24; the Study 30 mid-release entry exposed the list gap).
+    measured = [display_label(st) for st in published
+                if st.get("status") == "measured"]
     if measured:
         m = _HUB_LIST_KO_RE.search(text)
         if m:

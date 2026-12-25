@@ -42,7 +42,9 @@ def _readme_en(month: str, slug: str, title: str, question: str, today: str) -> 
 |---|---|
 | `src/check_numbers.py` | number audit (stub — implement JSON → LaTeX → PDF checks before release); ships the P1 derived-macro and P3 document-token hooks |
 | `src/code_hash.py` | AST-normalized code hash (docstrings/comments ignored) for `code_sha256` provenance |
+| `src/empirical_checks.py` | shared empirical pre-gate helpers (2026-12-25): falsy-zero AST scan (G5, Study 30 M1 type), English causal lint with prefix-scoped negation (G6, L-222), `manuscript_kr.md` decimal pool check (G7) |
 | `tests/test_semantic_pins.py` | default semantic pins: derived-only macro recompute (P1), direction/inequality finite-difference pin with negative control (P2), required document tokens (P3) |
+| `tests/test_empirical_checks.py` | positive/negative controls for the G5-G7 helpers (ships with the skeleton) |
 | `tests/` | pytest tests (start with `tests/test_skeleton.py`; keep `tests/test_semantic_pins.py`) |
 | `results/` | regenerable results (merged JSON + one part file per condition) |
 | `latex/` (or `paper/`) | manuscript source, generated macros/tables, compiled PDF |
@@ -101,7 +103,9 @@ def _readme_ko(month: str, slug: str, title: str, question: str, today: str) -> 
 |---|---|
 | `src/check_numbers.py` | 수치 감사(스텁 — 배포 전에 JSON → LaTeX → PDF 검사를 구현); P1 파생 매크로·P3 문서 토큰 점검 훅 포함 |
 | `src/code_hash.py` | AST 정규화 코드 해시(주석·docstring 제외) — `code_sha256` 출처 기록용 |
+| `src/empirical_checks.py` | 공용 실증 사전 게이트 헬퍼(2026-12-25): falsy-zero AST 점검(G5, Study 30 M1 유형), 동사구 끝 이전 부정 예외를 쓰는 영어 인과 린트(G6, L-222), `manuscript_kr.md` 소수 pool 검사(G7) |
 | `tests/test_semantic_pins.py` | 기본 의미 pin: 파생 전용 매크로 독립 재계산(P1), 방향 어구·부등호 유한차분 대조와 음성 대조(P2), 문서 필수 토큰(P3) |
+| `tests/test_empirical_checks.py` | G5–G7 헬퍼의 양/음성 대조(스켈레톤 기본 포함) |
 | `tests/` | pytest 테스트(`tests/test_skeleton.py`에서 시작, `tests/test_semantic_pins.py` 유지) |
 | `results/` | 재생성 가능한 결과(병합 JSON + 조건별 part 파일) |
 | `latex/`(또는 `paper/`) | 원고 원본, 생성 매크로·표, 컴파일된 PDF |
@@ -170,6 +174,15 @@ Semantic-pin hooks included by default (2026-12-24, from the Study 26-27 audits)
       present in README.md / manuscript_kr.md (boundary-matched, no token inside another
       number). Fill REQUIRED_DOC_TOKENS and wire both hooks into main() before release.
   Both hooks are exercised with negative controls in the default tests/test_semantic_pins.py.
+
+Empirical pre-gate hooks included by default (2026-12-25, from the Study 28-30 audits):
+  G5. check_falsy_zero — AST scan of src/*.py for truthiness tests on numeric data values
+      that drop a legitimate 0 (Study 30 M1: `if not r.get("value"): continue`);
+  G6. check_causal_language_en — English causal-verb lint whose negation exemption is
+      prefix-scoped to the matched verb phrase (LESSONS L-222);
+  G7. check_korean_decimals — every decimal in manuscript_kr.md must be in the results pool.
+  The three helpers live in the study-local src/empirical_checks.py and are exercised with
+  positive/negative controls in the default tests/test_empirical_checks.py.
 """
 
 from __future__ import annotations
@@ -184,6 +197,12 @@ from pathlib import Path
 
 STUDY = Path(__file__).resolve().parent.parent
 REPO = STUDY.parent.parent
+
+# Study-local copy of platform/empirical_checks.py, shipped with the skeleton (2026-12-25).
+_SRC = Path(__file__).resolve().parent
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+import empirical_checks as ec  # noqa: E402
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git"}
 SKIP_SUFFIX = {".pdf", ".png", ".zip", ".pyc", ".aux", ".log"}
@@ -428,12 +447,66 @@ def check_required_document_tokens(texts, required=None):
     return errors
 
 
+def check_falsy_zero() -> list[str]:
+    """G5: src/*.py must not drop a legitimate 0 with a falsy test (Study 30 M1 type)."""
+    hits: list[str] = []
+    src_dir = STUDY / "src"
+    if not src_dir.is_dir():
+        return hits
+    for path in sorted(src_dir.glob("*.py")):
+        if path.name == "empirical_checks.py":
+            continue
+        rel = path.relative_to(STUDY).as_posix()
+        try:
+            hits.extend(ec.find_falsy_zero_risks(path.read_text(encoding="utf-8"), rel))
+        except SyntaxError as exc:
+            hits.append(f"{rel}:{exc.lineno}: syntax error ({exc.msg})")
+    return hits
+
+
+def check_causal_language_en() -> list[str]:
+    """G6: English prose claims no causation (negation prefix-scoped to the match, L-222)."""
+    hits: list[str] = []
+    for rel in ("paper/main.tex", "latex/main.tex"):
+        p = STUDY / rel
+        if p.is_file():
+            prose = ec.latex_prose_for_lint(p.read_text(encoding="utf-8"))
+            for phrase, clause in ec.causal_lint_en(prose):
+                hits.append(f"{rel}: causal verb '{phrase}' in: {clause[:120]}")
+    readme = STUDY / "README.md"
+    if readme.is_file():
+        for phrase, clause in ec.causal_lint_en(readme.read_text(encoding="utf-8")):
+            hits.append(f"README.md: causal verb '{phrase}' in: {clause[:120]}")
+    return hits
+
+
+def check_korean_decimals() -> list[str]:
+    """G7: every decimal token in manuscript_kr.md must come from the stored results pool."""
+    kr = STUDY / "manuscript_kr.md"
+    results_dir = STUDY / "results"
+    if not kr.is_file() or not results_dir.is_dir():
+        return []
+    pool: set[str] = set()
+    for jp in sorted(results_dir.glob("*.json")):
+        try:
+            pool |= ec.build_decimal_pool(json.loads(jp.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    if not pool:
+        return []
+    return ec.check_manuscript_kr_decimals(kr.read_text(encoding="utf-8"), pool=pool,
+                                           name="manuscript_kr.md")
+
+
 def static_pregate() -> dict:
     return {
         "G1_vacuous_tests": check_vacuous_tests(),
         "G2_manuscript_vs_index": check_manuscript_vs_index(),
         "G3_figures": check_figures(),
         "G4_privacy_paths": check_privacy(),
+        "G5_falsy_zero": check_falsy_zero(),
+        "G6_causal_lint_en": check_causal_language_en(),
+        "G7_kr_decimal_pool": check_korean_decimals(),
     }
 
 
@@ -445,7 +518,7 @@ def main() -> int:
         "static_pregate": gates,
         "static_pregate_findings": total,
         "detail": "Replace src/check_numbers.py with this study's real number audit before release; "
-                  "the four static pre-audit gates must report 0 findings.",
+                  "the static pre-audit gates G1-G7 must report 0 findings.",
     }, ensure_ascii=False))
     return 1
 
@@ -844,6 +917,72 @@ def test_p3_required_document_tokens_present() -> None:
 '''
 
 
+TEST_EMPIRICAL_CHECKS = r'''"""Default empirical pre-gate tests (skeleton, 2026-12-25; keep and adapt).
+
+G5  falsy-zero AST gate (Study 30 M1): a legitimate 0 must not be dropped by `if not v`;
+G6  English causal lint (L-222): the negation exemption is prefix-scoped to the verb phrase;
+G7  manuscript_kr.md decimal pool: every decimal comes from the stored results.
+Each helper is pinned with a positive and a negative control on tiny synthetic inputs.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+STUDY = Path(__file__).resolve().parent.parent
+SRC = STUDY / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+import empirical_checks as ec  # noqa: E402
+
+
+def test_g5_falsy_zero_positive_and_negative_controls() -> None:
+    # positive control: the Study 30 M1 pre-fix shape (zero-valued record dropped)
+    m1 = 'for r in rows:\n    if not iso or not r.get("value"):\n        continue\n'
+    hits = ec.find_falsy_zero_risks(m1, "m1.py")
+    assert hits and "dict-get" in hits[0]
+    assert ec.find_falsy_zero_risks('v = rec.get("value") or None\n')
+    assert ec.find_falsy_zero_risks('if r.get("value"):\n    use(r["value"])\n')
+    # negative controls: safe shapes must stay silent
+    assert ec.find_falsy_zero_risks(
+        'for r in rows:\n    if not iso or r.get("value") is None:\n        continue\n') == []
+    assert ec.find_falsy_zero_risks('if not names:\n    return []\n') == []
+    assert ec.find_falsy_zero_risks('if count == 0:\n    continue\n') == []
+    assert ec.find_falsy_zero_risks('label = value or ""\n') == []
+    assert ec.find_falsy_zero_risks('return v / total if total else float("nan")\n') == []
+
+
+def test_g6_causal_lint_prefix_scoped_negation() -> None:
+    # L-222 positive control: a "cannot" attached to another predicate must not exempt "raise"
+    l222 = (
+        "Fewer births today raise dependency with a lag of decades that a cross-section "
+        "cannot capture."
+    )
+    assert ec.causal_lint_en(l222)
+    assert ec.causal_lint_en("Higher old-age dependency raises current health spending by 1.88 pp.")
+    # negative controls: negation before the verb, association wording, comparative adjective
+    assert ec.causal_lint_en("The estimates do not raise dependency in this specification.") == []
+    assert ec.causal_lint_en("Higher debt is associated with lower health spending.") == []
+    # negation in a later clause must not exempt the causal verb
+    assert ec.causal_lint_en("Interest raises spending, but the pattern is not causal.")
+    # a later "cannot" in the same clause still does not exempt (prefix scope)
+    assert ec.causal_lint_en("The estimates raise spending, which the authors cannot explain.")
+
+
+def test_g7_korean_decimal_pool() -> None:
+    results = {"estimate": 0.1234, "ci": [-0.5678, 0.9], "share": 0.25}
+    pool = ec.build_decimal_pool(results)
+    ok = "추정값 0.1234 [-0.5678, 0.9000], 비율 12.34%, 25.00%."
+    assert ec.check_manuscript_kr_decimals(ok, pool=pool) == []
+    bad = ec.check_manuscript_kr_decimals("추정값 0.1234, 다른 값 0.9999.", pool=pool)
+    assert bad and "0.9999" in bad[0]
+    # a token cannot hide inside a larger number: 7.25 is not satisfied by 17.25
+    assert ec.check_manuscript_kr_decimals("감소율 17.25%", pool={"7.25"}) != []
+    assert ec.check_manuscript_kr_decimals("감소율 7.25%", pool={"7.25"}) == []
+'''
+
 AUDIT_CHECKLIST = """# AUDIT_CHECKLIST.md — release checklist for this study
 
 Tick every item or write the reason for the waiver. The same rules are in `AGENTS.md`
@@ -865,10 +1004,11 @@ Tick every item or write the reason for the waiver. The same rules are in `AGENT
 - [ ] Comparative statics: EVERY parameter appearing in a proposition has a finite-difference sign check (`check_param_signs` in `src/verify_theory.py`; an omitted parameter is a FAIL)
 - [ ] Interior optimum: sample BOTH sides of the boundary condition (e.g. `h >= v` AND `h < v`, `both_sides` in `src/verify_theory.py`) — never only the baseline side
 - [ ] Semantic pins (default `tests/test_semantic_pins.py`, 2026-12-24): derived-only macros independently recomputed (`check_derived_macros`), direction phrases/inequalities matched to finite differences and pinned as literals (`check_direction_phrase`, `negative_control_directions`, `pin_literal_with_negative_control`), required document tokens present (`check_required_document_tokens`, `REQUIRED_DOC_TOKENS`) — each with a mutation negative control
+- [ ] Empirical pre-gates (default `src/empirical_checks.py`, 2026-12-25): G5 falsy-zero AST scan of `src/*.py` (`find_falsy_zero_risks`, Study 30 M1 type), G6 English causal lint with prefix-scoped negation (`causal_lint_en`, L-222), G7 `manuscript_kr.md` decimal pool (`check_manuscript_kr_decimals`) — positive/negative controls in `tests/test_empirical_checks.py`
 
 ## Number audit and build
 - [ ] `python3 src/check_numbers.py --json` → PASS, 0 mismatches (regeneration, claims, PDF text, macro-digit typos)
-- [ ] `python3 src/check_numbers.py --json` static pre-gates G1–G4 report 0 findings (vacuous tests, manuscript status vs `RESEARCH_INDEX.json`, figures vs `make_figures.py`/`latex/figures`, privacy and absolute paths)
+- [ ] `python3 src/check_numbers.py --json` static pre-gates G1–G7 report 0 findings (vacuous tests, manuscript status vs `RESEARCH_INDEX.json`, figures vs `make_figures.py`/`latex/figures`, privacy and absolute paths, falsy-zero AST scan, English causal lint, Korean decimal pool)
 - [ ] `tectonic -X compile latex/main.tex` with zero Overfull boxes and no undefined references
 - [ ] No generated log/aux files committed; engine named correctly (Tectonic)
 - [ ] Numbers on the public site spot-checked in `docs/validate_site.py`
@@ -924,10 +1064,15 @@ def create_study(root: Path, slug: str, title: str, question: str = "",
     (dest / "src" / "verify_theory.py").chmod(0o755)
     (dest / "src" / "code_hash.py").write_text(CODE_HASH_HELPER, encoding="utf-8")
     (dest / "src" / "code_hash.py").chmod(0o755)
+    # study-local copy of the shared empirical pre-gate helpers (G5-G7, 2026-12-25)
+    emp_src = Path(__file__).resolve().with_name("empirical_checks.py")
+    (dest / "src" / "empirical_checks.py").write_text(
+        emp_src.read_text(encoding="utf-8"), encoding="utf-8")
     (dest / "tests" / "test_skeleton.py").write_text(TEST_SKELETON, encoding="utf-8")
     (dest / "tests" / "test_semantic_pins.py").write_text(
         TEST_SEMANTIC_PINS.replace("__MONTH__", month), encoding="utf-8")
     (dest / "tests" / "test_code_hash.py").write_text(CODE_HASH_TEST, encoding="utf-8")
+    (dest / "tests" / "test_empirical_checks.py").write_text(TEST_EMPIRICAL_CHECKS, encoding="utf-8")
     (dest / "figures" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "results" / ".gitkeep").write_text("", encoding="utf-8")
     (dest / "latex" / ".gitkeep").write_text("", encoding="utf-8")

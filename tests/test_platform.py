@@ -27,6 +27,43 @@ audit_repo = _load("thlab_audit_repo", "audit_repo.py")
 new_study = _load("thlab_new_study", "new_study.py")
 publish_study = _load("thlab_publish_study", "publish_study.py")
 normalized_hash = _load("thlab_normalized_hash", "normalized_hash.py")
+empirical_checks = _load("thlab_empirical_checks", "empirical_checks.py")
+
+
+def _research_index(root: Path = ROOT) -> dict:
+    return json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
+
+
+def _published_paper_count(root: Path = ROOT) -> int:
+    """Number of papers on the site: index entries with a docs/papers page (kit excluded)."""
+    data = _research_index(root)
+    return sum(1 for st in data["studies"]
+               if not publish_study._is_kit_entry(st) and publish_study._published_paper_rel(root, st))
+
+
+def _next_study_number(data: dict) -> int:
+    nums = [publish_study._study_number(st) for st in data["studies"]]
+    return max((n for n in nums if n is not None), default=0) + 1
+
+
+def _expected_hub_state(root: Path, data: dict) -> dict:
+    """Expected hub count/list/byline text, derived from RESEARCH_INDEX + published pages."""
+    published = [st for st in data["studies"]
+                 if not publish_study._is_kit_entry(st) and publish_study._published_paper_rel(root, st)]
+    studies = len({str(st.get("study_group") or st.get("id")) for st in published})
+    strands = len(published)
+    measured = [publish_study.display_label(st) for st in published if st.get("status") == "measured"]
+    latest = max(str(st["updated"]) for st in published if st.get("updated"))
+    return {
+        "counts_ko": (f"{publish_study.ko_native_number(studies)} 연구, "
+                      f"{publish_study.ko_native_number(strands)} 갈래 한눈에 보기"),
+        "counts_en": (f"{publish_study.en_number_word(studies).capitalize()} studies, "
+                      f"{publish_study.en_number_word(strands)} strands at a glance"),
+        "list_ko": "·".join(measured) + "는 실측이 끝났고, 키트는 아직 실행 전입니다.",
+        "list_en": publish_study._en_study_list(measured) + " are complete; the kit has not been run yet.",
+        "byline_ko": f"최신 갱신 {latest}",
+        "byline_en": f"last updated {publish_study._iso_date_en(latest)}",
+    }
 
 
 def _load_file(name: str, path: Path):
@@ -167,9 +204,12 @@ def test_deployed_site_html_hygiene_is_clean() -> None:
 
 def test_site_header_nav_is_compact_on_all_pages() -> None:
     """Compact header (2026-12-23): study links sit in one Studies dropdown, and every
-    dropdown on every page carries the full study list (30 papers: R1, R3 and S2..S29)."""
+    dropdown on every page carries the full published study list (count derived from
+    RESEARCH_INDEX.json + existing docs/papers pages, never hardcoded)."""
     docs = ROOT / "docs"
     pages = sorted(docs.rglob("*.html"))
+    n_papers = _published_paper_count()
+    assert n_papers >= 2
     checked = 0
     for page in pages:
         rel = page.relative_to(docs).as_posix()
@@ -178,9 +218,9 @@ def test_site_header_nav_is_compact_on_all_pages() -> None:
         text = page.read_text(encoding="utf-8")
         assert validate_site.nav_compact_findings(rel, text) == [], rel
         menu = re.search(r'<ul class="nav-menu-list">(.*?)</ul>', text, re.S).group(1)
-        assert len(re.findall(r"<li>\s*<a\b", menu)) == 30, rel
+        assert len(re.findall(r"<li>\s*<a\b", menu)) == n_papers, rel
         checked += 1
-    assert checked >= 30, checked
+    assert checked >= n_papers, checked
     # the gate catches the old packed-row nav
     flat = '<nav class="site-nav">' + '<a href="x.html">x</a>' * 25 + "</nav>"
     findings = validate_site.nav_compact_findings("papers/old.html", flat)
@@ -197,8 +237,9 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
     assert dest == (tmp_path / "studies" / "2027-01-demo-study")
     for rel in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md",
                 "src/check_numbers.py", "src/verify_theory.py", "src/code_hash.py",
+                "src/empirical_checks.py",
                 "tests/test_skeleton.py", "tests/test_semantic_pins.py",
-                "tests/test_code_hash.py"):
+                "tests/test_code_hash.py", "tests/test_empirical_checks.py"):
         assert (dest / rel).is_file(), rel
     en = (dest / "README.md").read_text(encoding="utf-8")
     ko = (dest / "README.ko.md").read_text(encoding="utf-8")
@@ -228,6 +269,13 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                             cwd=str(dest), capture_output=True, text=True, timeout=60)
     assert ch_run.returncode == 0
     assert len(json.loads(ch_run.stdout)["code_sha256"]) == 64
+    # the shared empirical pre-gate helpers (G5-G7) ship as a study-local copy
+    plt = Path(__file__).resolve().parent.parent / "platform" / "empirical_checks.py"
+    assert (dest / "src" / "empirical_checks.py").read_bytes() == plt.read_bytes()
+    cn = (dest / "src" / "check_numbers.py").read_text(encoding="utf-8")
+    for needle in ("import empirical_checks as ec", "def check_falsy_zero",
+                   "def check_causal_language_en", "def check_korean_decimals", "G5_falsy_zero"):
+        assert needle in cn, needle
 
 
 def test_skeleton_semantic_pin_hooks_ship_by_default(tmp_path: Path) -> None:
@@ -458,16 +506,143 @@ def test_skeleton_check_numbers_runs_static_pregates(tmp_path: Path) -> None:
     data = json.loads(proc.stdout)
     assert data["verdict"] == "NOT IMPLEMENTED"
     assert set(data["static_pregate"]) == {"G1_vacuous_tests", "G2_manuscript_vs_index",
-                                            "G3_figures", "G4_privacy_paths"}
+                                            "G3_figures", "G4_privacy_paths",
+                                            "G5_falsy_zero", "G6_causal_lint_en",
+                                            "G7_kr_decimal_pool"}
     assert data["static_pregate_findings"] == 0
     (dest / "tests" / "test_bad.py").write_text("def test_x():\n    assert 1 == 1 or True\n", encoding="utf-8")
     (dest / "README.md").write_text((dest / "README.md").read_text(encoding="utf-8")
                                      + "\nleak: " + "/work" + "space/x\n", encoding="utf-8")
+    # G5 fires on a Study 30 M1-type falsy zero test in src/
+    (dest / "src" / "bad_loader.py").write_text(
+        'def f(rows):\n    for r in rows:\n        if not r.get("value"):\n            continue\n',
+        encoding="utf-8")
     proc = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
                           capture_output=True, text=True, timeout=60)
     data = json.loads(proc.stdout)
     assert data["static_pregate"]["G1_vacuous_tests"]
     assert data["static_pregate"]["G4_privacy_paths"]
+    assert data["static_pregate"]["G5_falsy_zero"]
+    assert "bad_loader.py" in data["static_pregate"]["G5_falsy_zero"][0]
+
+
+# --------------------------------------------------------------------------
+# shared empirical pre-gate helpers (2026-12-25)
+# --------------------------------------------------------------------------
+
+def test_empirical_falsy_zero_gate_positive_and_negative_controls() -> None:
+    m1 = 'for r in rows:\n    if not iso or not r.get("value"):\n        continue\n'
+    hits = empirical_checks.find_falsy_zero_risks(m1, "m1.py")
+    assert hits and "dict-get" in hits[0] and ":2:" in hits[0]
+    # truthy test and `or` fallback on a numeric record field
+    assert empirical_checks.find_falsy_zero_risks('if r.get("value"):\n    rows.append(r)\n')
+    assert empirical_checks.find_falsy_zero_risks('v = rec.get("value") or None\n')
+    assert empirical_checks.find_falsy_zero_risks('for r in rows:\n    if not amount:\n        continue\n')
+    # negative controls (safe shapes must stay silent)
+    safe = [
+        'for r in rows:\n    if not iso or r.get("value") is None:\n        continue\n',
+        'if not names:\n    return []\n',
+        'if not (a and b):\n    return\n',
+        'if count == 0:\n    continue\n',
+        'if ok:\n    pass\n',
+        'label = value or ""\n',
+        'v = r.get("value") or 0.0\n',
+        'return v / total if total else float("nan")\n',
+        'if not rows:\n    return []\n',
+    ]
+    for src in safe:
+        assert empirical_checks.find_falsy_zero_risks(src) == [], src
+    # a syntax error is surfaced, never swallowed
+    try:
+        empirical_checks.find_falsy_zero_risks("def broken(:\n")
+    except SyntaxError:
+        pass
+    else:
+        raise AssertionError("a syntax error must not be ignored silently")
+
+
+def test_empirical_causal_lint_negation_is_prefix_scoped_l222() -> None:
+    # L-222 positive control: the pre-fix sentence must now be flagged
+    l222 = ("Fewer births today raise dependency with a lag of decades that a "
+            "cross-section cannot capture.")
+    hits = empirical_checks.causal_lint_en(l222)
+    assert hits and "raise dependency" in hits[0][0]
+    assert empirical_checks.causal_lint_en(
+        "Higher old-age dependency raises current health spending by 1.88 pp.")
+    # a later clause's negation does not exempt; clauses split at "but"
+    assert empirical_checks.causal_lint_en("Interest raises spending, but the pattern is not causal.")
+    # a later "cannot" in the SAME clause does not exempt either (prefix scope)
+    assert empirical_checks.causal_lint_en(
+        "The estimates raise spending, which the authors cannot explain.")
+    # qualified sentences before the verb pass
+    assert empirical_checks.causal_lint_en(
+        "The estimates do not raise dependency in this specification.") == []
+    assert empirical_checks.causal_lint_en(
+        "Growth does not increase health spending in the bivariate model.") == []
+    # pure association wording and comparative adjectives pass
+    assert empirical_checks.causal_lint_en(
+        "Higher debt is associated with lower health spending.") == []
+    assert empirical_checks.causal_lint_en(
+        "External service is associated with 1.88 pp lower real GDP growth.") == []
+    # Korean keeps clause scope (qualifier after the verb)
+    assert empirical_checks.causal_lint_kr("노령화는 의료 지출을 높인다.")
+    assert empirical_checks.causal_lint_kr("노령화가 의료 지출을 높인다는 증거는 없다.") == []
+    # latex_prose_for_lint removes comments/tables/citations/control words
+    tex = ("\\begin{document}\nText do not raise debt. % note: raises spending\n"
+           "\\begin{table}\\caption{It raises health spending}\\end{table}\n"
+           "\\cite[p.~1]{x} \\macroLongName{}\n\\end{document}")
+    prose = empirical_checks.latex_prose_for_lint(tex)
+    assert "raises spending" not in prose and "raises health spending" not in prose
+    assert empirical_checks.causal_lint_en(prose) == []
+
+
+def test_empirical_decimal_pool_kr_manuscript_check() -> None:
+    results = {"estimate": 0.1234, "ci": [-0.5678, 0.9], "share": 0.25}
+    pool = empirical_checks.build_decimal_pool(results)
+    ok = "추정값 0.1234 [-0.5678, 0.9000], 비율 12.34%, 25.00%."
+    assert empirical_checks.check_manuscript_kr_decimals(ok, pool=pool) == []
+    assert empirical_checks.check_manuscript_kr_decimals(ok, results) == []
+    bad = empirical_checks.check_manuscript_kr_decimals("추정값 0.1234, 다른 값 0.9999.", pool=pool)
+    assert bad and "0.9999" in bad[0] and "manuscript_kr.md" in bad[0]
+    assert empirical_checks.find_decimals_outside_pool("값 0.1234", pool=pool) == []
+    # a token cannot hide inside a larger number: 7.25 is not satisfied by 17.25
+    assert empirical_checks.check_manuscript_kr_decimals("감소율 17.25%", pool={"7.25"}) != []
+    assert empirical_checks.check_manuscript_kr_decimals("감소율 7.25%", pool={"7.25"}) == []
+
+
+def test_empirical_gates_have_no_false_positives_on_existing_studies() -> None:
+    """The G5/G6 helpers must stay silent on the existing (already audited) studies."""
+    assert empirical_checks.scan_falsy_zero_tree(ROOT / "studies") == []
+    assert empirical_checks.scan_falsy_zero_tree(PLATFORM) == []
+    tex_files = sorted((ROOT / "studies").glob("*/paper/main.tex")) + sorted(
+        (ROOT / "studies").glob("*/latex/main.tex"))
+    assert tex_files
+    for tex in tex_files:
+        prose = empirical_checks.latex_prose_for_lint(tex.read_text(encoding="utf-8"))
+        assert empirical_checks.causal_lint_en(prose) == [], tex
+    # G7 on a finished study's Korean manuscript: every decimal comes from its results JSON
+    st = ROOT / "studies" / "2026-12-global-aging-fiscal-sustainability"
+    pool: set[str] = set()
+    for jp in sorted((st / "results").glob("*.json")):
+        pool |= empirical_checks.build_decimal_pool(json.loads(jp.read_text(encoding="utf-8")))
+    assert empirical_checks.find_decimals_outside_pool(
+        (st / "manuscript_kr.md").read_text(encoding="utf-8"), pool=pool) == []
+
+
+def test_skeleton_empirical_gates_ship_by_default(tmp_path: Path) -> None:
+    """The scaffold wires the G5-G7 helpers into check_numbers.py and ships their tests."""
+    dest = new_study.create_study(tmp_path, "emp-demo", "Empirical demo", month="2027-07")
+    emp = (dest / "src" / "empirical_checks.py").read_text(encoding="utf-8")
+    for needle in ("def find_falsy_zero_risks", "def causal_lint_en", "def negation_exempts_en",
+                   "def build_decimal_pool", "def check_manuscript_kr_decimals"):
+        assert needle in emp, needle
+    t = (dest / "tests" / "test_empirical_checks.py").read_text(encoding="utf-8")
+    assert "def test_g5_" in t and "def test_g6_" in t and "def test_g7_" in t
+    checklist = (dest / "AUDIT_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "G5" in checklist and "find_falsy_zero_risks" in checklist
+    proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"],
+                          cwd=str(dest), capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
 
 
 # --------------------------------------------------------------------------
@@ -511,7 +686,8 @@ def test_publish_study_all_entries_up_to_date() -> None:
         assert plan["ok"], (st["id"], plan["errors"])
         assert plan["changes"] == [], (st["id"], plan["changes"])
         checked += 1
-    assert checked >= 20, checked
+    expected = sum(1 for st in data["studies"] if _paper_page_path(ROOT, st) is not None)
+    assert checked == expected and checked >= _published_paper_count(), (checked, expected)
 
 
 def test_unpublished_study_is_skipped_by_the_up_to_date_check(tmp_path: Path) -> None:
@@ -716,7 +892,7 @@ def test_publish_study_footer_insertions_keep_every_li_line_intact(tmp_path: Pat
 # --------------------------------------------------------------------------
 
 def test_hub_sync_is_up_to_date_on_live_site() -> None:
-    """The published hub (through Study 22) must plan no hub-prose edits."""
+    """The published hub must plan no hub-prose edits (published count from RESEARCH_INDEX)."""
     data = publish_study.load_index(ROOT)
     checked = 0
     for st in data["studies"]:
@@ -727,8 +903,12 @@ def test_hub_sync_is_up_to_date_on_live_site() -> None:
         hub_changes = [c for c in plan["changes"] if c["kind"].startswith("hub_")]
         assert hub_changes == [], (st["id"], hub_changes)
         checked += 1
-    assert checked >= 22, checked
-    assert publish_study.main(["--root", str(ROOT), "--id", "S22", "--check", "--json"]) == 0
+    assert checked == _published_paper_count(), checked
+    # an already-published study (first non-kit published id) passes the CLI --check
+    first_published = next(st["id"] for st in data["studies"]
+                           if not publish_study._is_kit_entry(st)
+                           and publish_study._published_paper_rel(ROOT, st))
+    assert publish_study.main(["--root", str(ROOT), "--id", first_published, "--check", "--json"]) == 0
 
 
 def test_hub_number_words_and_particles() -> None:
@@ -744,7 +924,7 @@ def test_hub_number_words_and_particles() -> None:
 
 
 def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
-    """Copy the live hub pages/index (read-only source, 29 studies) and register a synthetic Study 30."""
+    """Copy the live hub pages/index (read-only) and register the next synthetic Study N."""
     docs = tmp_path / "docs"
     (docs / "papers").mkdir(parents=True)
     shutil.copy(ROOT / "docs" / "index.html", docs / "index.html")
@@ -754,9 +934,10 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
     (docs / "kit").mkdir()
     shutil.copy(ROOT / "docs" / "kit" / "repro-kit.html", docs / "kit" / "repro-kit.html")
     (tmp_path / "knowledge").mkdir()
-    data = json.loads((ROOT / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
+    data = _research_index()
+    n = _next_study_number(data)
     entry = {
-        "id": "S30", "study_group": "2026-12-demo-watermark",
+        "id": f"S{n}", "study_group": "2026-12-demo-watermark",
         "title": "Demo watermark provenance: closed-form demo",
         "title_ko": "데모 워터마크 출처 추적",
         "folder": "studies/2026-12-demo-watermark/",
@@ -794,6 +975,8 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
 
 def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -> None:
     root, entry = _live_hub_copy(tmp_path)
+    n = publish_study._study_number(entry)
+    label = publish_study.display_label(entry)
     live_hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
     h1_rx = re.compile(r"<h1>\s*<span class=\"t-ko\">(.*?)</span>\s*<span class=\"t-en\">(.*?)</span>", re.S)
     h1_before = h1_rx.search(live_hub).groups()
@@ -809,7 +992,7 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
                      "hub_counts", "hub_study_list", "hub_byline_date"):
         assert expected in kinds, sorted(kinds)
     assert "hub_h1" not in kinds and "hub_lede" not in kinds, sorted(kinds)
-    assert any("hub prose for Study 30" in d for d in plan["drafts"]), plan["drafts"]
+    assert any(f"hub prose for {label}" in d for d in plan["drafts"]), plan["drafts"]
     publish_study.apply_plan(root, plan)
     hub = (root / "docs" / "index.html").read_text(encoding="utf-8")
 
@@ -818,10 +1001,10 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     og_title = re.search(r'<meta property="og:title" content="(.*?)">', hub, re.S).group(1)
     assert og_title.endswith(", and deepfake watermark provenance")
     desc = re.search(r'<meta name="description" content="(.*?)">', hub, re.S).group(1)
-    assert "a thirtieth study on deepfake watermark provenance" in desc
-    assert "(Study 30)." in desc
+    assert f"a {publish_study.en_ordinal_word(n)} study on deepfake watermark provenance" in desc
+    assert f"({label})." in desc
     og_desc = re.search(r'<meta property="og:description" content="(.*?)">', hub, re.S).group(1)
-    assert "(Study 30)." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
+    assert f"({label})." in og_desc and og_desc.endswith(" Zero-cost, AI use disclosed.")
     # the hero <h1> is a short fixed lab title: a new study is never appended to it
     h1_after = h1_rx.search(hub).groups()
     assert h1_after == h1_before
@@ -830,14 +1013,17 @@ def test_hub_sync_appends_new_study_and_updates_derived_fields(tmp_path: Path) -
     # the hero lede is a short fixed overview: a new study is never appended to it
     assert lede_rx.search(hub).group(0) == lede_before
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', hub, re.S)
-    assert "Study 30" not in lede.group(1) and "Study 30" not in lede.group(2)
+    assert label not in lede.group(1) and label not in lede.group(2)
     assert "딥페이크" not in lede.group(1) and "watermark" not in lede.group(2)
     assert len(lede.group(1)) < 600 and len(lede.group(2)) < 1200, (len(lede.group(1)), len(lede.group(2)))
-    assert "서른 연구, 서른한 갈래 한눈에 보기" in hub
-    assert "Thirty studies, thirty-one strands at a glance" in hub
-    assert "Study 27·Study 28·Study 29·Study 30는 실측이 끝났고" in hub
-    assert "R1, R3, Study 2 to Study 30 are complete" in hub
-    assert "최신 갱신 2026-12-26" in hub and "last updated 26 Dec 2026" in hub
+    # derived counts / study list / byline are computed from RESEARCH_INDEX + published pages
+    data_after = _research_index(root)
+    exp = _expected_hub_state(root, data_after)
+    assert exp["counts_ko"] in hub, (exp["counts_ko"], hub[:0])
+    assert exp["counts_en"] in hub
+    assert exp["list_ko"] in hub
+    assert exp["list_en"] in hub
+    assert exp["byline_ko"] in hub and exp["byline_en"] in hub
     assert hub.count("t-ko") == hub.count("t-en")
     # idempotent: a second publish plans nothing
     plan2 = publish_study.plan_publish(root, entry, nav_ko="워터마크", nav_en="Watermark",
@@ -853,11 +1039,12 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     Several uncovered studies at once still leave both the h1 and the <p class="lede">
     byte-for-byte unchanged and no longer; only the title/meta descriptions absorb them."""
     root, entry = _live_hub_copy(tmp_path)
+    n1 = publish_study._study_number(entry)
     idx_path = root / "knowledge" / "RESEARCH_INDEX.json"
     data = json.loads(idx_path.read_text(encoding="utf-8"))
     entry2 = dict(entry)
     entry2.update({
-        "id": "S31", "study_group": "2026-12-demo-escrow",
+        "id": f"S{n1 + 1}", "study_group": "2026-12-demo-escrow",
         "title": "Demo escrow settlement: closed-form demo",
         "title_ko": "데모 에스크로 정산",
         "folder": "studies/2026-12-demo-escrow/",
@@ -893,42 +1080,46 @@ def test_hub_sync_never_touches_hero_h1_or_lede_even_with_several_new_studies(tm
     assert lede_rx.search(text).group(0) == lede_before
     assert len(lede_rx.search(text).group(0)) == len(lede_before)
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', text, re.S)
-    assert "Study 30" not in lede.group(1) and "Study 31" not in lede.group(1)
-    assert "Study 30" not in lede.group(2) and "Study 31" not in lede.group(2)
+    l1, l2 = f"Study {n1}", f"Study {n1 + 1}"
+    assert l1 not in lede.group(1) and l2 not in lede.group(1)
+    assert l1 not in lede.group(2) and l2 not in lede.group(2)
     # the two new studies are still absorbed by the title and meta descriptions
     assert "hub_title" in kinds and "hub_meta_description" in kinds, kinds
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
     assert "demo escrow settlement" in title.lower()
     desc = re.search(r'<meta name="description" content="(.*?)">', text, re.S).group(1)
-    assert "(Study 30)." in desc and "(Study 31)." in desc
+    assert f"({l1})." in desc and f"({l2})." in desc
 
 
 def test_hub_sync_without_new_study_keeps_derived_fields_consistent(tmp_path: Path) -> None:
-    """Dropping the S30 entry again leaves counts/list at the live 29/30 values."""
+    """Dropping the synthetic entry again rolls counts/list/byline back to the index values."""
     root, entry = _live_hub_copy(tmp_path)
+    synthetic_id = entry["id"]
     plan = publish_study.plan_publish(root, entry, hub_topic_en="deepfake watermark provenance")
     publish_study.apply_plan(root, plan)
     data = json.loads((root / "knowledge" / "RESEARCH_INDEX.json").read_text(encoding="utf-8"))
-    data["studies"] = [st for st in data["studies"] if st["id"] != "S30"]
+    exp_with = _expected_hub_state(root, data)
+    data["studies"] = [st for st in data["studies"] if st["id"] != synthetic_id]
     (root / "knowledge" / "RESEARCH_INDEX.json").write_text(
         json.dumps(data, ensure_ascii=False), encoding="utf-8")
     hub_path = root / "docs" / "index.html"
     text = hub_path.read_text(encoding="utf-8")
-    # Simulate the index dropping S30 while the hub still carries its count/list:
-    # the derived count and list sentence must roll back to the index values.
-    assert "서른 연구, 서른한 갈래" in text
+    # Simulate the index dropping the synthetic study while the hub still carries its count/list:
+    # the derived count, list sentence and byline must roll back to the index values.
+    assert exp_with["counts_ko"] in text
     new_text, changes, _ = publish_study.plan_hub_sync(text, root, data)
     kinds = {c["kind"] for c in changes}
     assert "hub_counts" in kinds and "hub_study_list" in kinds and "hub_byline_date" in kinds, kinds
-    assert "스물아홉 연구, 서른 갈래 한눈에 보기" in new_text
-    assert "Twenty-nine studies, thirty strands at a glance" in new_text
-    assert "Study 27·Study 28·Study 29는 실측이 끝났고" in new_text
-    assert "R1, R3, Study 2 to Study 29 are complete" in new_text
-    assert "최신 갱신 2026-12-24" in new_text
-    # a covered study (Study 29 already named in the meta description) gets no prose added,
-    # and the fixed hero lede never receives study sentences
+    exp_without = _expected_hub_state(root, data)
+    assert exp_without["counts_ko"] in new_text, exp_without["counts_ko"]
+    assert exp_without["counts_en"] in new_text
+    assert exp_without["list_ko"] in new_text
+    assert exp_without["list_en"] in new_text
+    assert exp_without["byline_ko"] in new_text
+    # the fixed hero lede never receives study sentences
     lede = re.search(r'<p class="lede">\s*<span class="t-ko">(.*?)</span>\s*<span class="t-en">(.*?)</span>', new_text, re.S)
-    assert "Study 30" not in lede.group(1) and "Study 30" not in lede.group(2)
+    assert synthetic_id.replace("S", "Study ") not in lede.group(1)
+    assert synthetic_id.replace("S", "Study ") not in lede.group(2)
     new_text2, changes2, _ = publish_study.plan_hub_sync(text, root, data)
     assert new_text2 == new_text and len(changes2) == len(changes)
 
