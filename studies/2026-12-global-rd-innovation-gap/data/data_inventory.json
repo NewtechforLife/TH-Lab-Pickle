@@ -1,0 +1,672 @@
+{
+ "coverage": {
+  "core_innovation_2022_fields": [
+   "rd_gdp",
+   "researchers_pm",
+   "patents_res",
+   "journal_articles",
+   "high_tech_exports",
+   "log_gdp_pc",
+   "tertiary_enroll",
+   "investment",
+   "internet_users",
+   "trade_openness"
+  ],
+  "core_series": [
+   "WDI:GB.XPD.RSDV.GD.ZS",
+   "WDI:SP.POP.SCIE.RD.P6",
+   "WDI:IP.PAT.RESD",
+   "WDI:IP.JRN.ARTC.SC",
+   "WDI:TX.VAL.TECH.MF.ZS"
+  ],
+  "coverage_by_year_rows": 600,
+  "coverage_lag_rows": 4340,
+  "cross_section_rows": 217,
+  "economy_coverage_rows": 217,
+  "n_lag_series": 20,
+  "n_wdi_series": 20,
+  "owid_crosscheck": {
+   "journal_articles": {
+    "max_abs_diff": 0.02000000001862645,
+    "n_exact": 5452,
+    "n_overlap": 5488,
+    "n_rel_gt_1pct": 0,
+    "n_within_tol": 5488,
+    "owid_slug": "scientific-and-technical-journal-articles"
+   },
+   "rd_gdp": {
+    "max_abs_diff": 0.90754,
+    "n_exact": 1795,
+    "n_overlap": 2467,
+    "n_rel_gt_1pct": 198,
+    "n_within_tol": 1991,
+    "owid_slug": "research-spending-gdp"
+   },
+   "researchers_pm": {
+    "max_abs_diff": 137.03289999999993,
+    "n_exact": 505,
+    "n_overlap": 1973,
+    "n_rel_gt_1pct": 6,
+    "n_within_tol": 1967,
+    "owid_slug": "researchers-in-rd-per-million-people"
+   }
+  },
+  "owid_crosscheck_rows": 3,
+  "panel_rows": 5208,
+  "real_economies": 217
+ },
+ "coverage_years": [
+  1995,
+  2024
+ ],
+ "extreme_sensitivity_rule": "In each estimated model, an observation is extreme-flagged when its outcome, focal predictor or control exceeds its explicit threshold in data_inventory.json extreme_thresholds (e.g. |GDP growth| > 30%, R&D/GDP > 10%, researchers > 10,000 per million, high-tech exports > 80%, investment > 50% of GDP, trade openness > 300% of GDP). The sensitivity refit excludes flagged observations and stores the count. This is a fixed threshold rule, not a z-score rule.",
+ "extreme_thresholds": {
+  "articles_pm": [
+   [
+    ">",
+    5000.0
+   ]
+  ],
+  "edu_expense": [
+   [
+    ">",
+    15.0
+   ]
+  ],
+  "gdp_growth": [
+   [
+    "abs>",
+    30.0
+   ]
+  ],
+  "gdp_pc": [
+   [
+    ">",
+    100000.0
+   ]
+  ],
+  "growth10": [
+   [
+    "abs>",
+    15.0
+   ]
+  ],
+  "growth20": [
+   [
+    "abs>",
+    10.0
+   ]
+  ],
+  "high_tech_exports": [
+   [
+    ">",
+    80.0
+   ]
+  ],
+  "industry_va": [
+   [
+    ">",
+    70.0
+   ]
+  ],
+  "investment": [
+   [
+    ">",
+    50.0
+   ]
+  ],
+  "ip_payments_gdp": [
+   [
+    ">",
+    5.0
+   ]
+  ],
+  "ip_receipts_gdp": [
+   [
+    ">",
+    5.0
+   ]
+  ],
+  "manuf_va": [
+   [
+    ">",
+    45.0
+   ]
+  ],
+  "med_high_tech_va": [
+   [
+    ">",
+    90.0
+   ]
+  ],
+  "patents_pm": [
+   [
+    ">",
+    5000.0
+   ]
+  ],
+  "rd_gdp": [
+   [
+    ">",
+    10.0
+   ]
+  ],
+  "researchers_pm": [
+   [
+    ">",
+    10000.0
+   ]
+  ],
+  "tertiary_enroll": [
+   [
+    ">",
+    120.0
+   ]
+  ],
+  "trade_openness": [
+   [
+    ">",
+    300.0
+   ]
+  ]
+ },
+ "lag_reference_year": 2024,
+ "license_note": "World Bank World Development Indicators and country metadata: CC BY 4.0. Our World in Data grapher CSV: CC BY 4.0 (mirror of WDI/UNESCO series, used only as an external cross-check).",
+ "panel_years": [
+  2000,
+  2023
+ ],
+ "probed_failures": [
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "unesco:UIS:api",
+   "note": "HTTP 404 (the public API requires a subscription key and this route does not exist). No UNESCO value is used; WDI is the only source of R&D values.",
+   "title": "UNESCO Institute for Statistics API (R&D indicators)",
+   "url": "https://api.uis.unesco.org/api/public/indicators/72"
+  },
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "oecd:SDMX:RDS",
+   "note": "HTTP 404 'Could not find Dataflow and/or DSD related with this data request'. No OECD value is used.",
+   "title": "OECD SDMX API (R&D expenditure dataflow)",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_RDS_EU@DF_RDS,1.0/all?startPeriod=2015&format=csvfile"
+  },
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "owid:patent-applications",
+   "note": "HTTP 404. No patent cross-check CSV is available from OWID under this slug.",
+   "title": "OWID grapher CSV: patent applications",
+   "url": "https://ourworldindata.org/grapher/patent-applications.csv"
+  }
+ ],
+ "probed_not_used": [
+  {
+   "body_excerpt": "<!DOCTYPE html><html lang=\"en\"><head>\n  <meta charset=\"utf-8\">\n  <title>WIPO IP Statistics Data Center</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n  <base href=\"/ipstats/\">\n<style>:root,:after,:before{--w-c",
+   "http_status": 200,
+   "id": "wipo:IPSTATS:web",
+   "note": "HTTP 200 HTML page of a JavaScript application, not a machine-readable data endpoint; no WIPO value is used.",
+   "title": "WIPO IP Statistics Data Center (web entry page)",
+   "url": "https://www3.wipo.int/ipstats/keysearch.htm"
+  },
+  {
+   "body_excerpt": "[{\"page\":1,\"pages\":1,\"per_page\":20000,\"total\":7980,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"ST.INT.ARVL\",\"value\":\"International tourism, number of arrivals\"},\"country\":{\"id\":\"ZH\",\"value\":\"Africa Eastern and Southern\"},\"countryiso3code\":\"AFE\",\"date\":\"2024\",\"value\":null,\"unit\":\"",
+   "bytes": 1796550,
+   "file": "data/raw/wb/ST.INT.ARVL.json",
+   "http_status": 200,
+   "id": "wb:ST.INT.ARVL",
+   "note": "HTTP 200 and the file is fetched under data/raw/wb/ST.INT.ARVL.json, but the series counts tourist arrivals and is not an innovation indicator; it is not used in any processed table or estimate (journal articles IP.JRN.ARTC.SC is the scientific-output series used instead).",
+   "records": 7980,
+   "sha256": "c564868bc423c6b8a139a777c20f2968752984e6eec202fe96ab8b5151993c66",
+   "title": "WDI ST.INT.ARVL (International tourism, number of arrivals)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.ARVL?format=json&date=1995:2024&per_page=20000"
+  }
+ ],
+ "raw_bytes": 37561015,
+ "raw_files": 25,
+ "raw_manifest": "data/manifest.json",
+ "reference_year": 2022,
+ "rules": {
+  "R1_wdi_bounds": {
+   "records_set_missing": {
+    "industry_va": 3,
+    "investment": 6,
+    "ip_payments": 7,
+    "ip_receipts": 2,
+    "rd_gdp": 12
+   },
+   "rule": "Percent shares outside [0, 100] set to missing; non-negative series below 0 set to missing; positive-only series <= 0 set to missing. Rates that may legitimately exceed 100 (tertiary enrolment % gross, trade % of GDP, education expense % of GDP, investment % of GDP) are bounded below at 0 only. No value is altered."
+  },
+  "R2_derived": {
+   "rule": "Derived variables follow the definitions in variable_definitions and are defined only when every input is non-missing (no imputation). growth10/growth20 use bounded gdp_pc from the raw 1995-2024 window."
+  },
+  "R3_reporting_lag": {
+   "rule": "lag = 2024 - latest year with a non-missing raw value in 1995-2024. status: current=0, lag1_2=1-2, stale_gt2>2, never=no observation. WDI bounds are not applied to the coverage-lag measure."
+  },
+  "R4_owid_crosscheck": {
+   "rule": "The three OWID grapher CSV mirrors are compared with the bounded WDI value for every overlapping (iso3, year) in 1995-2024; an overlap 'agrees' when |WDI - OWID| <= 1e-4 * max(1, |WDI|). OWID values never enter any processed analysis table or estimate."
+  }
+ },
+ "sources": [
+  {
+   "bytes": 75362,
+   "file": "data/raw/owid/research-spending-gdp.csv",
+   "id": "owid:research-spending-gdp",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 2718,
+   "sha256": "211bd0f5879d689c583b8e5b13d2d67f83442a8b7258f5dfc0696e7914427198"
+  },
+  {
+   "bytes": 63129,
+   "file": "data/raw/owid/researchers-in-rd-per-million-people.csv",
+   "id": "owid:researchers-in-rd-per-million-people",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 2166,
+   "sha256": "1ee8109cdb419b6dcdc4e2ae2fc06d0b06e6b4619e436e171f7b8eb20ce11c22"
+  },
+  {
+   "bytes": 156691,
+   "file": "data/raw/owid/scientific-and-technical-journal-articles.csv",
+   "id": "owid:scientific-and-technical-journal-articles",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 5880,
+   "sha256": "7fc86458b64c73723ecce738d526498a1d078c9e3c917f9d44d244619b69d224"
+  },
+  {
+   "bytes": 2104020,
+   "file": "data/raw/wb/BM.GSR.ROYL.CD.json",
+   "id": "wb:BM.GSR.ROYL.CD",
+   "note": "Charges for the use of intellectual property, payments (BoP, current US$)",
+   "records": 7980,
+   "sha256": "45e52538046803d6a15b3b860dc5442eed2c5df479e40840b08222982dc83bec"
+  },
+  {
+   "bytes": 2095278,
+   "file": "data/raw/wb/BX.GSR.ROYL.CD.json",
+   "id": "wb:BX.GSR.ROYL.CD",
+   "note": "Charges for the use of intellectual property, receipts (BoP, current US$)",
+   "records": 7980,
+   "sha256": "d7907be7d4b89fdaa39d2857c8e962c21becbef5b27af11329499e06538da092"
+  },
+  {
+   "bytes": 1880660,
+   "file": "data/raw/wb/GB.XPD.RSDV.GD.ZS.json",
+   "id": "wb:GB.XPD.RSDV.GD.ZS",
+   "note": "Research and development expenditure (% of GDP)",
+   "records": 7980,
+   "sha256": "ac0518716c21735290122b56290f318c7159596463da1927bcf02fb0ef6a709f"
+  },
+  {
+   "bytes": 1813260,
+   "file": "data/raw/wb/IP.JRN.ARTC.SC.json",
+   "id": "wb:IP.JRN.ARTC.SC",
+   "note": "Scientific and technical journal articles",
+   "records": 7980,
+   "sha256": "7067de7ecad705210178b876110c38fb336ad239e70a2765464dd2b7a6d2aed8"
+  },
+  {
+   "bytes": 1701819,
+   "file": "data/raw/wb/IP.PAT.NRES.json",
+   "id": "wb:IP.PAT.NRES",
+   "note": "Patent applications, nonresidents",
+   "records": 7980,
+   "sha256": "9ca953a1e37183e9388930ff12f8d61318f6442f6290f85b6cb2d8411a54d11c"
+  },
+  {
+   "bytes": 1677937,
+   "file": "data/raw/wb/IP.PAT.RESD.json",
+   "id": "wb:IP.PAT.RESD",
+   "note": "Patent applications, residents",
+   "records": 7980,
+   "sha256": "889853c3d8cafb473e917312827571e0f5b6267cf91f323e1a7f5f195ce09cca"
+  },
+  {
+   "bytes": 1881183,
+   "file": "data/raw/wb/IT.NET.USER.ZS.json",
+   "id": "wb:IT.NET.USER.ZS",
+   "note": "Individuals using the Internet (% of population)",
+   "records": 7980,
+   "sha256": "6b9c98f0b6ae58dfbcca2bed40c65d335b88f11a41ef3ccc07d39ffbbc5cc2b5"
+  },
+  {
+   "bytes": 1810416,
+   "file": "data/raw/wb/NE.GDI.TOTL.ZS.json",
+   "id": "wb:NE.GDI.TOTL.ZS",
+   "note": "Gross capital formation (% of GDP)",
+   "records": 7980,
+   "sha256": "7a1a0c520e14f5b4aa350d78d9137496309a0f02c3482107ddd6aecd7ca9ff42"
+  },
+  {
+   "bytes": 1669538,
+   "file": "data/raw/wb/NE.TRD.GNFS.ZS.json",
+   "id": "wb:NE.TRD.GNFS.ZS",
+   "note": "Trade (% of GDP)",
+   "records": 7980,
+   "sha256": "d0c2284f335d28a9dc3d5096471ae39174c9ddfe718faefa597e17c956a731fb"
+  },
+  {
+   "bytes": 1840595,
+   "file": "data/raw/wb/NV.IND.MANF.ZS.json",
+   "id": "wb:NV.IND.MANF.ZS",
+   "note": "Manufacturing, value added (% of GDP)",
+   "records": 7980,
+   "sha256": "b9eff7545e8b37a89ac5be1679a52aab1900860de0624a7140dfde2bbb224702"
+  },
+  {
+   "bytes": 2005555,
+   "file": "data/raw/wb/NV.IND.TOTL.ZS.json",
+   "id": "wb:NV.IND.TOTL.ZS",
+   "note": "Industry (including construction), value added (% of GDP)",
+   "records": 7980,
+   "sha256": "e0e00abbadfbc06d255356618a9625619986ba1d1bec8548cf6b16100b1aee03"
+  },
+  {
+   "bytes": 2150247,
+   "file": "data/raw/wb/NV.MNF.TECH.ZS.UN.json",
+   "id": "wb:NV.MNF.TECH.ZS.UN",
+   "note": "Medium and high-tech manufacturing value added (% manufacturing value added)",
+   "records": 7980,
+   "sha256": "9d5e62a475ae0ee7788980b3715c2626747335f64cb1043e7db3afb433da0f2b"
+  },
+  {
+   "bytes": 1749036,
+   "file": "data/raw/wb/NY.GDP.MKTP.KD.ZG.json",
+   "id": "wb:NY.GDP.MKTP.KD.ZG",
+   "note": "GDP growth (annual %)",
+   "records": 7980,
+   "sha256": "c7c4a669201a17f2fc5f09102a4df0dec96c660fe2c1fbe03a7f29a65ec5ac3b"
+  },
+  {
+   "bytes": 1826929,
+   "file": "data/raw/wb/NY.GDP.PCAP.KD.json",
+   "id": "wb:NY.GDP.PCAP.KD",
+   "note": "GDP per capita (constant 2015 US$)",
+   "records": 7980,
+   "sha256": "7d68978e2c4b83e6fc5ae9a5952442499de6ef41c71238693b66125a3c640d80"
+  },
+  {
+   "bytes": 1795798,
+   "file": "data/raw/wb/SE.TER.ENRR.json",
+   "id": "wb:SE.TER.ENRR",
+   "note": "School enrollment, tertiary (% gross)",
+   "records": 7980,
+   "sha256": "daa51f4a841302799b69bfb68a05f006d6ec9193690a723467f112252f8ee5c7"
+  },
+  {
+   "bytes": 1966466,
+   "file": "data/raw/wb/SE.XPD.TOTL.GD.ZS.json",
+   "id": "wb:SE.XPD.TOTL.GD.ZS",
+   "note": "Government expenditure on education, total (% of GDP)",
+   "records": 7980,
+   "sha256": "61b77e6d02ef745f05b3cb55fcb00a00692c7cd8b1fb0372c1e1cac495c8b839"
+  },
+  {
+   "bytes": 1817314,
+   "file": "data/raw/wb/SP.POP.SCIE.RD.P6.json",
+   "id": "wb:SP.POP.SCIE.RD.P6",
+   "note": "Researchers in R&D (per million people)",
+   "records": 7980,
+   "sha256": "35b2eca0a5d4a432e62e976d3dbc0523b85fd8a4c024b74a33c8ee47b7db1850"
+  },
+  {
+   "bytes": 1807932,
+   "file": "data/raw/wb/SP.POP.TECH.RD.P6.json",
+   "id": "wb:SP.POP.TECH.RD.P6",
+   "note": "Technicians in R&D (per million people)",
+   "records": 7980,
+   "sha256": "35c2f789deae887d86de1c966df337cfefb67474c150801e9aa60bcd87ad0cac"
+  },
+  {
+   "bytes": 1604868,
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 7980,
+   "sha256": "35abf832166cba900e34d7c23e64af6d3e8df8e42ee7c6aabc08c6a0ae2a74d6"
+  },
+  {
+   "bytes": 1936941,
+   "file": "data/raw/wb/TX.VAL.TECH.MF.ZS.json",
+   "id": "wb:TX.VAL.TECH.MF.ZS",
+   "note": "High-technology exports (% of manufactured exports)",
+   "records": 7980,
+   "sha256": "ccec0b3ed1c58b2051b30bbad5bb0a073257674a8d2ede8804061633d0ba643d"
+  },
+  {
+   "bytes": 113954,
+   "file": "data/raw/wb/country_metadata.json",
+   "id": "wb:country_metadata",
+   "note": "country, geographic region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+  },
+  {
+   "bytes": 16087,
+   "file": "data/raw/wb/indicator_definitions.json",
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 21,
+   "sha256": "bf0f209f8f8f33096ecd8fe73036ce2a76d4a8a7d0f7a0623b106c1e3c7d7729"
+  }
+ ],
+ "study": "S33 global-rd-innovation-gap",
+ "units": {
+  "gdp_pc": "constant 2015 US$",
+  "gdp_total": "constant 2015 US$",
+  "growth10_growth20": "percent per year (annualised)",
+  "high_tech_exports": "percent of manufactured exports",
+  "internet_users": "percent of population",
+  "investment_trade_openness_edu_expense": "percent of GDP",
+  "ip_payments": "current US$",
+  "ip_receipts": "current US$",
+  "ip_receipts_gdp_ip_payments_gdp": "percent of GDP",
+  "journal_articles": "articles (count)",
+  "manuf_va_industry_va": "percent of GDP",
+  "med_high_tech_va": "percent of manufacturing value added",
+  "patents": "applications (count)",
+  "rd_gdp": "percent of GDP",
+  "rd_usd": "constant 2015 US$",
+  "researchers_pm": "per million people",
+  "technicians_pm": "per million people",
+  "tertiary_enroll": "percent gross"
+ },
+ "variable_definitions": {
+  "articles_pm": {
+   "definition": "1e6 * journal_articles / pop_total.",
+   "name": "Scientific and technical journal articles per million people",
+   "series": "IP.JRN.ARTC.SC / SP.POP.TOTL"
+  },
+  "edu_expense": {
+   "bound_rule": "nonneg",
+   "definition": "General government expenditure on education (current, capital, and transfers) is expressed as a percentage of GDP. It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.",
+   "name": "Government expenditure on education, total (% of GDP)",
+   "series": "SE.XPD.TOTL.GD.ZS"
+  },
+  "gdp_growth": {
+   "bound_rule": "signed",
+   "definition": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+   "name": "GDP growth (annual %)",
+   "series": "NY.GDP.MKTP.KD.ZG"
+  },
+  "gdp_pc": {
+   "bound_rule": "positive",
+   "definition": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator is expressed in constant prices, meaning the series has been adjusted to account for price changes over time. The reference year for this adjustment is 2015. This indicator is expressed in United States dollars.",
+   "name": "GDP per capita (constant 2015 US$)",
+   "series": "NY.GDP.PCAP.KD"
+  },
+  "gdp_total": {
+   "definition": "gdp_pc * pop_total.",
+   "name": "GDP (constant 2015 US$)",
+   "series": "NY.GDP.PCAP.KD x SP.POP.TOTL"
+  },
+  "growth10": {
+   "definition": "100*((gdp_pc_t/gdp_pc_{t-10})^(1/10)-1) using bounded base-year gdp_pc.",
+   "name": "Annualised real GDP per capita growth, 10 years (%)",
+   "series": "NY.GDP.PCAP.KD"
+  },
+  "growth20": {
+   "definition": "100*((gdp_pc_t/gdp_pc_{t-20})^(1/20)-1) using bounded base-year gdp_pc.",
+   "name": "Annualised real GDP per capita growth, 20 years (%)",
+   "series": "NY.GDP.PCAP.KD"
+  },
+  "high_tech_exports": {
+   "bound_rule": "percent",
+   "definition": "High-technology exports are products with high R&D intensity, such as in aerospace, computers, pharmaceuticals, scientific instruments, and electrical machinery.",
+   "name": "High-technology exports (% of manufactured exports)",
+   "series": "TX.VAL.TECH.MF.ZS"
+  },
+  "industry_va": {
+   "bound_rule": "percent",
+   "definition": "Industry (including construction) corresponds to ISIC (Rev.4) divisions 05-43. It is comprised of mining, manufacturing, construction, electricity, water, and gas industries. Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "name": "Industry (including construction), value added (% of GDP)",
+   "series": "NV.IND.TOTL.ZS"
+  },
+  "internet_users": {
+   "bound_rule": "percent",
+   "definition": "Internet users are individuals who have used the Internet (from any location) in the last 3 months. The Internet can be used via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.",
+   "name": "Individuals using the Internet (% of population)",
+   "series": "IT.NET.USER.ZS"
+  },
+  "investment": {
+   "bound_rule": "nonneg",
+   "definition": "Gross capital formation includes acquisitions less disposals of produced assets for purposes of fixed capital formation, inventories or valuables. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "name": "Gross capital formation (% of GDP)",
+   "series": "NE.GDI.TOTL.ZS"
+  },
+  "ip_payments": {
+   "bound_rule": "nonneg",
+   "definition": "Charges for the use of proprietary rights (such as patents, trademarks, copyrights, industrial processes and designs including trade secrets, franchises), and charges for licenses to reproduce or distribute (or both) intellectual property embodied in produced originals or prototypes (such as copyrights on books and manuscripts, computer software, cinematographic works, and sound recordings) and related rights (such as for live performances and television, cable, or satellite broadcast). This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+   "name": "Charges for the use of intellectual property, payments (BoP, current US$)",
+   "series": "BM.GSR.ROYL.CD"
+  },
+  "ip_payments_gdp": {
+   "definition": "100 * ip_payments / gdp_total.",
+   "name": "IP charges payments (% of GDP)",
+   "series": "BM.GSR.ROYL.CD / GDP"
+  },
+  "ip_payments_pc": {
+   "definition": "ip_payments / pop_total.",
+   "name": "IP charges payments per capita (current US$)",
+   "series": "BM.GSR.ROYL.CD / SP.POP.TOTL"
+  },
+  "ip_receipts": {
+   "bound_rule": "nonneg",
+   "definition": "Charges for the use of proprietary rights (such as patents, trademarks, copyrights, industrial processes and designs including trade secrets, franchises), and charges for licenses to reproduce or distribute (or both) intellectual property embodied in produced originals or prototypes (such as copyrights on books and manuscripts, computer software, cinematographic works, and sound recordings) and related rights (such as for live performances and television, cable, or satellite broadcast). This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+   "name": "Charges for the use of intellectual property, receipts (BoP, current US$)",
+   "series": "BX.GSR.ROYL.CD"
+  },
+  "ip_receipts_gdp": {
+   "definition": "100 * ip_receipts / gdp_total.",
+   "name": "IP charges receipts (% of GDP)",
+   "series": "BX.GSR.ROYL.CD / GDP"
+  },
+  "ip_receipts_pc": {
+   "definition": "ip_receipts / pop_total.",
+   "name": "IP charges receipts per capita (current US$)",
+   "series": "BX.GSR.ROYL.CD / SP.POP.TOTL"
+  },
+  "journal_articles": {
+   "bound_rule": "nonneg",
+   "definition": "Article counts refer to publications from a selection of conference proceedings and peer-reviewed journals from Scopus in science and engineering fields, according to the National Center for Science and Engineering Statistics Taxonomy of Disciplines.",
+   "name": "Scientific and technical journal articles",
+   "series": "IP.JRN.ARTC.SC"
+  },
+  "log_gdp_pc": {
+   "definition": "Natural log of gdp_pc.",
+   "name": "Log GDP per capita (constant 2015 US$)",
+   "series": "NY.GDP.PCAP.KD"
+  },
+  "log_pop": {
+   "definition": "Natural log of pop_total.",
+   "name": "Log population",
+   "series": "SP.POP.TOTL"
+  },
+  "manuf_va": {
+   "bound_rule": "percent",
+   "definition": "Manufacturing includes industries classified in ISIC (Rev. 3) major division C and is defined as the physical or chemical transformation of materials or components into new products. Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "name": "Manufacturing, value added (% of GDP)",
+   "series": "NV.IND.MANF.ZS"
+  },
+  "med_high_tech_va": {
+   "bound_rule": "percent",
+   "definition": "The proportion of medium and high-tech industry value added in total value added of manufacturing",
+   "name": "Medium and high-tech manufacturing value added (% manufacturing value added)",
+   "series": "NV.MNF.TECH.ZS.UN"
+  },
+  "patents_nonres": {
+   "bound_rule": "nonneg",
+   "definition": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+   "name": "Patent applications, nonresidents",
+   "series": "IP.PAT.NRES"
+  },
+  "patents_pm": {
+   "definition": "1e6 * patents_res / pop_total.",
+   "name": "Resident patent applications per million people",
+   "series": "IP.PAT.RESD / SP.POP.TOTL"
+  },
+  "patents_res": {
+   "bound_rule": "nonneg",
+   "definition": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+   "name": "Patent applications, residents",
+   "series": "IP.PAT.RESD"
+  },
+  "patents_total": {
+   "definition": "Resident plus nonresident applications; defined only when both components exist.",
+   "name": "Patent applications, total",
+   "series": "IP.PAT.RESD + IP.PAT.NRES"
+  },
+  "patents_total_pm": {
+   "definition": "1e6 * patents_total / pop_total.",
+   "name": "Total patent applications per million people",
+   "series": "(IP.PAT.RESD + IP.PAT.NRES) / SP.POP.TOTL"
+  },
+  "pop_total": {
+   "bound_rule": "positive",
+   "definition": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+   "name": "Population, total",
+   "series": "SP.POP.TOTL"
+  },
+  "rd_gdp": {
+   "bound_rule": "percent",
+   "definition": "Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.",
+   "name": "Research and development expenditure (% of GDP)",
+   "series": "GB.XPD.RSDV.GD.ZS"
+  },
+  "rd_usd": {
+   "definition": "rd_gdp/100 * gdp_total; defined only when both inputs exist.",
+   "name": "R&D expenditure (constant 2015 US$)",
+   "series": "GB.XPD.RSDV.GD.ZS x GDP"
+  },
+  "researchers_n": {
+   "definition": "researchers_pm * pop_total / 1e6.",
+   "name": "Researchers (headcount equivalent, count)",
+   "series": "SP.POP.SCIE.RD.P6 x SP.POP.TOTL"
+  },
+  "researchers_pm": {
+   "bound_rule": "nonneg",
+   "definition": "The number of researchers engaged in Research &Development (R&D), expressed as per million. Researchers are professionals who conduct research and improve or develop concepts, theories, models techniques instrumentation, software of operational methods. R&D covers basic research, applied research, and experimental development.",
+   "name": "Researchers in R&D (per million people)",
+   "series": "SP.POP.SCIE.RD.P6"
+  },
+  "technicians_pm": {
+   "bound_rule": "nonneg",
+   "definition": "The number of technicians participated in Research & Development (R&D), expressed as per million. Technicians and equivalent staff are people who perform scientific and technical tasks involving the application of concepts and operational methods, normally under the supervision of researchers. R&D covers basic research, applied research, and experimental development.",
+   "name": "Technicians in R&D (per million people)",
+   "series": "SP.POP.TECH.RD.P6"
+  },
+  "tertiary_enroll": {
+   "bound_rule": "nonneg",
+   "definition": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Tertiary education, whether or not to an advanced research qualification, normally requires, as a minimum condition of admission, the successful completion of education at the secondary level.",
+   "name": "School enrollment, tertiary (% gross)",
+   "series": "SE.TER.ENRR"
+  },
+  "trade_openness": {
+   "bound_rule": "nonneg",
+   "definition": "Trade is the sum of exports and imports of goods and services. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "name": "Trade (% of GDP)",
+   "series": "NE.TRD.GNFS.ZS"
+  }
+ }
+}

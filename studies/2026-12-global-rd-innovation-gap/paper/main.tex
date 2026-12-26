@@ -1,0 +1,668 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\bibliographystyle{plainnat}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\input{macros}
+
+\title{\bf Global R\&D and innovation concentration: blind spots, associations and gaps across economies\\[2pt]
+\large An empirical study of public primary data (Study 33, S33)}
+
+\author{TechforHuman (@NewtechforLife) $\cdot$ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}{\large\bfseries Abstract}\end{center}
+\noindent
+Public statistics on research and development (R\&D) are the main evidence base for cross-country
+claims about innovation, industrial upgrading and growth, yet the data are patchy, slow and highly
+concentrated. We assemble public primary data from the World Bank World Development Indicators:
+twenty series covering R\&D expenditure, researchers and technicians, patent applications,
+scientific journal articles, high-technology exports, intellectual-property (IP) charges,
+education, internet use, investment, output and openness for \SfEconN{} economies over
+\SfCovYMin--\SfCovYMax{}, fixed by a SHA-256 manifest (\SfRawFiles{} raw files, \SfRawMB{} MB).
+Our cross-section is \SfRefYear{} (\SfXsN{} economies) and our panel covers
+\SfPanelYMin--\SfPanelYMax{} (\SfPanelN{} economy-year rows). Every estimate is observational; no
+causal effect is identified.
+
+Three findings stand out. First, the blind spot is in the innovation input, not the macro outcome.
+R\&D expenditure is current (lag 0) for only \SfBsRdCur{} of \SfBsEconN{} economies
+(\SfBsRdCurShare\%), researchers for \SfBsResCur{} (\SfBsResCurShare\%), while high-technology
+exports are current for \SfBsHtCur{} (\SfBsHtCurShare\%) and journal articles for \SfBsArtLag{}
+(lag 1--2). The 2024 vintage is sparse (R\&D for \SfBsRdYTwentyFour{} economies against
+\SfBsRdYTwentyThree{} in 2023 and \SfBsRdYTwentyTwo{} in 2022), so the cross-section uses
+\SfRefYear{}. That sample covers \SfWCRdGdp\% of world GDP but only \SfWCRdPop\% of world
+population. All core innovation variables are complete in \SfRefYear{} for \SfBsCoreN{} economies
+(\SfBsCoreShare\%): \SfBsCoreHighShare\% of high-income economies and \SfBsCoreLowShare\% of
+low-income economies (\SfBsCoreLowN{} of \SfBsCoreLowGroupN). Innovation output is concentrated:
+the top five economies hold \SfConcRdTopFive\% of estimated R\&D spending (top ten
+\SfConcRdTopTen\%, HHI \SfConcRdHhi, Gini \SfConcRdGini), \SfConcPatTopFive\% of patent
+applications and \SfConcArtTopFive\% of journal articles, all at or above the concentration of
+world GDP (top five \SfConcGdpTopFive\%).
+
+Second, R\&D intensity and the other innovation inputs are associated with high-technology export
+shares and manufacturing structure, but the association does not carry over to long-run growth. In
+the \SfRefYear{} cross-section, a one-SD higher R\&D/GDP ratio is associated with a
+\SfXHtRdMain{}-SD higher high-technology export share after five main controls
+(95\% CI \SfXHtRdMainLo{} to \SfXHtRdMainHi, $p\,\SfXHtRdMainP$, $N=\SfXHtRdMainN$), against
+\SfXHtRdBiv{} SD bivariate; resident patents per million (\SfXHtPatMain, $p\,\SfXHtPatMainP$) and
+articles per million (\SfXHtArtMain, $p\,\SfXHtArtMainP$) show the same direction. Against
+ten-year real GDP per capita growth, every innovation coefficient is small and indistinguishable
+from zero (R\&D \SfXGrTenRdMain{}, $p\,\SfXGrTenRdMainP$; researchers \SfXGrTenResMain{};
+patents \SfXGrTenPatMain{}; articles \SfXGrTenArtMain). In the two-way fixed-effects panel
+(\SfPanelYMin--\SfPanelYMax{}), a one percentage point higher R\&D/GDP ratio is associated with
+a \SfPFHtRdMain{}\,pp higher high-technology export share (95\% CI \SfPFHtRdMainLo{} to
+\SfPFHtRdMainHi, $p\,\SfPFHtRdMainP$; \SfPFHtRdPerSd{}\,pp per SD), while the growth association
+with R\&D is essentially zero (\SfPFGrowRdMain{}, $p\,\SfPFGrowRdMainP$) and the growth
+association with resident patents per million is small and negative (\SfPFGrowPatMain{},
+$p\,\SfPFGrowPatMainP$; \SfPFGrowPatPerSd{}\,pp per SD).
+
+Third, nonlinearities and gap accounting locate the associations. Manufacturing value added has an
+inverted-U association with R\&D intensity: the quadratic turning point is \SfNlMvRdTurn\% of GDP
+(95\% CI \SfNlMvRdTurnLo{} to \SfNlMvRdTurnHi; $p\,\SfNlMvRdTurnP$), the median-knot hinge slope
+is \SfNlMvRdBelow{} below the knot and the slope change is \SfNlMvRdChange{}
+($p\,\SfNlMvRdChangeP$), so the slope above the knot is \SfNlMvRdAbove{} ($p\,\SfNlMvRdAboveP$).
+The medium- and high-technology share of manufacturing shows a similar but later flattening
+(turning point \SfNlMhRdTurn\%, slope change \SfNlMhRdChange, $p\,\SfNlMhRdChangeP$). No
+significant threshold appears for high-technology exports, growth or researchers per million. The
+leader--laggard gap in high-technology exports (top-quartile R\&D minus bottom-half R\&D,
+\SfDecLeadHtGap\,pp) is \SfDecLeadHtShare\% accounted for by income, education, investment,
+internet and trade covariates ($p\,\SfDecLeadHtExplP$), mainly log GDP per capita
+(\SfDecLeadHtLogGdpContrib\,pp) and internet users (\SfDecLeadHtNetContrib\,pp), while the
+ten-year growth gap is small and unexplained. This is a descriptive decomposition, not causal
+mediation.
+
+\bigskip
+
+\section{Introduction}
+
+Innovation policy is argued with cross-country statistics. Governments cite R\&D intensity,
+researcher density, patent counts and scientific output to justify targets, subsidies and tax
+credits, and international organisations compare economies on exactly these indicators. The
+empirical record behind those comparisons, however, is uneven. R\&D surveys follow the Frascati
+manual and are compiled from national statistical offices that report with different lags and
+completeness; patent counts depend on the filing system and on applicants' location choices;
+journal-article counts are produced from one bibliographic database; and high-technology export
+shares come from trade registers. A reader who lines up economies in a recent year is therefore
+comparing values that are current for some economies and a decade old or missing for others.
+
+This study treats the measurement architecture first and associations second. We ask five
+questions. (i) Where are the blind spots, reporting lags and concentration in global R\&D and
+innovation statistics? (ii) Are R\&D intensity, researcher density, patent intensity and
+scientific output associated with high-technology exports, manufacturing value added and ten-year
+growth in the \SfRefYear{} cross-section, before and after income, education, investment, internet
+and openness controls? (iii) Do the same innovation inputs track growth, high-technology exports
+and IP payments inside economies over \SfPanelYMin--\SfPanelYMax{} with two-way fixed effects?
+(iv) Are there nonlinear thresholds or quartile regimes in the R\&D--structure association?
+(v) How much of the leader--laggard and income gaps are accounted for by observable covariates?
+
+The literatures behind these questions are large and mostly observational. Innovation and growth
+models treat research effort, human capital and the appropriation of returns as channels of
+long-run development \citep{romer1990,aghion_howitt1992,jones1995}; the income convergence
+debate stresses that cross-country regressions mix transitional dynamics with steady-state
+differences \citep{barro1991,mankiw1992,rodriguez_rodrik1999}; patents are used as indicators of
+innovation output while their limits are well documented \citep{griliches1990,hall_harhoff2012};
+R\&D and productivity links are documented in firm and industry data
+\citep{griliches1998,hall_mairesse1995,doraszelski_jaumandreu2013}; technology transfer and the
+globalisation of R\&D are described in \citet{keller2004} and \citet{coe_helpman1995}, and national
+innovation capacity in \citet{furman_porter_stern2002}; export composition and sophistication are
+linked to growth in \citet{hausmann_hwang_rodrik2007} and \citet{hidalgo_hausmann2009}; and the
+concentration of scientific output and innovation capacity across countries is documented by
+\citet{nsf_sei}, \citet{unesco_sres} and \citet{wipo_ipstats}. We contribute a transparent,
+reproducible audit of the public data and a uniform set of associations and gap accounting that
+states its limits.
+
+Our data are public, zero-cost and fixed by a SHA-256 manifest. We combine twenty World
+Development Indicators for \SfCovYMin--\SfCovYMax{} with indicator and country metadata. The
+headline innovation inputs are R\&D expenditure (\% of GDP), researchers in R\&D per million
+people, resident patent applications per million people and scientific and technical journal
+articles per million people. Outcomes are high-technology exports (\% of manufactured exports),
+manufacturing value added (\% of GDP), the medium- and high-technology share of manufacturing
+value added, IP charge payments and receipts (\% of GDP), and annualised ten-year real GDP per
+capita growth. Controls are log GDP per capita, tertiary enrolment, gross capital formation,
+internet users and trade openness. Three Our World in Data grapher CSV mirrors are used only as an
+external cross-check and never enter an estimate; probed endpoints that failed are recorded and
+unused.
+
+The remainder of the paper is organised as follows. Section~2 describes the data, definitions and
+quality rules. Section~3 audits coverage, reporting lags and concentration. Section~4 reports
+\SfRefYear{} cross-sectional associations, Section~5 the two-way fixed-effects panel,
+Section~6 nonlinear and quartile thresholds, and Section~7 the gap accounting. Section~8 lists
+robustness checks and limitations, Section~9 concludes, and Appendix~A describes the replication
+package.
+
+\section{Data and measurement}
+
+\subsection{Sources and retrieval}
+All data are public and zero-cost. The raw manifest has \SfRawFiles{} files (\SfRawMB{} MB):
+twenty WDI indicator files for \SfCovYMin--\SfCovYMax{}, indicator metadata, World Bank country
+metadata and three OWID grapher CSV mirrors \citep{wb_wdi,wb_country_metadata,owid}. Every entry
+records its URL, HTTP status, byte size, record count and SHA-256 in
+\texttt{data/manifest.json}; the manifest contains no timestamp and is a pure function of the
+downloaded bytes. Table~\ref{tab:sources} summarises the sources.
+
+\begin{table}[htbp]
+\centering
+\caption{Raw data sources, coverage and use (Study 33, S33).}\label{tab:sources}
+\footnotesize
+\input{tables/tab_sources}
+\end{table}
+
+Probed endpoints are recorded in \texttt{data/manifest.json} and
+\texttt{data/data\_inventory.json}. The UNESCO Institute for Statistics API route answered HTTP
+404; the OECD SDMX R\&D dataflow answered HTTP 404; and an OWID patent-applications CSV slug
+answered HTTP 404. The WIPO IP Statistics entry page answered HTTP 200 but is a JavaScript
+application rather than a data endpoint and was not used. One WDI series named in the brief,
+\texttt{ST.INT.ARVL} (international tourism arrivals), was fetched but is not an innovation
+indicator and is not used in any processed table or estimate; the scientific-output series used
+is \texttt{IP.JRN.ARTC.SC}. No failed or unused endpoint supplies a value, and no value is
+imputed.
+
+\subsection{Economies, years and units}
+``Real economies'' are the \SfEconN{} World Bank economies with a geographic region in the
+country metadata; aggregates such as world, income-group and regional codes are excluded. The
+analysis panel covers \SfPanelYMin--\SfPanelYMax{} (\SfPanelN{} economy-year rows), while coverage
+and reporting-lag diagnostics use the full raw availability window \SfCovYMin--\SfCovYMax{}.
+
+The cross-section reference year is \SfRefYear{}. This choice follows the data vintage rather
+than the calendar: R\&D expenditure is present for \SfBsRdYTwentyFour{} economies in 2024,
+\SfBsRdYTwentyThree{} in 2023 and \SfBsRdYTwentyTwo{} in 2022 (Table~\ref{tab:coverageyear}), and
+researchers for \SfBsResCur{} in 2024 against \SfBsResYTwentyThree{} in 2023 and
+\SfBsResYTwentyTwo{} in 2022; using 2024 would have discarded most of the sample. The common
+reporting-lag reference is \SfLagRefYear{}.
+
+\subsection{Variable definitions and derived measures}
+Table~\ref{tab:descriptives} reports the \SfRefYear{} distributions. R\&D intensity is R\&D
+expenditure as percent of GDP (\texttt{GB.XPD.RSDV.GD.ZS}); researcher and technician density are
+\texttt{SP.POP.SCIE.RD.P6} and \texttt{SP.POP.TECH.RD.P6}; patent counts are resident and
+nonresident applications (\texttt{IP.PAT.RESD}, \texttt{IP.PAT.NRES}); scientific output is
+scientific and technical journal articles (\texttt{IP.JRN.ARTC.SC}); high-technology exports are
+percent of manufactured exports (\texttt{TX.VAL.TECH.MF.ZS}); IP charges are
+\texttt{BX.GSR.ROYL.CD} (receipts) and \texttt{BM.GSR.ROYL.CD} (payments); manufacturing,
+industry and medium- and high-technology shares are \texttt{NV.IND.MANF.ZS},
+\texttt{NV.IND.TOTL.ZS} and \texttt{NV.MNF.TECH.ZS.UN}. The five controls are log GDP per capita
+(\texttt{NY.GDP.PCAP.KD}), tertiary enrolment (\texttt{SE.TER.ENRR}), gross capital formation
+(\texttt{NE.GDI.TOTL.ZS}), internet users (\texttt{IT.NET.USER.ZS}) and trade openness
+(\texttt{NE.TRD.GNFS.ZS}); education expenditure (\texttt{SE.XPD.TOTL.GD.ZS}) is an extension.
+
+Derived variables are defined only when every input is non-missing and no value is imputed.
+R\&D spending in constant 2015 US\$ equals $\text{rd\_gdp}/100$ times GDP; the number of
+researchers equals researchers per million times population divided by $10^6$; total patent
+applications are residents plus nonresidents; resident patent intensity and article intensity are
+per million people; IP charges are expressed per capita and as percent of GDP; ten-year and
+twenty-year growth are annualised changes of bounded real GDP per capita,
+\[
+  100\left[(g_t/g_{t-10})^{1/10}-1\right] \quad\text{and}\quad 100\left[(g_t/g_{t-20})^{1/20}-1\right],
+\]
+where $g_t$ is bounded real GDP per capita in year $t$.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics of the \SfRefYear{} cross-section.}\label{tab:descriptives}
+\footnotesize
+\input{tables/tab_descriptives}
+\end{table}
+
+\subsection{Bounds, extreme thresholds and secondary cross-check}
+WDI bound rules set impossible values to missing without altering any value: percent shares
+outside $[0,100]$, non-negative series below 0 and positive-only series at or below 0. Across the
+raw 1995--2024 window this removed \SfBoundsRemoved{} records in \SfBoundsCount{} series
+(\SfBoundsRd{} of them R\&D/GDP, which include impossible values above 100\% of GDP). Genuine
+zeros were kept: \SfZeroCells{} economy-year cells in the panel are exactly zero (for example
+journal articles in small economies and high-technology export shares of zero).
+
+Extreme but valid observations are flagged with fixed thresholds recorded in
+\texttt{data/data\_inventory.json} (for example R\&D/GDP above 10\%, researchers above 10,000 per
+million, high-technology exports above 80\%, investment above 50\% of GDP, trade openness above
+300\% of GDP, absolute GDP growth above 30\%). Sensitivity models drop flagged observations and
+report the count; thresholds are not estimated from the data.
+
+As a secondary cross-check, three OWID grapher CSV mirrors are compared with the bounded WDI
+value for every overlapping economy-year (Table~\ref{tab:owid}). Journal articles agree for
+\SfOwArtTol{} of \SfOwArtN{} overlaps (maximum absolute difference \SfOwArtMax); researchers agree
+for \SfOwResTol{} of \SfOwResN{} (maximum \SfOwResMax) and R\&D for \SfOwRdTol{} of \SfOwRdN{}
+(\SfOwRdTolShare\%, with \SfOwRdGtPct{} records differing by more than 1\%, maximum
+\SfOwRdMax\,pp of GDP). The mirrors reflect different data vintages and are never used in an
+estimate; the comparison shows that a ``latest value'' depends on the vintage as much as on the
+country.
+
+\begin{table}[htbp]
+\centering
+\caption{Secondary cross-check of three WDI series against their OWID grapher CSV mirrors.}\label{tab:owid}
+\footnotesize
+\input{tables/tab_owid}
+\end{table}
+
+\section{Innovation statistics: blind spots, lags and concentration}
+
+\subsection{Reporting lags and the core innovation set}
+Table~\ref{tab:coverage} reports the reporting-lag status of all twenty series.
+R\&D expenditure is current (lag 0) for \SfBsRdCur{} of \SfBsEconN{} economies
+(\SfBsRdCurShare\%), with \SfBsRdLag{} economies at lag 1--2, \SfBsRdStale{} stale or never
+(\SfBsRdStaleShare\%) and \SfBsRdNever{} with no observation at all. Researchers are current for
+\SfBsResCur{} (\SfBsResCurShare\%). In contrast, high-technology exports are current for
+\SfBsHtCur{} (\SfBsHtCurShare\%, \SfBsHtNever{} never), patent applications for \SfBsPatCur{}
+(\SfBsPatCurShare\%, \SfBsPatNever{} never) and journal articles for \SfBsArtLag{} economies
+(\SfBsArtLag{} at lag 1--2; \SfBsArtNever{} never). The technician series
+(\texttt{SP.POP.TECH.RD.P6}) ends in 2018: it is stale or never for \SfLagTechPmStaleShare\% of
+economies (median lag \SfLagTechPmMedLag{} years, \SfLagTechPmNever{} never). R\&D and
+researchers show median lags of \SfLagRdGdpMedLag{} year and the longest gap in the table reaches
+\SfLagRdGdpMaxLag{} years.
+
+\begin{table}[htbp]
+\centering
+\caption{Reporting-lag status of the twenty WDI series (lag reference year \SfLagRefYear{}).}\label{tab:coverage}
+\footnotesize
+\input{tables/tab_coverage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Economies with a bounded value in each year, five headline innovation series.}\label{tab:coverageyear}
+\footnotesize
+\input{tables/tab_coverage_year}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_coverage.png}
+\caption{Innovation-statistics coverage. (a) Number of the 217 real economies with a bounded value by year; (b) reporting-lag status of eight key series at the 2024 reference year.}\label{fig:coverage}
+\end{figure}
+
+Coverage is also uneven across income groups (Table~\ref{tab:coverageincome}). For R\&D, the
+current share is \SfIncLagRdGdpHighCurShare\% in high-income economies, \SfIncLagRdGdpUmcCurShare\%
+in upper-middle-income, \SfIncLagRdGdpLmcCurShare\% in lower-middle-income and
+\SfIncLagRdGdpLowCurShare\% in low-income economies. The definition of the core innovation set is
+the ten \SfRefYear{} variables needed for the main model (R\&D, researchers, resident patents,
+journal articles, high-technology exports and the five controls). All ten are present for
+\SfBsCoreN{} of \SfBsEconN{} economies (\SfBsCoreShare\%), in \SfBsCoreHighShare\% of high-income
+economies (\SfBsCoreHighN{} of \SfBsCoreHighGroupN), \SfBsCoreUmcShare\% of upper-middle-income,
+\SfBsCoreLmcShare\% of lower-middle-income and \SfBsCoreLowShare\% of low-income economies
+(\SfBsCoreLowN{} of \SfBsCoreLowGroupN). The income group with the lowest core completeness is
+\SfRankCoreLowName{} (\SfRankCoreLowVal\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Coverage and reporting lag by World Bank income group (six core series).}\label{tab:coverageincome}
+\footnotesize
+\input{tables/tab_coverage_income}
+\end{table}
+
+The \SfRefYear{} R\&D sample, though only \SfBsRdYTwentyTwo{} economies, covers \SfWCRdGdp\% of
+world GDP (total \SfWorldGdp{} trillion constant 2015 US\$) but only \SfWCRdPop\% of world
+population (total \SfWorldPop{} billion): the innovation statistics observe the world economy far
+better than the world's people. Researchers cover \SfWCResGdp\% of GDP and \SfWCResPop\% of
+population; patents cover \SfWCPatGdp\% and \SfWCPatPop\%; journal articles cover \SfWCArtGdp\%
+and \SfWCArtPop\%; high-technology exports cover \SfWCHtGdp\% and \SfWCHtPop\%.
+
+\subsection{Concentration of R\&D, researchers, patents and articles}
+Table~\ref{tab:concentration} reports concentration in \SfRefYear{}. Estimated R\&D spending in the
+\SfConcRdN{} economies with a bounded R\&D/GDP value totals \SfConcRdTotal{} trillion constant 2015
+US\$; the largest economy is \SfConcRdTopOneName{} (\SfConcRdTopOne\%), the top five hold
+\SfConcRdTopFive\%, the top ten \SfConcRdTopTen\%, HHI is \SfConcRdHhi{} and the Gini is
+\SfConcRdGini. Researchers (\SfConcResN{} economies) are similarly concentrated: \SfConcResTopOne\%
+in \SfConcResTopOneName{}, top-five \SfConcResTopFive\%, HHI \SfConcResHhi, Gini \SfConcResGini.
+Patent applications are the most concentrated quantity: the top economy (\SfConcPatTopOneName{})
+holds \SfConcPatTopOne\%, the top five \SfConcPatTopFive\% and the top ten \SfConcPatTopTen\%
+(HHI \SfConcPatHhi, Gini \SfConcPatGini). Journal articles (\SfConcArtN{} economies) are less
+concentrated but still far from uniform: top one \SfConcArtTopOne\% (\SfConcArtTopOneName{}),
+top five \SfConcArtTopFive\%, HHI \SfConcArtHhi, Gini \SfConcArtGini. IP charge receipts
+(\SfConcIpRecN{} economies) place \SfConcIpRecTopOne\% in \SfConcIpRecTopOneName{} and
+\SfConcIpRecTopFive\% in the top five (HHI \SfConcIpRecHhi). For comparison, world GDP across
+\SfConcGdpN{} economies has the top one at \SfConcGdpTopOne\%, the top five at
+\SfConcGdpTopFive\% and HHI \SfConcGdpHhi. Innovation inputs are concentrated as heavily as, or
+more heavily than, world GDP.
+
+\begin{table}[htbp]
+\centering
+\caption{Concentration of R\&D spending, researchers, patents, articles, IP receipts and GDP, \SfRefYear{}.}\label{tab:concentration}
+\footnotesize
+\input{tables/tab_concentration}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_concentration.png}
+\caption{Concentration of innovation quantities and of GDP in the \SfRefYear{} cross-section. (a) Lorenz curves; (b) top 1, top 5 and top 10 shares.}\label{fig:concentration}
+\end{figure}
+
+\subsection{Levels by income group}
+Median R\&D intensity in \SfRefYear{} is \SfWRdGdpMed\% of GDP across the \SfWRdGdpN{} reporting
+economies (mean \SfWRdGdpMean, SD \SfWRdGdpSd, maximum \SfWRdGdpMax). Median researcher density is
+\SfWResPmMed{} per million, median high-technology export share \SfWHiTechMed\%, median
+manufacturing value added \SfWManufMed\% of GDP and median ten-year growth \SfWGrTenMed\% per
+year. By income group (Table~\ref{tab:exposure}), the median R\&D ratio is
+\SfIncHighRdGdpMed\% in high-income economies, \SfIncUmcRdGdpMed\% in upper-middle-income,
+\SfIncLmcRdGdpMed\% in lower-middle-income and \SfIncLowRdGdpMed\% in low-income economies, and
+median researcher density is \SfIncHighResPmMed{} in high-income economies against
+\SfIncUmcResPmMed{} in upper-middle-income economies. The high-income group has the highest
+median high-technology export share (\SfIncHighHiTechMed\%, \SfRankHtTopName) and the highest
+median R\&D ratio (\SfRankRdTopVal\%, \SfRankRdTopName); the highest median ten-year growth is in
+\SfRankGrTopName{} (\SfRankGrTopVal\% per year).
+
+\begin{table}[htbp]
+\centering
+\caption{R\&D, researchers, high-technology exports, manufacturing and growth by income group, \SfRefYear{} medians.}\label{tab:exposure}
+\footnotesize
+\input{tables/tab_exposure}
+\end{table}
+
+\section{Cross-sectional associations in \SfRefYear{}}
+
+\subsection{Bivariate and controlled associations}
+Table~\ref{tab:csmain} reports all twelve outcome--predictor pairs. For high-technology exports,
+the bivariate association with R\&D intensity is \SfXHtRdBiv{} SD ($p\,\SfXHtRdBivP$,
+$N=\SfXHtRdBivN$) and the main-control association is \SfXHtRdMain{} SD (95\% CI
+\SfXHtRdMainLo{} to \SfXHtRdMainHi, $p\,\SfXHtRdMainP$, $N=\SfXHtRdMainN$); the variance inflation
+factor of R\&D in that model is \SfXHtRdMainVif. Researcher density (\SfXHtResMain{},
+$p\,\SfXHtResMainP$), resident patents per million (\SfXHtPatMain{}, $p\,\SfXHtPatMainP$) and
+articles per million (\SfXHtArtMain{}, $p\,\SfXHtArtMainP$) are positive as well, with patents
+the strongest and most stable. Table~\ref{tab:cscontrols} shows the stepwise controls for the
+headline pair: adding income, then tertiary enrolment, then investment, internet and openness
+moves the R\&D coefficient from \SfXHtRdBiv{} (bivariate) to \SfXHtRdInc{} (income),
+\SfXHtRdHum{} (income and tertiary) and \SfXHtRdMain{} (main controls).
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-sectional associations in \SfRefYear{}: bivariate, main-control and education-extension models.}\label{tab:csmain}
+\footnotesize
+\input{tables/tab_cs_main}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stepwise controls for four selected outcome--predictor pairs, \SfRefYear{} cross-section.}\label{tab:cscontrols}
+\footnotesize
+\input{tables/tab_cs_controls}
+\end{table}
+
+For manufacturing value added, the main-control association with R\&D is \SfXMvRdMain{}
+($p\,\SfXMvRdMainP$, $N=\SfXMvRdMainN$); resident patents (\SfXMvPatMain{}, $p\,\SfXMvPatMainP$)
+and researchers (\SfXMvResMain{}, $p\,\SfXMvResMainP$) are positive, while articles per million
+are not (\SfXMvArtMain{}, $p\,\SfXMvArtMainP$). For ten-year real GDP per capita growth, every
+innovation predictor is small and statistically indistinguishable from zero after controls:
+R\&D \SfXGrTenRdMain{} ($p\,\SfXGrTenRdMainP$), researchers \SfXGrTenResMain{}
+($p\,\SfXGrTenResMainP$), resident patents \SfXGrTenPatMain{} ($p\,\SfXGrTenPatMainP$) and
+articles \SfXGrTenArtMain{} ($p\,\SfXGrTenArtMainP$). None of the four bivariate growth
+associations is significant either (R\&D \SfXGrTenRdBiv{}, $p\,\SfXGrTenRdBivP$; researchers
+\SfXGrTenResBiv{}, $p\,\SfXGrTenResBivP$; patents \SfXGrTenPatBiv{}, $p\,\SfXGrTenPatBivP$;
+articles \SfXGrTenArtBiv{}, $p\,\SfXGrTenArtBivP$). The association between R\&D intensity and
+high-technology exports does not carry over to long-run growth.
+
+\subsection{Joint innovation model and correlated inputs}
+The four innovation predictors overlap strongly in \SfRefYear{}: the correlation between R\&D
+intensity and researcher density is \SfCorrRdRes{}, between R\&D and articles per million
+\SfCorrRdArt{}, between researchers and articles \SfCorrResArt{}, and between R\&D and patents
+\SfCorrRdPat{}. Entering all four together with the main controls (Table~\ref{tab:joint}) leaves
+no predictor significant at the 5\% level for any outcome: for high-technology exports the patent
+coefficient is \SfJointHtPat{} ($p\,\SfJointHtPatP$) and R\&D \SfJointHtRd{}
+($p\,\SfJointHtRdP$) in a sample of \SfJointHtN{} economies ($R^2=\SfJointHtRTwo$); for
+manufacturing value added R\&D is \SfJointMvRd{} ($p\,\SfJointMvRdP$); for ten-year growth R\&D
+is \SfJointGrTenRd{} ($p\,\SfJointGrTenRdP$). The joint model is a horse race among correlated
+inputs and is imprecise; it does not establish which input matters most.
+
+\begin{table}[htbp]
+\centering
+\caption{Joint innovation model: four correlated innovation predictors and main controls, \SfRefYear{}.}\label{tab:joint}
+\footnotesize
+\input{tables/tab_joint}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_cross_section.png}
+\caption{\SfRefYear{} cross-section. (a) High-technology exports against R\&D intensity with the quadratic fit and quartile means; (b) main-control standardised coefficients with 95\% CIs for the twelve outcome--predictor pairs.}\label{fig:crosssection}
+\end{figure}
+
+\subsection{Sensitivity: extreme observations and the education extension}
+Dropping observations above the fixed extreme thresholds (\SfXHtRdMainXcExcl{} in the R\&D and
+high-technology exports model) leaves the R\&D association at \SfXHtRdMainXc{}
+($p\,\SfXHtRdMainXcP$); the patent association is \SfXHtPatMainXc{} ($p\,\SfXHtPatMainXcP$), the
+researcher association \SfXHtResMainXc{} ($p\,\SfXHtResMainXcP$) and the article association
+\SfXHtArtMainXc{} ($p\,\SfXHtArtMainXcP$). Adding education expenditure (\% of GDP) shrinks the
+sample and gives \SfXHtRdExt{} ($p\,\SfXHtRdExtP$) for R\&D; the researcher and article
+coefficients become \SfXHtResExt{} ($p\,\SfXHtResExtP$) and \SfXHtArtExt{} ($p\,\SfXHtArtExtP$).
+The direction of the R\&D and patent associations is stable across specifications; the marginal
+significance of the researcher and article associations depends on the control set and the
+sample.
+
+\section{Panel two-way fixed effects, \SfPanelYMin--\SfPanelYMax{}}
+
+Table~\ref{tab:panelfe} reports sixteen two-way fixed-effects models with economy-clustered
+standard errors, controlling for log GDP per capita, tertiary enrolment, gross capital formation,
+internet users and trade openness.
+
+For high-technology exports, R\&D intensity is positive and stable: a one percentage point higher
+R\&D/GDP ratio is associated with a \SfPFHtRdMain\,pp higher high-technology export share
+(95\% CI \SfPFHtRdMainLo{} to \SfPFHtRdMainHi, $p\,\SfPFHtRdMainP$, $N=\SfPFHtRdN$,
+\SfPFHtRdG{} economies), or \SfPFHtRdPerSd\,pp per SD. The bivariate coefficient is
+\SfPFHtRdBiv{} ($p\,\SfPFHtRdBivP$), the balanced-panel coefficient \SfPFHtRdBal{}
+($p\,\SfPFHtRdBalP$, $N=\SfPFHtRdBalN$) and the extreme-excluded coefficient \SfPFHtRdXc{}
+($p\,\SfPFHtRdXcP$). Researcher density is positive but imprecise (\SfPFHtResMain{},
+$p\,\SfPFHtResMainP$), while articles per million carry a marginal negative coefficient
+(\SfPFHtArtMain{}, $p\,\SfPFHtArtMainP$; balanced \SfPFHtArtBal{}, $p\,\SfPFHtArtBalP$) and
+resident patents are close to zero (\SfPFHtPatMain{}, $p\,\SfPFHtPatMainP$).
+
+For annual GDP growth, the R\&D coefficient is essentially zero (\SfPFGrowRdMain{}, 95\% CI
+\SfPFGrowRdMainLo{} to \SfPFGrowRdMainHi, $p\,\SfPFGrowRdMainP$, $N=\SfPFGrowRdN$). Resident
+patents per million carry a small negative association: \SfPFGrowPatMain{} ($p\,\SfPFGrowPatMainP$;
+\SfPFGrowPatPerSd\,pp per SD), also in the bivariate model (\SfPFGrowPatBiv{},
+$p\,\SfPFGrowPatBivP$), the balanced panel (\SfPFGrowPatBal{}, $p\,\SfPFGrowPatBalP$) and with
+extremes excluded (\SfPFGrowPatXc{}, $p\,\SfPFGrowPatXcP$). Researchers (\SfPFGrowResMain{},
+$p\,\SfPFGrowResMainP$) and articles (\SfPFGrowArtMain{}, $p\,\SfPFGrowArtMainP$) are close to
+zero.
+
+For IP charge payments as percent of GDP, articles per million show a small positive association
+(\SfPFIpPayArtMain{}, $p\,\SfPFIpPayArtMainP$, $N=\SfPFIpPayArtN$; bivariate \SfPFIpPayArtBiv{},
+$p\,\SfPFIpPayArtBivP$; balanced \SfPFIpPayArtBal{}, $p\,\SfPFIpPayArtBalP$; extremes excluded
+\SfPFIpPayArtXc{}, $p\,\SfPFIpPayArtXcP$). R\&D intensity changes sign across specifications
+(main \SfPFIpPayRdMain{}, $p\,\SfPFIpPayRdMainP$; balanced \SfPFIpPayRdBal{},
+$p\,\SfPFIpPayRdBalP$; extremes excluded \SfPFIpPayRdXc{}, $p\,\SfPFIpPayRdXcP$) and is reported
+as sensitive rather than as a finding. For manufacturing value added, resident patents per million
+are positive in the balanced panel (\SfPFMvPatBal{}, $p\,\SfPFMvPatBalP$) but not in the main
+model (\SfPFMvPatMain{}, $p\,\SfPFMvPatMainP$). Within economies, the innovation inputs track
+the composition of exports much more clearly than they track growth.
+
+\begin{table}[htbp]
+\centering
+\caption{Two-way fixed-effects panel, \SfPanelYMin--\SfPanelYMax{}: sixteen outcome--predictor models.}\label{tab:panelfe}
+\footnotesize
+\input{tables/tab_panel_fe}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig5_panel.png}
+\caption{Panel two-way fixed-effects estimates per 1 SD of the predictor with 95\% CIs; rows are grouped by outcome (high-technology exports, manufacturing value added, IP payments, GDP growth).}\label{fig:panel}
+\end{figure}
+
+\section{Nonlinearity and quartile regimes in \SfRefYear{}}
+
+Table~\ref{tab:nonlinear} reports quadratic and median-knot hinge fits with main controls, and
+Table~\ref{tab:quartiles} the quartile means of each outcome.
+
+\paragraph{Manufacturing value added and R\&D.} The quadratic term is negative and significant
+($b_2=\SfNlMvRdQuadBTwo$, $p\,\SfNlMvRdQuadP$), with a turning point at \SfNlMvRdTurn\% of GDP
+(95\% CI \SfNlMvRdTurnLo{} to \SfNlMvRdTurnHi, $p\,\SfNlMvRdTurnP$) that lies inside the observed
+range. The hinge at the median (\SfNlMvRdKnot\%) has a slope of \SfNlMvRdBelow{} below the knot
+($p\,\SfNlMvRdBelowP$), a slope change of \SfNlMvRdChange{} ($p\,\SfNlMvRdChangeP$) and a slope
+above the knot of \SfNlMvRdAbove{} ($p\,\SfNlMvRdAboveP$); a hinge at the 75th percentile gives a
+slope change of \SfNlMvRdQSeventyFiveChange{} ($p\,\SfNlMvRdQSeventyFiveChangeP$). The quartile
+means are \SfNlMvRdQOneY\%, \SfNlMvRdQTwoY\%, \SfNlMvRdQThreeY\% and \SfNlMvRdQFourY\% across the
+four quartiles of R\&D intensity. In words, manufacturing value added rises with R\&D intensity up
+to roughly 3--4\% of GDP and then flattens; the slope above the knot is not distinguishable from
+zero rather than negative.
+
+\paragraph{Medium- and high-technology manufacturing share.} The quadratic term is negative
+($b_2=\SfNlMhRdQuadBTwo$, $p\,\SfNlMhRdQuadP$) with a turning point at \SfNlMhRdTurn\% (95\% CI
+\SfNlMhRdTurnLo{} to \SfNlMhRdTurnHi). The median-knot hinge has a slope of \SfNlMhRdBelow{}
+below the knot ($p\,\SfNlMhRdBelowP$), a slope change of \SfNlMhRdChange{}
+($p\,\SfNlMhRdChangeP$) and a slope above of \SfNlMhRdAbove{} ($p\,\SfNlMhRdAboveP$); the 75th
+percentile hinge gives a slope change of \SfNlMhRdQSeventyFiveChange{}
+($p\,\SfNlMhRdQSeventyFiveChangeP$) and the 25th percentile hinge \SfNlMhRdQTwentyFiveChange{}
+($p\,\SfNlMhRdQTwentyFiveChangeP$). Quartile means rise from \SfNlMhRdQOneY\% to
+\SfNlMhRdQFourY\%. Here the association stays positive above the knot but its slope is less than a
+third of the slope below it.
+
+\paragraph{High-technology exports, growth and researchers.} For high-technology exports, the
+quadratic term is not significant ($b_2=\SfNlHtRdQuadBTwo$, $p\,\SfNlHtRdQuadP$) and the turning
+point lies outside the observed range; the hinge slope below the knot is \SfNlHtRdBelow{}
+($p\,\SfNlHtRdBelowP$) and the slope change is \SfNlHtRdChange{} ($p\,\SfNlHtRdChangeP$). The
+quartile means are \SfNlHtRdQOneY\%, \SfNlHtRdQTwoY\%, \SfNlHtRdQThreeY\% and \SfNlHtRdQFourY\%,
+a rise concentrated in the upper half. For ten-year growth the quadratic term is
+\SfNlGrRdQuadBTwo{} ($p\,\SfNlGrRdQuadP$), the turning point \SfNlGrRdTurn\% (95\% CI
+\SfNlGrRdTurnLo{} to \SfNlGrRdTurnHi, $p\,\SfNlGrRdTurnP$) and the slope change \SfNlGrRdChange{}
+($p\,\SfNlGrRdChangeP$); the quartile means are \SfNlGrRdQOneY, \SfNlGrRdQTwoY, \SfNlGrRdQThreeY
+and \SfNlGrRdQFourY\% per year with no monotone pattern. For researchers per million, no
+quadratic or hinge term is significant: for high-technology exports $b_2=\SfNlHtResQuadBTwo{}$
+($p\,\SfNlHtResQuadP$), hinge slope change \SfNlHtResChange{} ($p\,\SfNlHtResChangeP$), while the
+quartile means rise from \SfNlHtResQOneY\% to \SfNlHtResQFourY\%. For manufacturing value added
+and growth the researcher fits are flat ($b_2=\SfNlMvResQuadBTwo$, $p\,\SfNlMvResQuadP$;
+$b_2=\SfNlGrResQuadBTwo$, $p\,\SfNlGrResQuadP$). Across the seven pairs only the two
+manufacturing-structure outcomes show a significant flattening in R\&D intensity.
+
+\begin{table}[htbp]
+\centering
+\caption{Quadratic and median-knot hinge fits, \SfRefYear{} cross-section with main controls.}\label{tab:nonlinear}
+\footnotesize
+\input{tables/tab_nonlinear}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Quartile means of each outcome by quartile of the innovation predictor, \SfRefYear{}.}\label{tab:quartiles}
+\footnotesize
+\input{tables/tab_quartiles}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_nonlinear.png}
+\caption{Quadratic fits of manufacturing value added (left) and the medium- and high-technology manufacturing share (right) against R\&D intensity, with quartile means, the turning point and the median hinge knot.}\label{fig:nonlinear}
+\end{figure}
+
+\section{Leader--laggard and income gap accounting}
+
+Leaders are the top quartile of R\&D intensity in \SfRefYear{} (\SfDecLeadN{} economies above
+\SfDecLeadThreshold\% of GDP) and laggards the bottom half (\SfDecLaggardN{} economies at or
+below \SfDecLaggardThreshold\%). Table~\ref{tab:decomp} reports a pooled Oaxaca--Blinder
+accounting with the five main controls; Table~\ref{tab:decompthreefold} adds the income gap and a
+three-fold (Kitagawa--Oaxaca--Blinder) split.
+
+The leader--laggard gap in high-technology exports is \SfDecLeadHtGap\,pp (means
+\SfDecLeadHtMeanHigh\% against \SfDecLeadHtMeanLow\%). Observable covariates account for
+\SfDecLeadHtExpl\,pp (95\% CI \SfDecLeadHtExplLo{} to \SfDecLeadHtExplHi, $p\,\SfDecLeadHtExplP$),
+or \SfDecLeadHtShare\% of the gap, mainly log GDP per capita (\SfDecLeadHtLogGdpContrib\,pp,
+\SfDecLeadHtLogGdpShare\%) and internet users (\SfDecLeadHtNetContrib\,pp,
+\SfDecLeadHtNetShare\%); tertiary enrolment enters negatively (\SfDecLeadHtTertContrib\,pp).
+The unexplained part is \SfDecLeadHtUnexpl\,pp. For manufacturing value added the gap is
+\SfDecLeadMvGap\,pp and \SfDecLeadMvShare\% is accounted for ($p\,\SfDecLeadMvExplP$); for
+ten-year growth the gap is \SfDecLeadGrGap\,pp and only \SfDecLeadGrShare\% is accounted for
+($p\,\SfDecLeadGrExplP$), so the growth gap is small and unexplained.
+
+The income gap (high-income minus low- and lower-middle-income economies) in high-technology
+exports is \SfDecIncHtGap\,pp (means \SfDecIncHtMeanHigh\% against \SfDecIncHtMeanLow\%).
+Covariates account for \SfDecIncHtExpl\,pp (95\% CI \SfDecIncHtExplLo{} to \SfDecIncHtExplHi,
+$p\,\SfDecIncHtExplP$), which is \SfDecIncHtShare\% of the gap, leaving a negative residual of
+\SfDecIncHtUnexpl\,pp; log GDP per capita (\SfDecIncHtLogGdpContrib\,pp), tertiary enrolment
+(\SfDecIncHtTertContrib\,pp) and trade openness (\SfDecIncHtTradeContrib\,pp) account for the
+bulk, while internet users enter negatively (\SfDecIncHtNetContrib\,pp). In ten-year growth the
+income gap is \SfDecIncGrGap\,pp (high-income \SfDecIncGrMeanHigh\% against
+\SfDecIncGrMeanLow\%); covariates account for \SfDecIncGrShare\% ($p\,\SfDecIncGrExplP$).
+
+The three-fold split of the leader--laggard high-technology gap gives an endowment term of
+\SfDecLeadHtTfEnd, a coefficient term of \SfDecLeadHtTfCoef{} and an interaction term of
+\SfDecLeadHtTfInter; for the income gap the three terms are \SfDecIncHtTfEnd{},
+\SfDecIncHtTfCoef{} and \SfDecIncHtTfInter{}. Separate group regressions on 21--30 economies are
+imprecise, so the three-fold split is reported as descriptive only: the coefficient and
+interaction terms are large because the slopes estimated in the two small groups differ.
+
+\begin{table}[htbp]
+\centering
+\caption{Leader--laggard gap in \SfRefYear{}: pooled Oaxaca--Blinder accounting with the five main controls.}\label{tab:decomp}
+\footnotesize
+\input{tables/tab_decomp}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Income-gap decomposition and Kitagawa--Oaxaca--Blinder three-fold decomposition.}\label{tab:decompthreefold}
+\footnotesize
+\input{tables/tab_decomp_threefold}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_decomposition.png}
+\caption{Leader--laggard gap accounting, \SfRefYear{}. (a) Covariate contributions to the high-technology export gap; (b) observed, explained and unexplained parts of the high-technology, manufacturing and ten-year growth gaps.}\label{fig:decomposition}
+\end{figure}
+
+\section{Robustness and limitations}
+
+\paragraph{What the checks show.} The main associations do not hinge on a single specification:
+the R\&D--high-technology association is present with bivariate, main-control, extended and
+extreme-excluded specifications, and in the panel it survives the balanced-panel and
+extreme-excluded refits. The negative patent--growth panel coefficient is present in the
+bivariate, balanced and extreme-excluded models but is small and should be read as an association
+of the applicant density with a maturity effect rather than as a statement about innovation.
+IP-payment regressions with R\&D change sign across specifications and are not interpreted.
+
+\paragraph{Limitations.} (i) All estimates are observational associations, not causal effects;
+R\&D, patents, researcher density, export composition and income are jointly determined and
+co-move with industrial policy, geography and statistical capacity. (ii) The \SfRefYear{}
+cross-section covers \SfBsRdYTwentyTwo{} economies with bounded R\&D values; the panel is
+unbalanced, with country coverage that differs by series. (iii) Innovation statistics are
+reported with long and unequal lags; the vintage cross-check shows that ``latest value'' differs
+across vintages. (iv) R\&D is measured as expenditure as percent of GDP regardless of whether it
+is performed by business, government or higher education; patent counts depend on filing
+incentives; journal-article counts come from one database; high-technology exports are a
+product-classification concept. (v) Extreme thresholds and the median hinge knot are fixed
+descriptive rules, not estimated break points; the turning point of a quadratic is
+sample-dependent. (vi) Thirty-six cross-sectional models and sixteen panel models increase the
+chance of marginal p-values by chance; marginal results are reported as such. (vii) Gap accounting
+is descriptive and conditions on observed covariate means; it is not causal mediation. (viii) No
+value is imputed and no missing economy is replaced by a proxy.
+
+\section{Conclusion}
+
+The global innovation statistics that policy compares are thin where it counts. Four economies in
+five lack a current R\&D figure; low-income economies have no economy with the full core
+innovation set in \SfRefYear{}; and the R\&D data that exist cover nine tenths of world GDP but
+only two thirds of world population. Within the economies that report, innovation spending,
+researchers, patents and articles are as concentrated as world GDP or more so. Where the data are
+present, higher R\&D intensity goes together with a larger high-technology export share and, up
+to about 3--4\% of GDP, with a larger manufacturing share; it does not go together with faster
+long-run growth in this cross-section, and inside economies it is export composition rather than
+growth that tracks the innovation inputs. Most of the rich--poor gap in high-technology exports is
+accounted for by income, schooling, connectivity and openness, not by an unexplained innovation
+residual, and the small growth gap is essentially unexplained. All of these are observed
+associations in public data whose coverage is the first thing a reader should check.
+
+\appendix
+\section{Replication package}
+
+The package contains the raw manifest (\SfRawFiles{} files), the processed tables
+(panel \SfPanelN{} rows; cross-section \SfXsN; coverage lag \SfLagRows{} rows), the analysis
+script that produces \texttt{results/analysis\_results.json}, the figure and table generaters,
+the number-audit script and the automated tests. The number audit binds every numeric macro to
+its stored result path and checks the compiled PDF, the package ZIP and the summary documents.
+
+\bibliography{refs}
+
+\end{document}

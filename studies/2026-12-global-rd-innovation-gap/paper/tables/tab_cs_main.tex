@@ -1,0 +1,23 @@
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Outcome & Predictor & $N$ & Bivariate $\beta$ ($p$) & Main $\beta$ [95\% CI] & $p$ & VIF & Extended $\beta$ ($p$) \\
+\midrule
+High-tech exports & R\&D (\% GDP) & \SfXHtRdMainN{} & \SfXHtRdBiv{} (\SfXHtRdBivP{}) & \SfXHtRdMain{} [\SfXHtRdMainLo{}, \SfXHtRdMainHi{}] & \SfXHtRdMainP{} & \SfXHtRdMainVif{} & \SfXHtRdExt{} (\SfXHtRdExtP{}) \\
+High-tech exports & Researchers / million & \SfXHtResMainN{} & \SfXHtResBiv{} (\SfXHtResBivP{}) & \SfXHtResMain{} [\SfXHtResMainLo{}, \SfXHtResMainHi{}] & \SfXHtResMainP{} & \SfXHtResMainVif{} & \SfXHtResExt{} (\SfXHtResExtP{}) \\
+High-tech exports & Resident patents / million & \SfXHtPatMainN{} & \SfXHtPatBiv{} (\SfXHtPatBivP{}) & \SfXHtPatMain{} [\SfXHtPatMainLo{}, \SfXHtPatMainHi{}] & \SfXHtPatMainP{} & \SfXHtPatMainVif{} & \SfXHtPatExt{} (\SfXHtPatExtP{}) \\
+High-tech exports & Articles / million & \SfXHtArtMainN{} & \SfXHtArtBiv{} (\SfXHtArtBivP{}) & \SfXHtArtMain{} [\SfXHtArtMainLo{}, \SfXHtArtMainHi{}] & \SfXHtArtMainP{} & \SfXHtArtMainVif{} & \SfXHtArtExt{} (\SfXHtArtExtP{}) \\
+\addlinespace
+Manufacturing VA & R\&D (\% GDP) & \SfXMvRdMainN{} & \SfXMvRdBiv{} (\SfXMvRdBivP{}) & \SfXMvRdMain{} [\SfXMvRdMainLo{}, \SfXMvRdMainHi{}] & \SfXMvRdMainP{} & \SfXMvRdMainVif{} & \SfXMvRdExt{} (\SfXMvRdExtP{}) \\
+Manufacturing VA & Researchers / million & \SfXMvResMainN{} & \SfXMvResBiv{} (\SfXMvResBivP{}) & \SfXMvResMain{} [\SfXMvResMainLo{}, \SfXMvResMainHi{}] & \SfXMvResMainP{} & \SfXMvResMainVif{} & \SfXMvResExt{} (\SfXMvResExtP{}) \\
+Manufacturing VA & Resident patents / million & \SfXMvPatMainN{} & \SfXMvPatBiv{} (\SfXMvPatBivP{}) & \SfXMvPatMain{} [\SfXMvPatMainLo{}, \SfXMvPatMainHi{}] & \SfXMvPatMainP{} & \SfXMvPatMainVif{} & \SfXMvPatExt{} (\SfXMvPatExtP{}) \\
+Manufacturing VA & Articles / million & \SfXMvArtMainN{} & \SfXMvArtBiv{} (\SfXMvArtBivP{}) & \SfXMvArtMain{} [\SfXMvArtMainLo{}, \SfXMvArtMainHi{}] & \SfXMvArtMainP{} & \SfXMvArtMainVif{} & \SfXMvArtExt{} (\SfXMvArtExtP{}) \\
+\addlinespace
+10y GDP pc growth & R\&D (\% GDP) & \SfXGrTenRdMainN{} & \SfXGrTenRdBiv{} (\SfXGrTenRdBivP{}) & \SfXGrTenRdMain{} [\SfXGrTenRdMainLo{}, \SfXGrTenRdMainHi{}] & \SfXGrTenRdMainP{} & \SfXGrTenRdMainVif{} & \SfXGrTenRdExt{} (\SfXGrTenRdExtP{}) \\
+10y GDP pc growth & Researchers / million & \SfXGrTenResMainN{} & \SfXGrTenResBiv{} (\SfXGrTenResBivP{}) & \SfXGrTenResMain{} [\SfXGrTenResMainLo{}, \SfXGrTenResMainHi{}] & \SfXGrTenResMainP{} & \SfXGrTenResMainVif{} & \SfXGrTenResExt{} (\SfXGrTenResExtP{}) \\
+10y GDP pc growth & Resident patents / million & \SfXGrTenPatMainN{} & \SfXGrTenPatBiv{} (\SfXGrTenPatBivP{}) & \SfXGrTenPatMain{} [\SfXGrTenPatMainLo{}, \SfXGrTenPatMainHi{}] & \SfXGrTenPatMainP{} & \SfXGrTenPatMainVif{} & \SfXGrTenPatExt{} (\SfXGrTenPatExtP{}) \\
+10y GDP pc growth & Articles / million & \SfXGrTenArtMainN{} & \SfXGrTenArtBiv{} (\SfXGrTenArtBivP{}) & \SfXGrTenArtMain{} [\SfXGrTenArtMainLo{}, \SfXGrTenArtMainHi{}] & \SfXGrTenArtMainP{} & \SfXGrTenArtMainVif{} & \SfXGrTenArtExt{} (\SfXGrTenArtExtP{}) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small 2022 cross-section OLS with HC1 robust standard errors. Outcome and all right-hand variables are z-scored, so $\beta$ is the SD difference in the outcome per 1 SD of the predictor. Main controls: log GDP per capita, tertiary enrolment, gross capital formation, internet users and trade openness. Extended adds education expenditure (\% of GDP), which is missing for many economies and changes the sample. VIF is the variance inflation factor of the focal predictor in the main model. Associations only; no causal effect is identified.\end{minipage}

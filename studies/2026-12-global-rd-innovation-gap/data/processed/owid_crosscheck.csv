@@ -1,0 +1,4 @@
+series,wdi_code,owid_slug,n_owid_records,n_wdi_records,n_overlap,n_overlap_wdi_bounded_present,n_exact,n_within_tol,n_rel_gt_1pct,max_abs_diff,worst_overlap_iso3,worst_overlap_year,worst_wdi,worst_owid,owid_only,wdi_only
+rd_gdp,GB.XPD.RSDV.GD.ZS,research-spending-gdp,2467,2476,2467,2457,1795,1991,198,0.90754,BGR,2015,1.85701,0.94947,0,9
+researchers_pm,SP.POP.SCIE.RD.P6,researchers-in-rd-per-million-people,1973,1978,1973,1973,505,1967,6,137.03289999999993,MDA,2023,580.38305,717.41595,0,5
+journal_articles,IP.JRN.ARTC.SC,scientific-and-technical-journal-articles,5488,5516,5488,5488,5452,5488,0,0.02000000001862645,CHN,2014,379465.82,379465.8,0,28

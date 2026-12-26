@@ -1,0 +1,21 @@
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Component & Income gap: high-tech (pp) & Income gap: 10y growth (pp p.a.) & Leader--laggard high-tech (pp) \\
+\midrule
+Log GDP per capita & \SfDecIncHtLogGdpContrib{} & \SfDecIncGrLogGdpContrib{} & \SfDecLeadHtLogGdpContrib{} \\
+Tertiary enrolment & \SfDecIncHtTertContrib{} & \SfDecIncGrTertContrib{} & \SfDecLeadHtTertContrib{} \\
+Gross capital formation & \SfDecIncHtInvestContrib{} & \SfDecIncGrInvestContrib{} & \SfDecLeadHtInvestContrib{} \\
+Internet users & \SfDecIncHtNetContrib{} & \SfDecIncGrNetContrib{} & \SfDecLeadHtNetContrib{} \\
+Trade openness & \SfDecIncHtTradeContrib{} & \SfDecIncGrTradeContrib{} & \SfDecLeadHtTradeContrib{} \\
+\midrule
+Observed gap & \SfDecIncHtGap{} & \SfDecIncGrGap{} & \SfDecLeadHtGap{} \\
+Explained (share \%) & \SfDecIncHtExpl{} (\SfDecIncHtShare) & \SfDecIncGrExpl{} (\SfDecIncGrShare) & \SfDecLeadHtExpl{} (\SfDecLeadHtShare) \\
+\midrule
+Three-fold: endowment & \SfDecIncHtTfEnd{} & \SfDecIncGrTfEnd{} & \SfDecLeadHtTfEnd{} \\
+Three-fold: coefficient & \SfDecIncHtTfCoef{} & \SfDecIncGrTfCoef{} & \SfDecLeadHtTfCoef{} \\
+Three-fold: interaction & \SfDecIncHtTfInter{} & \SfDecIncGrTfInter{} & \SfDecLeadHtTfInter{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Income gap: high-income minus low-income and lower-middle-income economies (2022 World Bank classification; $N_{\text{high}}=\SfDecIncHtNHigh{}$, $N_{\text{low}}=\SfDecIncHtNLow{}$). The three-fold rows split the same gap into endowments $(\bar x_h-\bar x_l)'\beta_l$, coefficients $\bar x_l'(\beta_h-\beta_l)$ and interaction $(\bar x_h-\bar x_l)'(\beta_h-\beta_l)$ from separate group regressions; with small groups the separate slopes are imprecise and the three-fold split is descriptive only.\end{minipage}

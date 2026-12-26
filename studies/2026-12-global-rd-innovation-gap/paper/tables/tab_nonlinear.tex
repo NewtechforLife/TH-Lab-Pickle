@@ -1,0 +1,16 @@
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}rrrrrr@{}}
+\toprule
+Outcome vs predictor & $N$ & Quad. $b_2$ ($p$) & Turn. point [95\% CI] & Hinge knot & Slope below & Slope change ($p$) \\
+\midrule
+HT exports vs R\&D (\% GDP) & \SfNlHtRdN{} & \SfNlHtRdQuadBTwo{} (\SfNlHtRdQuadP{}) & out of range & \SfNlHtRdKnot{} & \SfNlHtRdBelow{} & \SfNlHtRdChange{} (\SfNlHtRdChangeP{}) \\
+Manufacturing VA vs R\&D (\% GDP) & \SfNlMvRdN{} & \SfNlMvRdQuadBTwo{} (\SfNlMvRdQuadP{}) & \SfNlMvRdTurn{} [\SfNlMvRdTurnLo{}, \SfNlMvRdTurnHi{}] & \SfNlMvRdKnot{} & \SfNlMvRdBelow{} & \SfNlMvRdChange{} (\SfNlMvRdChangeP{}) \\
+10y growth vs R\&D (\% GDP) & \SfNlGrRdN{} & \SfNlGrRdQuadBTwo{} (\SfNlGrRdQuadP{}) & \SfNlGrRdTurn{} [\SfNlGrRdTurnLo{}, \SfNlGrRdTurnHi{}] & \SfNlGrRdKnot{} & \SfNlGrRdBelow{} & \SfNlGrRdChange{} (\SfNlGrRdChangeP{}) \\
+Med-high-tech VA vs R\&D (\% GDP) & \SfNlMhRdN{} & \SfNlMhRdQuadBTwo{} (\SfNlMhRdQuadP{}) & \SfNlMhRdTurn{} [\SfNlMhRdTurnLo{}, \SfNlMhRdTurnHi{}] & \SfNlMhRdKnot{} & \SfNlMhRdBelow{} & \SfNlMhRdChange{} (\SfNlMhRdChangeP{}) \\
+HT exports vs Researchers / mn & \SfNlHtResN{} & \SfNlHtResQuadBTwo{} (\SfNlHtResQuadP{}) & \SfNlHtResTurn{} [\SfNlHtResTurnLo{}, \SfNlHtResTurnHi{}] & \SfNlHtResKnot{} & \SfNlHtResBelow{} & \SfNlHtResChange{} (\SfNlHtResChangeP{}) \\
+Manufacturing VA vs Researchers / mn & \SfNlMvResN{} & \SfNlMvResQuadBTwo{} (\SfNlMvResQuadP{}) & out of range & \SfNlMvResKnot{} & \SfNlMvResBelow{} & \SfNlMvResChange{} (\SfNlMvResChangeP{}) \\
+10y growth vs Researchers / mn & \SfNlGrResN{} & \SfNlGrResQuadBTwo{} (\SfNlGrResQuadP{}) & \SfNlGrResTurn{} [\SfNlGrResTurnLo{}, \SfNlGrResTurnHi{}] & \SfNlGrResKnot{} & \SfNlGrResBelow{} & \SfNlGrResChange{} (\SfNlGrResChangeP{}) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Nonlinear 2022 cross-section fits with main controls (HC1 standard errors). Quadratic: outcome on the z-scored predictor and its square, so $b_2$ is per SD$^2$ of the predictor; the turning point is back-transformed to the original predictor units ($\bar x + s_x \cdot z_{tp}$) and reported only when it lies inside the observed range. Hinge: piecewise linear with a knot at the sample median; slope below is the coefficient on $(x-k)$, slope change is the hinge coefficient, and the slope above the knot (sum of the two, delta-method CI) is reported in the text. All entries are associations.\end{minipage}

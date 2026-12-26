@@ -1,0 +1,21 @@
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Component & High-tech exports (pp) & Manufacturing VA (pp) & 10y growth (pp p.a.) \\
+\midrule
+Log GDP per capita & \SfDecLeadHtLogGdpContrib{} & \SfDecLeadMvLogGdpContrib{} & \SfDecLeadGrLogGdpContrib{} \\
+Tertiary enrolment & \SfDecLeadHtTertContrib{} & \SfDecLeadMvTertContrib{} & \SfDecLeadGrTertContrib{} \\
+Gross capital formation & \SfDecLeadHtInvestContrib{} & \SfDecLeadMvInvestContrib{} & \SfDecLeadGrInvestContrib{} \\
+Internet users & \SfDecLeadHtNetContrib{} & \SfDecLeadMvNetContrib{} & \SfDecLeadGrNetContrib{} \\
+Trade openness & \SfDecLeadHtTradeContrib{} & \SfDecLeadMvTradeContrib{} & \SfDecLeadGrTradeContrib{} \\
+\midrule
+Mean, top-quartile R\&D & \SfDecLeadHtMeanHigh{} & \SfDecLeadMvMeanHigh{} & \SfDecLeadGrMeanHigh{} \\
+Mean, bottom-half R\&D & \SfDecLeadHtMeanLow{} & \SfDecLeadMvMeanLow{} & \SfDecLeadGrMeanLow{} \\
+Observed gap & \SfDecLeadHtGap{} & \SfDecLeadMvGap{} & \SfDecLeadGrGap{} \\
+Explained [95\% CI] & \SfDecLeadHtExpl{} [\SfDecLeadHtExplLo, \SfDecLeadHtExplHi] & \SfDecLeadMvExpl{} [\SfDecLeadMvExplLo, \SfDecLeadMvExplHi] & \SfDecLeadGrExpl{} [\SfDecLeadGrExplLo, \SfDecLeadGrExplHi] \\
+Share explained (\%) & \SfDecLeadHtShare{} & \SfDecLeadMvShare{} & \SfDecLeadGrShare{} \\
+Unexplained & \SfDecLeadHtUnexpl{} & \SfDecLeadMvUnexpl{} & \SfDecLeadGrUnexpl{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Descriptive Oaxaca--Blinder accounting of the 2022 leader--laggard gap. Leaders are the top quartile of R\&D expenditure (\% of GDP) ($N=\SfDecLeadN{}$; threshold \SfDecLeadThreshold\%) and laggards the bottom half ($N=\SfDecLaggardN{}$; threshold \SfDecLaggardThreshold\%) among economies with a bounded R\&D value. Pooled OLS coefficients multiply high-minus-low covariate means; the CI is conditional on observed covariate means. Contributions are descriptive and correlated; not a causal decomposition.\end{minipage}

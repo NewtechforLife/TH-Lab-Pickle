@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "repository": "https://github.com/NewtechforLife/TH-Lab-Pickle",
  "site": "https://newtechforlife.github.io/TH-Lab-Pickle/",
  "author": "TechforHuman (@NewtechforLife) · Independent Researcher",
@@ -5000,6 +5000,118 @@
     "studies/2026-12-global-trade-concentration-shocks/independent_verification_report.md"
    ],
    "updated": "2026-12-25"
+  },
+  {
+   "id": "S33",
+   "study_group": "2026-12-global-rd-innovation-gap",
+   "title": "Global R&D and innovation concentration: blind spots, associations and gaps across economies",
+   "title_ko": "글로벌 R&D·혁신 집중도: 통계 사각지대, 횡단면·패널 연관, 비선형 임계와 격차 분해 (Study 33, S33)",
+   "folder": "studies/2026-12-global-rd-innovation-gap/",
+   "landing_page": "studies/2026-12-global-rd-innovation-gap/README.md",
+   "pdf": "studies/2026-12-global-rd-innovation-gap/paper/main.pdf",
+   "package": "studies/2026-12-global-rd-innovation-gap/global_rd_innovation_gap_package.zip",
+   "question": "Where are the blind spots and concentration in global R&D and innovation statistics, and how are R&D intensity, researcher density, patent and article intensity associated with high-technology exports, manufacturing structure and long-run growth across economies?",
+   "method": "Empirical analysis of public primary data (zero cost, CPU only): 20 World Bank WDI series 1995-2024, indicator metadata, country metadata, and three OWID grapher CSV mirrors for a secondary vintage cross-check; 25 raw files 37.6 MB fixed by SHA-256 manifest. Probed failures recorded and unused: UNESCO UIS API 404, OECD SDMX 404, OWID patent CSV slug 404; probed-not-used: WIPO IPSTATS HTML page (HTML, not data) and WDI ST.INT.ARVL (tourism, not a core innovation indicator). 217 real economies, 2000-2023 panel (5,208 rows), 2022 cross-section (217 rows), coverage lags for 20 series (4,340 rows), coverage by year (600 rows). Bounded rules set 30 records in 5 series to missing; 188 genuine zeros kept. Cross-sectional OLS with HC1 SE (standardised beta; bivariate/income/income+tertiary/main/main excl. extreme/extended; 12 pairs x 6 = pooled models), joint innovation model (3 outcomes), two-way country+year fixed-effects panel with country-clustered CR1 SE (16 models; balanced and extreme-excluded sensitivity), quadratic/hinge/quartile nonlinear fits (7 pairs), leader-laggard and income-gap Oaxaca-Blinder plus three-fold decomposition, OWID cross-check. Observational associations only; no causal claim. Deterministic results/analysis_results.json SHA-256 ce1abcccfa18e1529aab2d118ebaca1f2582cdcc77622dd86e7c3bc6cf0dd49d; 1,241 bound macros, 16 tables, 6 figures, 17-page PDF; 22 live-verified references (16 Crossref DOIs + 6 URL); raw-to-processed re-derivation including cross_section.csv and per-row flags; Korean decimal gate; English/Korean causal lint; gates G1-G11.",
+   "status": "measured",
+   "status_note": "실증 연구(공개 1차 데이터 직접 분석) 로컬 완결 패키지(local-complete), 미게시. 217개 실경제. 2024년 기준 R&D 지출 현재(시차 0) 32개국(14.7%), 연구원 30개국(13.8%), 첨단기술 수출 144개국(66.4%), 학술논문 197개국(시차 1-2; 20개국 없음); 2024년 R&D 빈티지 32개국 vs 2023년 85개국·2022년 86개국 → 기준연도 2022년. 2022년 R&D 표본은 세계 GDP의 89.9%·인구의 67.9%. 핵심 혁신 변수 완비 60/217(27.6%): 고소득 43.0%(37/86), 저소득 0.0%(0/25). 집중도: 추정 R&D 2.02조 달러, 최대 36.9%·상위 5개국 75.2%·상위 10개국 86.6%, HHI 1939, 지니 0.895; 특허 상위 5개국 86.8%, 연구원 64.8%, 논문 54.9%, GDP 55.0%. 2022 횡단면 주요 통제 후: R&D/GDP→첨단기술 수출 0.277 SD(95% CI 0.063~0.490, p=0.012, N=70), 단변량 0.320(p<0.001); 특허 0.183(p<0.001, N=87), 논문 0.253(p=0.061); 10년 성장은 0과 구분되지 않음(단변량 0.062 p=0.425, 통제 후 -0.014 p=0.937). 패널(2000-2023): R&D/GDP→첨단기술 수출 +3.191 pp(95% CI +0.797~+5.585, p=0.009; SD당 3.41 pp), 성장 -0.021(p=0.973), 거주자 특허→성장 -0.003(p=0.037; SD당 -1.21 pp). 비선형: 제조업 부가가치 역U자 회전점 3.42%(2.24~4.61, p<0.001), hinge 매듭 1.02%, 기울기 변화 -7.583(p=0.008); 중·고기술 제조업 회전점 4.85%, 이차항 -2.579(p=0.001), 기울기 변화 -12.223(p=0.034). 격차 분해: 선도-후발 첨단기술 수출 격차 11.71pp(23.20% vs 11.49%), 설명 8.54pp(2.13~14.94, p=0.010)=72.9%(p=0.010), 잔차 3.17pp; 제조업 4.76pp(51.9%, p=0.083); 성장 0.26pp(25.6%, p=0.889); 소득 격차 14.60pp(109.1%, 잔차 -1.32pp). 게이트: pytest 63 passed, check_numbers G1-G11 PASS(0 findings), verify_bib 22/22, Tectonic 17쪽 TeX 경고 0(SOURCE_DATE_EPOCH=1798156800), 분석·그림 재실행 동일 바이트. 제3자 독립 적대적 검증(2026-12-26, 별도 에이전트·격리 사본): 라운드 1 8.0/10 조건부 보류(중대 M1 1건, 경미 m1-m4 4건) → 전건 정정·게이트 보강 완료(audit_response.md) → 라운드 2 8.5/10, 공개 가능(치명 0·중대 0·기존 미해소 0; M1·m1-m3 해소, m4 부분 보강 — 라운드 1 미탐지 6/7 탐지 전환, 잔존 C14b, 추가 우회 탐침 13종 중 6종 탐지·7종 미탐지(P3·P5·P6·P8·P9·P11·P12); 신규 경미 R2-m1 정비 완료 — L-235에 부정 술어 거부·결론 문장 pin이 자동 게이트 미구현·수동/후속 과제임을 명시). 보고서 SHA-256 533e3ddd76c6100aa459137acbafb74392c3f38400f7dd8629c59a508581fc6b. 3차 재감사·인간 동료심사 미수행. 2026-12-26 34번째 연구 페이지로 게시.",
+   "key_numbers": [
+    {
+     "label": "Innovation-statistics blind spots (2024 reference year)",
+     "value": "R&D expenditure current (lag 0) 32 of 217 (14.7%); researchers 30 (13.8%); high-tech exports 144 (66.4%); journal articles 197 (lag 1-2), 20 never. 2024 R&D vintage has 32 economies against 85 in 2023 and 86 in 2022, so the cross-section uses 2022. 2022 R&D sample covers 89.9% of world GDP but only 67.9% of world population. All core innovation variables complete 2022: 60 (27.6%); high income 43.0% (37 of 86), low income 0 of 25.",
+     "grade": "A"
+    },
+    {
+     "label": "Concentration, 2022 cross-section",
+     "value": "Estimated R&D spending 2.02 trillion constant 2015 US$ over 86 economies: largest 36.9%, top five 75.2%, top ten 86.6%, HHI 1939, Gini 0.895. Patent applications top five 86.8%, researchers 64.8%, IP charge receipts 67.8%, journal articles 54.9%, world GDP benchmark 55.0%.",
+     "grade": "A"
+    },
+    {
+     "label": "2022 cross-section (main controls, HC1)",
+     "value": "Cross-section main: 0.277 SD (95% CI 0.063 to 0.490, p=0.012, N=70) for R&D/GDP and high-technology exports; bivariate 0.320 (p<0.001); resident patents 0.183 (p<0.001, N=87); articles 0.253 (p=0.061). Ten-year growth null: bivariate 0.062 (p=0.425), main -0.014 (p=0.937). Manufacturing VA: R&D 0.255 (p=0.240), patents 0.247 (p<0.001), researchers 0.388 (p=0.036). Joint model: none significant at 5%.",
+     "grade": "A"
+    },
+    {
+     "label": "Panel two-way fixed effects, 2000-2023",
+     "value": "Panel FE +3.191 pp (95% CI +0.797 to +5.585, p=0.009), 3.41 pp per SD for R&D/GDP and high-technology exports (N=1210, 120 countries); balanced +2.902 (p=0.050), excl. extreme +3.333 (p=0.006). GDP growth with R&D -0.021 (p=0.973); resident patents with growth -0.003 (p=0.037), -1.21 pp per SD; IP payments with articles 0.0013 (p=0.044).",
+     "grade": "A"
+    },
+    {
+     "label": "Nonlinear thresholds, 2022",
+     "value": "Manufacturing VA vs R&D: quadratic b2 -1.168 (p=0.005), turning point 3.42% (95% CI 2.24 to 4.61, p<0.001), hinge knot 1.02%, slope below 7.604, slope change -7.583 (p=0.008), slope above 0.021 (p=0.985). Med-high-tech VA vs R&D: turning point 4.85%, b2 -2.579 (p=0.001), slope change -12.223 (p=0.034). No threshold for high-tech exports, growth or researchers.",
+     "grade": "A"
+    },
+    {
+     "label": "Leader-laggard and income gap accounting",
+     "value": "Leader-laggard high-tech gap 11.71 pp (23.20% vs 11.49%), explained 8.54 pp (95% CI 2.13 to 14.94, p=0.010), 72.9% explained (p=0.010), unexplained 3.17 pp. Manufacturing gap 4.76 pp (explained 2.47, 51.9%, p=0.083); growth gap 0.26 pp (explained 0.07, 25.6%, p=0.889). Income gap in high-tech exports 14.60 pp (18.08% vs 3.47%), explained 15.93 (109.1%), residual -1.32 pp.",
+     "grade": "A"
+    },
+    {
+     "label": "Data provenance and validation",
+     "value": "25 raw files, 37.6 MB fixed by SHA-256 (20 WDI indicators, indicator/country metadata, 3 OWID mirrors, ST.INT.ARVL unused); bounds set 30 records in 5 series to missing (12 R&D/GDP), 188 genuine zeros kept; OWID R&D overlay 2467 overlaps (2457 bounded), 1991 within tolerance, 198 differ by more than 1%; articles agree for 5488 overlaps; 3 probed failures and 2 probed-not-used endpoints recorded; 1,241 bound macros, 16 tables, 6 figures, 17-page PDF.",
+     "grade": "A"
+    }
+   ],
+   "limitations": [
+    "Observational associations only; no causal identification, no policy counterfactual; R&D, patents, researcher density, export composition and income are jointly determined and co-move with industrial policy, geography and statistical capacity.",
+    "The 2022 cross-section covers 86 economies with a bounded R&D value; the panel is unbalanced with series-specific country coverage and the lowest coverage in low-income economies.",
+    "Innovation statistics have long and unequal reporting lags; the OWID vintage cross-check shows that the latest value depends on the data vintage as much as on the country.",
+    "R&D is expenditure as percent of GDP regardless of performing sector; patent counts depend on filing incentives; journal articles come from one bibliographic database; high-tech exports are a product-classification concept.",
+    "Extreme thresholds and the median hinge knot are fixed descriptive rules, not estimated break points; quadratic turning points are sample-dependent.",
+    "Twenty-eight model pairs (12 cross-sectional, 16 panel) imply multiple-testing risk; marginal p-values are flagged as such.",
+    "Gap accounting is descriptive and conditional on observed covariate means; not causal mediation; the three-fold split uses small-group regressions.",
+    "No value is imputed and no missing economy is replaced by a proxy; 3 probed sources failed and were left unused."
+   ],
+   "validation": {
+    "measured": [
+     "Deterministic pipeline results/analysis_results.json SHA-256 ce1abcccfa18e1529aab2d118ebaca1f2582cdcc77622dd86e7c3bc6cf0dd49d, byte-identical on rerun (G10 re-runs analysis.py)",
+     "Raw manifest: 25 files, 37.6 MB; G2 re-hashes all 25; 3 probed failures and 2 probed-not-used endpoints recorded",
+     "Processed data: panel 5,208 rows (217 economies x 2000-2023), cross_section 217 rows (2022), coverage_lag 4,340 rows (217 x 20), coverage_by_year 600 rows (20 x 30), economy_coverage 217 rows, owid_crosscheck 3 rows; G7 re-derives every WDI cell, all 15 derived columns and the per-row coverage flags from raw",
+     "1,241 bound macros, 16 tables, 6 figures, 17-page PDF at 10 pt dominant (min long line 7.97 pt, table-dominated pages 4), 0 TeX warnings; SOURCE_DATE_EPOCH=1798156800",
+     "check_numbers G1-G11 PASS (0 findings); results-derived document record binding (32 records, 95 checks), table row-macro family binding (G4, 173 rows), G4 cell semantic pin (173 rows, 1,232 cells: exact macro set per cell from row label and column position, claim path inside the labelled model subtree, canonical row order), main.tex prose context pins (17 sentences), direction-word sign binding (4 EN + 2 KR + 1 README.ko + 1 README.md clauses), bound-p formatting guard (16 bound p macros, 12 printed as p < 0.001), falsy-zero AST scan, English causal lint with innovation outcomes (exports/patents/articles, 수출/특허/논문), Korean decimal pool (74 decimals), 5 negative-control tests",
+     "verify_bib live PASS 22/22 (16 Crossref DOI + 6 URL); bib_verification.json bound to refs.bib/main.tex SHA-256",
+     "pytest 63 passed (58 + 5 negative controls); PDF SHA-256 873ee18223d48529cf2a6183634e15c2c4d143392af83466cc9d1a6be2a7e167 (689,943 B, 17 pages); ZIP SHA-256 209c5e304cc2d2ef0b25d8e1644b5a4f7bb7cffa0dd2c4d17682ba92104bda65 (4,892,850 B, 93 entries); ZIP rebuilt after final PDF and the Round 2 status sync",
+     "Round 1 independent adversarial verification (independent_verification_report.md, 2026-12-26, separate agent, isolated copy): 8.0/10, conditional hold, 1 major (M1) + 4 minor (m1-m4); all fixed and the gates strengthened, recorded in audit_response.md",
+     "Round 2 independent adversarial re-audit of the corrected package (2026-12-26, same separate agent, isolated copy; independent_verification_report.md SHA-256 533e3ddd76c6100aa459137acbafb74392c3f38400f7dd8629c59a508581fc6b — round 1 body first 44,870 B unchanged at 60a25b21b057b88ddb698b64c4ef4296e6e9af839ae53dced5691623306ba4fa; report line 310 absolute tool path replaced by relative tectonic): 8.5/10, publishable — 0 critical, 0 major, 0 unresolved prior findings (M1, m1, m2, m3 closed; m4 partially reinforced: 6/7 round-1 sealed tampers now detected (C5b, C24b, C27b, C10b, C16b, C9b), C14b remains undetected, 7 of 13 new bypass probes (P3, P5, P6, P8, P9, P11, P12) still pass as non-blocking residual gate gaps); 1 new minor (R2-m1: LESSONS_LEARNED L-235 claimed negation rejection and conclusion pins that the gate does not implement) closed by stating the unimplemented parts as manual follow-up tasks; independent rerun 63 tests, check_numbers G1-G11 0 findings, verify_bib 22/22 live, Tectonic 17-page PDF byte-identical, ZIP 93/93 byte-identical; no third-round re-audit, no human peer review"
+    ],
+    "not_run": [
+     "Third-round independent adversarial re-verification of the closing revision (TH-Lab rule 5: a separate agent in an isolated copy) — not run; Round 1 (8.0/10 conditional hold) and Round 2 (8.5/10 publishable) are in independent_verification_report.md and the author-side fixes in audit_response.md",
+     "Policy counterfactuals",
+     "Human peer review and journal submission not done (the study is published as the 34th TH-Lab study page on 2026-12-26)"
+    ],
+    "estimate": [
+     "Cross-sectional, panel, nonlinear and decomposition estimates are model-based estimates, not measured outcomes"
+    ]
+   },
+   "open_gaps": [
+    "Non-blocking sealed-tamper gate gaps after Round 2 (m4 extension): C14b (Korean decimal substitution inside the results pool, e.g. 0.253 to 0.254) and bypass probes P3 (unpinned prose sentence macro substitution), P5 (singular/plural causal verb), P6 (Korean causal verb outside the word list), P8 (same-pool decimal), P9 (deleted direction word), P11 (negated conclusion sentence re-insertion), P12 (sign word 음수/양수 flip). Follow-up: implement negation rejection and a conclusion-sentence pin (L-235 manual follow-up), widen the prose pins and the causal-lint vocabulary. Current numbers and conclusions are correct.",
+    "Origin-level and sector-level R&D concentration (performers, enterprise data) and innovation output beyond patents and articles (e.g. trademarks, design registrations) were not fetched in this zero-cost run.",
+    "Three probed sources failed (UNESCO UIS API 404, OECD SDMX 404, OWID patent CSV slug 404) and WIPO IPSTATS returned HTML; harmonised international patent/R&D panels would require those APIs or bulk files."
+   ],
+   "artefacts": [
+    "studies/2026-12-global-rd-innovation-gap/README.md",
+    "studies/2026-12-global-rd-innovation-gap/README.ko.md",
+    "studies/2026-12-global-rd-innovation-gap/manuscript_kr.md",
+    "studies/2026-12-global-rd-innovation-gap/AUDIT_CHECKLIST.md",
+    "studies/2026-12-global-rd-innovation-gap/paper/main.pdf",
+    "studies/2026-12-global-rd-innovation-gap/paper/main.tex",
+    "studies/2026-12-global-rd-innovation-gap/paper/refs.bib",
+    "studies/2026-12-global-rd-innovation-gap/paper/macros.tex",
+    "studies/2026-12-global-rd-innovation-gap/results/analysis_results.json",
+    "studies/2026-12-global-rd-innovation-gap/results/macro_claims.json",
+    "studies/2026-12-global-rd-innovation-gap/results/bib_verification.json",
+    "studies/2026-12-global-rd-innovation-gap/data/manifest.json",
+    "studies/2026-12-global-rd-innovation-gap/data/data_inventory.json",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig1_coverage.png",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig2_concentration.png",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig3_cross_section.png",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig4_nonlinear.png",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig5_panel.png",
+    "studies/2026-12-global-rd-innovation-gap/figures/fig6_decomposition.png",
+    "studies/2026-12-global-rd-innovation-gap/global_rd_innovation_gap_package.zip",
+    "studies/2026-12-global-rd-innovation-gap/audit_response.md",
+    "studies/2026-12-global-rd-innovation-gap/independent_verification_report.md"
+   ],
+   "updated": "2026-12-26"
   }
  ]
 }

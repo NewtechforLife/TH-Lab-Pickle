@@ -1,0 +1,12 @@
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+WDI series & Overlap & WDI present & Exact & Within tol. & Within tol. (\%) & $>1\%$ diff. \\
+\midrule
+R\&D (\% of GDP) & \SfOwRdN{} & \SfOwRdPresent{} & \SfOwRdExact{} & \SfOwRdTol{} & \SfOwRdTolShare{} & \SfOwRdGtPct{} \\
+Researchers (per million) & \SfOwResN{} & \SfOwResPresent{} & \SfOwResExact{} & \SfOwResTol{} & \SfOwResTolShare{} & \SfOwResGtPct{} \\
+Journal articles & \SfOwArtN{} & \SfOwArtPresent{} & \SfOwArtExact{} & \SfOwArtTol{} & \SfOwArtTolShare{} & \SfOwArtGtPct{} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\small Secondary cross-check: the three Our World in Data grapher CSV mirrors are compared with the bounded WDI value for every overlapping (economy, year) in 1995--2024. ``Within tol.'' counts overlaps with $|$WDI$-$OWID$| \le 10^{-4}\max(1,|$WDI$|)$. The mirrors are not used in any estimate; differences reflect data vintages, not errors in this study.\end{minipage}

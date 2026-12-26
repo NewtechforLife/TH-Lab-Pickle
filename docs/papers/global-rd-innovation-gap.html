@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 33 · Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies · TH-Lab</title>
+<meta name="description" content="Study 33: empirical analysis of public World Bank WDI data (25 raw files, 37.6 MB; 20 indicators 1995-2024 plus 3 OWID CSV mirrors) across 217 real economies, a 2000-2023 panel (5,208 rows), the 2022 cross-section (217) and 4,340 coverage-lag rows. At the 2024 reference year R&amp;D expenditure is current (lag 0) for 32 of 217 economies (14.7%) against 85 in 2023 and 86 in 2022, researchers for 30 (13.8%), high-technology exports for 144 (66.4%) and journal articles for 197 (lag 1-2); the 2022 R&amp;D sample covers 89.9% of world GDP but 67.9% of world population, and the core innovation set is complete for 60 (27.6%; high-income 43.0%, low-income 0 of 25). Estimated R&amp;D spending is 2.02 trillion (2015 US dollars), top five 75.2%, HHI 1939, Gini 0.895. A one-SD higher R&amp;D/GDP ratio is associated with 0.277 SD higher high-technology exports (95% CI 0.063 to 0.490, p=0.012, N=70) in the 2022 cross-section and +3.191 pp in the 2000-2023 two-way FE panel (p=0.009); ten-year growth is null (main -0.014, p=0.937). Manufacturing value added has an inverted-U association (turning point 3.42%), and the leader-laggard high-technology gap of 11.71 pp is 72.9% accounted for by observables. 1,241 macros, 16 tables, 6 figures, 17-page PDF, 22 live references, 63 tests, 93-entry package; third-party independent verification Round 1 8.0/10 conditional hold to Round 2 8.5/10 publishable (0 critical, 0 major, 0 unresolved prior findings; non-blocking residual gate gaps C14b, P3, P5, P6, P8, P9, P11, P12), no third re-audit or human peer review.">
+<meta name="author" content="TechforHuman (@NewtechforLife)">
+<meta name="robots" content="index, follow">
+
+<!-- ===== Google Scholar / Highwire meta tags =====
+     citation_pdf_url must be an ABSOLUTE url on the deployed domain. -->
+<meta name="citation_title" content="Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies">
+<meta name="citation_author" content="TechforHuman (@NewtechforLife)">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/global-rd-innovation-gap.pdf">
+<meta name="citation_abstract_html_url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-rd-innovation-gap.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="R&amp;D intensity; innovation concentration; research and development; researchers; patent applications; journal articles; high-technology exports; manufacturing value added; long-run growth; World Bank WDI; OWID; reporting lags; data coverage; panel fixed effects; nonlinear thresholds; Oaxaca-Blinder decomposition; observational association; empirical analysis">
+<meta name="citation_technical_report_institution" content="Independent Researcher">
+<meta name="citation_online_date" content="2026/12/26">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Study 33 · Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies">
+<meta property="og:description" content="Public World Bank WDI data for 217 real economies: R&amp;D expenditure current (lag 0) for 32 (14.7%) of 217 in 2024, researchers 30 (13.8%), high-technology exports 144 (66.4%), journal articles 197 (lag 1-2); 2022 R&amp;D sample covers 89.9% of world GDP and 67.9% of population, core innovation set complete for 60 (27.6%; high-income 43.0%, low-income 0). Concentration: 2.02 trillion, top five 75.2%, HHI 1939, Gini 0.895. 2022 cross-section: 0.277 SD on high-technology exports (p=0.012, N=70); 2000-2023 panel +3.191 pp (p=0.009); ten-year growth null (-0.014, p=0.937); manufacturing VA inverted U (turning point 3.42%); leader-laggard gap 11.71 pp, 72.9% accounted for. 1,241 macros, 16 tables, 6 figures, 17-page PDF, 22 live references, 63 tests, 93-entry package; third-party independent verification Round 1 8.0/10 to Round 2 8.5/10 publishable (0 critical, 0 major, 0 unresolved prior findings), non-blocking residual gate gaps remain, no third re-audit or human peer review.">
+<meta property="og:url" content="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-rd-innovation-gap.html">
+<meta property="og:image" content="https://newtechforlife.github.io/TH-Lab-Pickle/assets/figures/rd-fig1-coverage.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://newtechforlife.github.io/TH-Lab-Pickle/papers/global-rd-innovation-gap.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="lang-en">
+<a class="skip-link" href="#main">본문으로 건너뛰기 / Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img class="brand-mark" src="../assets/favicon.svg" alt="" width="28" height="28">
+      <span>
+        <span class="t-ko">TH-Lab 연구</span>
+        <span class="t-en">TH-Lab Research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 페이지 / Main">
+      <a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a>
+      <details class="nav-menu">
+        <summary><span class="t-ko">연구 목록</span><span class="t-en">Studies</span><span class="nav-menu-count">34</span></summary>
+        <ul class="nav-menu-list">
+          <li><a href="r1-libero-audit.html">R1 <span class="t-ko">감사</span><span class="t-en">Audit</span></a></li>
+          <li><a href="r3-chunk-latency.html">R3 <span class="t-ko">청킹</span><span class="t-en">Chunking</span></a></li>
+          <li><a href="multi-agent-collusion.html"><span class="nav-num">S2</span> <span class="t-ko">담합</span><span class="t-en">Collusion</span></a></li>
+          <li><a href="reward-hacking-goodhart.html"><span class="nav-num">S3</span> <span class="t-ko">보상 해킹</span><span class="t-en">Reward hacking</span></a></li>
+          <li><a href="deceptive-alignment-sandbagging.html"><span class="nav-num">S4</span> <span class="t-ko">기만적 정렬</span><span class="t-en">Deceptive alignment</span></a></li>
+          <li><a href="scalable-oversight-debate.html"><span class="nav-num">S5</span> <span class="t-ko">확장 감독</span><span class="t-en">Scalable oversight</span></a></li>
+          <li><a href="sycophancy-truthfulness-collapse.html"><span class="nav-num">S6</span> <span class="t-ko">아첨 루프</span><span class="t-en">Sycophancy loop</span></a></li>
+          <li><a href="delegation-chain-moral-hazard.html"><span class="nav-num">S7</span> <span class="t-ko">위임 체인</span><span class="t-en">Delegation chain</span></a></li>
+          <li><a href="ai-control-protocol-pareto.html"><span class="nav-num">S8</span> <span class="t-ko">AI 통제</span><span class="t-en">AI control</span></a></li>
+          <li><a href="recursive-self-modification-collapse.html"><span class="nav-num">S9</span> <span class="t-ko">자기 붕괴</span><span class="t-en">Self-collapse</span></a></li>
+          <li><a href="test-time-compute-safety-inversion.html"><span class="nav-num">S10</span> <span class="t-ko">추론 역전</span><span class="t-en">Test-time inversion</span></a></li>
+          <li><a href="hitl-fatigue-automation-bias.html"><span class="nav-num">S11</span> <span class="t-ko">경보 피로</span><span class="t-en">Alert fatigue</span></a></li>
+          <li><a href="judge-capture-evaluator-collusion.html"><span class="nav-num">S12</span> <span class="t-ko">심판 포획</span><span class="t-en">Judge capture</span></a></li>
+          <li><a href="agent-memory-tool-contamination.html"><span class="nav-num">S13</span> <span class="t-ko">메모리 오염</span><span class="t-en">Memory contamination</span></a></li>
+          <li><a href="safetywashing-capability-entanglement.html"><span class="nav-num">S14</span> <span class="t-ko">안전성 위장</span><span class="t-en">Safetywashing</span></a></li>
+          <li><a href="instruction-hierarchy-pareto.html"><span class="nav-num">S15</span> <span class="t-ko">지시 계층</span><span class="t-en">Instruction hierarchy</span></a></li>
+          <li><a href="human-ai-coevolution-polarization.html"><span class="nav-num">S16</span> <span class="t-ko">공진화</span><span class="t-en">Coevolution</span></a></li>
+          <li><a href="open-weight-tamper-resistance.html"><span class="nav-num">S17</span> <span class="t-ko">안전 박리</span><span class="t-en">Tamper resistance</span></a></li>
+          <li><a href="multi-agent-cascading-failure-circuit-breakers.html"><span class="nav-num">S18</span> <span class="t-ko">연쇄 차단</span><span class="t-en">Circuit breakers</span></a></li>
+          <li><a href="agent-least-privilege-pareto.html"><span class="nav-num">S19</span> <span class="t-ko">최소 권한</span><span class="t-en">Least privilege</span></a></li>
+          <li><a href="long-term-memory-poisoning-forgetting.html"><span class="nav-num">S20</span> <span class="t-ko">장기 기억</span><span class="t-en">Long-term memory</span></a></li>
+          <li><a href="ai-deskilling-error-transfer.html"><span class="nav-num">S21</span> <span class="t-ko">역량 저하</span><span class="t-en">Deskilling</span></a></li>
+          <li><a href="ai-phishing-cooling-defense.html"><span class="nav-num">S22</span> <span class="t-ko">피싱 냉각</span><span class="t-en">Phishing</span></a></li>
+          <li><a href="deepfake-watermark-provenance.html"><span class="nav-num">S23</span> <span class="t-ko">워터마크</span><span class="t-en">Watermark</span></a></li>
+          <li><a href="ai-race-safety-standards.html"><span class="nav-num">S24</span> <span class="t-ko">배포 경쟁</span><span class="t-en">Deployment race</span></a></li>
+          <li><a href="agent-payment-escrow.html"><span class="nav-num">S25</span> <span class="t-ko">결제 보호</span><span class="t-en">Payment escrow</span></a></li>
+          <li><a href="clinical-triage-fairness.html"><span class="nav-num">S26</span> <span class="t-ko">임상 트리아지</span><span class="t-en">Clinical triage</span></a></li>
+          <li><a href="dp-budget-minority-protection.html"><span class="nav-num">S27</span> <span class="t-ko">DP 예산</span><span class="t-en">DP budget</span></a></li>
+          <li><a href="global-amr-intervention-empirical.html"><span class="nav-num">S28</span> <span class="t-ko">AMR 실증</span><span class="t-en">AMR empirical</span></a></li>
+          <li><a href="global-aging-fiscal-sustainability.html"><span class="nav-num">S29</span> <span class="t-ko">고령화 재정</span><span class="t-en">Ageing &amp; fiscal</span></a></li>
+          <li><a href="sovereign-debt-fiscal-distress.html"><span class="nav-num">S30</span> <span class="t-ko">부채 사각지대</span><span class="t-en">Debt blind spots</span></a></li>
+          <li><a href="global-financial-inclusion-resilience.html"><span class="nav-num">S31</span> <span class="t-ko">금융포용</span><span class="t-en">Financial inclusion</span></a></li>
+          <li><a href="global-trade-concentration-shocks.html"><span class="nav-num">S32</span> <span class="t-ko">무역 사각지대</span><span class="t-en">Trade blind spots</span></a></li>
+          <li><a href="global-rd-innovation-gap.html" aria-current="page"><span class="nav-num">S33</span> <span class="t-ko">혁신 사각지대</span><span class="t-en">Innovation blind spots</span></a></li>
+        </ul>
+      </details>
+      <a href="../kit/repro-kit.html">GPU <span class="t-ko">키트</span><span class="t-en">Kit</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="true">
+        <span class="toggle-ko" hidden>EN</span><span class="toggle-en">한국어</span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../index.html"><span class="t-ko">개요</span><span class="t-en">Overview</span></a> / Study 33</p>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Study 33 · <span class="t-ko">실증 데이터 분석 · 공개 1차 자료</span><span class="t-en">Empirical analysis · public primary data</span></p>
+      <h1>
+        <span class="t-ko">글로벌 R&amp;D·혁신 집중도: 통계 사각지대, 횡단면·패널 연관, 비선형 임계와 격차 분해</span><span class="t-en">Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies</span>
+      </h1>
+      <p class="lede">
+        <span class="t-ko">공개 1차 자료로 글로벌 R&amp;D·혁신 통계의 빈칸과 집중, 혁신 투입과 수출·제조업·성장의 연관을 실측합니다. <strong>첫째</strong>, 217개 실경제에서 R&amp;D 지출이 현재(시차 0)인 경제는 <strong>32개국(14.7%)</strong>(2023년 85개국·2022년 86개국)뿐이고, 연구원 밀도 <strong>30개국(13.8%)</strong>, 첨단기술 수출 <strong>144개국(66.4%)</strong>, 학술논문 197개국(시차 1-2)입니다. 2022년 R&amp;D 표본은 세계 GDP의 89.9%를 덮지만 인구는 67.9%만 덮고, 핵심 혁신 변수 완비는 <strong>60개국(27.6%; 고소득 43.0%·저소득 0개국)</strong>입니다. <strong>둘째</strong>, 2022년 횡단면에서 R&amp;D/GDP가 1 SD 높으면 첨단기술 수출 비중이 <strong>0.277 SD</strong>(95% CI 0.063~0.490, p=0.012, N=70) 높고(단변량 0.320 SD), 2000–2023년 패널 이원 고정효과에서는 1%p당 <strong>+3.191 pp</strong>(p=0.009)입니다. 10년 성장은 0과 구분되지 않습니다(통제 후 −0.014, p=0.937). <strong>셋째</strong>, 제조업 부가가치는 R&amp;D 집중도와 역U자(회전점 3.42%)이고, 선도–후발 첨단기술 수출 격차 11.71pp의 72.9%가 관측 변수로 설명됩니다. 원파일 25개(37.6MB), 1,241개 매크로, 16개 표, 6개 그림, 17쪽 PDF, 63개 테스트, 22개 실시간 문헌 대조, 93개 항목 패키지로 검증했습니다. 제3자 독립검증(2026-12-26)은 <strong>Round 1 8.0/10 조건부 보류 → 수정 → Round 2 8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0; m4 부분 보강 — Round 1 미탐지 6/7 탐지 전환, 신규 경미 R2-m1 정비)으로 판정했습니다. <strong>비차단 잔여 게이트 공백(C14b·우회 탐침 7종 P3·P5·P6·P8·P9·P11·P12), 3차 재감사·인간 동료심사는 남아 있거나 하지 않았습니다.</strong></span><span class="t-en">Where are the blind spots and concentration in global R&amp;D and innovation statistics, and how are R&amp;D investment, researcher density, patents and scientific output associated with high-technology exports, manufacturing share and long-run growth across economies? <strong>First</strong>, R&amp;D expenditure is current (lag 0) for only <strong>32 of 217</strong> economies (14.7%; 85 in 2023, 86 in 2022), researchers for <strong>30</strong> (13.8%), high-technology exports for <strong>144</strong> (66.4%) and journal articles for 197 (lag 1-2); the 2022 R&amp;D sample covers 89.9% of world GDP but only 67.9% of world population, and the core innovation set is complete for <strong>60</strong> (27.6%; high-income 43.0%, low-income 0). <strong>Second</strong>, in 2022 a one-SD higher R&amp;D/GDP ratio is associated with <strong>0.277 SD</strong> higher high-technology export share (95% CI 0.063 to 0.490, p=0.012, N=70; bivariate 0.320), and in the 2000–2023 two-way fixed-effects panel with <strong>+3.191 pp</strong> per percentage point (p=0.009); ten-year growth is indistinguishable from zero (main −0.014, p=0.937). <strong>Third</strong>, manufacturing value added has an inverted-U association with R&amp;D (turning point 3.42%), and 72.9% of the leader-laggard high-technology export gap of 11.71 pp is accounted for by observables. Checked with 25 raw files (37.6 MB), 1,241 macros, 16 tables, 6 figures, a 17-page PDF, 63 tests, 22 live-verified references and a 93-entry package. Third-party independent verification (2026-12-26) went from <strong>Round 1 8.0/10 conditional hold to Round 2 8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings; m4 partially reinforced: 6/7 round-1 tampers now detected; new minor R2-m1 closed). <strong>Non-blocking residual gate gaps (C14b, bypass probes P3, P5, P6, P8, P9, P11, P12), a third-round re-audit and human peer review remain open or were not performed.</strong></span>
+      </p>
+      <p class="byline">
+        <span><strong>TechforHuman (@NewtechforLife)</strong> · <span class="t-ko">독립 연구자</span><span class="t-en">Independent Researcher</span></span>
+        <span><span class="t-ko">Preprint · 2026-12-26</span><span class="t-en">Preprint · 26 Dec 2026</span></span>
+        <span><span class="t-ko">17쪽 PDF</span><span class="t-en">17-page PDF</span></span>
+      </p>
+      <ul class="badges">
+        <li class="is-accent"><span class="t-ko">공개 PDF · 패키지</span><span class="t-en">Open PDF &amp; package</span></li>
+        <li><span class="t-ko">실증 · 공개 1차 자료</span><span class="t-en">Empirical · public primary data</span></li>
+        <li><span class="t-ko">217개국 · 5,208개 패널 행</span><span class="t-en">217 economies · 5,208 panel rows</span></li>
+        <li><span class="t-ko">제3자 독립검증 8.5/10 공개 가능</span><span class="t-en">Third-party verification 8.5/10 publishable</span></li>
+        <li class="is-warn"><span class="t-ko">3차 재감사 · 인간 동료심사 없음</span><span class="t-en">No third re-audit or peer review</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="../assets/global-rd-innovation-gap.pdf" download>
+          <span class="t-ko">논문 PDF 내려받기 (17쪽)</span><span class="t-en">Download paper PDF (17 pp)</span>
+        </a>
+        <a class="btn btn--ghost" href="../assets/global_rd_innovation_gap_package.zip" download>
+          <span class="t-ko">재현 패키지 (ZIP, 93개 항목)</span><span class="t-en">Reproduction package (ZIP, 93 entries)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="abstract">
+    <div class="wrap">
+      <h2><span class="t-ko">초록</span><span class="t-en">Abstract</span></h2>
+      <div class="only-ko">
+        <p>글로벌 R&amp;D·혁신 통계의 사각지대와 집중도는 어디에 있고, R&amp;D 지출, 연구원 밀도, 특허·논문 산출은 첨단기술 수출, 제조업 구조, 장기 성장과 어떻게 연관되는가? 이 연구는 세계은행 WDI 20개 지표(1995–2024), 지표·국가 메타데이터, 보조 교차확인용 OWID 거셔 CSV 3개 등 공개 1차 자료 25개 파일(37.6MB, SHA-256 매니페스트 고정)로 217개 실경제를 분석했다. 2000–2023년 패널(5,208행), 2022년 횡단면(217행), 보고 시차 4,340행(217×20개 지표), 연도별 커버리지 600행에서 커버리지와 집중도를 감사하고, HC1 횡단면 OLS(12쌍×6명세), 공동 혁신 모형(결과 3개), 국가 군집 CR1 이원 고정효과 패널(16모형, 균형·극단값 제외 민감도 포함), 이차·hinge·사분위 비선형(7쌍), 서술적 Oaxaca–Blinder·3분할 격차 분해를 실측했다. 모든 추정은 관찰적 연관이며 인과효과를 식별하지 않는다. <strong>첫째</strong>, 사각지대는 혁신 투입에 있다. 2024년 기준 R&amp;D 지출이 현재(시차 0)인 경제는 32개국(14.7%)으로 2023년 85개국, 2022년 86개국보다 훨씬 희박해 횡단면 기준연도를 2022년으로 삼았다. 연구원 밀도는 30개국(13.8%), 첨단기술 수출은 144개국(66.4%), 학술논문은 197개국(시차 1-2, 20개국은 값이 없다)이다. 2022년 R&amp;D 표본은 세계 GDP의 89.9%를 덮지만 인구는 67.9%만 덮고, 핵심 혁신 변수 완비는 60개국(27.6%)으로 고소득국 43.0%(37/86), 저소득국 0.0%(0/25)다. 혁신 양은 GDP보다 더 집중되어 있다. 추정 R&amp;D 지출 2.02조 달러(2015년 불변)의 상위 5개국 비중은 75.2%(최대 1개국 36.9%, 상위 10개국 86.6%, HHI 1939, 지니 0.895)이고, 특허 출원 상위 5개국 86.8%, 연구원 64.8%, 학술논문 54.9%, 기준선 세계 GDP 55.0%다. <strong>둘째</strong>, 2022년 횡단면에서 R&amp;D/GDP가 1 SD 높으면 다섯 통제 후 첨단기술 수출 비중이 0.277 SD(95% CI 0.063~0.490, p=0.012, N=70) 높고(단변량 0.320 SD, p&lt;0.001), 백만 명당 거주자 특허 0.183 SD(p&lt;0.001, N=87)와 논문 0.253 SD(p=0.061)도 같은 방향이다. 10년 1인당 실질 GDP 성장률은 단변량 0.062(p=0.425), 통제 후 −0.014(p=0.937)로 0과 구분되지 않는다. <strong>셋째</strong>, 2000–2023년 이원 고정효과 패널에서 R&amp;D/GDP가 1%p 높으면 첨단기술 수출 비중이 +3.191 pp(95% CI +0.797~+5.585, p=0.009; SD당 3.41 pp)이고, 성장률과의 연관은 −0.021(p=0.973)로 0이며, 거주자 특허는 작은 음의 성장 연관(−0.003, p=0.037)이다. <strong>넷째</strong>, 제조업 부가가치는 R&amp;D 집중도와 역U자 연관이다(이차 회전점 3.42%, 95% CI 2.24~4.61, p&lt;0.001; hinge 매듭 1.02%, 기울기 변화 −7.583, p=0.008). 중·고기술 제조업 비중은 회전점 4.85%(b2 −2.579, p=0.001, 기울기 변화 −12.223, p=0.034)로 더 늦게 평탄해지며, 첨단기술 수출·성장·연구원 밀도에서는 임계점이 없다. <strong>다섯째</strong>, R&amp;D 상위 사분위와 하위 절반의 첨단기술 수출 격차 11.71pp(23.20% 대 11.49%)는 8.54pp(95% CI 2.13~14.94, p=0.010), 즉 72.9%가 관측 변수로 설명되고 3.17pp가 남는다. 제조업 격차 4.76pp는 51.9%(p=0.083), 성장 격차 0.26pp는 25.6%(p=0.889)만 설명되며, 고소득–저·중하위소득 첨단기술 수출 격차 14.60pp는 109.1%가 설명되고 잔차는 −1.32pp다. 모든 수치는 저장된 결과 JSON에서 인용했고 1,241개 매크로, 16개 표, 6개 그림, 17쪽 PDF, 22개 실시간 문헌 대조, 63개 테스트로 검증했다. 제3자 독립검증은 Round 1 8.0/10 조건부 보류에서 수정을 거쳐 Round 2 8.5/10, 공개 가능(치명 0·중대 0·기존 미해소 0; m4 부분 보강 6/7, 신규 경미 R2-m1 정비)으로 판정했으며, 비차단 잔여 게이트 공백(C14b·P3·P5·P6·P8·P9·P11·P12)과 3차 재감사·인간 동료심사 미수행이 남아 있다.</p>
+      </div>
+      <div class="only-en">
+        <p>Where are the blind spots and concentration in global R&amp;D and innovation statistics, and how are R&amp;D investment, researcher density, patents and scientific output associated with high-technology exports, manufacturing structure and long-run growth across economies? We analyse 217 real economies with 25 public primary files (37.6 MB, fixed by a SHA-256 manifest): 20 World Bank WDI series (1995–2024), indicator and country metadata, and three Our World in Data grapher CSV mirrors used only as a secondary cross-check. Across a 2000–2023 panel (5,208 rows), the 2022 cross-section (217), 4,340 coverage-lag rows (217 × 20 series) and 600 year-coverage rows we audit coverage and concentration and estimate cross-sectional OLS models with HC1 standard errors (12 pairs × 6 specifications), a joint innovation model (3 outcomes), two-way country+year fixed-effects panel models with country-clustered CR1 standard errors (16 models, with balanced and extreme-excluded sensitivity), quadratic, hinge and quartile nonlinear fits (7 pairs), and descriptive Oaxaca–Blinder and three-fold gap accounting. All estimates are observational; no causal effect is identified. <strong>First</strong>, the blind spot is in the innovation input. At the 2024 reference year R&amp;D expenditure is current (lag 0) for 32 of 217 economies (14.7%), against 85 in 2023 and 86 in 2022, so the cross-section uses 2022; researchers are current for 30 (13.8%), high-technology exports for 144 (66.4%), and journal articles for 197 (lag 1-2) with 20 economies never reporting. The 2022 R&amp;D sample covers 89.9% of world GDP but only 67.9% of world population, and the core innovation set is complete for 60 economies (27.6%): 43.0% of high-income economies (37 of 86) and 0.0% of low-income economies (0 of 25). Innovation output is concentrated: the top five economies hold 75.2% of estimated R&amp;D spending of 2.02 trillion constant 2015 US dollars (largest 36.9%, top ten 86.6%, HHI 1939, Gini 0.895), 86.8% of patent applications, 64.8% of researchers, 67.8% of IP charge receipts and 54.9% of journal articles, against 55.0% of world GDP. <strong>Second</strong>, in the 2022 cross-section a one-SD higher R&amp;D/GDP ratio is associated with a 0.277 SD higher high-technology export share after five main controls (95% CI 0.063 to 0.490, p=0.012, N=70), against 0.320 SD bivariate; resident patents per million (0.183 SD, p&lt;0.001, N=87) and articles per million (0.253 SD, p=0.061) point the same way. Ten-year real GDP per capita growth is indistinguishable from zero: 0.062 bivariate (p=0.425) and −0.014 with main controls (p=0.937). <strong>Third</strong>, in the 2000–2023 two-way fixed-effects panel a one percentage point higher R&amp;D/GDP ratio is associated with +3.191 pp higher high-technology export share (95% CI +0.797 to +5.585, p=0.009; 3.41 pp per SD); growth with R&amp;D is −0.021 (p=0.973) and resident patents per million carry a small negative growth association (−0.003, p=0.037; −1.21 pp per SD). <strong>Fourth</strong>, manufacturing value added has an inverted-U association with R&amp;D intensity: quadratic turning point 3.42% (95% CI 2.24 to 4.61, p&lt;0.001), hinge knot 1.02%, slope change −7.583 (p=0.008). The medium- and high-technology manufacturing share flattens later (turning point 4.85%, b2 −2.579, p=0.001, slope change −12.223, p=0.034); no threshold appears for high-technology exports, growth or researchers per million. <strong>Fifth</strong>, the leader-laggard high-technology export gap of 11.71 pp (23.20% vs 11.49%) is 8.54 pp (95% CI 2.13 to 14.94, p=0.010) — 72.9% — accounted for by observables, leaving 3.17 pp unexplained; the manufacturing gap of 4.76 pp is 51.9% (p=0.083) accounted for, the ten-year growth gap of 0.26 pp 25.6% (p=0.889), and the high-income minus low/lower-middle-income high-technology gap of 14.60 pp is 109.1% accounted for with a residual of −1.32 pp. Every number is quoted from the stored results JSON and checked with 1,241 macros, 16 tables, 6 figures, a 17-page PDF, 22 live-verified references and 63 tests. Third-party independent verification scored Round 1 8.0/10 conditional hold and, after corrections, Round 2 8.5/10 publishable (0 critical, 0 major, 0 unresolved prior findings; m4 partially reinforced, 6/7 round-1 tampers now detected; new minor R2-m1 closed); non-blocking residual gate gaps (C14b, P3, P5, P6, P8, P9, P11, P12), a third-round re-audit and human peer review remain open or not performed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <div class="wrap">
+      <h2><span class="t-ko">핵심 수치</span><span class="t-en">Key numbers</span></h2>
+      <ul class="stats">
+        <li>
+          <span class="stat-value">32 / 217 · 14.7%</span>
+          <span class="stat-note"><span class="t-ko"><strong>혁신 통계 사각지대 [A: 실측 커버리지].</strong> 2024년 기준 R&amp;D 지출이 현재(시차 0)인 경제는 32개국(14.7%)으로 2023년 85개국·2022년 86개국에 비해 매우 희박하며, 연구원 밀도는 30개국(13.8%), 첨단기술 수출은 144개국(66.4%), 학술논문은 197개국(시차 1-2; 20개국 없음)입니다. 2022년 R&amp;D 표본은 세계 GDP의 89.9%를 덮지만 인구는 67.9%만 덮고, 핵심 혁신 변수 완비는 60/217(27.6%)로 고소득국 37/86(43.0%), 저소득국 0/25(0.0%)입니다.</span><span class="t-en"><strong>Innovation-statistics blind spots [A: measured coverage].</strong> At the 2024 reference year R&amp;D expenditure is current (lag 0) for 32 of 217 economies (14.7%) against 85 in 2023 and 86 in 2022; researchers for 30 (13.8%); high-technology exports for 144 (66.4%); journal articles for 197 (lag 1-2), 20 never. The 2022 R&amp;D sample covers 89.9% of world GDP but only 67.9% of world population. The core innovation set is complete for 60 of 217 (27.6%): high-income 37 of 86 (43.0%), low-income 0 of 25 (0.0%).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">2.02 trillion · 75.2% · 1939</span>
+          <span class="stat-note"><span class="t-ko"><strong>집중도, 2022년 횡단면 [A: 실측].</strong> 추정 R&amp;D 지출은 2015년 불변 달러로 2.02조 달러이고, 최대 1개국이 36.9%, 상위 5개국이 75.2%, 상위 10개국이 86.6%, HHI 1939, 지니 0.895입니다. 특허 출원 상위 5개국 86.8%, 연구원 64.8%, 지재권 사용료 수취 67.8%, 학술논문 54.9%, 기준선인 세계 GDP 55.0%입니다.</span><span class="t-en"><strong>Concentration, 2022 cross-section [A: measured].</strong> Estimated R&amp;D spending is 2.02 trillion constant 2015 US dollars over 86 economies: largest 36.9%, top five 75.2%, top ten 86.6%, HHI 1939, Gini 0.895. Patent applications top five 86.8%, researchers 64.8%, IP charge receipts 67.8%, journal articles 54.9%, world GDP benchmark 55.0%.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">0.277 SD · p=0.012</span>
+          <span class="stat-note"><span class="t-ko"><strong>2022년 횡단면, 주요 통제(HC1) [A: 관찰 연관].</strong> R&amp;D/GDP가 1 SD 높으면 다섯 통제 후 첨단기술 수출 비중이 0.277 SD(95% CI 0.063~0.490, p=0.012, N=70) 높고 단변량은 0.320 SD(p&lt;0.001)입니다. 백만 명당 거주자 특허 0.183 SD(p&lt;0.001, N=87), 논문 0.253 SD(p=0.061)도 같은 방향입니다. 제조업 부가가치에서는 거주자 특허 0.247(p&lt;0.001, N=89)과 연구원 0.388(p=0.036, N=66)이 유의하고 R&amp;D 0.255(p=0.240)는 5%에서 유의하지 않습니다. 공동 혁신 모형 3개 결과는 5%에서 모두 유의하지 않습니다.</span><span class="t-en"><strong>2022 cross-section, main controls (HC1) [A: observational].</strong> A one-SD higher R&amp;D/GDP ratio is associated with 0.277 SD higher high-technology export share after five main controls (95% CI 0.063 to 0.490, p=0.012, N=70), bivariate 0.320 SD (p&lt;0.001); resident patents per million 0.183 SD (p&lt;0.001, N=87) and articles 0.253 SD (p=0.061) point the same way. For manufacturing value added, resident patents 0.247 (p&lt;0.001, N=89) and researchers 0.388 (p=0.036, N=66) are significant, R&amp;D 0.255 (p=0.240) is not, and none of the three joint-innovation outcomes is significant at 5%.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">−0.014 · p=0.937</span>
+          <span class="stat-note"><span class="t-ko"><strong>장기 성장 연관 [A: 관찰 연관].</strong> 2022년 횡단면에서 10년 1인당 실질 GDP 성장률과 R&amp;D/GDP의 연관은 단변량 0.062(p=0.425), 다섯 통제 후 −0.014(95% CI −0.377~0.348, p=0.937, N=71)로 0과 구분되지 않습니다. 2000–2023년 패널에서도 성장률과 R&amp;D는 −0.021(p=0.973), 거주자 특허는 −0.003(p=0.037; SD당 −1.21 pp)입니다.</span><span class="t-en"><strong>Long-run growth association [A: observational].</strong> Against ten-year real GDP per capita growth the 2022 cross-section gives 0.062 bivariate (p=0.425) and −0.014 with the five main controls (95% CI −0.377 to 0.348, p=0.937, N=71), indistinguishable from zero. In the 2000–2023 panel growth on R&amp;D is −0.021 (p=0.973) and resident patents per million −0.003 (p=0.037; −1.21 pp per SD).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">+3.191 pp · p=0.009</span>
+          <span class="stat-note"><span class="t-ko"><strong>2000–2023년 패널, 이원 고정효과(국가 군집 CR1) [A: 관찰 연관].</strong> R&amp;D/GDP가 1%p 높으면 첨단기술 수출 비중이 +3.191 pp(95% CI +0.797~+5.585, p=0.009, N=1,210, 120개국; SD당 3.41 pp) 높습니다. 균형패널 +2.902(p=0.050), 극단값 제외 +3.333(p=0.006)입니다. 제조업 부가가치에 대한 R&amp;D의 패널 계수는 0.266(p=0.629)이고, IP 지불(국내총생산 대비)과 논문의 연관은 0.0013(p=0.044)입니다.</span><span class="t-en"><strong>2000–2023 panel, two-way fixed effects (country-clustered CR1) [A: observational].</strong> A one-percentage-point higher R&amp;D/GDP ratio is associated with +3.191 pp higher high-technology export share (95% CI +0.797 to +5.585, p=0.009, N=1,210, 120 countries; 3.41 pp per SD); balanced +2.902 (p=0.050), extreme exclusion +3.333 (p=0.006). For manufacturing value added the panel R&amp;D coefficient is 0.266 (p=0.629), and articles with IP payments (% GDP) 0.0013 (p=0.044).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">3.42% · 4.85%</span>
+          <span class="stat-note"><span class="t-ko"><strong>비선형 임계점 [A: 서술].</strong> 제조업 부가가치는 R&amp;D 집중도와 역U자 연관입니다: 이차항 b2 −1.168(p=0.005), 회전점 3.42%(95% CI 2.24~4.61, p&lt;0.001), hinge 매듭 1.02%, 매듭 아래 기울기 7.604, 기울기 변화 −7.583(p=0.008), 매듭 위 기울기 0.021(p=0.985). 중·고기술 제조업 비중은 회전점 4.85%, b2 −2.579(p=0.001), 기울기 변화 −12.223(p=0.034)로 더 늦게 평탄해집니다. 첨단기술 수출·성장·연구원 밀도에서는 임계점이 없습니다.</span><span class="t-en"><strong>Nonlinear thresholds [A: descriptive].</strong> Manufacturing value added has an inverted-U association with R&amp;D intensity: quadratic b2 −1.168 (p=0.005), turning point 3.42% (95% CI 2.24 to 4.61, p&lt;0.001), median-knot hinge 1.02%, slope below 7.604, slope change −7.583 (p=0.008), slope above 0.021 (p=0.985). The medium- and high-technology manufacturing share flattens later: turning point 4.85%, b2 −2.579 (p=0.001), slope change −12.223 (p=0.034). No threshold appears for high-technology exports, growth or researchers per million.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">11.71 pp · 72.9%</span>
+          <span class="stat-note"><span class="t-ko"><strong>격차 분해(서술적) [B: 서술적 분해].</strong> R&amp;D 상위 사분위와 하위 절반의 첨단기술 수출 격차 11.71pp(23.20% 대 11.49%)는 8.54pp(95% CI 2.13~14.94, p=0.010)가 관측 변수로 설명되어 72.9%이고 3.17pp가 남습니다. 주요 기여는 1인당 GDP 로그 6.82pp, 고등교육 −4.44pp, 인터넷 사용자 4.43pp입니다. 제조업 격차 4.76pp는 2.47pp(51.9%, p=0.083), 성장 격차 0.26pp는 0.07pp(25.6%, p=0.889)만 설명됩니다. 고소득국−저·중하위소득국 첨단기술 수출 격차 14.60pp(18.08% 대 3.47%)는 15.93pp(109.1%)가 설명되고 잔차 −1.32pp입니다. 인과 분해가 아닙니다.</span><span class="t-en"><strong>Gap accounting (descriptive) [B: descriptive decomposition].</strong> The leader-laggard high-technology export gap (top-quartile versus bottom-half R&amp;D) of 11.71 pp (23.20% vs 11.49%) is 8.54 pp accounted for by observables (95% CI 2.13 to 14.94, p=0.010) — 72.9% — leaving 3.17 pp unexplained; the main contributions are log GDP per capita 6.82 pp, tertiary enrolment −4.44 pp and internet users 4.43 pp. The manufacturing gap of 4.76 pp is 2.47 pp (51.9%, p=0.083) accounted for and the growth gap of 0.26 pp 0.07 pp (25.6%, p=0.889). The high-income minus low/lower-middle-income gap in high-technology exports of 14.60 pp (18.08% vs 3.47%) is 15.93 pp (109.1%) accounted for with a residual of −1.32 pp. Not a causal decomposition.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">217 · 5,208 · 4,340</span>
+          <span class="stat-note"><span class="t-ko"><strong>표본과 데이터.</strong> 217개 실경제, 2000–2023년 패널 5,208행, 2022년 횡단면 217행, 보고 시차 4,340행(217×20개 지표), 연도별 커버리지 600행(20×30년), 경제 커버리지 217행, OWID 교차확인 3행. 원파일 25개(37.6MB: WDI 지표 20개 1995–2024, 지표·국가 메타데이터, 보조 교차확인용 OWID 거셔 CSV 3개)를 SHA-256 매니페스트로 고정했습니다. 경계 규칙으로 5개 지표의 30건(그중 R&amp;D/GDP 12건)을 결측 처리하고 실제 0값 188개는 보존했습니다. OWID 교차확인은 R&amp;D 2467건 겹침(경계 적용 2457건), 허용오차 내 1991건, 1% 이상 차이 198건이고 논문은 5488건이 일치합니다. 실패 출처 3건(UNESCO UIS API 404, OECD SDMX 404, OWID 특허 CSV 경로 404)과 WIPO IPSTATS HTML 페이지, 쓰지 않은 WDI <code>ST.INT.ARVL</code>(관광 도착객)은 값 없이 기록만 했고 대체·보간하지 않았습니다.</span><span class="t-en"><strong>Sample and data.</strong> 217 real economies, a 2000–2023 panel of 5,208 rows, the 2022 cross-section (217), 4,340 coverage-lag rows (217 × 20 series), 600 year-coverage rows (20 × 30 years), 217 economy-coverage rows and 3 OWID cross-check rows. The 25 raw files (37.6 MB: 20 WDI series 1995–2024, indicator and country metadata, three OWID grapher CSV mirrors for a secondary check) are fixed by a SHA-256 manifest. Bound rules set 30 records in 5 series to missing (12 of them R&amp;D/GDP) and keep 188 genuine zeros. The OWID check finds 2467 R&amp;D overlaps (2457 with a bounded WDI value), 1991 within tolerance and 198 differing by more than 1%; journal articles agree for 5488 overlaps. Three probed failures (UNESCO UIS API 404, OECD SDMX 404, OWID patent CSV slug 404), the WIPO IPSTATS HTML page and the unused WDI <code>ST.INT.ARVL</code> (tourism arrivals) are recorded without a value and nothing is imputed.</span></span>
+        </li>
+        <li>
+          <span class="stat-value">63 · 1,241 · 16 · 6 · 17</span>
+          <span class="stat-note"><span class="t-ko"><strong>검증 게이트.</strong> 단위 테스트 <strong>63개 통과</strong>, 수치 감사 PASS(발견 0; G1–G11: 매크로 1,241개, 표 16개(173행·1,232셀 pin), 그림 6개, 17쪽 PDF 본문 10.0 pt·긴 줄 최소 7.97 pt·표 지배 4쪽·<code>p &lt; 0.001</code> 12/12, 매크로 문맥 pin 17문장, 국문 소수 74개·린트 0, 원자료→가공 재유도 패널 182,280셀·횡단면 7,595셀·보고 시차 4,340행·경제 커버리지 2,170셀·OWID 3계열, ZIP 93개 항목 바이트 동일, 매크로 라우팅 1,187개, 분석 재실행 동일, G11 문서 레코드 32개·95검사·방향어 4+2+1+1절), 참고문헌 22개 실시간 대조(DOI 16, URL 6), Tectonic 17쪽·경고 0(<code>SOURCE_DATE_EPOCH=1798156800</code>으로 PDF 바이트 재현). 분석 재실행 바이트 동일(SHA-256 ce1abccc…).</span><span class="t-en"><strong>Validation gates.</strong> <strong>63 unit tests passed</strong>, number audit PASS (0 findings; G1–G11: 1,241 macros, 16 tables (173 rows, 1,232 cell pins), 6 figures, 17-page PDF at 10.0 pt with minimum long line 7.97 pt, 4 table-dominated pages and <code>p &lt; 0.001</code> 12/12, 17 pinned prose sentences, 74 Korean decimals with lint 0, raw-to-processed re-derivation of 182,280 panel cells, 7,595 cross-section cells, 4,340 coverage-lag rows, 2,170 economy-coverage cells and 3 OWID series, 93-entry ZIP byte-identical, 1,187 routed macros, analysis rerun identical, G11 with 32 document records, 95 checks and direction words in 4 + 2 + 1 + 1 clauses), 22 live-verified references (16 DOIs, 6 URLs), Tectonic 17 pages with 0 warnings (<code>SOURCE_DATE_EPOCH=1798156800</code> reproduces the PDF bytes). Deterministic rerun is byte-identical (SHA-256 ce1abccc…).</span></span>
+        </li>
+        <li>
+          <span class="stat-value">8.5 / 10</span>
+          <span class="stat-note"><span class="t-ko"><strong>제3자 독립검증 Round 1 → Round 2 (2026-12-26).</strong> 별도 독립검증 에이전트가 격리 사본에서 감사한 Round 1은 <strong>8.0/10, 조건부 보류</strong>(중대 1건 M1, 경미 4건 m1–m4)였고, 수정본을 다시 감사한 Round 2는 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0; M1·m1–m3 해소, m4 부분 보강 — Round 1 미탐지 밀폐 변조 6/7 탐지 전환, C14b 잔존, 추가 우회 탐침 13종 중 7종 P3·P5·P6·P8·P9·P11·P12 미탐지; 신규 경미 R2-m1 정비 완료)으로 판정했습니다. 3차 재감사·인간 동료심사는 미수행입니다.</span><span class="t-en"><strong>Third-party independent verification, Round 1 → Round 2 (2026-12-26).</strong> A separate independent verification agent audited an isolated copy: Round 1 scored <strong>8.0/10, conditional hold</strong> (1 major M1, 4 minor m1–m4) and Round 2 on the corrected revision scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings; M1 and m1–m3 closed, m4 partially reinforced — 6 of 7 round-1 sealed tampers now detected, C14b remains undetected, 7 of 13 new bypass probes P3, P5, P6, P8, P9, P11, P12 still pass; new minor R2-m1 closed). No third-round re-audit and no human peer review have been performed.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="figures">
+    <div class="wrap">
+      <h2><span class="t-ko">그림</span><span class="t-en">Figures</span></h2>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig1-coverage.png">
+          <img src="../assets/figures/rd-fig1-coverage.png" width="1639" height="608" loading="lazy"
+             alt="혁신 통계 커버리지: (a) 2020–2024년 해마다 경계값이 있는 경제 수, (b) 2024년 기준 지표별 보고 시차 상태 / Innovation-statistics coverage: (a) economies with a bounded value 2020-2024, (b) reporting-lag status by series at the 2024 reference year">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 1.</strong> 혁신 통계 커버리지. (a) 2020–2024년 해마다 경계값이 있는 경제 수(217개국 중). (b) 2024년 기준 지표별 보고 시차 상태(시차 0·시차 1-2·2년 초과·없음).</span><span class="t-en"><strong>Figure 1.</strong> Innovation-statistics coverage. (a) Economies with a bounded value in 2020–2024 (of 217). (b) Reporting-lag status by series at the 2024 reference year (current, lag 1-2, stale > 2, never).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig2-concentration.png">
+          <img src="../assets/figures/rd-fig2-concentration.png" width="1639" height="619" loading="lazy"
+             alt="2022년 집중도: (a) 각 혁신 양과 GDP의 로렌츠 곡선과 지니, (b) 각 양의 상위 1·5·10개국 비중 / Concentration in 2022: (a) Lorenz curves and Gini for each innovation quantity and GDP, (b) top-1, top-5 and top-10 economy shares of each quantity">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 2.</strong> 2022년 집중도. (a) 2022년 횡단면의 로렌츠 곡선(각 혁신 양과 기준선 세계 GDP의 지니). (b) R&amp;D·연구원·특허·논문·지재권 수취·GDP의 상위 1·5·10개국 비중.</span><span class="t-en"><strong>Figure 2.</strong> Concentration in 2022. (a) Lorenz curves of the 2022 cross-section (Gini for each innovation quantity and world GDP as the benchmark). (b) Top-1, top-5 and top-10 economy shares of R&amp;D, researchers, patents, articles, IP receipts and GDP.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig3-cross-section.png">
+          <img src="../assets/figures/rd-fig3-cross-section.png" width="1662" height="649" loading="lazy"
+             alt="(a) 2022년 첨단기술 수출과 R&amp;D 집중도(산점도·이차 적합·사분위 평균), (b) 주요 통제 표준화 연관(95% 신뢰구간) / (a) High-technology exports versus R&amp;D intensity in 2022 (scatter, quadratic fit, quartile means), (b) main-control standardised associations (95% CI)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 3.</strong> 2022년 횡단면 연관. (a) 첨단기술 수출 비중과 R&amp;D/GDP: 산점도, 통제 포함 이차 적합, 사분위 평균. (b) 주요 통제 표준화 계수(파랑 첨단기술 수출, 초록 제조업 부가가치, 빨강 10년 성장).</span><span class="t-en"><strong>Figure 3.</strong> 2022 cross-sectional associations. (a) High-technology export share versus R&amp;D/GDP: scatter, quadratic fit with controls, quartile means. (b) Main-control standardised coefficients (blue high-technology exports, green manufacturing value added, red ten-year growth).</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig4-nonlinear.png">
+          <img src="../assets/figures/rd-fig4-nonlinear.png" width="1639" height="619" loading="lazy"
+             alt="R&amp;D 집중도와의 비선형 연관: (a) 제조업 부가가치(역U자), (b) 중·고기술 제조업 부가가치(역U자) / Nonlinear associations with R&amp;D intensity: (a) manufacturing value added (inverted U), (b) medium- and high-technology manufacturing value added (inverted U)">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 4.</strong> R&amp;D 집중도와의 비선형 연관. (a) 제조업 부가가치(회전점 3.42%, 매듭 1.02%). (b) 중·고기술 제조업 비중(회전점 4.85%, 매듭 1.02%). 점은 사분위 평균, 실선은 통제 포함 이차 적합, 점선은 이차 회전점, 파선은 중앙값 매듭.</span><span class="t-en"><strong>Figure 4.</strong> Nonlinear associations with R&amp;D intensity. (a) Manufacturing value added (turning point 3.42%, knot 1.02%). (b) Medium- and high-technology manufacturing share (turning point 4.85%, knot 1.02%). Points are quartile means, solid lines the quadratic fit with controls, dotted lines the quadratic turning point and dashed lines the median-knot hinge.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig5-panel.png">
+          <img src="../assets/figures/rd-fig5-panel.png" width="1165" height="769" loading="lazy"
+             alt="2000–2023년 이원 고정효과 패널: 예측변수 1 SD당 계수(결과 단위)와 95% 신뢰구간, 첨단기술 수출·제조업 부가가치·IP 지불·GDP 성장별 그룹 / 2000–2023 two-way fixed-effects panel: coefficient per 1 SD of the predictor (outcome units) with 95% CI, grouped by high-technology exports, manufacturing value added, IP payments and GDP growth">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 5.</strong> 2000–2023년 이원 고정효과 패널의 예측변수 1 SD당 계수(결과 단위, 95% 신뢰구간). 위부터 첨단기술 수출·제조업 부가가치·IP 지불(국내총생산 대비)·GDP 성장.</span><span class="t-en"><strong>Figure 5.</strong> Two-way fixed-effects panel coefficients per 1 SD of the predictor (outcome units, 95% CI), 2000–2023, grouped from the top as high-technology exports, manufacturing value added, IP payments (% GDP) and GDP growth.</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-pair">
+        <a href="../assets/figures/rd-fig6-decomposition.png">
+          <img src="../assets/figures/rd-fig6-decomposition.png" width="1646" height="619" loading="lazy"
+             alt="(a) 선도–후발 첨단기술 수출 격차(11.71pp)에 대한 공변량별 기여도, (b) 첨단기술 수출·제조업 부가가치·10년 성장 격차의 관측·설명·미설명 몫 / (a) Covariate contributions to the leader-laggard high-technology export gap (11.71 pp), (b) observed, explained and unexplained parts of the high-technology, manufacturing and ten-year growth gaps">
+        </a>
+        <figcaption>
+          <span class="t-ko"><strong>그림 6.</strong> 격차 분해. (a) 선도–후발 첨단기술 수출 격차 11.71pp에 대한 공변량별 기여도(퍼센트포인트). (b) 첨단기술 수출·제조업 부가가치·10년 성장 격차의 관측·설명·미설명 몫.</span><span class="t-en"><strong>Figure 6.</strong> Gap decomposition. (a) Covariate contributions to the leader-laggard high-technology export gap of 11.71 pp (percentage points). (b) Observed, explained and unexplained parts of the high-technology, manufacturing value added and ten-year growth gaps.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2><span class="t-ko">검증 상태</span><span class="t-en">Validation status</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span class="t-ko">항목</span><span class="t-en">Item</span></th><th><span class="t-ko">상태 · 근거</span><span class="t-en">Status · evidence</span></th></tr>
+          </thead>
+          <tbody>
+          <tr><td><span class="t-ko">데이터 수집·매니페스트</span><span class="t-en">data retrieval and manifest</span></td><td><span class="t-ko">실측. 세계은행 WDI 지표 20개(1995–2024), 지표·국가 메타데이터, 보조 교차확인용 OWID 거셔 CSV 3개, 가져왔지만 쓰지 않은 <code>ST.INT.ARVL</code>까지 원파일 25개(37.6MB, 37,561,015 B)를 SHA-256 매니페스트로 고정(비용 0원, 인증 없음). 보간·대체 없음. 시도한 출처 중 UNESCO UIS API 404, OECD SDMX 404, OWID 특허 CSV 경로 404는 실패, WIPO IPSTATS 진입 페이지는 데이터가 아닌 HTML, <code>ST.INT.ARVL</code>(관광 도착객)은 쓰지 않음.</span><span class="t-en">Measured. 25 files (37.6 MB, 37,561,015 B: 20 WDI series 1995–2024, indicator and country metadata, three OWID grapher CSV mirrors for a secondary cross-check and the fetched but unused <code>ST.INT.ARVL</code>) are pinned by a SHA-256 manifest (zero cost, no authentication). No imputation or interpolation. Probed sources: UNESCO UIS API 404, OECD SDMX 404 and an OWID patent CSV slug 404 failed; the WIPO IPSTATS entry page returned HTML, not data; <code>ST.INT.ARVL</code> (tourism arrivals) is not an innovation indicator and is unused.</span></td></tr>
+          <tr><td><span class="t-ko">분석 파이프라인</span><span class="t-en">analysis pipeline</span></td><td><span class="t-ko">실측(결정적). <code>python3 src/analysis.py</code> 재실행 시 <code>results/analysis_results.json</code> 바이트 동일(SHA-256 ce1abcccfa18e1529aab2d118ebaca1f2582cdcc77622dd86e7c3bc6cf0dd49d). 횡단면 OLS(HC1) 12쌍×6명세, 공동 혁신 모형(3개 결과), 2원 고정효과 패널(군집 CR1) 16모형(균형·극단값 제외 민감도 포함), 이차·hinge·사분위 7쌍, Oaxaca–Blinder·3분할 격차 분해를 <code>tests/test_analysis.py</code>와 <code>tests/test_stats.py</code>에서 독립 재계산.</span><span class="t-en">Measured (deterministic). <code>python3 src/analysis.py</code> reproduces <code>results/analysis_results.json</code> byte for byte (SHA-256 ce1abcccfa18e1529aab2d118ebaca1f2582cdcc77622dd86e7c3bc6cf0dd49d). Cross-sectional OLS (HC1) 12 pairs × 6 specifications, the joint innovation model (3 outcomes), two-way FE panel models (cluster CR1) 16 models with balanced and extreme-excluded sensitivity, 7 quadratic, hinge and quartile pairs and the Oaxaca–Blinder and three-fold gap accounting are independently recomputed in <code>tests/test_analysis.py</code> and <code>tests/test_stats.py</code>.</span></td></tr>
+          <tr><td><span class="t-ko">단위 테스트</span><span class="t-en">unit tests</span></td><td><span class="t-ko">실측. <code>python3 -m pytest -q tests</code> → <strong>63개 통과</strong>(통계·데이터 불변식, 분석 재계산, 표·매크로 결속과 G4 셀 pin, 의미 pin과 변조 음성 대조 5건 포함).</span><span class="t-en">Measured. <code>python3 -m pytest -q tests</code> → <strong>63 passed</strong> (stats, data invariants, analysis recomputation, table/macro binding and G4 cell pins, semantic pins with 5 mutation negative controls).</span></td></tr>
+          <tr><td><span class="t-ko">수치 감사 · 게이트 G1–G11</span><span class="t-en">number audit · gates G1–G11</span></td><td><span class="t-ko">실측. <code>python3 src/check_numbers.py --json</code> → PASS(발견 0). 매크로 1,241 · 표 16(173행·1,232셀 pin) · 그림 6 · 17쪽 PDF(본문 10.0 pt, 긴 줄 최소 7.97 pt, 표 지배 4쪽, <code>p &lt; 0.001</code> 12/12) · 문맥 pin 17문장 · 방향어 4+2+1+1절 · 국문 소수 74개. 원자료→가공 재유도 패널 182,280셀·횡단면 7,595셀·보고 시차 4,340행·경제 커버리지 2,170셀·OWID 3계열, ZIP 93개 항목 바이트 동일, 매크로 라우팅 1,187개, 분석·그림 재실행 바이트 동일, G11 문서 레코드 32개·95검사·매크로 개수 1,241 결속.</span><span class="t-en">Measured. <code>python3 src/check_numbers.py --json</code> → PASS (0 findings). 1,241 macros, 16 tables (173 rows, 1,232 cell pins), 6 figures, 17-page PDF (body 10.0 pt, minimum long line 7.97 pt, 4 table-dominated pages, <code>p &lt; 0.001</code> 12/12), 17 pinned prose sentences, direction words in 4 + 2 + 1 + 1 clauses and 74 Korean decimals. Raw-to-processed re-derivation of 182,280 panel cells, 7,595 cross-section cells, 4,340 coverage-lag rows, 2,170 economy-coverage cells and 3 OWID series; 93-entry ZIP byte-identical; 1,187 routed macros; analysis and figure reruns byte-identical; G11 with 32 document records and 95 checks and the macro count bound to 1,241.</span></td></tr>
+          <tr><td><span class="t-ko">참고문헌(Crossref 실시간)</span><span class="t-en">bibliography (live Crossref)</span></td><td><span class="t-ko">실측. <code>python3 src/verify_bib.py</code> live → PASS, 22/22 대조·인용(DOI 16, 데이터 URL 6), 오류 0. <code>results/bib_verification.json</code>(SHA-256 ab4868d3…)을 <code>refs.bib</code>·<code>main.tex</code> 해시에 결속(G10).</span><span class="t-en">Measured. <code>python3 src/verify_bib.py</code> live → PASS, 22/22 matched and cited (16 DOIs, 6 dataset URLs), 0 errors. <code>results/bib_verification.json</code> (SHA-256 ab4868d3…) is bound to the <code>refs.bib</code> and <code>main.tex</code> hashes (G10).</span></td></tr>
+          <tr><td><span class="t-ko">Tectonic PDF 빌드</span><span class="t-en">Tectonic PDF build</span></td><td><span class="t-ko">실측. Tectonic으로 <code>paper/main.tex</code> → 17쪽, TeX 경고 0, 주 폰트 10.0 pt. <code>SOURCE_DATE_EPOCH=1798156800</code>(2026-12-25 00:00:00 UTC)로 <code>paper/main.pdf</code> 바이트 재현(SHA-256 873ee182…d67, 689,943 B); <code>main.tex</code> 4f45f7c5…. ZIP SHA-256 209c5e30… (4,892,850 B, 93개 항목), 폴더와 93/93 바이트 동일.</span><span class="t-en">Measured. Tectonic compiles <code>paper/main.tex</code> → 17 pages, 0 TeX warnings, dominant font 10.0 pt. <code>SOURCE_DATE_EPOCH=1798156800</code> (2026-12-25 00:00:00 UTC) reproduces the <code>paper/main.pdf</code> bytes (SHA-256 873ee182…d67, 689,943 B); <code>main.tex</code> 4f45f7c5…. ZIP SHA-256 209c5e30… (4,892,850 B, 93 entries), 93/93 byte-identical to the folder.</span></td></tr>
+          <tr><td><span class="t-ko">제3자 독립검증 Round 1 → Round 2</span><span class="t-en">third-party independent verification, Round 1 → Round 2</span></td><td><span class="t-ko">2026-12-26, 별도 독립검증 에이전트, 격리 사본. Round 1 <strong>8.0/10, 조건부 보류</strong>(중대 1건 M1, 경미 4건 m1–m4) → M1·m1–m3 수정·m4 게이트 보강 → Round 2 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0; m4 부분 보강 — Round 1 미탐지 밀폐 변조 6/7 탐지 전환, C14b 잔존, 신규 탐침 13종 중 7종 미탐지; 신규 경미 R2-m1 정비 완료). 독립 재실행 63개 테스트, 수치 감사 0, 서지 22/22, Tectonic 17쪽·경고 0, ZIP 93/93 바이트 동일. 보고서 <code>independent_verification_report.md</code> SHA-256 533e3ddd… (Round 1 본문 60a25b21… 불변), 수정 기록 <code>audit_response.md</code>.</span><span class="t-en">2026-12-26, separate independent verification agent, isolated copy. Round 1 <strong>8.0/10, conditional hold</strong> (1 major M1, 4 minor m1–m4) → M1 and m1–m3 fixed, m4 gate gaps reinforced → Round 2 <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings; m4 partially reinforced — 6 of 7 round-1 sealed tampers now detected, C14b remains undetected, 7 of 13 new probes still pass; new minor R2-m1 closed). Independent rerun: 63 tests, number audit 0 findings, bibliography 22/22, Tectonic 17 pages with 0 warnings, ZIP 93/93 byte-identical. The report is <code>independent_verification_report.md</code> SHA-256 533e3ddd… (round 1 body unchanged at 60a25b21…) and the corrections are in <code>audit_response.md</code>.</span></td></tr>
+          <tr><td><span class="t-ko">미수행 · 잔여</span><span class="t-en">not performed · residual</span></td><td><span class="t-ko"><strong>미수행.</strong> 3차 재감사, 인간 동료심사, 저널 투고, 반사실 정책 추정은 하지 않았습니다. 비차단 잔여 게이트 공백 C14b(풀 소속 국문 소수 문맥 치환)와 우회 탐침 P3(비pin 산문 문장 매크로 치환)·P5(단수/복수 인과 동사)·P6(목록 밖 국문 인과 동사)·P8(풀 소속 소수)·P9(방향어 삭제)·P11(부정 술어 결론 문장 재삽입)·P12(음수/양수 뒤집기)은 현 수치·결론의 오류가 아닌 잔여 위험입니다. 실패·미사용 출처 5건(UNESCO UIS 404, OECD SDMX 404, OWID 특허 CSV 404, WIPO IPSTATS HTML, 미사용 <code>ST.INT.ARVL</code>)은 값 없이 기록만 합니다.</span><span class="t-en"><strong>Not run.</strong> No third-round re-audit, no human peer review, no journal submission and no policy counterfactual. Non-blocking residual gate gaps C14b (Korean decimal substitution inside the results pool) and bypass probes P3 (unpinned prose sentence macro substitution), P5 (singular/plural causal verb), P6 (Korean causal verb outside the word list), P8 (same-pool decimal), P9 (deleted direction word), P11 (negated conclusion sentence re-insertion), P12 (sign word flip) are residual risks, not errors in the current numbers or conclusions. The 5 failed or unused sources (UNESCO UIS 404, OECD SDMX 404, OWID patent CSV 404, WIPO IPSTATS HTML, unused <code>ST.INT.ARVL</code>) are recorded only and supply no value.</span></td></tr>
+          <tr><td><span class="t-ko">인과효과</span><span class="t-en">causal effects</span></td><td><span class="t-ko">설계상 <strong>식별 불가</strong>. 모든 추정치는 조건부 연관이며 격차 분해는 서술적입니다.</span><span class="t-en"><strong>Not identified</strong> by design. All estimates are conditional associations and the gap accounting is descriptive.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><span class="t-ko">범위 경고: 모든 수치는 공개 WDI와 OWID 보조 자료에 조건화된 관찰 연관이며 인과효과가 아닙니다. R&amp;D는 수행 주체와 무관한 GDP 대비 지출이고, 특허는 출원 유인에, 논문은 단일 서지 데이터베이스에, 첨단기술 수출은 상품 분류 개념에 의존합니다. 217개 실경제를 다루지만 저소득국 표본과 커버리지가 가장 작아 전 세계 평균이 아닙니다.</span><span class="t-en">Scope warning: every number is an observational association conditional on public WDI and secondary OWID data, not a causal effect. R&amp;D is expenditure as percent of GDP regardless of performing sector; patents depend on filing incentives; articles come from one bibliographic database; high-technology exports are a product-classification concept. The 217 real economies are covered unevenly, with the smallest samples and lowest coverage in low-income economies, so no value is a global average.</span></p>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <h2><span class="t-ko">검증과 수정 기록</span><span class="t-en">Verification and corrections</span></h2>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">독립검증 Round 1(8.0/10) → Round 2(8.5/10)에서 확인하고 마감한 것</span><span class="t-en">What the independent verification (Round 1 8.0/10 → Round 2 8.5/10) confirmed and what was closed</span></h3>
+        <p>
+          <span class="t-ko">별도의 제3자 AI 검증 에이전트가 2026-12-26 격리 사본에서 감사했습니다. Round 1은 <strong>8.0/10, 조건부 보류</strong>로 중대 1건(M1)과 경미 4건(m1–m4)을 지적했고, 수정본을 다시 감사한 Round 2는 <strong>8.5/10, 공개 가능</strong>(치명 0·중대 0·기존 미해소 0)으로 판정했습니다. Round 1 지적은 모두 고쳤습니다: (M1) 국문 요약 결론의 중복 문장을 삭제하고 “점추정은 음수이지만 0과 구분되지 않습니다”로 정비, (m1) fig1(b) 범례를 축 밖으로 이동해 막대와의 겹침 제거, (m2) fig6(a) <code>+0.64</code> 라벨을 막대 밖 검은 글씨로 이동해 부호 전체 표시, (m3) <code>RESEARCH_INDEX.json</code>의 ZIP 해시를 실제 값으로 갱신, (m4) 국소 게이트 보강(G4 표 셀 의미 pin 173행·1,232셀, README.md·README.ko.md 방향어 결속, 인과 린트 어휘 확장, main.tex 산문 문맥 pin 17문장, 음성 대조 5건으로 스위트 58 → 63). Round 2는 신규 경미 1건(R2-m1: L-235 방어 규칙의 “부정 술어 거부·결론 문장 pin”이 게이트에 미구현인데 구현된 것처럼 서술)을 지적했고, 이 수정본에서 그 두 항목을 수동·후속 과제로 명시해 마감했습니다. Round 1이 놓친 밀폐 변조 7종 중 6종(C5b·C24b·C27b·C10b·C16b·C9b)이 탐지로 전환됐고, C14b 1종과 우회 탐침 7종(P3·P5·P6·P8·P9·P11·P12)은 비차단 잔여 공백으로 남습니다.</span><span class="t-en">A separate third-party AI verification agent audited the study in an isolated copy on 2026-12-26. Round 1 scored <strong>8.0/10, conditional hold</strong> and raised 1 major (M1) and 4 minor (m1–m4) findings; Round 2 on the corrected revision scored <strong>8.5/10, publishable</strong> (0 critical, 0 major, 0 unresolved prior findings). All Round 1 findings are fixed: (M1) the duplicated Korean conclusion sentence was deleted and restated as “the point estimate is negative but indistinguishable from zero”; (m1) the fig1(b) legend moved below the axes, removing the overlap with the bottom bar; (m2) the fig6(a) <code>+0.64</code> label moved outside the bar in black ink so the sign is shown in full; (m3) the ZIP hash in <code>RESEARCH_INDEX.json</code> was updated to the real value; (m4) locally closable gates were reinforced (G4 cell semantic pins over 173 rows and 1,232 cells, README.md and README.ko.md direction binding, wider causal-lint vocabulary, 17 main.tex prose sentence context pins, 5 negative-control tests taking the suite from 58 to 63). Round 2 raised 1 new minor finding (R2-m1: the L-235 defence rule described negation rejection and a conclusion-sentence pin that the gate does not implement) and closed it in this revision by stating both items as manual follow-up tasks. Of the seven sealed tampers missed in Round 1, six (C5b, C24b, C27b, C10b, C16b, C9b) are now detected; C14b and the seven bypass probes (P3, P5, P6, P8, P9, P11, P12) remain as non-blocking residual gaps.</span>
+        </p>
+      </div>
+      <div class="callout callout--honest">
+        <h3><span class="t-ko">검증이 덮는 것과 덮지 못하는 것</span><span class="t-en">What the verification covers and what it does not</span></h3>
+        <p>
+          <span class="t-ko">확인한 것은 데이터 출처·재현성·산술·내부 정합성·패키지 위생입니다: 원자료 25개 파일 SHA-256 일치, 분석 재실행 바이트 동일, 63개 테스트, 1,241개 매크로 수치 감사 0불일치, 서지 22/22, ZIP 93개 항목 바이트 동일, 격리 사본의 독립 재실행. 확인하지 못한 것은 3차 독립 재감사, 인간 동료심사, 인과 식별, 수집하지 못한 출처입니다. 누락 변수(제도·지리·산업정책·통계 역량), 역인과, 측정오차, 빈티지 의존성, 판단이 들어간 극단값 임계값과 중앙값 hinge 매듭, 서술적 격차 분해의 공변량 상관은 배제하지 못합니다. 비차단 잔여 게이트 공백(C14b, 우회 탐침 P3·P5·P6·P8·P9·P11·P12)도 남아 있습니다.</span><span class="t-en">What is observed is data provenance, reproducibility, arithmetic, internal consistency and package hygiene: SHA-256 of the 25 raw files matching the manifest, a byte-identical analysis rerun, 63 tests, a 1,241-macro number audit with 0 mismatches, bibliography 22/22, 93 ZIP entries byte-identical to the folder, and independent reruns in an isolated copy. What is not observed is a third-round independent re-audit, human peer review, causal identification and the sources that could not be collected. Omitted variables (institutions, geography, industrial policy, statistical capacity), reverse causality, measurement error, vintage dependence, judgemental extreme-value thresholds and the median hinge knot, and correlated covariate contributions in the descriptive gap accounting cannot be excluded. Non-blocking residual gate gaps (C14b and bypass probes P3, P5, P6, P8, P9, P11, P12) also remain.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <h2><span class="t-ko">실제 세계 가치와 영향력</span><span class="t-en">Real-world value and impact</span></h2>
+      <p>
+        <span class="t-ko"><strong>기전.</strong> 각국이 R&amp;D 목표와 혁신 정책을 비교할 때 쓰는 통계는 투입 지표에서 가장 비어 있고 늦게 옵니다. 이 연구는 공개 1차 자료만으로 (i) 어느 경제·소득군에 어떤 혁신 통계가 없고 얼마나 오래됐는지, (ii) 혁신 투입이 2022년 횡단면과 2000–2023년 패널에서 첨단기술 수출·제조업 구조·장기 성장과 어떻게 함께 움직이는지, (iii) 제조업 구조에서 3–4% 부근의 전환점이 어떻게 나타나는지, (iv) 선도–후발·소득 격차가 어떤 관측 변수와 함께 움직이는지를 함께 제시합니다.</span><span class="t-en"><strong>Mechanism.</strong> The statistics used to compare national R&amp;D targets and innovation policy are thinnest and latest in the input indicators. Using public primary data only, this study shows (i) which economies and income groups lack which innovation indicators and how stale they are, (ii) how innovation inputs co-move with high-technology exports, manufacturing structure and long-run growth in the 2022 cross-section and the 2000–2023 panel, (iii) how a turning point around 3–4% of GDP appears in manufacturing structure, and (iv) what the leader–laggard and income gaps move with.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>누가 이득을 보는가.</strong> 혁신·산업정책 분석가, 국제기구와 개발금융의 통계 격차 담당자, R&amp;D와 성장을 연구하는 연구자, 그리고 “R&amp;D가 높으면 성장한다”는 서사를 데이터로 검증하려는 정책 독자입니다.</span><span class="t-en"><strong>Who benefits.</strong> Innovation and industrial-policy analysts, statistical-gap teams in international organisations and development finance, researchers on R&amp;D and growth, and policy readers testing the narrative that higher R&amp;D means faster growth.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>어떤 결정이 바뀌는가(측정한 연관 조건부).</strong> (i) R&amp;D/GDP 수치를 인용하기 전에 그 값이 최신인지(2024년 현재 14.7%, 2022년 표본은 세계 인구의 67.9%만 덮음) 먼저 보고, 결측을 0이나 회귀로 채우지 않습니다. (ii) R&amp;D 집중도를 성장 정책의 근거로 쓸 때는 10년 성장 연관이 0과 구분되지 않는다는 점(통제 후 −0.014, p=0.937)을 함께 밝히고, 첨단기술 수출·제조업 구조 같은 결과에서만 연관을 읽습니다. (iii) 제조업 부가가치의 역U자(회전점 3.42%)를 추정된 ‘임계점’이 아닌 표본 의존적 서술로 표시합니다. (iv) 선도–후발 격차의 72.9%가 소득·교육·연결성·개방도로 설명되므로 이를 ‘혁신만의 몫’으로 읽지 않습니다.</span><span class="t-en"><strong>What decision changes (conditional on the measured associations).</strong> (i) Before quoting an R&amp;D/GDP figure, check that it is current (14.7% at the 2024 reference year; the 2022 sample covers only 67.9% of world population) and do not fill gaps with zeros or regression. (ii) When using R&amp;D concentration to argue for growth policy, state that the ten-year growth association is indistinguishable from zero (main −0.014, p=0.937) and read the association only for outcomes such as high-technology exports and manufacturing structure. (iii) Label the inverted U in manufacturing value added (turning point 3.42%) as a sample-dependent descriptive regularity, not an estimated threshold. (iv) Since 72.9% of the leader–laggard gap is accounted for by income, schooling, connectivity and openness, do not read it as the share attributable to innovation alone.</span>
+      </p>
+      <p>
+        <span class="t-ko"><strong>아직 하지 못하는 것.</strong> 인과 식별을 위한 설계(정책·세제·연구비의 준자연실험), 기업·수행 주체 수준 R&amp;D 집중도, 상표·디자인 등 특허·논문 외 산출물, 수집하지 못한 출처, 인간 동료심사, 마감본 3차 재감사입니다.</span><span class="t-en"><strong>What this does not yet do.</strong> Designs for causal identification (quasi-experimental policy, tax or funding shocks), firm- and performer-level R&amp;D concentration, innovation output beyond patents and articles (trademarks, designs), the sources that could not be collected, human peer review and a third-round re-audit of the closing revision.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2><span class="t-ko">한계</span><span class="t-en">Limitations</span></h2>
+      <ul class="list">
+        <li><span class="t-ko">관찰 연구다: 누락 변수, 역인과, 측정오차를 배제할 수 없고, R&amp;D·특허·연구원 밀도·수출 구성·소득은 산업정책·지리·통계 역량과 함께 결정되는 균형 결과다.</span><span class="t-en">Observational design: omitted variables, reverse causality and measurement error cannot be excluded; R&amp;D, patents, researcher density, export composition and income are equilibrium outcomes that co-move with industrial policy, geography and statistical capacity.</span></li>
+        <li><span class="t-ko">2022년 횡단면은 경계 적용 R&amp;D 값이 있는 86개국을 덮고, 패널은 계열별 국가 커버리지가 다른 불균형 자료이며 저소득국 커버리지가 가장 낮다.</span><span class="t-en">The 2022 cross-section covers 86 economies with a bounded R&amp;D value; the panel is unbalanced with series-specific country coverage and the lowest coverage in low-income economies.</span></li>
+        <li><span class="t-ko">혁신 통계는 시차가 길고 고르지 않으며, OWID 빈티지 교차확인은 “최신값”이 국가만큼 빈티지에 달려 있음을 보여 준다.</span><span class="t-en">Innovation statistics have long and unequal reporting lags; the OWID vintage cross-check shows that the “latest value” depends on the data vintage as much as on the country.</span></li>
+        <li><span class="t-ko">R&amp;D는 수행 주체와 무관한 GDP 대비 지출이고, 특허는 출원 유인에, 논문은 단일 서지 데이터베이스에, 첨단기술 수출은 상품 분류 개념에 의존한다.</span><span class="t-en">R&amp;D is expenditure as percent of GDP regardless of performing sector; patent counts depend on filing incentives; journal articles come from one bibliographic database; high-technology exports are a product-classification concept.</span></li>
+        <li><span class="t-ko">극단값 임계값과 중앙값 hinge 매듭은 추정된 절단점이 아닌 고정된 서술 규칙이고, 이차 회전점은 표본 의존적이다.</span><span class="t-en">Extreme-value thresholds and the median hinge knot are fixed descriptive rules, not estimated break points; quadratic turning points are sample-dependent.</span></li>
+        <li><span class="t-ko">모형 28쌍(횡단면 12쌍, 패널 16쌍)은 우연한 한계적 p값 가능성을 높이며, 한계적 결과는 그렇게 표시한다.</span><span class="t-en">The 28 model pairs (12 cross-sectional, 16 panel) raise the chance of marginal p-values by chance; marginal results are flagged as such.</span></li>
+        <li><span class="t-ko">격차 분해는 서술적이고 관측 공변량 평균에 조건화하므로 인과 매개가 아니며, 3분할은 작은 집단별 회귀를 써서 정밀하지 않다.</span><span class="t-en">Gap accounting is descriptive, conditional on observed covariate means and not causal mediation; the three-fold split uses small-group regressions and is imprecise.</span></li>
+        <li><span class="t-ko">제3자 독립검증 Round 2(8.5/10, 공개 가능; 치명 0·중대 0·기존 미해소 0; 신규 경미 R2-m1 정비)를 받았으나, 3차 재감사·인간 동료심사는 하지 않았고 비차단 잔여 게이트 공백(C14b·P3·P5·P6·P8·P9·P11·P12)과 실패·미사용 출처 5건이 남아 있다.</span><span class="t-en">Round 2 of the third-party independent verification (8.5/10, publishable; 0 critical, 0 major, 0 unresolved prior findings; new minor R2-m1 closed) was received, but no third-round re-audit and no human peer review were performed, non-blocking residual gate gaps (C14b, P3, P5, P6, P8, P9, P11, P12) remain, and the 5 failed or unused sources are recorded and unused.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2><span class="t-ko">인용 정보</span><span class="t-en">Cite this</span></h2>
+      <p class="note"><span class="t-ko">TechforHuman (@NewtechforLife). <em>Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies.</em> Independent Researcher, 26 December 2026.</span><span class="t-en">TechforHuman (@NewtechforLife). <em>Global R&amp;D and innovation concentration: blind spots, associations and gaps across economies.</em> Independent Researcher, 26 December 2026.</span></p>
+      <p class="note"><span class="t-ko">AI 활용: 저자의 지시 아래 AI 에이전트가 데이터 수집, 구현, 분석, 그림, 표, 원고 초안 작성, 수치 검증을 수행했고 저자가 결과와 한계를 검토하고 책임을 진다.</span><span class="t-en">AI use: an AI agent performed data retrieval, implementation, analysis, figures, tables, drafting and number verification under the author’s direction; the author reviewed the results and limitations and takes responsibility for the content.</span></p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="t-ko">© 2026 TechforHuman (@NewtechforLife) · 독립 연구자 · 0원·공개 데이터 원칙</span><span class="t-en">© 2026 TechforHuman (@NewtechforLife) · Independent Researcher · zero-cost, open-data only</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,466 @@
+{
+ "entries": {
+  "romer1990": {
+   "doi": "10.1086/261725",
+   "source": "crossref",
+   "title": "Endogenous Technological Change",
+   "authors": [
+    [
+     "romer",
+     "p"
+    ]
+   ],
+   "year": 1990,
+   "years": [
+    1990
+   ],
+   "container": "Journal of Political Economy",
+   "bib_key": "romer1990",
+   "match": true
+  },
+  "aghion_howitt1992": {
+   "doi": "10.2307/2951599",
+   "source": "crossref",
+   "title": "A Model of Growth Through Creative Destruction",
+   "authors": [
+    [
+     "aghion",
+     "p"
+    ],
+    [
+     "howitt",
+     "p"
+    ]
+   ],
+   "year": 1992,
+   "years": [
+    1992
+   ],
+   "container": "Econometrica",
+   "bib_key": "aghion_howitt1992",
+   "match": true
+  },
+  "jones1995": {
+   "doi": "10.1086/262002",
+   "source": "crossref",
+   "title": "R &amp; D-Based Models of Economic Growth",
+   "authors": [
+    [
+     "jones",
+     "c"
+    ]
+   ],
+   "year": 1995,
+   "years": [
+    1995
+   ],
+   "container": "Journal of Political Economy",
+   "bib_key": "jones1995",
+   "match": true
+  },
+  "barro1991": {
+   "doi": "10.2307/2937943",
+   "source": "crossref",
+   "title": "Economic Growth in a Cross Section of Countries",
+   "authors": [
+    [
+     "barro",
+     "r"
+    ]
+   ],
+   "year": 1991,
+   "years": [
+    1991
+   ],
+   "container": "The Quarterly Journal of Economics",
+   "bib_key": "barro1991",
+   "match": true
+  },
+  "mankiw1992": {
+   "doi": "10.2307/2118477",
+   "source": "crossref",
+   "title": "A Contribution to the Empirics of Economic Growth",
+   "authors": [
+    [
+     "mankiw",
+     "n"
+    ],
+    [
+     "romer",
+     "d"
+    ],
+    [
+     "weil",
+     "d"
+    ]
+   ],
+   "year": 1992,
+   "years": [
+    1992
+   ],
+   "container": "The Quarterly Journal of Economics",
+   "bib_key": "mankiw1992",
+   "match": true
+  },
+  "keller2004": {
+   "doi": "10.1257/0022051042177685",
+   "source": "crossref",
+   "title": "International Technology Diffusion",
+   "authors": [
+    [
+     "keller",
+     "w"
+    ]
+   ],
+   "year": 2004,
+   "years": [
+    2004
+   ],
+   "container": "Journal of Economic Literature",
+   "bib_key": "keller2004",
+   "match": true
+  },
+  "coe_helpman1995": {
+   "doi": "10.1016/0014-2921(94)00100-e",
+   "source": "crossref",
+   "title": "International R&amp;D spillovers",
+   "authors": [
+    [
+     "coe",
+     "d"
+    ],
+    [
+     "helpman",
+     "e"
+    ]
+   ],
+   "year": 1995,
+   "years": [
+    1995
+   ],
+   "container": "European Economic Review",
+   "bib_key": "coe_helpman1995",
+   "match": true
+  },
+  "furman_porter_stern2002": {
+   "doi": "10.1016/s0048-7333(01)00152-4",
+   "source": "crossref",
+   "title": "The determinants of national innovative capacity",
+   "authors": [
+    [
+     "furman",
+     "j"
+    ],
+    [
+     "porter",
+     "m"
+    ],
+    [
+     "stern",
+     "s"
+    ]
+   ],
+   "year": 2002,
+   "years": [
+    2002
+   ],
+   "container": "Research Policy",
+   "bib_key": "furman_porter_stern2002",
+   "match": true
+  },
+  "hidalgo_hausmann2009": {
+   "doi": "10.1073/pnas.0900943106",
+   "source": "crossref",
+   "title": "The building blocks of economic complexity",
+   "authors": [
+    [
+     "hidalgo",
+     "c"
+    ],
+    [
+     "hausmann",
+     "r"
+    ]
+   ],
+   "year": 2009,
+   "years": [
+    2009
+   ],
+   "container": "Proceedings of the National Academy of Sciences",
+   "bib_key": "hidalgo_hausmann2009",
+   "match": true
+  },
+  "hausmann_hwang_rodrik2007": {
+   "doi": "10.1007/s10887-006-9009-4",
+   "source": "crossref",
+   "title": "What you export matters",
+   "authors": [
+    [
+     "hausmann",
+     "r"
+    ],
+    [
+     "hwang",
+     "j"
+    ],
+    [
+     "rodrik",
+     "d"
+    ]
+   ],
+   "year": 2006,
+   "years": [
+    2006,
+    2007
+   ],
+   "container": "Journal of Economic Growth",
+   "bib_key": "hausmann_hwang_rodrik2007",
+   "match": true
+  },
+  "doraszelski_jaumandreu2013": {
+   "doi": "10.1093/restud/rdt011",
+   "source": "crossref",
+   "title": "R&amp;D and Productivity: Estimating Endogenous Productivity",
+   "authors": [
+    [
+     "doraszelski",
+     "u"
+    ],
+    [
+     "jaumandreu",
+     "j"
+    ]
+   ],
+   "year": 2013,
+   "years": [
+    2013
+   ],
+   "container": "The Review of Economic Studies",
+   "bib_key": "doraszelski_jaumandreu2013",
+   "match": true
+  },
+  "hall_mairesse1995": {
+   "doi": "10.1016/0304-4076(94)01604-x",
+   "source": "crossref",
+   "title": "Exploring the relationship between R&amp;D and productivity in French manufacturing firms",
+   "authors": [
+    [
+     "hall",
+     "b"
+    ],
+    [
+     "mairesse",
+     "j"
+    ]
+   ],
+   "year": 1995,
+   "years": [
+    1995
+   ],
+   "container": "Journal of Econometrics",
+   "bib_key": "hall_mairesse1995",
+   "match": true
+  },
+  "hall_harhoff2012": {
+   "doi": "10.1146/annurev-economics-080511-111008",
+   "source": "crossref",
+   "title": "Recent Research on the Economics of Patents",
+   "authors": [
+    [
+     "hall",
+     "b"
+    ],
+    [
+     "harhoff",
+     "d"
+    ]
+   ],
+   "year": 2012,
+   "years": [
+    2012
+   ],
+   "container": "Annual Review of Economics",
+   "bib_key": "hall_harhoff2012",
+   "match": true
+  },
+  "griliches1998": {
+   "doi": "10.7208/chicago/9780226308906.001.0001",
+   "source": "crossref",
+   "title": "R&amp;D and Productivity",
+   "authors": [
+    [
+     "griliches",
+     "z"
+    ]
+   ],
+   "year": 1998,
+   "years": [
+    1998
+   ],
+   "container": "",
+   "bib_key": "griliches1998",
+   "match": true
+  },
+  "griliches1990": {
+   "doi": "10.3386/w3301",
+   "source": "crossref",
+   "title": "Patent Statistics as Economic Indicators:  A Survey",
+   "authors": [
+    [
+     "griliches",
+     "z"
+    ]
+   ],
+   "year": 1990,
+   "years": [
+    1990
+   ],
+   "container": "",
+   "bib_key": "griliches1990",
+   "match": true
+  },
+  "rodriguez_rodrik1999": {
+   "doi": "10.3386/w7081",
+   "source": "crossref",
+   "title": "Trade Policy and Economic Growth:  A Skeptic's Guide to Cross-National Evidence",
+   "authors": [
+    [
+     "rodriguez",
+     "f"
+    ],
+    [
+     "rodrik",
+     "d"
+    ]
+   ],
+   "year": 1999,
+   "years": [
+    1999
+   ],
+   "container": "",
+   "bib_key": "rodriguez_rodrik1999",
+   "match": true
+  },
+  "wb_wdi": {
+   "url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=2022&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "GB.XPD.RSDV.GD.ZS",
+   "keyword_found": true,
+   "bytes_read": 1324,
+   "bib_key": "wb_wdi",
+   "match": true
+  },
+  "wb_country_metadata": {
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=5",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "incomeLevel",
+   "keyword_found": true,
+   "bytes_read": 1886,
+   "bib_key": "wb_country_metadata",
+   "match": true
+  },
+  "owid": {
+   "url": "https://ourworldindata.org/grapher/research-spending-gdp.csv",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "Research and development expenditure",
+   "keyword_found": true,
+   "bytes_read": 75362,
+   "bib_key": "owid",
+   "match": true
+  },
+  "nsf_sei": {
+   "url": "https://ncses.nsf.gov/pubs/nsb20241/",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "Science and Engineering Indicators",
+   "keyword_found": true,
+   "bytes_read": 53923,
+   "bib_key": "nsf_sei",
+   "match": true
+  },
+  "unesco_sres": {
+   "url": "https://uis.unesco.org/",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "UNESCO Institute for Statistics",
+   "keyword_found": true,
+   "bytes_read": 44383,
+   "bib_key": "unesco_sres",
+   "match": true
+  },
+  "wipo_ipstats": {
+   "url": "https://www.wipo.int/ipstats/en/",
+   "http_status": 200,
+   "source": "live_url",
+   "keyword": "IP Statistics",
+   "keyword_found": true,
+   "bytes_read": 114372,
+   "bib_key": "wipo_ipstats",
+   "match": true
+  }
+ },
+ "errors": [],
+ "n_entries": 22,
+ "n_matched": 22,
+ "n_doi": 16,
+ "n_url": 6,
+ "n_cited": 22,
+ "uncited_entries": [],
+ "cited_missing_from_bib": [],
+ "verdict": "PASS",
+ "cited_keys": [
+  "aghion_howitt1992",
+  "barro1991",
+  "coe_helpman1995",
+  "doraszelski_jaumandreu2013",
+  "furman_porter_stern2002",
+  "griliches1990",
+  "griliches1998",
+  "hall_harhoff2012",
+  "hall_mairesse1995",
+  "hausmann_hwang_rodrik2007",
+  "hidalgo_hausmann2009",
+  "jones1995",
+  "keller2004",
+  "mankiw1992",
+  "nsf_sei",
+  "owid",
+  "rodriguez_rodrik1999",
+  "romer1990",
+  "unesco_sres",
+  "wb_country_metadata",
+  "wb_wdi",
+  "wipo_ipstats"
+ ],
+ "bib_keys": [
+  "aghion_howitt1992",
+  "barro1991",
+  "coe_helpman1995",
+  "doraszelski_jaumandreu2013",
+  "furman_porter_stern2002",
+  "griliches1990",
+  "griliches1998",
+  "hall_harhoff2012",
+  "hall_mairesse1995",
+  "hausmann_hwang_rodrik2007",
+  "hidalgo_hausmann2009",
+  "jones1995",
+  "keller2004",
+  "mankiw1992",
+  "nsf_sei",
+  "owid",
+  "rodriguez_rodrik1999",
+  "romer1990",
+  "unesco_sres",
+  "wb_country_metadata",
+  "wb_wdi",
+  "wipo_ipstats"
+ ],
+ "inputs": {
+  "refs_bib_sha256": "39aaea3d9756a8886e33f4a1b0f7b5866e4fb66b78fdde7b8b1d9520f265ebc7",
+  "main_tex_sha256": "4f45f7c5044fdf623cb23df173f9aae0628d7e787b36326f5fe4168d1c4732d2"
+ }
+}

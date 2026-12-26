@@ -1,0 +1,329 @@
+{
+ "license_note": "World Bank World Development Indicators and country metadata: CC BY 4.0. Our World in Data grapher CSV: CC BY 4.0 (mirror of WDI/UNESCO series, used only as an external cross-check).",
+ "probed_failures": [
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "unesco:UIS:api",
+   "note": "HTTP 404 (the public API requires a subscription key and this route does not exist). No UNESCO value is used; WDI is the only source of R&D values.",
+   "title": "UNESCO Institute for Statistics API (R&D indicators)",
+   "url": "https://api.uis.unesco.org/api/public/indicators/72"
+  },
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "oecd:SDMX:RDS",
+   "note": "HTTP 404 'Could not find Dataflow and/or DSD related with this data request'. No OECD value is used.",
+   "title": "OECD SDMX API (R&D expenditure dataflow)",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_RDS_EU@DF_RDS,1.0/all?startPeriod=2015&format=csvfile"
+  },
+  {
+   "body_excerpt": "",
+   "http_status": 404,
+   "id": "owid:patent-applications",
+   "note": "HTTP 404. No patent cross-check CSV is available from OWID under this slug.",
+   "title": "OWID grapher CSV: patent applications",
+   "url": "https://ourworldindata.org/grapher/patent-applications.csv"
+  }
+ ],
+ "probed_not_used": [
+  {
+   "body_excerpt": "<!DOCTYPE html><html lang=\"en\"><head>\n  <meta charset=\"utf-8\">\n  <title>WIPO IP Statistics Data Center</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n  <base href=\"/ipstats/\">\n<style>:root,:after,:before{--w-c",
+   "http_status": 200,
+   "id": "wipo:IPSTATS:web",
+   "note": "HTTP 200 HTML page of a JavaScript application, not a machine-readable data endpoint; no WIPO value is used.",
+   "title": "WIPO IP Statistics Data Center (web entry page)",
+   "url": "https://www3.wipo.int/ipstats/keysearch.htm"
+  },
+  {
+   "body_excerpt": "[{\"page\":1,\"pages\":1,\"per_page\":20000,\"total\":7980,\"sourceid\":\"2\",\"lastupdated\":\"2026-12-16\"},[{\"indicator\":{\"id\":\"ST.INT.ARVL\",\"value\":\"International tourism, number of arrivals\"},\"country\":{\"id\":\"ZH\",\"value\":\"Africa Eastern and Southern\"},\"countryiso3code\":\"AFE\",\"date\":\"2024\",\"value\":null,\"unit\":\"",
+   "bytes": 1796550,
+   "file": "data/raw/wb/ST.INT.ARVL.json",
+   "http_status": 200,
+   "id": "wb:ST.INT.ARVL",
+   "note": "HTTP 200 and the file is fetched under data/raw/wb/ST.INT.ARVL.json, but the series counts tourist arrivals and is not an innovation indicator; it is not used in any processed table or estimate (journal articles IP.JRN.ARTC.SC is the scientific-output series used instead).",
+   "records": 7980,
+   "sha256": "c564868bc423c6b8a139a777c20f2968752984e6eec202fe96ab8b5151993c66",
+   "title": "WDI ST.INT.ARVL (International tourism, number of arrivals)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/ST.INT.ARVL?format=json&date=1995:2024&per_page=20000"
+  }
+ ],
+ "sources": [
+  {
+   "bytes": 75362,
+   "category": "OWID grapher CSV (secondary cross-check only)",
+   "file": "data/raw/owid/research-spending-gdp.csv",
+   "http_status": 200,
+   "id": "owid:research-spending-gdp",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 2718,
+   "sha256": "211bd0f5879d689c583b8e5b13d2d67f83442a8b7258f5dfc0696e7914427198",
+   "url": "https://ourworldindata.org/grapher/research-spending-gdp.csv"
+  },
+  {
+   "bytes": 63129,
+   "category": "OWID grapher CSV (secondary cross-check only)",
+   "file": "data/raw/owid/researchers-in-rd-per-million-people.csv",
+   "http_status": 200,
+   "id": "owid:researchers-in-rd-per-million-people",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 2166,
+   "sha256": "1ee8109cdb419b6dcdc4e2ae2fc06d0b06e6b4619e436e171f7b8eb20ce11c22",
+   "url": "https://ourworldindata.org/grapher/researchers-in-rd-per-million-people.csv"
+  },
+  {
+   "bytes": 156691,
+   "category": "OWID grapher CSV (secondary cross-check only)",
+   "file": "data/raw/owid/scientific-and-technical-journal-articles.csv",
+   "http_status": 200,
+   "id": "owid:scientific-and-technical-journal-articles",
+   "note": "mirror of the WDI series; used only to cross-check values, never in an estimate",
+   "records": 5880,
+   "sha256": "7fc86458b64c73723ecce738d526498a1d078c9e3c917f9d44d244619b69d224",
+   "url": "https://ourworldindata.org/grapher/scientific-and-technical-journal-articles.csv"
+  },
+  {
+   "bytes": 2104020,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/BM.GSR.ROYL.CD.json",
+   "http_status": 200,
+   "id": "wb:BM.GSR.ROYL.CD",
+   "note": "Charges for the use of intellectual property, payments (BoP, current US$)",
+   "records": 7980,
+   "sha256": "45e52538046803d6a15b3b860dc5442eed2c5df479e40840b08222982dc83bec",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/BM.GSR.ROYL.CD?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 2095278,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/BX.GSR.ROYL.CD.json",
+   "http_status": 200,
+   "id": "wb:BX.GSR.ROYL.CD",
+   "note": "Charges for the use of intellectual property, receipts (BoP, current US$)",
+   "records": 7980,
+   "sha256": "d7907be7d4b89fdaa39d2857c8e962c21becbef5b27af11329499e06538da092",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/BX.GSR.ROYL.CD?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1880660,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/GB.XPD.RSDV.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:GB.XPD.RSDV.GD.ZS",
+   "note": "Research and development expenditure (% of GDP)",
+   "records": 7980,
+   "sha256": "ac0518716c21735290122b56290f318c7159596463da1927bcf02fb0ef6a709f",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1813260,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IP.JRN.ARTC.SC.json",
+   "http_status": 200,
+   "id": "wb:IP.JRN.ARTC.SC",
+   "note": "Scientific and technical journal articles",
+   "records": 7980,
+   "sha256": "7067de7ecad705210178b876110c38fb336ad239e70a2765464dd2b7a6d2aed8",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IP.JRN.ARTC.SC?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1701819,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IP.PAT.NRES.json",
+   "http_status": 200,
+   "id": "wb:IP.PAT.NRES",
+   "note": "Patent applications, nonresidents",
+   "records": 7980,
+   "sha256": "9ca953a1e37183e9388930ff12f8d61318f6442f6290f85b6cb2d8411a54d11c",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.NRES?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1677937,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IP.PAT.RESD.json",
+   "http_status": 200,
+   "id": "wb:IP.PAT.RESD",
+   "note": "Patent applications, residents",
+   "records": 7980,
+   "sha256": "889853c3d8cafb473e917312827571e0f5b6267cf91f323e1a7f5f195ce09cca",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1881183,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/IT.NET.USER.ZS.json",
+   "http_status": 200,
+   "id": "wb:IT.NET.USER.ZS",
+   "note": "Individuals using the Internet (% of population)",
+   "records": 7980,
+   "sha256": "6b9c98f0b6ae58dfbcca2bed40c65d335b88f11a41ef3ccc07d39ffbbc5cc2b5",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1810416,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NE.GDI.TOTL.ZS.json",
+   "http_status": 200,
+   "id": "wb:NE.GDI.TOTL.ZS",
+   "note": "Gross capital formation (% of GDP)",
+   "records": 7980,
+   "sha256": "7a1a0c520e14f5b4aa350d78d9137496309a0f02c3482107ddd6aecd7ca9ff42",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NE.GDI.TOTL.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1669538,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NE.TRD.GNFS.ZS.json",
+   "http_status": 200,
+   "id": "wb:NE.TRD.GNFS.ZS",
+   "note": "Trade (% of GDP)",
+   "records": 7980,
+   "sha256": "d0c2284f335d28a9dc3d5096471ae39174c9ddfe718faefa597e17c956a731fb",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1840595,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NV.IND.MANF.ZS.json",
+   "http_status": 200,
+   "id": "wb:NV.IND.MANF.ZS",
+   "note": "Manufacturing, value added (% of GDP)",
+   "records": 7980,
+   "sha256": "b9eff7545e8b37a89ac5be1679a52aab1900860de0624a7140dfde2bbb224702",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 2005555,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NV.IND.TOTL.ZS.json",
+   "http_status": 200,
+   "id": "wb:NV.IND.TOTL.ZS",
+   "note": "Industry (including construction), value added (% of GDP)",
+   "records": 7980,
+   "sha256": "e0e00abbadfbc06d255356618a9625619986ba1d1bec8548cf6b16100b1aee03",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.TOTL.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 2150247,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NV.MNF.TECH.ZS.UN.json",
+   "http_status": 200,
+   "id": "wb:NV.MNF.TECH.ZS.UN",
+   "note": "Medium and high-tech manufacturing value added (% manufacturing value added)",
+   "records": 7980,
+   "sha256": "9d5e62a475ae0ee7788980b3715c2626747335f64cb1043e7db3afb433da0f2b",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NV.MNF.TECH.ZS.UN?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1749036,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NY.GDP.MKTP.KD.ZG.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.MKTP.KD.ZG",
+   "note": "GDP growth (annual %)",
+   "records": 7980,
+   "sha256": "c7c4a669201a17f2fc5f09102a4df0dec96c660fe2c1fbe03a7f29a65ec5ac3b",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1826929,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/NY.GDP.PCAP.KD.json",
+   "http_status": 200,
+   "id": "wb:NY.GDP.PCAP.KD",
+   "note": "GDP per capita (constant 2015 US$)",
+   "records": 7980,
+   "sha256": "7d68978e2c4b83e6fc5ae9a5952442499de6ef41c71238693b66125a3c640d80",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1795798,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SE.TER.ENRR.json",
+   "http_status": 200,
+   "id": "wb:SE.TER.ENRR",
+   "note": "School enrollment, tertiary (% gross)",
+   "records": 7980,
+   "sha256": "daa51f4a841302799b69bfb68a05f006d6ec9193690a723467f112252f8ee5c7",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SE.TER.ENRR?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1966466,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SE.XPD.TOTL.GD.ZS.json",
+   "http_status": 200,
+   "id": "wb:SE.XPD.TOTL.GD.ZS",
+   "note": "Government expenditure on education, total (% of GDP)",
+   "records": 7980,
+   "sha256": "61b77e6d02ef745f05b3cb55fcb00a00692c7cd8b1fb0372c1e1cac495c8b839",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1817314,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.SCIE.RD.P6.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.SCIE.RD.P6",
+   "note": "Researchers in R&D (per million people)",
+   "records": 7980,
+   "sha256": "35b2eca0a5d4a432e62e976d3dbc0523b85fd8a4c024b74a33c8ee47b7db1850",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.SCIE.RD.P6?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1807932,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.TECH.RD.P6.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.TECH.RD.P6",
+   "note": "Technicians in R&D (per million people)",
+   "records": 7980,
+   "sha256": "35c2f789deae887d86de1c966df337cfefb67474c150801e9aa60bcd87ad0cac",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TECH.RD.P6?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1604868,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/SP.POP.TOTL.json",
+   "http_status": 200,
+   "id": "wb:SP.POP.TOTL",
+   "note": "Population, total",
+   "records": 7980,
+   "sha256": "35abf832166cba900e34d7c23e64af6d3e8df8e42ee7c6aabc08c6a0ae2a74d6",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 1936941,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/TX.VAL.TECH.MF.ZS.json",
+   "http_status": 200,
+   "id": "wb:TX.VAL.TECH.MF.ZS",
+   "note": "High-technology exports (% of manufactured exports)",
+   "records": 7980,
+   "sha256": "ccec0b3ed1c58b2051b30bbad5bb0a073257674a8d2ede8804061633d0ba643d",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.TECH.MF.ZS?format=json&date=1995:2024&per_page=20000"
+  },
+  {
+   "bytes": 113954,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/country_metadata.json",
+   "http_status": 200,
+   "id": "wb:country_metadata",
+   "note": "country, geographic region and income-group metadata",
+   "records": 296,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  },
+  {
+   "bytes": 16087,
+   "category": "World Bank WDI",
+   "file": "data/raw/wb/indicator_definitions.json",
+   "http_status": 200,
+   "id": "wb:indicator_definitions",
+   "note": "indicator metadata (names, units, notes)",
+   "records": 21,
+   "sha256": "bf0f209f8f8f33096ecd8fe73036ce2a76d4a8a7d0f7a0623b106c1e3c7d7729",
+   "url": "https://api.worldbank.org/v2/indicator/{id}?format=json"
+  }
+ ],
+ "study": "S33 global-rd-innovation-gap"
+}
