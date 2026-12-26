@@ -8,7 +8,9 @@ Usage:
 The folder is studies/<YYYY-MM>-<slug>/ and contains the standard skeleton:
     README.md, README.ko.md, AUDIT_CHECKLIST.md, src/check_numbers.py,
     src/verify_theory.py (comparative-statics / boundary helpers + semantic-pin P2 hooks),
-    src/code_hash.py (AST-normalized code hash for code_sha256), tests/
+    src/code_hash.py (AST-normalized code hash for code_sha256), src/empirical_checks.py
+    (study-local copy of the shared empirical helpers G5-G10), src/figure_checks.py
+    (study-local copy of the matplotlib layout pre-gates), tests/
     (tests/test_semantic_pins.py: default semantic pins P1-P3 with negative controls)
 """
 
@@ -42,7 +44,8 @@ def _readme_en(month: str, slug: str, title: str, question: str, today: str) -> 
 |---|---|
 | `src/check_numbers.py` | number audit (stub — implement JSON → LaTeX → PDF checks before release); ships the P1 derived-macro and P3 document-token hooks |
 | `src/code_hash.py` | AST-normalized code hash (docstrings/comments ignored) for `code_sha256` provenance |
-| `src/empirical_checks.py` | shared empirical pre-gate helpers (2026-12-25): falsy-zero AST scan (G5, Study 30 M1 type), English causal lint with prefix-scoped negation (G6, L-222), `manuscript_kr.md` decimal pool check (G7) |
+| `src/empirical_checks.py` | shared empirical pre-gate helpers (2026-12-25, extended 2026-12-26): falsy-zero AST scan (G5, Study 30 M1 type), English causal lint with prefix-scoped negation (G6, L-222), `manuscript_kr.md` decimal pool check (G7), bound-p `p =<` typesetting check (G8), README direction-word sign binding (G9), `RESEARCH_INDEX.json` artifact SHA-256 sync (G10) |
+| `src/figure_checks.py` | matplotlib figure layout pre-gates (2026-12-26): legend vs bar overlap, bar label wider than its bar, label clipped at the figure edge — call `figure_layout_findings(fig)` before `savefig` |
 | `tests/test_semantic_pins.py` | default semantic pins: derived-only macro recompute (P1), direction/inequality finite-difference pin with negative control (P2), required document tokens (P3) |
 | `tests/test_empirical_checks.py` | positive/negative controls for the G5-G7 helpers (ships with the skeleton) |
 | `tests/` | pytest tests (start with `tests/test_skeleton.py`; keep `tests/test_semantic_pins.py`) |
@@ -103,7 +106,8 @@ def _readme_ko(month: str, slug: str, title: str, question: str, today: str) -> 
 |---|---|
 | `src/check_numbers.py` | 수치 감사(스텁 — 배포 전에 JSON → LaTeX → PDF 검사를 구현); P1 파생 매크로·P3 문서 토큰 점검 훅 포함 |
 | `src/code_hash.py` | AST 정규화 코드 해시(주석·docstring 제외) — `code_sha256` 출처 기록용 |
-| `src/empirical_checks.py` | 공용 실증 사전 게이트 헬퍼(2026-12-25): falsy-zero AST 점검(G5, Study 30 M1 유형), 동사구 끝 이전 부정 예외를 쓰는 영어 인과 린트(G6, L-222), `manuscript_kr.md` 소수 pool 검사(G7) |
+| `src/empirical_checks.py` | 공용 실증 사전 게이트 헬퍼(2026-12-25, 2026-12-26 확장): falsy-zero AST 점검(G5, Study 30 M1 유형), 동사구 끝 이전 부정 예외를 쓰는 영어 인과 린트(G6, L-222), `manuscript_kr.md` 소수 pool 검사(G7), `p =<` 조판 오류 검사(G8), README 방향어–부호 결속(G9), `RESEARCH_INDEX.json` 산출물 SHA-256 대조·동기화(G10) |
+| `src/figure_checks.py` | matplotlib 그림 배치 사전 게이트(2026-12-26): 범례–막대 겹침, 막대 폭을 넘는 값 라벨, 그림 가장자리에서 잘리는 라벨 — `savefig` 전에 `figure_layout_findings(fig)` 호출 |
 | `tests/test_semantic_pins.py` | 기본 의미 pin: 파생 전용 매크로 독립 재계산(P1), 방향 어구·부등호 유한차분 대조와 음성 대조(P2), 문서 필수 토큰(P3) |
 | `tests/test_empirical_checks.py` | G5–G7 헬퍼의 양/음성 대조(스켈레톤 기본 포함) |
 | `tests/` | pytest 테스트(`tests/test_skeleton.py`에서 시작, `tests/test_semantic_pins.py` 유지) |
@@ -180,8 +184,13 @@ Empirical pre-gate hooks included by default (2026-12-25, from the Study 28-30 a
       that drop a legitimate 0 (Study 30 M1: `if not r.get("value"): continue`);
   G6. check_causal_language_en — English causal-verb lint whose negation exemption is
       prefix-scoped to the matched verb phrase (LESSONS L-222);
-  G7. check_korean_decimals — every decimal in manuscript_kr.md must be in the results pool.
-  The three helpers live in the study-local src/empirical_checks.py and are exercised with
+  G7. check_korean_decimals — every decimal in manuscript_kr.md must be in the results pool;
+  G8. check_bound_p_formatting — no `p =<` typesetting (bound p after '=');
+  G9. check_readme_direction_binding — README.md / README.ko.md direction words bound
+      to the sign of their number;
+  G10. check_index_hash_sync — PDF / ZIP / analysis_results.json SHA-256 recorded in
+      knowledge/RESEARCH_INDEX.json equal the actual files (fix with --sync-index-hashes).
+  The helpers live in the study-local src/empirical_checks.py and are exercised with
   positive/negative controls in the default tests/test_empirical_checks.py.
 """
 
@@ -498,6 +507,62 @@ def check_korean_decimals() -> list[str]:
                                            name="manuscript_kr.md")
 
 
+def _study_tex_texts() -> dict[str, str]:
+    texts: dict[str, str] = {}
+    for rel in ("paper/main.tex", "latex/main.tex"):
+        p = STUDY / rel
+        if p.is_file():
+            texts[rel] = p.read_text(encoding="utf-8")
+    for d in ("paper/tables", "latex/tables"):
+        tdir = STUDY / d
+        if tdir.is_dir():
+            for p in sorted(tdir.glob("*.tex")):
+                texts[f"{d}/{p.name}"] = p.read_text(encoding="utf-8")
+    return texts
+
+
+def check_bound_p_formatting() -> list[str]:
+    """G8: no `p =<` typesetting in main.tex / tables/*.tex (bound p after '=' renders '=<')."""
+    hits: list[str] = []
+    for rel, text in _study_tex_texts().items():
+        hits.extend(ec.check_bound_p_tex(text, rel))
+    return hits
+
+
+def check_readme_direction_binding() -> list[str]:
+    """G9: README.md / README.ko.md direction words agree with the sign of their number."""
+    docs = {}
+    for name in ("README.md", "README.ko.md"):
+        p = STUDY / name
+        if p.is_file():
+            docs[name] = p.read_text(encoding="utf-8")
+    return ec.check_readme_direction_docs(docs)
+
+
+def check_index_hash_sync() -> list[str]:
+    """G10: PDF / ZIP / analysis_results.json SHA-256 in RESEARCH_INDEX.json equal the files.
+
+    Dry run only; fix a stale single-valued record with
+    `python3 src/check_numbers.py --sync-index-hashes` (see ec.sync_index_hashes).
+    A study not yet registered in RESEARCH_INDEX.json reports nothing here.
+    """
+    idx = REPO / "knowledge" / "RESEARCH_INDEX.json"
+    if not idx.is_file():
+        return []
+    res = ec.sync_index_hashes(STUDY, idx, apply=False)
+    if res.get("entry_id") is None:
+        return []
+    return ec.check_index_hashes(STUDY, idx)
+
+
+def sync_index_hashes_main() -> int:
+    """`--sync-index-hashes`: rewrite stale label-bound artifact hashes in RESEARCH_INDEX.json."""
+    idx = REPO / "knowledge" / "RESEARCH_INDEX.json"
+    report = ec.sync_index_hashes(STUDY, idx, apply=True)
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+    return 0 if report["ok"] else 1
+
+
 def static_pregate() -> dict:
     return {
         "G1_vacuous_tests": check_vacuous_tests(),
@@ -507,10 +572,15 @@ def static_pregate() -> dict:
         "G5_falsy_zero": check_falsy_zero(),
         "G6_causal_lint_en": check_causal_language_en(),
         "G7_kr_decimal_pool": check_korean_decimals(),
+        "G8_bound_p_tex": check_bound_p_formatting(),
+        "G9_readme_direction": check_readme_direction_binding(),
+        "G10_index_hash_sync": check_index_hash_sync(),
     }
 
 
 def main() -> int:
+    if "--sync-index-hashes" in sys.argv[1:]:
+        return sync_index_hashes_main()
     gates = static_pregate()
     total = sum(len(v) for v in gates.values())
     print(json.dumps({
@@ -518,7 +588,7 @@ def main() -> int:
         "static_pregate": gates,
         "static_pregate_findings": total,
         "detail": "Replace src/check_numbers.py with this study's real number audit before release; "
-                  "the static pre-audit gates G1-G7 must report 0 findings.",
+                  "the static pre-audit gates G1-G10 must report 0 findings.",
     }, ensure_ascii=False))
     return 1
 
@@ -673,7 +743,7 @@ STUDY = Path(__file__).resolve().parent.parent
 
 def test_skeleton_files_exist() -> None:
     for name in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md", "src/check_numbers.py",
-                 "src/code_hash.py"):
+                 "src/code_hash.py", "src/empirical_checks.py", "src/figure_checks.py"):
         assert (STUDY / name).is_file(), name
 
 
@@ -917,16 +987,21 @@ def test_p3_required_document_tokens_present() -> None:
 '''
 
 
-TEST_EMPIRICAL_CHECKS = r'''"""Default empirical pre-gate tests (skeleton, 2026-12-25; keep and adapt).
+TEST_EMPIRICAL_CHECKS = r'''"""Default empirical pre-gate tests (skeleton, 2026-12-25; G8-G10 added 2026-12-26).
 
 G5  falsy-zero AST gate (Study 30 M1): a legitimate 0 must not be dropped by `if not v`;
 G6  English causal lint (L-222): the negation exemption is prefix-scoped to the verb phrase;
-G7  manuscript_kr.md decimal pool: every decimal comes from the stored results.
+G7  manuscript_kr.md decimal pool: every decimal comes from the stored results;
+G8  bound-p typesetting: `p =<` is forbidden in LaTeX source;
+G9  README direction words bound to the sign of the number they describe;
+G10 RESEARCH_INDEX.json artifact SHA-256 sync (stale comparison / guarded rewrite).
 Each helper is pinned with a positive and a negative control on tiny synthetic inputs.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -981,6 +1056,82 @@ def test_g7_korean_decimal_pool() -> None:
     # a token cannot hide inside a larger number: 7.25 is not satisfied by 17.25
     assert ec.check_manuscript_kr_decimals("감소율 17.25%", pool={"7.25"}) != []
     assert ec.check_manuscript_kr_decimals("감소율 7.25%", pool={"7.25"}) == []
+
+
+def test_g8_bound_p_tex_positive_and_negative_controls() -> None:
+    # positive controls: bound p printed after '=' renders '=<'
+    hits = ec.check_bound_p_tex("value $p =< 0.001$ and $p = < 0.05$\n", "paper/main.tex")
+    assert len(hits) == 2 and "paper/main.tex:1:" in hits[0]
+    # negative controls: proper forms, macro names ending in p, tex comments
+    assert ec.check_bound_p_tex("value $p \\le 0.001$ and $p < 0.05$\n") == []
+    assert ec.check_bound_p_tex("\\SfpVal = 0.1 and \\Sfp = 0.2\n") == []
+    assert ec.check_bound_p_tex("% p =< comment only\n", "paper/main.tex") == []
+    assert ec.check_bound_p_tex("% p =< extracted text\n", "main.txt") != []
+
+
+def test_g9_readme_direction_positive_and_negative_controls() -> None:
+    ok_en = ("Investment is positively associated with a 0.25 pp gain; trade is "
+             "negatively associated with -0.10 pp.")
+    assert ec.check_readme_direction(ok_en, "README.md") == []
+    assert ec.check_readme_direction("The effect is positively associated with a -0.25 change.",
+                                     "README.md")
+    assert ec.check_readme_direction("The effect is positively associated with growth.", "README.md")
+    assert ec.check_readme_direction("A negative growth association (+0.10) is reported.",
+                                     "README.md")
+    assert ec.check_readme_direction("작은 음의 성장 연관(-0.003)을 보입니다.", "README.ko.md") == []
+    assert ec.check_readme_direction("작은 음의 성장 연관(+0.003)을 보입니다.", "README.ko.md")
+    assert ec.check_readme_direction_docs({"README.md": ok_en,
+                                           "README.ko.md": "양의 연관 0.12"}) == []
+
+
+def test_g10_sync_index_hashes_detects_and_fixes_stale_hash(tmp_path: Path) -> None:
+    (tmp_path / "knowledge").mkdir()
+    study = tmp_path / "studies" / "2027-01-demo"
+    (study / "paper").mkdir(parents=True)
+    (study / "results").mkdir()
+    (study / "paper" / "main.pdf").write_bytes(b"%PDF-1.4 demo")
+    (study / "demo_package.zip").write_bytes(b"PK\x03\x04 demo")
+    (study / "results" / "analysis_results.json").write_text('{"a": 1}', encoding="utf-8")
+
+    def sha(p: Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    pdf = sha(study / "paper" / "main.pdf")
+    an = sha(study / "results" / "analysis_results.json")
+    entry = {
+        "id": "S99", "folder": "studies/2027-01-demo/",
+        "pdf": "studies/2027-01-demo/paper/main.pdf",
+        "package": "studies/2027-01-demo/demo_package.zip",
+        "validation": {"measured": [
+            f"results/analysis_results.json SHA-256 {an}",
+            f"PDF SHA-256 {pdf}; ZIP SHA-256 {'0' * 64} (1 entries)",
+            f"분석 재실행 동일(SHA-256 {an})",
+        ]},
+    }
+    index = tmp_path / "knowledge" / "RESEARCH_INDEX.json"
+    index.write_text(json.dumps({"studies": [entry]}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    report = ec.sync_index_hashes(study, index, apply=False)
+    assert report["entry_id"] == "S99"
+    assert report["artifacts"]["pdf"]["status"] == "match"
+    assert report["artifacts"]["analysis"]["status"] == "match"
+    assert report["artifacts"]["zip"]["status"] == "stale"
+    assert report["written"] is False and len(report["changes"]) == 1
+    assert ec.check_index_hashes(study, index)  # stale finding
+    before = index.read_text(encoding="utf-8")
+    fixed = ec.sync_index_hashes(study, index, apply=True)
+    assert fixed["ok"] and fixed["written"] is True
+    assert ec.check_index_hashes(study, index) == []
+    after = index.read_text(encoding="utf-8")
+    assert after == before.replace("0" * 64, fixed["artifacts"]["zip"]["sha256"])
+    # negative control: two distinct recorded hashes are a conflict, never rewritten
+    index.write_text(before.replace("0" * 64, "1" * 64), encoding="utf-8")
+    entry["validation"]["measured"].append(f"ZIP SHA-256 {fixed['artifacts']['zip']['sha256']}")
+    index.write_text(json.dumps({"studies": [entry]}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    conflict = ec.sync_index_hashes(study, index, apply=True)
+    assert conflict["artifacts"]["zip"]["status"] == "conflict"
+    assert conflict["written"] is False and conflict["errors"]
 '''
 
 AUDIT_CHECKLIST = """# AUDIT_CHECKLIST.md — release checklist for this study
@@ -1004,11 +1155,12 @@ Tick every item or write the reason for the waiver. The same rules are in `AGENT
 - [ ] Comparative statics: EVERY parameter appearing in a proposition has a finite-difference sign check (`check_param_signs` in `src/verify_theory.py`; an omitted parameter is a FAIL)
 - [ ] Interior optimum: sample BOTH sides of the boundary condition (e.g. `h >= v` AND `h < v`, `both_sides` in `src/verify_theory.py`) — never only the baseline side
 - [ ] Semantic pins (default `tests/test_semantic_pins.py`, 2026-12-24): derived-only macros independently recomputed (`check_derived_macros`), direction phrases/inequalities matched to finite differences and pinned as literals (`check_direction_phrase`, `negative_control_directions`, `pin_literal_with_negative_control`), required document tokens present (`check_required_document_tokens`, `REQUIRED_DOC_TOKENS`) — each with a mutation negative control
-- [ ] Empirical pre-gates (default `src/empirical_checks.py`, 2026-12-25): G5 falsy-zero AST scan of `src/*.py` (`find_falsy_zero_risks`, Study 30 M1 type), G6 English causal lint with prefix-scoped negation (`causal_lint_en`, L-222), G7 `manuscript_kr.md` decimal pool (`check_manuscript_kr_decimals`) — positive/negative controls in `tests/test_empirical_checks.py`
+- [ ] Empirical pre-gates (default `src/empirical_checks.py`, 2026-12-25; G8-G10 added 2026-12-26): G5 falsy-zero AST scan of `src/*.py` (`find_falsy_zero_risks`, Study 30 M1 type), G6 English causal lint with prefix-scoped negation (`causal_lint_en`, L-222), G7 `manuscript_kr.md` decimal pool (`check_manuscript_kr_decimals`), G8 no `p =<` typesetting (`check_bound_p_tex`), G9 README.md / README.ko.md direction words bound to the sign of their number (`check_readme_direction`), G10 PDF / ZIP / analysis_results.json SHA-256 recorded in `RESEARCH_INDEX.json` equal the files (`sync_index_hashes`; dry run in the gate, `--sync-index-hashes` to fix a stale single-valued record) — positive/negative controls in `tests/test_empirical_checks.py`
 
 ## Number audit and build
 - [ ] `python3 src/check_numbers.py --json` → PASS, 0 mismatches (regeneration, claims, PDF text, macro-digit typos)
-- [ ] `python3 src/check_numbers.py --json` static pre-gates G1–G7 report 0 findings (vacuous tests, manuscript status vs `RESEARCH_INDEX.json`, figures vs `make_figures.py`/`latex/figures`, privacy and absolute paths, falsy-zero AST scan, English causal lint, Korean decimal pool)
+- [ ] `python3 src/check_numbers.py --json` static pre-gates G1–G10 report 0 findings (vacuous tests, manuscript status vs `RESEARCH_INDEX.json`, figures vs `make_figures.py`/`latex/figures`, privacy and absolute paths, falsy-zero AST scan, English causal lint, Korean decimal pool, bound-p `p =<` typesetting, README direction words, index artifact SHA-256 sync)
+- [ ] Figures: `make_figures.py` calls `figure_checks.figure_layout_findings(fig)` before `savefig` → 0 findings (legend not over a bar, no bar label wider than its bar, no label clipped at the figure edge)
 - [ ] `tectonic -X compile latex/main.tex` with zero Overfull boxes and no undefined references
 - [ ] No generated log/aux files committed; engine named correctly (Tectonic)
 - [ ] Numbers on the public site spot-checked in `docs/validate_site.py`
@@ -1064,10 +1216,14 @@ def create_study(root: Path, slug: str, title: str, question: str = "",
     (dest / "src" / "verify_theory.py").chmod(0o755)
     (dest / "src" / "code_hash.py").write_text(CODE_HASH_HELPER, encoding="utf-8")
     (dest / "src" / "code_hash.py").chmod(0o755)
-    # study-local copy of the shared empirical pre-gate helpers (G5-G7, 2026-12-25)
+    # study-local copy of the shared empirical pre-gate helpers (G5-G10, 2026-12-25/26)
     emp_src = Path(__file__).resolve().with_name("empirical_checks.py")
     (dest / "src" / "empirical_checks.py").write_text(
         emp_src.read_text(encoding="utf-8"), encoding="utf-8")
+    # study-local copy of the matplotlib layout pre-gates (2026-12-26)
+    fig_src = Path(__file__).resolve().with_name("figure_checks.py")
+    (dest / "src" / "figure_checks.py").write_text(
+        fig_src.read_text(encoding="utf-8"), encoding="utf-8")
     (dest / "tests" / "test_skeleton.py").write_text(TEST_SKELETON, encoding="utf-8")
     (dest / "tests" / "test_semantic_pins.py").write_text(
         TEST_SEMANTIC_PINS.replace("__MONTH__", month), encoding="utf-8")

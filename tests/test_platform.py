@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -28,6 +29,7 @@ new_study = _load("thlab_new_study", "new_study.py")
 publish_study = _load("thlab_publish_study", "publish_study.py")
 normalized_hash = _load("thlab_normalized_hash", "normalized_hash.py")
 empirical_checks = _load("thlab_empirical_checks", "empirical_checks.py")
+figure_checks = _load("thlab_figure_checks", "figure_checks.py")
 
 
 def _research_index(root: Path = ROOT) -> dict:
@@ -237,7 +239,7 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
     assert dest == (tmp_path / "studies" / "2027-01-demo-study")
     for rel in ("README.md", "README.ko.md", "AUDIT_CHECKLIST.md",
                 "src/check_numbers.py", "src/verify_theory.py", "src/code_hash.py",
-                "src/empirical_checks.py",
+                "src/empirical_checks.py", "src/figure_checks.py",
                 "tests/test_skeleton.py", "tests/test_semantic_pins.py",
                 "tests/test_code_hash.py", "tests/test_empirical_checks.py"):
         assert (dest / rel).is_file(), rel
@@ -269,9 +271,11 @@ def test_create_study_skeleton(tmp_path: Path) -> None:
                             cwd=str(dest), capture_output=True, text=True, timeout=60)
     assert ch_run.returncode == 0
     assert len(json.loads(ch_run.stdout)["code_sha256"]) == 64
-    # the shared empirical pre-gate helpers (G5-G7) ship as a study-local copy
+    # the shared empirical pre-gate helpers (G5-G10) ship as a study-local copy
     plt = Path(__file__).resolve().parent.parent / "platform" / "empirical_checks.py"
     assert (dest / "src" / "empirical_checks.py").read_bytes() == plt.read_bytes()
+    figp = Path(__file__).resolve().parent.parent / "platform" / "figure_checks.py"
+    assert (dest / "src" / "figure_checks.py").read_bytes() == figp.read_bytes()
     cn = (dest / "src" / "check_numbers.py").read_text(encoding="utf-8")
     for needle in ("import empirical_checks as ec", "def check_falsy_zero",
                    "def check_causal_language_en", "def check_korean_decimals", "G5_falsy_zero"):
@@ -508,7 +512,8 @@ def test_skeleton_check_numbers_runs_static_pregates(tmp_path: Path) -> None:
     assert set(data["static_pregate"]) == {"G1_vacuous_tests", "G2_manuscript_vs_index",
                                             "G3_figures", "G4_privacy_paths",
                                             "G5_falsy_zero", "G6_causal_lint_en",
-                                            "G7_kr_decimal_pool"}
+                                            "G7_kr_decimal_pool", "G8_bound_p_tex",
+                                            "G9_readme_direction", "G10_index_hash_sync"}
     assert data["static_pregate_findings"] == 0
     (dest / "tests" / "test_bad.py").write_text("def test_x():\n    assert 1 == 1 or True\n", encoding="utf-8")
     (dest / "README.md").write_text((dest / "README.md").read_text(encoding="utf-8")
@@ -936,6 +941,16 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
     (tmp_path / "knowledge").mkdir()
     data = _research_index()
     n = _next_study_number(data)
+    # The synthetic study is always dated one day after the newest published study, so the
+    # hub byline date moves on publish on any calendar day (2026-12-26: the live hub date
+    # caught up with the hardcoded "2026-12-26" and hub_byline_date stopped firing).
+    latest = max(
+        (str(st["updated"]) for st in data["studies"]
+         if st.get("updated") and not publish_study._is_kit_entry(st)
+         and publish_study._published_paper_rel(tmp_path, st)),
+        default="2026-12-24",
+    )
+    synthetic_updated = (datetime.date.fromisoformat(latest) + datetime.timedelta(days=1)).isoformat()
     entry = {
         "id": f"S{n}", "study_group": "2026-12-demo-watermark",
         "title": "Demo watermark provenance: closed-form demo",
@@ -950,7 +965,7 @@ def _live_hub_copy(tmp_path: Path) -> tuple[Path, dict]:
         "limitations": ["demo"],
         "validation": {"measured": ["7 passed"], "not_run": [], "estimate": []},
         "open_gaps": ["demo"], "artefacts": ["studies/2026-12-demo-watermark/"],
-        "updated": "2026-12-26",
+        "updated": synthetic_updated,
     }
     data["studies"].append(entry)
     (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(
@@ -1290,3 +1305,324 @@ def test_audit_status_sync_gate_is_clean_on_repository() -> None:
     res = audit_repo.check_audit_status_sync(ROOT)
     assert res["errors"] == [], res["errors"][:5]
     assert res["studies"] >= 6 and res["files"] >= 20, res
+
+
+# --------------------------------------------------------------------------
+# --study scoped audit (2026-12-26)
+# --------------------------------------------------------------------------
+
+def _mini_study_repo(tmp_path: Path) -> Path:
+    """Small repo with platform tests and two studies (alpha clean, beta leaking)."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_platform_dummy.py").write_text(
+        "def test_ok():\n    assert 1 + 1 == 2\n", encoding="utf-8")
+    for slug, leak in (("alpha", False), ("beta", True)):
+        study = tmp_path / "studies" / f"2027-01-{slug}"
+        (study / "tests").mkdir(parents=True)
+        (study / "README.md").write_text(f"# {slug}\n", encoding="utf-8")
+        (study / "tests" / f"test_{slug}.py").write_text(
+            f"def test_{slug}():\n    assert '{slug}'\n", encoding="utf-8")
+        if leak:
+            (study / "note.md").write_text(
+                "path " + "/work" + "space/x\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_audit_repo_study_scope_resolves_slug_and_limits_test_dirs(tmp_path: Path) -> None:
+    root = _mini_study_repo(tmp_path)
+    alpha = root / "studies" / "2027-01-alpha"
+    assert audit_repo.resolve_study_folder(root, "2027-01-alpha") == alpha.resolve()
+    assert audit_repo.resolve_study_folder(root, "alpha") == alpha.resolve()
+    for bad in ("nope", "../etc"):
+        try:
+            audit_repo.resolve_study_folder(root, bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"unknown study {bad!r} must raise ValueError")
+    # scoped discovery: platform tests + the target study only
+    dirs = [p.relative_to(root).as_posix() for p in audit_repo.find_test_dirs(root, scope=alpha)]
+    assert dirs == [".", "studies/2027-01-alpha"], dirs
+    assert len(audit_repo.find_test_dirs(root)) == 3  # default behaviour: every study
+    res = audit_repo.run_study_tests(root, timeout=120, scope=alpha)
+    names = [s["suite"] for s in res["suites"]]
+    assert names == [".", "studies/2027-01-alpha"], names
+    assert res["errors"] == [], res["errors"]
+
+
+def test_audit_repo_study_scope_privacy_scan_is_limited(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("THLAB_PRIVATE_PATTERNS", raising=False)
+    root = _mini_study_repo(tmp_path)
+    alpha = audit_repo.resolve_study_folder(root, "alpha")
+    targets = audit_repo.scope_privacy_targets(root, alpha)
+    scoped = audit_repo.scan_privacy(root, targets=targets)
+    assert scoped["hits"] == [], scoped["hits"]
+    full = audit_repo.scan_privacy(root)
+    assert any("2027-01-beta" in h and "workspace" in h for h in full["hits"]), full["hits"]
+
+
+def test_audit_repo_study_scope_cli_rejects_unknown_study(tmp_path: Path, capsys) -> None:
+    assert audit_repo.main(["--root", str(tmp_path), "--study", "no-such-study"]) == 2
+    assert "ERROR" in capsys.readouterr().err
+    assert audit_repo.main(["--root", str(tmp_path), "--no-platform-tests"]) == 2
+    assert "requires --study" in capsys.readouterr().err
+
+
+def test_audit_repo_study_scope_can_drop_the_platform_suite(tmp_path: Path) -> None:
+    root = _mini_study_repo(tmp_path)
+    alpha = audit_repo.resolve_study_folder(root, "alpha")
+    dirs = [p.relative_to(root).as_posix()
+            for p in audit_repo.find_test_dirs(root, scope=alpha, include_platform=False)]
+    assert dirs == ["studies/2027-01-alpha"], dirs
+    res = audit_repo.run_study_tests(root, timeout=120, scope=alpha, include_platform=False)
+    assert [s["suite"] for s in res["suites"]] == ["studies/2027-01-alpha"]
+    assert res["errors"] == []
+
+
+def test_audit_repo_study_scope_accepts_real_slugs() -> None:
+    """--study accepts the folder name, the short slug and the index id of a real study."""
+    expected = (ROOT / "studies" / "2026-12-global-aging-fiscal-sustainability").resolve()
+    for key in ("2026-12-global-aging-fiscal-sustainability",
+                "global-aging-fiscal-sustainability"):
+        assert audit_repo.resolve_study_folder(ROOT, key) == expected
+    s29 = next(st for st in _research_index()["studies"] if st["id"] == "S29")
+    assert audit_repo.resolve_study_folder(ROOT, "S29") == (ROOT / s29["folder"].rstrip("/")).resolve()
+    # the scoped test discovery keeps the platform tests but skips other studies
+    scoped = [p.relative_to(ROOT).as_posix() for p in audit_repo.find_test_dirs(ROOT, scope=expected)]
+    assert scoped[0] == "." and scoped[1:] == ["studies/2026-12-global-aging-fiscal-sustainability"]
+    assert len(audit_repo.find_test_dirs(ROOT)) >= 30
+
+
+# --------------------------------------------------------------------------
+# shared empirical helpers G8-G10 (2026-12-26)
+# --------------------------------------------------------------------------
+
+def test_empirical_bound_p_tex_positive_and_negative_controls() -> None:
+    hits = empirical_checks.check_bound_p_tex("value $p =< 0.001$ and $p = < 0.05$\n",
+                                              "paper/main.tex")
+    assert len(hits) == 2 and hits[0].startswith("paper/main.tex:1:") and "p =<" in hits[0]
+    assert empirical_checks.check_bound_p_tex("value $p \\le 0.001$ and $p < 0.05$\n") == []
+    # a macro name ending in p is not a p-value, and tex comments are skipped
+    assert empirical_checks.check_bound_p_tex("\\SfpVal = 0.1, \\Sfp = 0.2\n") == []
+    assert empirical_checks.check_bound_p_tex("% p =< old note\n", "paper/main.tex") == []
+    assert empirical_checks.check_bound_p_tex("% p =< extracted\n", "main.txt") != []
+
+
+def test_empirical_readme_direction_positive_and_negative_controls() -> None:
+    ok_en = ("Investment is positively associated with a 0.25 pp gain; trade is "
+             "negatively associated with -0.10 pp.")
+    assert empirical_checks.check_readme_direction(ok_en, "README.md") == []
+    assert empirical_checks.check_readme_direction(
+        "The effect is positively associated with a -0.25 change.", "README.md")
+    assert empirical_checks.check_readme_direction(
+        "The effect is positively associated with growth.", "README.md")
+    assert empirical_checks.check_readme_direction(
+        "A negative growth association (+0.10) is reported.", "README.md")
+    assert empirical_checks.check_readme_direction(
+        "작은 음의 성장 연관(-0.003)을 보입니다.", "README.ko.md") == []
+    assert empirical_checks.check_readme_direction(
+        "작은 음의 성장 연관(+0.003)을 보입니다.", "README.ko.md")
+    assert empirical_checks.check_readme_direction(
+        "작은 음의 성장 연관을 보입니다.", "README.ko.md")
+    assert empirical_checks.check_readme_direction_docs(
+        {"README.md": ok_en, "README.ko.md": "양의 연관 0.12"}) == []
+    # explicit lang overrides the file name
+    assert empirical_checks.check_readme_direction(
+        "양의 연관 +0.5", "summary.md", lang="ko") == []
+    assert empirical_checks.check_readme_direction(
+        "양의 연관 -0.5", "summary.md", lang="ko")
+    # finished study (S32): its English and Korean README direction words stay clean
+    s32 = ROOT / "studies" / "2026-12-global-trade-concentration-shocks"
+    for name in ("README.md", "README.ko.md"):
+        assert empirical_checks.check_readme_direction(
+            (s32 / name).read_text(encoding="utf-8"), name) == []
+
+
+def _fake_index_study(tmp_path: Path) -> tuple[Path, Path, dict]:
+    (tmp_path / "knowledge").mkdir()
+    study = tmp_path / "studies" / "2027-01-demo"
+    (study / "paper").mkdir(parents=True)
+    (study / "results").mkdir()
+    (study / "paper" / "main.pdf").write_bytes(b"%PDF-1.4 demo")
+    (study / "demo_package.zip").write_bytes(b"PK\x03\x04 demo")
+    (study / "results" / "analysis_results.json").write_text('{"a": 1}', encoding="utf-8")
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    pdf = sha(study / "paper" / "main.pdf")
+    an = sha(study / "results" / "analysis_results.json")
+    zip_sha = sha(study / "demo_package.zip")
+    entry = {
+        "id": "S99", "folder": "studies/2027-01-demo/",
+        "pdf": "studies/2027-01-demo/paper/main.pdf",
+        "package": "studies/2027-01-demo/demo_package.zip",
+        "validation": {"measured": [
+            f"results/analysis_results.json SHA-256 {an}",
+            f"PDF SHA-256 {pdf}; ZIP SHA-256 {zip_sha} (1 entries)",
+            f"분석 재실행 동일(SHA-256 {an})",
+        ]},
+    }
+    index = tmp_path / "knowledge" / "RESEARCH_INDEX.json"
+    index.write_text(json.dumps({"studies": [entry]}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    return study, index, entry
+
+
+def test_empirical_sync_index_hashes_compare_and_repair_safely(tmp_path: Path) -> None:
+    study, index, entry = _fake_index_study(tmp_path)
+    before = index.read_text(encoding="utf-8")
+    res = empirical_checks.sync_index_hashes(study, index, apply=False)
+    assert res["ok"] and res["entry_id"] == "S99"
+    assert {k: v["status"] for k, v in res["artifacts"].items()} == {
+        "pdf": "match", "zip": "match", "analysis": "match"}
+    assert res["changes"] == [] and res["written"] is False
+    assert index.read_text(encoding="utf-8") == before  # dry run never writes
+    # a stale single-valued hash is detected and repaired, formatting preserved byte for byte
+    stale = before.replace(res["artifacts"]["zip"]["sha256"], "0" * 64)
+    assert stale != before
+    index.write_text(stale, encoding="utf-8")
+    assert empirical_checks.check_index_hashes(study, index)
+    fixed = empirical_checks.sync_index_hashes(study, index, apply=True)
+    assert fixed["ok"] and fixed["written"] is True
+    assert len(fixed["changes"]) == 1 and fixed["changes"][0]["artifact"] == "zip"
+    assert index.read_text(encoding="utf-8") == before
+    assert empirical_checks.check_index_hashes(study, index) == []
+
+
+def test_empirical_sync_index_hashes_refuses_conflicts_and_unbound_tokens(tmp_path: Path) -> None:
+    study, index, entry = _fake_index_study(tmp_path)
+    good = empirical_checks.sync_index_hashes(study, index, apply=False)["artifacts"]
+    # a Korean status note that names PDF then carries the analysis hash is NOT a pdf binding
+    entry["status_note"] = ("PDF 17쪽, 재실행 동일(SHA-256 " + good["analysis"]["sha256"] + ")")
+    # an unbound 64-hex digest (no artifact label) is never touched
+    entry["method"] = "deterministic rerun digest " + "a" * 64
+    index.write_text(json.dumps({"studies": [entry]}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    res = empirical_checks.sync_index_hashes(study, index, apply=False)
+    assert res["artifacts"]["pdf"]["status"] == "match", res["artifacts"]["pdf"]
+    assert all(h != "a" * 64 for _, h in res["artifacts"]["pdf"]["recorded"] + res["artifacts"]["zip"]["recorded"])
+    # two distinct recorded hashes for the same artifact = conflict: reported, never rewritten
+    entry["validation"]["measured"].append("ZIP SHA-256 " + "1" * 64)
+    index.write_text(json.dumps({"studies": [entry]}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    before = index.read_text(encoding="utf-8")
+    conflict = empirical_checks.sync_index_hashes(study, index, apply=True)
+    assert conflict["artifacts"]["zip"]["status"] == "conflict"
+    assert conflict["written"] is False and conflict["errors"]
+    assert index.read_text(encoding="utf-8") == before
+    # a study not registered in the index is an error, never a new entry
+    other = tmp_path / "studies" / "2027-01-other"
+    other.mkdir(parents=True)
+    missing = empirical_checks.sync_index_hashes(other, index, apply=True)
+    assert missing["ok"] is False and "no RESEARCH_INDEX entry" in missing["errors"][0]
+    assert index.read_text(encoding="utf-8") == before
+
+
+def test_skeleton_check_numbers_runs_g8_g9_g10(tmp_path: Path) -> None:
+    dest = new_study.create_study(tmp_path, "gate-demo", "Gate demo", month="2027-09")
+    (dest / "paper").mkdir()
+    (dest / "paper" / "main.tex").write_text("bound: $p =< 0.001$\n", encoding="utf-8")
+    (dest / "README.md").write_text(
+        (dest / "README.md").read_text(encoding="utf-8")
+        + "\nThe effect is positively associated with a -0.25 change.\n", encoding="utf-8")
+    # register the skeleton in a temp index with a stale analysis hash
+    (tmp_path / "knowledge").mkdir(exist_ok=True)
+    (dest / "results" / "analysis_results.json").write_text('{"a": 1}', encoding="utf-8")
+    idx = {"studies": [{"id": "S98", "folder": "studies/2027-09-gate-demo/",
+                        "validation": {"measured": [
+                            "results/analysis_results.json SHA-256 " + "0" * 64]}}]}
+    (tmp_path / "knowledge" / "RESEARCH_INDEX.json").write_text(
+        json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    proc = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
+                          capture_output=True, text=True, timeout=60)
+    data = json.loads(proc.stdout)
+    assert data["static_pregate"]["G8_bound_p_tex"], data["static_pregate"]
+    assert any("positively" in f for f in data["static_pregate"]["G9_readme_direction"])
+    assert any("analysis" in f for f in data["static_pregate"]["G10_index_hash_sync"])
+    # --sync-index-hashes repairs the stale single-valued hash in place
+    synced = subprocess.run([sys.executable, "src/check_numbers.py", "--sync-index-hashes"],
+                            cwd=str(dest), capture_output=True, text=True, timeout=60)
+    assert synced.returncode == 0, synced.stdout[-500:]
+    assert json.loads(synced.stdout)["written"] is True
+    proc2 = subprocess.run([sys.executable, "src/check_numbers.py"], cwd=str(dest),
+                           capture_output=True, text=True, timeout=60)
+    assert json.loads(proc2.stdout)["static_pregate"]["G10_index_hash_sync"] == []
+
+
+# --------------------------------------------------------------------------
+# matplotlib figure layout pre-gates (2026-12-26)
+# --------------------------------------------------------------------------
+
+def _agg_pyplot():
+    import matplotlib
+    matplotlib.use("Agg", force=True)
+    import matplotlib.pyplot as plt
+    return plt
+
+
+def test_figure_checks_legend_bar_overlap_positive_and_negative_controls() -> None:
+    plt = _agg_pyplot()
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.bar([0, 1, 2], [10, 50, 90], label="Series")
+    ax.legend(loc="lower left", frameon=False)
+    hits = figure_checks.check_legend_bar_overlap(fig)
+    assert hits and "overlaps bar" in hits[0] and "Series" in hits[0], hits
+    assert figure_checks.figure_layout_findings(fig)
+    try:
+        figure_checks.assert_figure_layout(fig)
+    except ValueError as exc:
+        assert "figure layout gate failed" in str(exc)
+    else:
+        raise AssertionError("assert_figure_layout must raise on a legend over a bar")
+    plt.close(fig)
+    # negative control: the legend is moved below the axes with bbox_to_anchor
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.bar([0, 1, 2], [10, 50, 90], label="Series")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False)
+    assert figure_checks.check_legend_bar_overlap(fig) == []
+    assert figure_checks.figure_layout_findings(fig) == []
+    plt.close(fig)
+    # an inner legend is only flagged as axes-interior overlap when asked for
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.plot([0, 1, 2, 3], [0, 1, 2, 3], label="line")
+    ax.legend(loc="upper left")
+    assert figure_checks.check_legend_bar_overlap(fig) == []
+    assert figure_checks.check_legend_bar_overlap(fig, include_axes_interior=True)
+    plt.close(fig)
+
+
+def test_figure_checks_bar_label_fit_and_clipped_text_controls() -> None:
+    plt = _agg_pyplot()
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.bar([0, 1], [100.0, 0.7])
+    ax.text(1, 0.35, "+0.64", ha="center", va="center")
+    hits = figure_checks.check_bar_label_fit(fig)
+    assert hits and "'+0.64'" in hits[0] and "does not fit" in hits[0], hits
+    plt.close(fig)
+    # negative control: the same label fits inside a long bar
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.bar([0, 1], [100.0, 90.0])
+    ax.text(1, 45.0, "+0.64", ha="center", va="center")
+    assert figure_checks.check_bar_label_fit(fig) == []
+    plt.close(fig)
+    # a label placed past a bar end that leaves the figure bbox is clipped
+    fig, ax = plt.subplots(figsize=(3, 2))
+    ax.barh([0, 1], [2.0, 5.0])
+    ax.set_xlim(0, 5.0)
+    ax.text(5.12, 1, "+5.00", va="center", ha="left")
+    assert figure_checks.check_text_clipped(fig)
+    plt.close(fig)
+    # the same label stays inside when the axis has room
+    fig, ax = plt.subplots(figsize=(5, 3))
+    ax.barh([0, 1], [2.0, 5.0])
+    ax.set_xlim(0, 6.5)
+    ax.text(5.12, 1, "+5.00", va="center", ha="left")
+    assert figure_checks.check_text_clipped(fig) == []
+    plt.close(fig)
+
+
+def test_skeleton_ships_figure_checks() -> None:
+    src = (PLATFORM / "figure_checks.py").read_text(encoding="utf-8")
+    for needle in ("def check_legend_bar_overlap", "def check_bar_label_fit",
+                   "def check_text_clipped", "def figure_layout_findings"):
+        assert needle in src, needle
+    checklist = new_study.AUDIT_CHECKLIST
+    assert "figure_layout_findings" in checklist

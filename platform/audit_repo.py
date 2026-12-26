@@ -18,9 +18,19 @@ Checks (in order):
   6. personal-data and internal-path scan (text files, PDF text, ZIP entries) = 0 hits.
 
 Usage:
-    python3 platform/audit_repo.py [--skip-tests] [--json]
+    python3 platform/audit_repo.py [--skip-tests] [--json] [--study <slug>] [--no-platform-tests]
 
-Exit code 0 means PASS. Any error exits 1.
+`--study <slug>` (2026-12-26) scopes the slow parts to one study so authoring checks finish
+without the 290 s full-run timeout that hit Study 33: pytest runs only the platform tests
+(tests/ at the repository root) and the study's own test folders, and the privacy scan
+covers the study folder plus the platform sources. The other studies' pytest suites and
+documents are skipped. Without --study every gate runs repo-wide as before.
+
+`--no-platform-tests` (with --study) drops the repository-root tests/ suite too: it holds
+the whole-repository privacy scan test (~40 s), so the study's own suite plus the scoped
+gates finish in a few seconds. The full platform suite still runs with plain --study.
+
+Exit code 0 means PASS. Any error exits 1; an unresolvable --study exits 2.
 """
 
 from __future__ import annotations
@@ -107,6 +117,10 @@ REQUIRED_STUDY_KEYS = (
 
 
 def _iter_files(root: Path):
+    root = Path(root)
+    if root.is_file():
+        yield root
+        return
     for dp, dns, fns in os.walk(root):
         dns[:] = [d for d in dns if d not in SKIP_DIRS]
         for fn in sorted(fns):
@@ -129,6 +143,55 @@ def iter_study_folders(root: Path) -> list[Path]:
         if any((folder / sub).exists() for sub in ("tests", "src", "figures", "latex", "paper", "results")):
             out.append(folder)
     return out
+
+
+def resolve_study_folder(root: Path, study: str) -> Path:
+    """Resolve ``--study <slug>`` to one study folder under studies/ (2026-12-26).
+
+    Accepts the full folder name (``2026-12-global-rd-innovation-gap``), the short slug
+    with the YYYY-MM prefix omitted (``global-rd-innovation-gap``), a nested component
+    folder name, or a study id from RESEARCH_INDEX.json (``S33``). Raises ValueError
+    when nothing matches or the short name is ambiguous.
+    """
+    studies = (Path(root) / "studies").resolve()
+    key = str(study).strip().strip("/")
+    if not key:
+        raise ValueError("--study requires a non-empty slug")
+    if "/" in key:
+        for base in (Path(root), studies):
+            cand = (base / key).resolve()
+            if cand.is_dir() and cand.is_relative_to(studies):
+                return cand
+        raise ValueError(f"study folder not found under studies/: {study!r}")
+    if (studies / key).is_dir():
+        return (studies / key).resolve()
+    if studies.is_dir():
+        # short slug: <YYYY-MM>-<slug> at the top level, or a nested component folder
+        matches = [p for p in sorted(studies.iterdir())
+                   if p.is_dir() and re.sub(r"^\d{4}-\d{2}-", "", p.name) == key]
+        if not matches:
+            matches = [p for p in sorted(studies.glob("*/*")) if p.is_dir() and p.name == key]
+        if len(matches) == 1:
+            return matches[0].resolve()
+        if len(matches) > 1:
+            names = ", ".join(m.name for m in matches[:6])
+            raise ValueError(f"ambiguous study {study!r}: matches {names}")
+    # study id (e.g. S33) from the research index
+    idx = Path(root) / "knowledge" / "RESEARCH_INDEX.json"
+    if idx.is_file():
+        try:
+            data = json.loads(idx.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = {}
+        for st in data.get("studies", []) if isinstance(data, dict) else []:
+            if isinstance(st, dict) and str(st.get("id", "")).lower() == key.lower():
+                folder = Path(root) / str(st.get("folder", "")).rstrip("/")
+                if folder.is_dir():
+                    return folder.resolve()
+    raise ValueError(
+        f"unknown study {study!r}: no folder under studies/ matches "
+        "(pass the folder name, e.g. 2026-12-<slug>)"
+    )
 
 
 def iter_test_files(root: Path) -> list[Path]:
@@ -426,13 +489,28 @@ def check_figures(root: Path) -> dict:
     return {"checked": checked, "errors": errors}
 
 
-def find_test_dirs(root: Path) -> list[Path]:
-    """Every component folder that owns a tests/ directory with pytest files."""
+def find_test_dirs(root: Path, scope: Path | None = None,
+                   include_platform: bool = True) -> list[Path]:
+    """Every component folder that owns a tests/ directory with pytest files.
+
+    With ``scope`` (one study folder, see :func:`resolve_study_folder`) only the
+    platform tests at the repository root and the test folders inside that study are
+    returned; every other study's suite is skipped (2026-12-26). ``include_platform=False``
+    also drops the root platform tests suite.
+    """
     studies = root / "studies"
     out: list[Path] = []
     root_tests = root / "tests"
-    if root_tests.is_dir() and (any(root_tests.rglob("test_*.py")) or any(root_tests.rglob("*_test.py"))):
+    if include_platform and root_tests.is_dir() and (
+            any(root_tests.rglob("test_*.py")) or any(root_tests.rglob("*_test.py"))):
         out.append(root)
+    if scope is not None:
+        for tdir in sorted(p for p in Path(scope).rglob("tests") if p.is_dir()):
+            if any(part in SKIP_DIRS for part in tdir.parts):
+                continue
+            if (any(tdir.rglob("test_*.py")) or any(tdir.rglob("*_test.py"))) and tdir.parent not in out:
+                out.append(tdir.parent)
+        return out
     if not studies.exists():
         return out
     for tdir in sorted(p for p in studies.rglob("tests") if p.is_dir()):
@@ -441,11 +519,12 @@ def find_test_dirs(root: Path) -> list[Path]:
     return out
 
 
-def run_study_tests(root: Path, timeout: int = 600) -> dict:
+def run_study_tests(root: Path, timeout: int = 600, scope: Path | None = None,
+                    include_platform: bool = True) -> dict:
     suites = []
     errors: list[str] = []
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    for comp in find_test_dirs(root):
+    for comp in find_test_dirs(root, scope=scope, include_platform=include_platform):
         rel = comp.relative_to(root).as_posix()
         t0 = time.time()
         try:
@@ -467,7 +546,20 @@ def run_study_tests(root: Path, timeout: int = 600) -> dict:
             errors.append(f"pytest timed out in {rel} after {timeout}s")
     if not suites:
         errors.append("no study test directories found under studies/**/tests")
+    elif scope is not None and not any(s["suite"].startswith("studies/") for s in suites):
+        rel = scope.relative_to(root).as_posix()
+        errors.append(f"{rel}: no tests/ directory with pytest files found inside the study")
     return {"suites": suites, "errors": errors}
+
+
+def scope_privacy_targets(root: Path, scope: Path) -> list[Path]:
+    """Paths the privacy scan covers in --study mode: the study folder plus platform sources."""
+    targets = [Path(scope)]
+    for rel in ("platform", "tests", "AGENTS.md", "README.md", "README.ko.md"):
+        p = Path(root) / rel
+        if p.exists() and p not in targets:
+            targets.append(p)
+    return targets
 
 
 def validate_research_index(root: Path) -> list[str]:
@@ -602,12 +694,23 @@ def _scan_text(rel: str, text: str, hits: list[str], patterns: list[tuple[str, r
             hits.append(f"{rel}:{line_no}: {name}")
 
 
-def scan_privacy(root: Path) -> dict:
-    """Scan text files, PDF text and ZIP entries for private data and absolute paths."""
+def scan_privacy(root: Path, targets: list[Path] | None = None) -> dict:
+    """Scan text files, PDF text and ZIP entries for private data and absolute paths.
+
+    ``targets`` restricts the scan to the given files/folders (all inside ``root``);
+    the default scans the whole repository.
+    """
     hits: list[str] = []
     warnings: list[str] = []
     scanned = {"text": 0, "pdf": 0, "zip_entries": 0}
     patterns = privacy_patterns(root)
+    files: list[Path] = []
+    seen: set[Path] = set()
+    for target in (targets if targets is not None else [root]):
+        for path in _iter_files(Path(target)):
+            if path not in seen:
+                seen.add(path)
+                files.append(path)
 
     pymupdf = None
     try:
@@ -620,7 +723,7 @@ def scan_privacy(root: Path) -> dict:
         except ImportError:
             warnings.append("pymupdf not installed: PDF text scan skipped")
 
-    for path in _iter_files(root):
+    for path in files:
         rel = path.relative_to(root).as_posix()
         suf = path.suffix.lower()
         if path.name == PRIVATE_PATTERNS_FILE:
@@ -681,14 +784,18 @@ def scan_privacy(root: Path) -> dict:
     return {"hits": hits, "warnings": warnings, "scanned": scanned}
 
 
-def run_audit(root: Path, skip_tests: bool = False) -> dict:
+def run_audit(root: Path, skip_tests: bool = False, study: str | None = None,
+              platform_tests: bool = True) -> dict:
     root = Path(root).resolve()
-    report: dict = {"root": str(root), "steps": {}, "errors": [], "warnings": []}
+    scope = resolve_study_folder(root, study) if study else None
+    report: dict = {"root": str(root), "steps": {}, "errors": [], "warnings": [],
+                    "scope": {"study": scope.relative_to(root).as_posix() if scope else None,
+                              "platform_tests": bool(platform_tests)}}
 
     if skip_tests:
         report["steps"]["tests"] = {"skipped": True, "suites": [], "errors": []}
     else:
-        res = run_study_tests(root)
+        res = run_study_tests(root, scope=scope, include_platform=platform_tests)
         report["steps"]["tests"] = res
         report["errors"].extend(res["errors"])
 
@@ -720,7 +827,7 @@ def run_audit(root: Path, skip_tests: bool = False) -> dict:
     report["steps"]["site_validator"] = {"errors": site["errors"]}
     report["errors"].extend(site["errors"])
 
-    privacy = scan_privacy(root)
+    privacy = scan_privacy(root, targets=scope_privacy_targets(root, scope) if scope else None)
     report["steps"]["privacy_scan"] = privacy
     report["errors"].extend(privacy["hits"])
     report["warnings"].extend(privacy["warnings"])
@@ -731,6 +838,10 @@ def run_audit(root: Path, skip_tests: bool = False) -> dict:
 
 def _print_human(report: dict) -> None:
     print(f"TH-Lab audit: {report['root']}")
+    scope = (report.get("scope") or {}).get("study")
+    if scope:
+        plat = "platform tests + " if (report.get("scope") or {}).get("platform_tests", True) else ""
+        print(f"  scope: --study {scope} ({plat}this study only)")
     t = report["steps"].get("tests", {})
     if t.get("skipped"):
         print("  [1] study tests: SKIPPED")
@@ -776,8 +887,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", default=str(REPO_ROOT), help=argparse.SUPPRESS)
     ap.add_argument("--skip-tests", action="store_true", help="skip the pytest suites (quick checks only)")
     ap.add_argument("--json", action="store_true", help="print the report as JSON")
+    ap.add_argument("--study", default=None, metavar="SLUG",
+                    help="limit pytest and the privacy scan to one study folder "
+                         "(full folder name, short slug or study id); other studies are skipped")
+    ap.add_argument("--no-platform-tests", action="store_true",
+                    help="with --study: skip the root tests/ suite (whole-repo privacy test) "
+                         "and run only the study's own pytest suite")
     args = ap.parse_args(argv)
-    report = run_audit(Path(args.root), skip_tests=args.skip_tests)
+    if args.no_platform_tests and not args.study:
+        print("ERROR: --no-platform-tests requires --study", file=sys.stderr)
+        return 2
+    try:
+        report = run_audit(Path(args.root), skip_tests=args.skip_tests, study=args.study,
+                           platform_tests=not args.no_platform_tests)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
